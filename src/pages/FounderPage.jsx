@@ -18,7 +18,7 @@ import OptimizedImage from "../components/OptimizedImage";
 const FOUNDER_NAME = "Mr. Ramesh Pandey";
 const FOUNDER_ROLE = "Founder & President";
 const ORGANISATION = "Swastik Srijan Foundation Samiti (SSF)";
-const PORTRAIT = "/Teams_Images/founder-ramesh-pandey.jpg?v=1";
+const PORTRAIT = "/Teams_Images/founder-ramesh-pandey.jpg?v=2";
 
 const facts = [
   { label: "Role", value: FOUNDER_ROLE, icon: FaUserTie },
