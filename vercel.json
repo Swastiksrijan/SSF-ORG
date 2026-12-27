@@ -320,6 +320,18 @@
   ],
   "rewrites": [
     {
+      "source": "/founders-vision",
+      "destination": "/founders-vision.html"
+    },
+    {
+      "source": "/founder-vision",
+      "destination": "/founders-vision.html"
+    },
+    {
+      "source": "/FounderVision",
+      "destination": "/founders-vision.html"
+    },
+    {
       "source": "/((?!api/|assets/|version.json$).*)",
       "destination": "/index.html"
     }
