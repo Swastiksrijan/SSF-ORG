@@ -1710,3 +1710,34 @@ a { color: inherit; text-decoration: none; }
   .hero__sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero__support { margin-top: 1.35rem; }
 }
+
+
+/* Compact green, English-only focus-area boxes in the Founder’s Vision hero. */
+.hero__support-hi {
+  color: #b8e2c6;
+  font-family: var(--sans);
+  font-size: clamp(0.78rem, 1.2vw, 0.96rem);
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+}
+.hero__sectors {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.42rem;
+  margin-top: 0.8rem;
+}
+.hero__sectors span {
+  min-height: 2.35rem;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid rgba(112, 190, 137, 0.42);
+  border-radius: 0.5rem;
+  background: rgba(29, 105, 65, 0.24);
+  color: #d9f1df;
+  font-size: clamp(0.68rem, 0.85vw, 0.78rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+@media (max-width: 680px) {
+  .hero__sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.38rem; }
+  .hero__sectors span { min-height: 2.15rem; }
+}
