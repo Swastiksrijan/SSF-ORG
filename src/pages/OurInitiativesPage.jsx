@@ -48,6 +48,12 @@ export default function OurInitiativesPage() {
       <Link to="/Donate" className="rounded-full bg-[#176447] px-7 py-3.5 font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7A814]">Support Our Work</Link>
       <Link to="/Volunteer" className="rounded-full border border-white/30 bg-white/10 px-7 py-3.5 font-extrabold backdrop-blur transition hover:bg-white/15">Become a Volunteer</Link>
       <Link to="/PartnerWithUs" className="rounded-full border border-white/30 px-7 py-3.5 font-extrabold transition hover:bg-white/10">Partner With Us</Link>
+      <nav aria-label="Explore initiative sections" className="mt-5 flex w-full flex-wrap justify-center gap-2">
+        <Link to="/OurInitiatives#education" className="rounded-full border border-white/35 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20">Education & Child Development</Link>
+        <Link to="/OurInitiatives#health" className="rounded-full border border-white/35 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20">Health & Well-being</Link>
+        <Link to="/OurInitiatives#women" className="rounded-full border border-white/35 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20">Women Empowerment & Livelihood</Link>
+        <Link to="/OurInitiatives#awareness" className="rounded-full border border-white/35 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20">Social Awareness</Link>
+      </nav>
     </BannerHero>
 
     <WorkEvidenceBanner page="initiatives" />
