@@ -39,6 +39,7 @@ const chapters = [
       "A graduate by education, he has also been associated with agricultural work. His experiences across different environments, including Delhi and Mumbai, broadened his understanding of society, people and the challenges faced by communities.",
       "His outlook has been shaped by personal experiences, independent thinking, respect for human dignity and a belief in contributing positively to society.",
     ],
+    hindiParagraph: "श्री रमेश पाण्डेय का संबंध एक कृषक परिवार से है, जहाँ करुणा, सामाजिक उत्तरदायित्व और बिना अपेक्षा दूसरों की सहायता करने की परंपरा रही है। ग्रामीण परिवेश में विकसित हुई समझ ने समाज, कृषि और समुदाय से जुड़े उनके दृष्टिकोण को आकार दिया।",
   },
   {
     id: "outlook",
@@ -50,6 +51,7 @@ const chapters = [
       "His interest in public affairs and social issues has remained, while his decision has been to work outside active electoral politics.",
       "He believes that respect should extend to everyone, regardless of background, position, opinion or circumstances.",
     ],
+    hindiParagraph: "पद या पहचान के पारंपरिक मार्ग के बजाय श्री पाण्डेय ने जीवन और सामाजिक योगदान में स्वतंत्र दृष्टिकोण को प्राथमिकता दी है। वे सक्रिय चुनावी राजनीति से बाहर रहकर समाज और सार्वजनिक मुद्दों से जुड़े रहते हैं।",
   },
   {
     id: "mission",
@@ -61,6 +63,7 @@ const chapters = [
       "The idea was simple: to create an independent institutional platform through which people could come together, understand genuine social needs and contribute according to their abilities and available resources.",
       "The Foundation was not conceived around personal recognition or exaggerated promises, but around practical efforts, collective participation and a commitment to meaningful social development.",
     ],
+    hindiParagraph: "दिसंबर 2013 में इन्हीं मूल्यों और अनुभवों ने संस्थान की नींव रखी। इसका उद्देश्य एक स्वतंत्र मंच तैयार करना था, जहाँ लोग वास्तविक सामाजिक जरूरतों को समझकर अपनी क्षमता और संसाधनों के अनुसार सकारात्मक योगदान दे सकें।",
   },
 ];
 
@@ -114,6 +117,7 @@ const closingChapters = [
       "His institutional focus includes education, digital learning, rural development, youth skill development, women and child welfare, sustainable livelihoods, agriculture, environmental protection and social awareness.",
       "The Foundation's activities are guided by its institutional objectives, available resources, community needs and opportunities for meaningful collaboration.",
     ],
+    hindiParagraph: "संस्थापक एवं अध्यक्ष के रूप में श्री पाण्डेय संस्थान को शिक्षा, डिजिटल सीखने, ग्रामीण विकास, कौशल विकास, महिला-शिशु कल्याण, आजीविका, कृषि, पर्यावरण और सामाजिक जागरूकता जैसे क्षेत्रों में दिशा देते हैं।",
   },
   {
     id: "vision",
@@ -124,6 +128,7 @@ const closingChapters = [
       "His vision is to contribute towards an inclusive and self-reliant society where people have access to opportunities, knowledge, dignity and the ability to participate in their own development.",
       "He believes that lasting progress requires awareness, mutual respect, responsible participation and consistent collective effort.",
     ],
+    hindiParagraph: "भावी दृष्टि एक ऐसे समावेशी और आत्मनिर्भर समाज की है, जहाँ हर व्यक्ति को अवसर, ज्ञान, सम्मान और अपने विकास में भागीदारी मिले। स्थायी प्रगति जागरूकता, आपसी सम्मान और निरंतर सामूहिक प्रयास से संभव है।",
   },
   {
     id: "personal-belief",
@@ -134,6 +139,7 @@ const closingChapters = [
       "Life is temporary, and positions, possessions and recognition do not remain forever. What matters is how we live, how we treat others and what positive contribution we make during our lifetime.",
       "For Mr. Pandey, respecting others, remaining true to one's principles and making sincere efforts for the common good are values worth preserving.",
     ],
+    hindiParagraph: "जीवन अस्थायी है। पद, संपत्ति और पहचान हमेशा नहीं रहतीं; महत्वपूर्ण यह है कि हम कैसे जीते हैं, दूसरों के साथ कैसा व्यवहार करते हैं और अपने जीवनकाल में समाज के लिए कितना सकारात्मक योगदान देते हैं।",
   },
 ];
 
@@ -190,6 +196,12 @@ const Chapter = ({ chapter }) => (
         <p key={paragraph.slice(0, 40)}>{paragraph}</p>
       ))}
     </div>
+    {chapter.hindiParagraph && (
+      <p className="font-hindi mt-5 border-l-2 border-[#D5B66A] pl-4 text-[14.5px] leading-7 text-[#697681]">
+        <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#176447]">हिंदी सारांश</span>
+        {chapter.hindiParagraph}
+      </p>
+    )}
   </section>
 );
 
@@ -200,46 +212,78 @@ export default function FounderPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Hero */}
-      <section className="ssf-hero-offset relative isolate overflow-hidden bg-[#07192C] px-5 pb-16 text-white sm:px-8 md:pb-24">
+      <section className="ssf-hero-offset relative isolate overflow-hidden border-b border-[#D5B66A]/20 bg-[#0B2A22] px-5 pb-14 text-white sm:px-8 md:pb-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(90%_100%_at_8%_8%,rgba(24,92,111,0.38)_0%,rgba(10,35,64,0.95)_46%,#07192C_100%)]" />
-          <div className="absolute -right-36 -top-36 h-[30rem] w-[30rem] rounded-full border border-[#F7D88A]/10" />
-          <div className="absolute -right-16 -top-16 h-72 w-72 rounded-full border border-white/[0.07]" />
-          <div className="absolute bottom-0 right-0 h-px w-[42%] bg-gradient-to-l from-[#F7D88A]/70 to-transparent" />
+          <div className="absolute inset-0 bg-[linear-gradient(135deg,#123D31_0%,#0B2A22_52%,#071E19_100%)]" />
+          <div className="absolute -right-28 -top-28 h-[34rem] w-[34rem] rounded-full border border-[#D99A34]/20" />
+          <div className="absolute -right-16 -top-16 h-80 w-80 rounded-full border border-[#D99A34]/10" />
+          <div className="absolute bottom-0 right-0 h-px w-[48%] bg-gradient-to-l from-[#D99A34]/80 to-transparent" />
         </div>
 
-        <div className="container mx-auto max-w-7xl pt-10 md:pt-14">
+        <div className="container mx-auto max-w-7xl pt-10 md:pt-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="h-px w-10 bg-[#D5B66A]" />
-            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#F7D88A]">A life of public service</p>
-            <span className="font-hindi text-[12px] font-semibold text-white/55">जनसेवा की यात्रा</span>
+            <span className="h-px w-10 bg-[#D99A34]" />
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#F0B85A]">Founder’s Vision · Rewa to India</p>
+            <span className="font-hindi text-[12px] font-semibold text-white/60">संस्थापक की दृष्टि</span>
           </div>
 
-          <div className="mt-9 grid items-center gap-12 lg:grid-cols-[1.18fr_0.82fr] lg:gap-20">
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-white/50">Founder &amp; President · संस्थापक एवं अध्यक्ष</p>
-              <h1 className="mt-4 max-w-3xl font-serif text-5xl font-bold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[4.8rem]">
-                Ramesh <span className="text-[#F7D88A]">Pandey</span>
-              </h1>
-              <div className="mt-5 flex items-center gap-3">
-                <span className="h-px w-12 bg-[#F7D88A]" />
-                <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#F7D88A]">{FOUNDER_ROLE}</p>
+              <div className="relative mx-auto max-w-[390px] lg:mx-0">
+                <div aria-hidden="true" className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-[1.7rem] border-l-2 border-t-2 border-[#D99A34]/90" />
+                <div aria-hidden="true" className="absolute -bottom-3 -right-3 h-24 w-24 rounded-br-[1.7rem] border-b-2 border-r-2 border-[#D99A34]/70" />
+                <div className="overflow-hidden rounded-[1.35rem] border-2 border-[#D99A34]/90 bg-white/[0.07] p-1.5 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.9)]">
+                  <OptimizedImage
+                    src={PORTRAIT}
+                    alt={`${FOUNDER_NAME}, ${FOUNDER_ROLE} of ${ORGANISATION}`}
+                    priority
+                    className="aspect-[1.02/1] w-full rounded-[0.95rem] object-cover object-center"
+                  />
+                </div>
+                <div className="relative -mt-8 ml-auto mr-3 w-[78%] rounded-xl border border-[#D99A34]/80 bg-[#0B2A22] px-4 py-3 shadow-xl">
+                  <p className="text-[15px] font-bold uppercase tracking-[0.06em] text-white">{FOUNDER_NAME.replace("Mr. ", "")}</p>
+                  <p className="mt-0.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#F0B85A]">{FOUNDER_ROLE}</p>
+                </div>
               </div>
+            </div>
 
-              <blockquote className="mt-7 max-w-[620px] border-l border-[#F7D88A]/50 pl-5 text-[17px] leading-8 text-white/78 sm:text-[19px] sm:leading-9">
-                “Meaningful progress begins when people come together with dignity,
-                responsibility and a sincere desire to serve.”
-              </blockquote>
-
-              <p className="mt-6 max-w-[620px] text-[13.5px] font-semibold leading-6 text-white/55">
-                Founded {ORGANISATION} in December 2013
+            <div>
+              <p className="font-hindi text-[17px] font-semibold leading-8 text-[#F0B85A] sm:text-[21px]">
+                एक संकल्प —<br />
+                <span className="text-3xl font-bold text-white sm:text-[3.15rem] sm:leading-[1.15]">स्वावलंबी परिवार,</span><br />
+                <span className="text-2xl font-bold text-white/90 sm:text-[2.55rem]">समृद्ध समाज और सशक्त भारत</span>
               </p>
+              <p className="mt-5 max-w-2xl text-[16px] leading-7 text-white/72 sm:text-[18px]">
+                A Collective Vision for Rural Empowerment &amp; Sustainable National Development
+              </p>
+              <div className="mt-5 h-px max-w-xl bg-gradient-to-r from-[#D99A34] via-[#D99A34]/40 to-transparent" />
+              <p className="font-hindi mt-5 max-w-2xl text-[13.5px] leading-7 text-white/68">
+                गाँव का सशक्तिकरण · स्थानीय उत्पादन · कौशल विकास · सामाजिक जिम्मेदारी
+              </p>
+
+              <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {[
+                  ["Agriculture", "कृषि"],
+                  ["Food & Dairy", "खाद्य एवं डेयरी"],
+                  ["Women & SHGs", "महिला समूह"],
+                  ["Skills & Jobs", "कौशल एवं रोजगार"],
+                  ["Local Enterprise", "स्थानीय उद्यम"],
+                  ["Education", "शिक्षा"],
+                  ["Health", "स्वास्थ्य"],
+                  ["Green Economy", "हरित अर्थव्यवस्था"],
+                ].map(([en, hi]) => (
+                  <div key={en} className="rounded-lg border border-[#D99A34]/35 bg-white/[0.035] px-3 py-2.5">
+                    <p className="text-[10.5px] font-bold uppercase tracking-[0.07em] text-white/90">{en}</p>
+                    <p className="font-hindi mt-0.5 text-[11.5px] font-semibold text-[#F0B85A]/80">{hi}</p>
+                  </div>
+                ))}
+              </div>
 
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
                   to="/"
                   hash="voice-of-thought"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#F7D88A] px-6 py-3 text-[13.5px] font-bold text-[#07192C] shadow-[0_12px_35px_-18px_rgba(247,216,138,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7D88A]"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#D99A34] px-6 py-3 text-[13.5px] font-bold text-[#071E19] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F0B85A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B85A]"
                 >
                   <FaYoutube className="text-lg text-[#C0360E]" aria-hidden="true" /> Watch his reflections
                   <FaArrowRight className="text-[12px] transition-transform duration-300 group-hover:translate-x-1" />
@@ -247,30 +291,10 @@ export default function FounderPage() {
                 <Link
                   to="/About"
                   hash="founder-message"
-                  className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-white/20 px-6 py-3 text-[13.5px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F7D88A]/60 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-white/20 px-6 py-3 text-[13.5px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F0B85A]/60 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   संस्थापक का संदेश
                 </Link>
-              </div>
-            </div>
-
-            <div className="relative mx-auto w-full max-w-[390px] lg:mx-0 lg:ml-auto">
-              <div aria-hidden="true" className="absolute -left-5 top-8 h-[82%] w-px bg-gradient-to-b from-transparent via-[#F7D88A]/50 to-transparent" />
-              <div aria-hidden="true" className="absolute -bottom-4 -right-4 h-28 w-28 rounded-br-[2.5rem] border-b border-r border-[#D5B66A]/60" />
-              <div className="relative rounded-[2rem] border border-white/12 bg-white/[0.06] p-2.5 shadow-[0_35px_90px_-35px_rgba(0,0,0,0.85)] backdrop-blur-sm">
-                <div className="relative aspect-[4/4.7] overflow-hidden rounded-[1.45rem] bg-[#12345A]">
-                  <OptimizedImage
-                    src={PORTRAIT}
-                    alt={`${FOUNDER_NAME}, ${FOUNDER_ROLE} of ${ORGANISATION}`}
-                    priority
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07192C]/90 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                    <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-white/75">Institutional leadership</p>
-                    <span className="h-8 w-px bg-[#F7D88A]/80" />
-                  </div>
-                </div>
               </div>
             </div>
           </div>
