@@ -200,41 +200,46 @@ export default function FounderPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Hero */}
-      <section className="ssf-hero-offset relative isolate overflow-hidden bg-[#07192C] px-5 pb-14 text-white sm:px-8 md:pb-20">
+      <section className="ssf-hero-offset relative isolate overflow-hidden bg-[#07192C] px-5 pb-16 text-white sm:px-8 md:pb-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_15%_0%,#123F68_0%,#0A2340_45%,#07192C_100%)]" />
-          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10 md:h-[34rem] md:w-[34rem]" />
-          <div className="absolute -right-10 top-10 h-56 w-56 rounded-full border border-[#D5B66A]/25 md:h-80 md:w-80" />
-          <div className="absolute bottom-0 left-0 h-1 w-40 bg-gradient-to-r from-[#D5B66A] via-[#176447] to-transparent" />
+          <div className="absolute inset-0 bg-[radial-gradient(90%_100%_at_8%_8%,rgba(24,92,111,0.38)_0%,rgba(10,35,64,0.95)_46%,#07192C_100%)]" />
+          <div className="absolute -right-36 -top-36 h-[30rem] w-[30rem] rounded-full border border-[#F7D88A]/10" />
+          <div className="absolute -right-16 -top-16 h-72 w-72 rounded-full border border-white/[0.07]" />
+          <div className="absolute bottom-0 right-0 h-px w-[42%] bg-gradient-to-l from-[#F7D88A]/70 to-transparent" />
         </div>
 
-        <div className="container mx-auto max-w-7xl pt-10 md:pt-16">
+        <div className="container mx-auto max-w-7xl pt-10 md:pt-14">
           <div className="flex flex-wrap items-center gap-3">
             <span className="h-px w-10 bg-[#D5B66A]" />
-            <p className="text-[12px] font-bold uppercase tracking-[0.24em] text-[#F7D88A]">Leadership</p>
-            <span className="font-hindi text-[13px] font-semibold text-white/60">नेतृत्व</span>
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#F7D88A]">A life of public service</p>
+            <span className="font-hindi text-[12px] font-semibold text-white/55">जनसेवा की यात्रा</span>
           </div>
 
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.16fr_0.84fr] lg:gap-16">
+          <div className="mt-9 grid items-center gap-12 lg:grid-cols-[1.18fr_0.82fr] lg:gap-20">
             <div>
-              <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-white/55">Founder Profile · संस्थापक परिचय</p>
-              <h1 className="mt-3 font-serif text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.6rem]">
-                Mr. Ramesh <span className="text-[#F7D88A]">Pandey</span>
+              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-white/50">Founder &amp; President · संस्थापक एवं अध्यक्ष</p>
+              <h1 className="mt-4 max-w-3xl font-serif text-5xl font-bold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[4.8rem]">
+                Ramesh <span className="text-[#F7D88A]">Pandey</span>
               </h1>
-              <p className="mt-4 text-[15px] font-bold text-[#F7D88A] sm:text-base">{FOUNDER_ROLE}</p>
-              <p className="mt-1 max-w-xl text-[14px] font-semibold leading-6 text-white/70">{ORGANISATION}</p>
+              <div className="mt-5 flex items-center gap-3">
+                <span className="h-px w-12 bg-[#F7D88A]" />
+                <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#F7D88A]">{FOUNDER_ROLE}</p>
+              </div>
 
-              <p className="mt-6 max-w-xl text-[15px] leading-8 text-white/75 sm:text-base">
-                An agricultural family, a rural upbringing and a lifelong habit of helping others shaped a
-                simple idea in December 2013 — that people who come together can understand real needs and
-                contribute according to their own ability.
+              <blockquote className="mt-7 max-w-[620px] border-l border-[#F7D88A]/50 pl-5 text-[17px] leading-8 text-white/78 sm:text-[19px] sm:leading-9">
+                “Meaningful progress begins when people come together with dignity,
+                responsibility and a sincere desire to serve.”
+              </blockquote>
+
+              <p className="mt-6 max-w-[620px] text-[13.5px] font-semibold leading-6 text-white/55">
+                Founded {ORGANISATION} in December 2013
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <Link
                   to="/"
                   hash="voice-of-thought"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#F7D88A] px-6 py-3 text-[14px] font-bold text-[#07192C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7D88A]"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#F7D88A] px-6 py-3 text-[13.5px] font-bold text-[#07192C] shadow-[0_12px_35px_-18px_rgba(247,216,138,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7D88A]"
                 >
                   <FaYoutube className="text-lg text-[#C0360E]" aria-hidden="true" /> Watch his reflections
                   <FaArrowRight className="text-[12px] transition-transform duration-300 group-hover:translate-x-1" />
@@ -242,28 +247,29 @@ export default function FounderPage() {
                 <Link
                   to="/About"
                   hash="founder-message"
-                  className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-white/30 px-6 py-3 text-[14px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-white/20 px-6 py-3 text-[13.5px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F7D88A]/60 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   संस्थापक का संदेश
                 </Link>
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[380px] lg:mx-0 lg:ml-auto">
-              <div aria-hidden="true" className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-[2rem] border-l-2 border-t-2 border-[#D5B66A]/80" />
-              <div aria-hidden="true" className="absolute -bottom-3 -right-3 h-24 w-24 rounded-br-[2rem] border-b-2 border-r-2 border-[#176447]/80" />
-              <div className="relative overflow-hidden rounded-[1.6rem] border border-white/20 bg-white/10 p-2 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)]">
-                <div className="relative aspect-[4/4.6] overflow-hidden rounded-[1.15rem] bg-[#12345A]">
+            <div className="relative mx-auto w-full max-w-[390px] lg:mx-0 lg:ml-auto">
+              <div aria-hidden="true" className="absolute -left-5 top-8 h-[82%] w-px bg-gradient-to-b from-transparent via-[#F7D88A]/50 to-transparent" />
+              <div aria-hidden="true" className="absolute -bottom-4 -right-4 h-28 w-28 rounded-br-[2.5rem] border-b border-r border-[#D5B66A]/60" />
+              <div className="relative rounded-[2rem] border border-white/12 bg-white/[0.06] p-2.5 shadow-[0_35px_90px_-35px_rgba(0,0,0,0.85)] backdrop-blur-sm">
+                <div className="relative aspect-[4/4.7] overflow-hidden rounded-[1.45rem] bg-[#12345A]">
                   <OptimizedImage
                     src={PORTRAIT}
                     alt={`${FOUNDER_NAME}, ${FOUNDER_ROLE} of ${ORGANISATION}`}
                     priority
                     className="h-full w-full object-cover object-center"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07192C]/80 to-transparent" />
-                  <p className="absolute bottom-4 left-4 right-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white/80">
-                    Institutional Leadership
-                  </p>
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07192C]/90 to-transparent" />
+                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                    <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-white/75">Institutional leadership</p>
+                    <span className="h-8 w-px bg-[#F7D88A]/80" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -291,14 +297,14 @@ export default function FounderPage() {
       </section>
 
       {/* Contents */}
-      <section className="px-5 pt-12 sm:px-8 md:pt-16">
+      <section className="sticky top-[var(--ssf-header-h)] z-20 border-b border-[#E7EBEF]/90 bg-[#FBFAF6]/95 px-5 py-3 backdrop-blur-md sm:px-8">
         <div className="container mx-auto max-w-7xl">
-          <nav aria-label="Founder profile sections" className="flex flex-wrap gap-2">
+          <nav aria-label="Founder profile sections" className="scrollbar-hide flex gap-2 overflow-x-auto">
             {sectionNav.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="rounded-full border border-[#E1E6EA] bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#53616C] transition hover:border-[#176447] hover:text-[#176447] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176447]"
+                className="shrink-0 rounded-full border border-[#E1E6EA] bg-white px-3.5 py-2 text-[11.5px] font-bold text-[#53616C] transition hover:border-[#176447] hover:text-[#176447] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176447]"
               >
                 {item.label}
               </a>
