@@ -28,8 +28,9 @@ const principles = [
   ["Protect the social mission", "Do not divert restricted donations or CSR grants into commercial activity. Use each grant only for its sanctioned purpose."],
 ];
 
-export default function SustainableLivelihoodPage() {
+export default function SustainableLivelihoodPage({ embedded = false } = {}) {
   return <>
+    {!embedded && (
     <section className="relative overflow-hidden bg-[#002344] text-white">
       <div className="absolute inset-0 opacity-20" style={{backgroundImage:"radial-gradient(circle at 15% 20%, #2d6a4f 0, transparent 32%), radial-gradient(circle at 85% 80%, #fb8500 0, transparent 28%)"}} />
       <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:pt-32 md:px-8 md:pb-28 md:pt-44">
@@ -48,6 +49,7 @@ export default function SustainableLivelihoodPage() {
         </div>
       </div>
     </section>
+    )}
 
     <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
       <div className="mx-auto max-w-4xl text-center">
@@ -81,7 +83,7 @@ export default function SustainableLivelihoodPage() {
       </div>
     </section>
 
-    <section className="bg-white py-16 md:py-20">
+    <section id="livelihood-options" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="max-w-3xl"><p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">Opportunity portfolio</p><h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">संस्था के लिए संभावित व्यवसायों और आय-सृजन कार्यों की विस्तृत सूची</h2><p className="mt-4 leading-7 text-slate-600">This is a long-term opportunity bank, not a promise to launch every activity. Each unit will be screened for demand, capital, margins, skills, licences and environmental impact before approval.</p></div>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
