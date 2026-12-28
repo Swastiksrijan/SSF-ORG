@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, Handshake, Sprout, TrendingUp, Users } from "lucide-react";
 import SustainableLivelihoodPage from "./SustainableLivelihoodPage";
 import DevelopmentImpactPage from "./DevelopmentImpactPage";
