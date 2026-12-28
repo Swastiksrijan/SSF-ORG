@@ -1408,14 +1408,14 @@ a { color: inherit; text-decoration: none; }
 
 /* Founder portrait in the Founder's Vision hero */
 .hero__inner {
-  padding-right: calc(var(--pad) + clamp(150px, 17vw, 220px) + clamp(1.5rem, 3vw, 3rem));
+  padding-right: calc(var(--pad) + clamp(180px, 19vw, 250px) + clamp(1.5rem, 3vw, 3rem));
 }
 .hero__portrait {
   position: absolute;
   z-index: 2;
   top: 50%;
   right: var(--pad);
-  width: clamp(150px, 17vw, 220px);
+  width: clamp(180px, 19vw, 250px);
   margin: 0;
   padding: 0.42rem;
   border: 1px solid rgba(232, 176, 74, 0.68);
@@ -1440,21 +1440,27 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.16rem;
-  padding: 0.48rem 0.25rem 0.32rem;
+  gap: 0.22rem;
+  padding: 0.65rem 0.3rem 0.4rem;
   color: var(--ivory, #f7f0e2);
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: clamp(0.88rem, 1.1vw, 1.02rem);
   font-weight: 700;
-  letter-spacing: 0.035em;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
   text-align: center;
+}
+.hero__portrait figcaption strong {
+  font-size: clamp(1rem, 1.25vw, 1.16rem);
+  font-weight: 800;
+  color: var(--ivory, #f7f0e2);
 }
 .hero__portrait figcaption span {
   color: var(--marigold-2, #e8b04a);
-  font-size: 0.57rem;
+  font-size: clamp(0.72rem, 0.85vw, 0.82rem);
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 @media (max-width: 640px) {
   .hero__inner { padding-right: var(--pad); }
