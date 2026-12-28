@@ -223,8 +223,8 @@ export default function FounderPage() {
         <div className="container mx-auto max-w-7xl pt-10 md:pt-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className="h-px w-10 bg-[#D99A34]" />
-            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#F0B85A]">Founder’s Vision · Rewa to India</p>
-            <span className="font-hindi text-[12px] font-semibold text-white/60">संस्थापक की दृष्टि</span>
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#F0B85A]">Founder Profile · Rewa, Madhya Pradesh</p>
+            <span className="font-hindi text-[12px] font-semibold text-white/60">संस्थापक परिचय</span>
           </div>
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
@@ -248,36 +248,21 @@ export default function FounderPage() {
             </div>
 
             <div>
-              <p className="font-hindi text-[17px] font-semibold leading-8 text-[#F0B85A] sm:text-[21px]">
-                एक संकल्प —<br />
-                <span className="text-3xl font-bold text-white sm:text-[3.15rem] sm:leading-[1.15]">स्वावलंबी परिवार,</span><br />
-                <span className="text-2xl font-bold text-white/90 sm:text-[2.55rem]">समृद्ध समाज और सशक्त भारत</span>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F0B85A]">Founder Profile</p>
+              <h1 className="mt-4 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                Ramesh Pandey
+              </h1>
+              <p className="font-hindi mt-2 text-xl font-semibold text-white/90">रमेश पाण्डेय</p>
+              <p className="mt-3 text-[15px] font-semibold tracking-wide text-[#F0B85A]">
+                Founder &amp; President · संस्थापक एवं अध्यक्ष
               </p>
-              <p className="mt-5 max-w-2xl text-[16px] leading-7 text-white/72 sm:text-[18px]">
-                A Collective Vision for Rural Empowerment &amp; Sustainable National Development
+              <div className="mt-6 h-px max-w-xl bg-gradient-to-r from-[#D99A34] via-[#D99A34]/40 to-transparent" />
+              <p className="mt-6 max-w-2xl text-[15px] leading-7 text-white/75 sm:text-[17px]">
+                Founder and President of Swastik Srijan Foundation Samiti, established in December 2013 in Rewa, Madhya Pradesh.
               </p>
-              <div className="mt-5 h-px max-w-xl bg-gradient-to-r from-[#D99A34] via-[#D99A34]/40 to-transparent" />
-              <p className="font-hindi mt-5 max-w-2xl text-[13.5px] leading-7 text-white/68">
-                गाँव का सशक्तिकरण · स्थानीय उत्पादन · कौशल विकास · सामाजिक जिम्मेदारी
+              <p className="font-hindi mt-3 max-w-2xl text-[14px] leading-7 text-white/65">
+                दिसंबर 2013 में रीवा, मध्य प्रदेश में स्थापित स्वास्तिक सृजन फाउंडेशन समिति के संस्थापक एवं अध्यक्ष।
               </p>
-
-              <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                {[
-                  ["Agriculture", "कृषि"],
-                  ["Food & Dairy", "खाद्य एवं डेयरी"],
-                  ["Women & SHGs", "महिला समूह"],
-                  ["Skills & Jobs", "कौशल एवं रोजगार"],
-                  ["Local Enterprise", "स्थानीय उद्यम"],
-                  ["Education", "शिक्षा"],
-                  ["Health", "स्वास्थ्य"],
-                  ["Green Economy", "हरित अर्थव्यवस्था"],
-                ].map(([en, hi]) => (
-                  <div key={en} className="rounded-lg border border-[#D99A34]/35 bg-white/[0.035] px-3 py-2.5">
-                    <p className="text-[10.5px] font-bold uppercase tracking-[0.07em] text-white/90">{en}</p>
-                    <p className="font-hindi mt-0.5 text-[11.5px] font-semibold text-[#F0B85A]/80">{hi}</p>
-                  </div>
-                ))}
-              </div>
 
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
