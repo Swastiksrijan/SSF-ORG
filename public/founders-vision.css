@@ -902,6 +902,17 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.6;
   max-width: 48ch;
 }
+.hero__translation {
+  display: block;
+  position: relative;
+  z-index: 3;
+  opacity: 1;
+  transform: none;
+  font-size: clamp(1rem, 1.55vw, 1.22rem);
+  color: rgba(247, 240, 226, 0.92);
+  max-width: 54ch;
+  line-height: 1.65;
+}
 
 /* ============================================================
    CHAPTER (editorial two-column reading layout)
