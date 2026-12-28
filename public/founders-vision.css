@@ -1741,3 +1741,38 @@ a { color: inherit; text-decoration: none; }
   .hero__sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.38rem; }
   .hero__sectors span { min-height: 2.15rem; }
 }
+
+
+/* Compact Founder’s Vision hero while keeping the English headline to two lines. */
+@media (min-width: 641px) {
+  .hero__inner {
+    padding-top: clamp(4.5rem, 8vh, 6.5rem);
+    padding-bottom: clamp(3rem, 5vh, 4.5rem);
+  }
+  .hero__title-en {
+    max-width: none;
+    font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+    line-height: 1.12;
+    white-space: nowrap;
+  }
+  .hero__title { margin-top: 1.1rem; }
+  .hero__title-divider { margin: 0.8rem 0 0.75rem; }
+  .hero__support {
+    margin-top: 1.15rem;
+    padding-top: 0.8rem;
+  }
+  .hero__sectors { margin-top: 0.55rem; gap: 0.35rem; }
+  .hero__sectors span { min-height: 2rem; padding: 0.32rem 0.45rem; }
+}
+@media (max-width: 640px) {
+  .hero__inner {
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+  .hero__title-en {
+    white-space: normal;
+    font-size: clamp(1.55rem, 6vw, 2.15rem);
+    line-height: 1.18;
+  }
+  .hero__support { margin-top: 1rem; padding-top: 0.75rem; }
+}
