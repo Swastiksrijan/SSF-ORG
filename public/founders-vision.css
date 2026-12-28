@@ -213,7 +213,7 @@ a { color: inherit; text-decoration: none; }
   padding: clamp(6rem, 12vh, 9rem) var(--pad) clamp(4rem, 9vh, 6rem);
 }
 
-.hero .kicker { color: var(--marigold-2); }
+.hero .kicker { color: var(--marigold-2); font-size: 0.82rem; }
 
 .hero__title {
   font-family: var(--serif);
