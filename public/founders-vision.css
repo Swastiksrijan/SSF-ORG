@@ -879,51 +879,46 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ============================================================
-   HERO (Devanagari headline variant)
+   HERO (bilingual headline hierarchy)
    ============================================================ */
 .hero__title {
   font-family: var(--deva);
   font-weight: 400;
-  font-size: clamp(2.35rem, 5.1vw, 4.55rem);
-  line-height: 1.22;
   letter-spacing: 0;
   max-width: 1040px;
   margin-top: 1.5rem;
 }
 .hero__title em { font-style: italic; color: var(--marigold-2); font-weight: 400; }
-.hero__title-tail { display: block; }
-.hero__title-tail::before { display: none; }
-.hero__title-hi { display: block; }
-.hero__title-divider {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: min(100%, 15rem);
-  margin: 1.35rem 0 1.1rem;
-  color: var(--marigold-2);
-}
-.hero__title-divider i {
-  display: block;
-  height: 1px;
-  flex: 1;
-  background: linear-gradient(90deg, transparent, rgba(232, 176, 74, 0.72));
-}
-.hero__title-divider i:last-child {
-  background: linear-gradient(90deg, rgba(232, 176, 74, 0.72), transparent);
-}
-.hero__title-divider b { font-size: 0.55rem; font-weight: 400; }
 .hero__title-en {
   display: block;
-  max-width: 27ch;
+  max-width: 29ch;
   font-family: var(--serif);
-  font-size: clamp(1.75rem, 3.15vw, 2.85rem);
+  font-size: clamp(2rem, 4.15vw, 3.65rem);
   font-weight: 500;
-  line-height: 1.22;
+  line-height: 1.16;
   letter-spacing: -0.025em;
   color: rgba(247, 240, 226, 0.96);
   text-wrap: balance;
 }
+.hero__title-en-line,
+.hero__title-hi-line { display: block; }
 .hero__title-en-accent { color: var(--marigold-2); }
+.hero__title-divider {
+  display: block;
+  width: min(100%, 29rem);
+  height: 1px;
+  margin: 1.25rem 0 1.15rem;
+  background: linear-gradient(90deg, transparent 0%, rgba(232,176,74,0.25) 12%, rgba(232,176,74,0.95) 48%, rgba(111,190,177,0.65) 78%, transparent 100%);
+}
+.hero__title-hi {
+  display: block;
+  font-family: var(--deva);
+  font-size: clamp(1.7rem, 3.35vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(247, 240, 226, 0.96);
+  text-wrap: balance;
+}
 
 /* ============================================================
    CHAPTER (editorial two-column reading layout)
@@ -1400,9 +1395,9 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 720px) {
   .join__grid { grid-template-columns: 1fr; }
   .footer__grid { grid-template-columns: 1fr; }
-  .hero__title { font-size: clamp(2rem, 8vw, 3rem); }
-  .hero__title-en { font-size: clamp(1.45rem, 6vw, 2rem); line-height: 1.3; }
-  .hero__title-divider { margin: 1rem 0 0.85rem; }
+  .hero__title-en { font-size: clamp(1.65rem, 6.3vw, 2.45rem); line-height: 1.22; }
+  .hero__title-hi { font-size: clamp(1.4rem, 5.2vw, 2rem); line-height: 1.42; }
+  .hero__title-divider { width: min(100%, 22rem); margin: 0.95rem 0 0.9rem; }
   .chain__step:not(:last-child)::after { width: 18px; margin-inline: 0.55rem; }
   .call__resolve { font-size: 1rem; gap: 0.3rem 0.6rem; }
   .promise__head .display, .chain__title, .idea__title, .call__title { max-width: none; }
