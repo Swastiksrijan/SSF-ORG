@@ -1,4 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import DevelopmentImpactPage from "../pages/DevelopmentImpactPage";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/DevelopmentImpact")({ component: DevelopmentImpactPage });
+export const Route = createFileRoute("/DevelopmentImpact")({
+  beforeLoad: () => {
+    throw redirect({ to: "/SustainableDevelopment", hash: "impact-transparency" });
+  },
+});
