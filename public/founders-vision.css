@@ -1776,3 +1776,20 @@ a { color: inherit; text-decoration: none; }
   }
   .hero__support { margin-top: 1rem; padding-top: 0.75rem; }
 }
+
+
+/* Place the bilingual Founder’s Vision label directly above the founder portrait. */
+.hero__portrait-kicker {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.18rem 0.35rem;
+  width: 100%;
+  margin: 0 0 0.5rem;
+  color: var(--marigold-2, #e8b04a);
+  font-size: clamp(0.52rem, 0.72vw, 0.66rem);
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+.hero__portrait-kicker .dot { color: var(--marigold, #f7a814); }
