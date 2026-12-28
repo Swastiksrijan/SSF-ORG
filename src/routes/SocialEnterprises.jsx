@@ -1,4 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import SustainableLivelihoodPage from "../pages/SustainableLivelihoodPage";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/SocialEnterprises")({ component: SustainableLivelihoodPage });
+export const Route = createFileRoute("/SocialEnterprises")({
+  beforeLoad: () => {
+    throw redirect({ to: "/SustainableDevelopment", hash: "livelihood-options" });
+  },
+});
