@@ -17,14 +17,14 @@ import OptimizedImage from "../components/OptimizedImage";
 
 const FOUNDER_NAME = "Mr. Ramesh Pandey";
 const FOUNDER_ROLE = "Founder & President";
-const ORGANISATION = "Swastik Srijan Foundation Samiti (SSF)";
+const ORGANISATION = "Swastik Srijan Foundation Samiti";
 const PORTRAIT = "/Teams_Images/founder-ramesh-pandey.jpg?v=2";
 
 const facts = [
   { label: "Role", value: FOUNDER_ROLE, icon: FaUserTie },
   { label: "Born", value: "Dadar, Rewa, Madhya Pradesh", icon: FaMapMarkerAlt },
-  { label: "Founded SSF", value: "December 2013", icon: FaCalendarAlt },
-  { label: "Based in", value: "Rewa, Madhya Pradesh", icon: FaBuilding },
+  { label: "Founded", value: "December 2013", icon: FaCalendarAlt },
+  { label: "Service reach", value: "Across India", icon: FaBuilding },
 ];
 
 const chapters = [
@@ -57,7 +57,7 @@ const chapters = [
     title: "The Beginning of a Social Mission",
     hindi: "सामाजिक मिशन की शुरुआत",
     paragraphs: [
-      "In December 2013, these values and experiences contributed to the establishment of Swastik Srijan Foundation Samiti (SSF).",
+      "In December 2013, these values and experiences contributed to the establishment of Swastik Srijan Foundation Samiti.",
       "The idea was simple: to create an independent institutional platform through which people could come together, understand genuine social needs and contribute according to their abilities and available resources.",
       "The Foundation was not conceived around personal recognition or exaggerated promises, but around practical efforts, collective participation and a commitment to meaningful social development.",
     ],
@@ -110,7 +110,7 @@ const closingChapters = [
     title: "Institutional Leadership and Responsibilities",
     hindi: "संस्थागत नेतृत्व एवं उत्तरदायित्व",
     paragraphs: [
-      "As Founder and President, Mr. Pandey provides leadership and direction to Swastik Srijan Foundation Samiti (SSF).",
+      "As Founder and President, Mr. Pandey provides leadership and direction to Swastik Srijan Foundation Samiti.",
       "His institutional focus includes education, digital learning, rural development, youth skill development, women and child welfare, sustainable livelihoods, agriculture, environmental protection and social awareness.",
       "The Foundation's activities are guided by its institutional objectives, available resources, community needs and opportunities for meaningful collaboration.",
     ],
@@ -153,7 +153,7 @@ const personSchema = {
   name: FOUNDER_NAME,
   jobTitle: FOUNDER_ROLE,
   description:
-    "Founder and President of Swastik Srijan Foundation Samiti (SSF), a registered social development organisation established in December 2013 in Rewa, Madhya Pradesh.",
+    "Founder and President of Swastik Srijan Foundation Samiti, a registered social development organisation established in December 2013 in Rewa, Madhya Pradesh.",
   image: `https://swastiksrijan.org${PORTRAIT}`,
   birthPlace: { "@type": "Place", name: "Dadar, Rewa District, Madhya Pradesh, India" },
   worksFor: {
@@ -215,14 +215,14 @@ export default function FounderPage() {
             <span className="font-hindi text-[13px] font-semibold text-white/60">नेतृत्व</span>
           </div>
 
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.16fr_0.84fr] lg:gap-16">
             <div>
               <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-white/55">Founder Profile · संस्थापक परिचय</p>
               <h1 className="mt-3 font-serif text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.6rem]">
                 Mr. Ramesh <span className="text-[#F7D88A]">Pandey</span>
               </h1>
               <p className="mt-4 text-[15px] font-bold text-[#F7D88A] sm:text-base">{FOUNDER_ROLE}</p>
-              <p className="mt-1 text-[14px] font-semibold text-white/70">{ORGANISATION}</p>
+              <p className="mt-1 max-w-xl text-[14px] font-semibold leading-6 text-white/70">{ORGANISATION}</p>
 
               <p className="mt-6 max-w-xl text-[15px] leading-8 text-white/75 sm:text-base">
                 An agricultural family, a rural upbringing and a lifelong habit of helping others shaped a
@@ -249,7 +249,7 @@ export default function FounderPage() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[360px] lg:mx-0 lg:ml-auto">
+            <div className="relative mx-auto w-full max-w-[380px] lg:mx-0 lg:ml-auto">
               <div aria-hidden="true" className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-[2rem] border-l-2 border-t-2 border-[#D5B66A]/80" />
               <div aria-hidden="true" className="absolute -bottom-3 -right-3 h-24 w-24 rounded-br-[2rem] border-b-2 border-r-2 border-[#176447]/80" />
               <div className="relative overflow-hidden rounded-[1.6rem] border border-white/20 bg-white/10 p-2 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)]">
@@ -366,7 +366,7 @@ export default function FounderPage() {
                   <p className="text-[14px] font-bold text-[#12345A]">{FOUNDER_NAME}</p>
                   <p className="text-[12.5px] font-semibold text-[#176447]">{FOUNDER_ROLE}</p>
                   <p className="mt-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#8A96A0]">
-                    SSF · Since December 2013
+                    Institutional leadership · Since December 2013
                   </p>
                 </div>
               </div>
@@ -418,7 +418,7 @@ export default function FounderPage() {
               to="/About"
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#12345A] px-6 py-3 text-[14px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#176447]"
             >
-              About SSF <FaArrowRight className="text-[12px]" aria-hidden="true" />
+              About the Foundation <FaArrowRight className="text-[12px]" aria-hidden="true" />
             </Link>
             <Link
               to="/Contact"
