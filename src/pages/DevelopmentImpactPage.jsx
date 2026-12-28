@@ -10,10 +10,12 @@ const standards = [
   ["Fair and non-partisan decisions", "Use written criteria for beneficiary selection, recruitment, procurement and partnerships; document quotations, approvals and conflicts of interest; do not allow political or personal influence to replace the published process.", "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80"]
 ];
 
-export default function DevelopmentImpactPage() {
+export default function DevelopmentImpactPage({ embedded = false } = {}) {
   return <>
+    {!embedded && (
     <section className="bg-[#002344] px-5 pb-14 pt-28 text-white sm:pt-32 md:px-8 md:pb-20 md:pt-44"><div className="mx-auto max-w-7xl"><p className="text-xs font-black uppercase tracking-[.25em] text-[#ffb347]">Sustainable Development · Accountability</p><h1 className="mt-4 max-w-4xl font-serif text-4xl font-bold md:text-6xl">Impact, Transparency & Reports</h1><figure className="mt-7 max-w-3xl overflow-hidden rounded-2xl border border-white/20"><img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1400&q=85" alt="People reviewing community project information, symbolic image" loading="lazy" className="h-48 w-full object-cover sm:h-64"/><figcaption className="bg-white/10 px-4 py-2 text-xs text-white/80">प्रभाव, पारदर्शिता और जवाबदेही · प्रतीकात्मक चित्र</figcaption></figure><p className="mt-5 max-w-3xl text-lg leading-8 text-white/80">विश्वास का आधार—सही जानकारी, प्रमाणित प्रगति और जिम्मेदार वित्तीय हिसाब।</p><p className="mt-3 max-w-3xl leading-8 text-white/75">This page explains the reporting standard SSF intends to follow. It does not claim that unverified project results, funding or financial reports already exist.</p></div></section>
-    <section className="mx-auto max-w-7xl px-5 pt-10 md:px-8 md:pt-14">
+    )}
+    <section id="impact-transparency" className="mx-auto max-w-7xl px-5 pt-10 md:px-8 md:pt-14">
       <div className="rounded-2xl border border-[#E9D6B8] bg-[#FFF9EF] p-6 md:p-8">
         <div className="flex items-start gap-3">
           <ClipboardCheck className="mt-1 shrink-0 text-[#9A5B10]" size={25}/>
