@@ -115,9 +115,14 @@ export async function buildShareCard({ photo, hindi, english, kicker, brand, bra
 
 // A plain 1200x630 crop of one real photograph — no text, no overlay. Campaign
 // links preview the same picture the campaign card shows on the site.
-export async function buildPhotoCard({ photo, out, position = 'attention' }) {
-  await sharp(photo)
-    .rotate()
+export async function buildPhotoCard({ photo, out, position = 'attention', cropTop = 0 }) {
+  let image = sharp(photo).rotate().toBuffer({ resolveWithObject: true });
+  const { data, info } = await image;
+  const band = cropTop > 0 ? Math.round(info.height * cropTop) : 0;
+  const cropped = band
+    ? sharp(data).extract({ left: 0, top: band, width: info.width, height: info.height - band })
+    : sharp(data);
+  await cropped
     .resize(WIDTH, HEIGHT, { fit: 'cover', position })
     .jpeg({ quality: 86, mozjpeg: true })
     .toFile(out);
