@@ -20,7 +20,6 @@ import {
   FaTractor,
   FaWhatsapp,
 } from "react-icons/fa";
-import PageHero from "../components/PageHero";
 import CampaignLiveProgress from "../components/CampaignLiveProgress";
 import useCampaignProgress from "../hooks/useCampaignProgress";
 import { CAMPAIGN_FALLBACK, DONATION_PURPOSE, findCampaign } from "../data/campaigns";
@@ -239,30 +238,71 @@ export default function CampaignPage() {
 
   return (
     <div className="bg-white font-inria">
-      <PageHero
-        image="/images/real/children-gathering.jpg"
-        title="हर बच्चे के लिए सीखना"
-        altTitle="Education for every child"
-        subtitle="Dadar education campaign · donate with live progress, receipt and honest reporting"
-        hindiSubtitle="दादर (रीवा) से शुरुआत — छोटा, नापा-तुला और जवाबदेह अभियान"
-        height="min-h-[54vh] md:min-h-[60vh]"
-        overlayOpacity="bg-[#071B32]/45"
-      >
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#live-campaign"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#F7A814] px-7 font-black text-[#12345A] transition hover:bg-[#ffd078]"
-          >
-            अभियान की प्रगति देखें <FaArrowRight aria-hidden="true" />
-          </a>
-          <a
-            href={donorHref("education-dadar-pilot")}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-white/70 px-7 font-black text-white transition hover:bg-white hover:text-[#12345A]"
-          >
-            सहयोग करें
-          </a>
+      <section className="ssf-hero-offset relative flex min-h-[72vh] items-center justify-center overflow-hidden bg-[#071B32] px-5 py-16 text-white md:min-h-[76vh]">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/real/ssf-classroom-2026-12.jpg"
+            alt="स्वास्तिक सृजन फाउंडेशन — शिक्षा, स्वास्थ्य और आजीविका की पहल"
+            className="h-full w-full object-cover object-[center_42%] md:object-[center_35%]"
+            style={{ filter: "brightness(0.86) saturate(1.06) contrast(1.03)" }}
+            fetchPriority="high"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#061627]/88 via-[#061627]/74 to-[#061627]/93" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_18%,rgba(6,22,39,0.72)_100%)]" />
         </div>
-      </PageHero>
+
+        <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
+          <p className="text-[10px] font-black uppercase tracking-[0.42em] text-[#F7A814] md:text-xs">
+            Swastik Srijan Foundation
+          </p>
+          <div className="mx-auto mt-3 flex items-center justify-center gap-3" aria-hidden="true">
+            <span className="h-px w-10 bg-[#F7A814]/60" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#F7A814]/80" />
+            <span className="h-px w-10 bg-[#F7A814]/60" />
+          </div>
+          <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.3em] text-white/70 md:text-sm">
+            National Initiatives
+          </p>
+
+          <h1 className="mt-6 font-serif text-4xl font-bold leading-[1.15] drop-shadow-lg md:text-6xl lg:text-[4.2rem]">
+            बदलाव की पहल,
+            <br />
+            विकसित भारत की ओर।
+          </h1>
+
+          <p className="mt-5 font-hindi text-lg font-semibold text-[#EAF0F6] md:text-2xl">
+            समाज के हर आयाम में सकारात्मक परिवर्तन।
+          </p>
+
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-8 text-[#D7E2EC] md:text-base">
+            शिक्षा से अवसर, स्वास्थ्य से खुशहाली, कौशल से आजीविका, महिला सशक्तिकरण से समानता,
+            ग्रामीण विकास से आत्मनिर्भरता और पर्यावरण संरक्षण से सुरक्षित भविष्य।
+          </p>
+
+          <p className="mt-6 text-sm font-black tracking-[0.2em] text-[#F7A814] md:text-base">
+            सेवा • सृजन • समरसता
+          </p>
+          <p className="mt-2 text-xs font-semibold tracking-wide text-white/75 md:text-sm">
+            जनभागीदारी <span className="mx-2 text-[#F7A814]">|</span> पारदर्शिता
+            <span className="mx-2 text-[#F7A814]">|</span> सामूहिक जिम्मेदारी
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#live-campaign"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#F7A814] px-7 font-black text-[#12345A] transition hover:bg-[#ffd078]"
+            >
+              बदलाव में सहभागी बनें <FaArrowRight aria-hidden="true" />
+            </a>
+            <a
+              href="#work-areas"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-white/70 px-7 font-black text-white transition hover:bg-white hover:text-[#12345A]"
+            >
+              हमारी पहल देखें
+            </a>
+          </div>
+        </div>
+      </section>
 
       <section id="live-campaign" className="scroll-mt-32 bg-[#F4F7FA] px-5 py-14 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
