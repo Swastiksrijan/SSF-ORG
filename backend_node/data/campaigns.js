@@ -1,7 +1,8 @@
 // Public campaigns and their collection goals.
 //
-// `goalAmount` is the published budget for the campaign in rupees; set it to 0
-// while the budget is not approved and the page will show "goal being prepared"
+// `goalAmount` is the published budget for the campaign in rupees. These are the
+// campaign budgets the owner approved for the public page — edit the number here
+// and every progress bar on /Campaign follows. Set 0 to show "goal being prepared"
 // instead of a percentage.
 //
 // `purposes` must use the exact donation-purpose strings the donor form offers
@@ -22,7 +23,7 @@ module.exports = [
         status: 'planned',
         titleHi: 'कौशल एवं स्वरोजगार',
         titleEn: 'Skills & Rural Livelihoods',
-        goalAmount: 0,
+        goalAmount: 150000,
         purposes: ['Skill Development & Livelihood']
     },
     {
@@ -30,7 +31,7 @@ module.exports = [
         status: 'planned',
         titleHi: 'स्वास्थ्य एवं कल्याण',
         titleEn: 'Health & Well-being',
-        goalAmount: 0,
+        goalAmount: 75000,
         purposes: ['Health & Well-being']
     },
     {
@@ -38,7 +39,7 @@ module.exports = [
         status: 'planned',
         titleHi: 'महिला एवं बाल विकास',
         titleEn: 'Women & Child Development',
-        goalAmount: 0,
+        goalAmount: 100000,
         purposes: ['Women & Child Development']
     },
     {
@@ -46,7 +47,7 @@ module.exports = [
         status: 'planned',
         titleHi: 'पर्यावरण एवं संरक्षण',
         titleEn: 'Environment & Conservation',
-        goalAmount: 0,
+        goalAmount: 50000,
         purposes: ['Environment & Conservation']
     },
     {
@@ -54,7 +55,15 @@ module.exports = [
         status: 'planned',
         titleHi: 'कृषि एवं ग्रामीण विकास',
         titleEn: 'Agriculture & Rural Development',
-        goalAmount: 0,
+        goalAmount: 125000,
         purposes: ['Agriculture & Rural Development']
+    },
+    {
+        slug: 'social-awareness',
+        status: 'planned',
+        titleHi: 'सामाजिक जागरूकता एवं युवा',
+        titleEn: 'Social Justice & Awareness',
+        goalAmount: 50000,
+        purposes: ['Social Justice & Awareness']
     }
 ];

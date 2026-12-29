@@ -22,9 +22,13 @@ import {
 } from "react-icons/fa";
 import PageHero from "../components/PageHero";
 import CampaignLiveProgress from "../components/CampaignLiveProgress";
-import { CAMPAIGN_FALLBACK, DONATION_PURPOSE } from "../data/campaigns";
+import useCampaignProgress from "../hooks/useCampaignProgress";
+import { CAMPAIGN_FALLBACK, DONATION_PURPOSE, findCampaign } from "../data/campaigns";
 
 const MotionArticle = motion.article;
+
+const inr = (value) =>
+  Number(value || 0).toLocaleString("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 
 const donorHref = (slug, amount) => {
   const purpose = encodeURIComponent(DONATION_PURPOSE[slug] || "General Donation");
@@ -190,9 +194,23 @@ function SectionHeading({ eyebrow, title, hindi, intro, light = false }) {
 
 export default function CampaignPage() {
   const [shareCopied, setShareCopied] = useState(false);
+  const [copiedSlug, setCopiedSlug] = useState("");
   const [openFaq, setOpenFaq] = useState(0);
+  const { data: progressData, state: progressState } = useCampaignProgress();
   const campaign = CAMPAIGN_FALLBACK.campaigns[0];
   const shareText = `${campaign.titleHi} — Swastik Srijan Foundation Samiti. ${campaign.titleEn}. सहयोग करें: https://swastiksrijan.org/Campaign`;
+  const campaignShareText = (area) =>
+    `${area.hindi} — ${area.english} · Swastik Srijan Foundation Samiti. सहयोग करें: https://swastiksrijan.org/Campaign#${area.slug}`;
+
+  const copyCampaign = async (area) => {
+    try {
+      await navigator.clipboard.writeText(campaignShareText(area));
+      setCopiedSlug(area.slug);
+      setTimeout(() => setCopiedSlug(""), 2500);
+    } catch {
+      window.prompt("Copy this campaign message:", campaignShareText(area));
+    }
+  };
 
   const copyShare = async () => {
     try {
@@ -210,7 +228,7 @@ export default function CampaignPage() {
         image="/images/real/children-gathering.jpg"
         title="हर बच्चे के लिए सीखना"
         altTitle="Education for every child"
-        subtitle="Dadar education campaign · live progress, verified records, honest reporting"
+        subtitle="Dadar education campaign · donate with live progress, receipt and honest reporting"
         hindiSubtitle="दादर (रीवा) से शुरुआत — छोटा, नापा-तुला और जवाबदेह अभियान"
         height="min-h-[54vh] md:min-h-[60vh]"
         overlayOpacity="bg-[#071B32]/45"
@@ -282,7 +300,7 @@ export default function CampaignPage() {
           </div>
 
           <div className="lg:sticky lg:top-28">
-            <CampaignLiveProgress />
+            <CampaignLiveProgress data={progressData} state={progressState} />
           </div>
         </div>
       </section>
@@ -375,43 +393,124 @@ export default function CampaignPage() {
             eyebrow="अन्य कार्यक्षेत्र · Other work areas"
             title="जिन क्षेत्रों में संस्था काम करती है"
             hindi="हर क्षेत्र का अपना बजट और अलग रिकॉर्ड"
-            intro="ये क्षेत्र संस्था के पंजीकृत उद्देश्यों से जुड़े हैं। किसी क्षेत्र का लक्ष्य स्वीकृत बजट के बाद ही प्रकाशित होता है।"
+            intro="हर क्षेत्र का अपना लक्ष्य, अपनी प्रगति और अलग रिकॉर्ड। भुगतान की पुष्टि होते ही आँकड़े अपने आप अपडेट होते हैं।"
           />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {otherAreas.map((area, index) => (
-              <MotionArticle
-                key={area.slug}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: index * 0.05 }}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-[#E1E9EF] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="relative h-40 overflow-hidden">
-                  <img
-                    src={area.image}
-                    alt={area.english}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#12345A]/70 to-transparent" />
-                  <span className="absolute bottom-3 left-4 grid h-10 w-10 place-items-center rounded-xl bg-white text-[#176447] shadow">
-                    {area.icon}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-hindi text-lg font-bold text-[#12345A]">{area.hindi}</h3>
-                  <p className="text-sm font-semibold text-[#176447]">{area.english}</p>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-[#52616D]">{area.line}</p>
-                  <a
-                    href={donorHref(area.slug)}
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-black text-[#176447] transition hover:text-[#12345A]"
-                  >
-                    इस क्षेत्र में सहयोग करें <FaArrowRight aria-hidden="true" />
-                  </a>
-                </div>
-              </MotionArticle>
-            ))}
+            {otherAreas.map((area, index) => {
+              const live = findCampaign(progressData, area.slug) || {
+                goalAmount: 0,
+                goalPublished: false,
+                raised: 0,
+                remaining: null,
+                percent: 0,
+                donors: 0,
+              };
+              const ready = progressState === "ready" || Number(live.raised) > 0;
+              const percent = live.goalPublished ? Math.min(Math.max(Number(live.percent) || 0, 0), 100) : 0;
+              return (
+                <MotionArticle
+                  key={area.slug}
+                  id={area.slug}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ delay: index * 0.05 }}
+                  className="group flex scroll-mt-32 flex-col overflow-hidden rounded-3xl border border-[#E1E9EF] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className="relative h-36 overflow-hidden">
+                    <img
+                      src={area.image}
+                      alt={area.line}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#12345A]/70 to-transparent" />
+                    <span className="absolute bottom-3 left-4 grid h-9 w-9 place-items-center rounded-xl bg-white text-[#176447] shadow">
+                      {area.icon}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-hindi text-lg font-bold leading-6 text-[#12345A]">{area.hindi}</h3>
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#176447]">{area.english}</p>
+                    <p className="mt-2 flex-1 text-sm leading-6 text-[#52616D]">{area.line}</p>
+
+                    <div className="mt-4 rounded-2xl bg-[#F4F7FA] p-3">
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#E1E9EF]">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#176447] via-[#2E9E6B] to-[#F7A814] transition-[width] duration-1000 ease-out"
+                          style={{ width: `${ready ? percent : 0}%` }}
+                          role={ready ? "progressbar" : undefined}
+                          aria-valuemin={ready ? 0 : undefined}
+                          aria-valuemax={ready ? 100 : undefined}
+                          aria-valuenow={ready ? Math.round(percent) : undefined}
+                          aria-label={ready ? `${area.english} की प्रगति` : undefined}
+                        />
+                      </div>
+                      {ready && live.goalPublished ? (
+                        <>
+                          <div className="mt-2 flex items-baseline justify-between text-sm">
+                            <span className="font-black tabular-nums text-[#12345A]">
+                              {Number(live.raised) > 0 ? (
+                                <>
+                                  {inr(live.raised)} <span className="text-xs font-bold text-[#52616D]">जुटाया</span>
+                                </>
+                              ) : (
+                                <span className="text-xs font-bold text-[#B45309]">पहले सहयोगी बनें</span>
+                              )}
+                            </span>
+                            <span className="font-black text-[#176447]">{Math.round(percent)}%</span>
+                          </div>
+                          <div className="mt-0.5 flex items-baseline justify-between text-[11px] font-semibold text-[#52616D]">
+                            <span>लक्ष्य {inr(live.goalAmount)}</span>
+                            <span>{live.remaining !== null ? `${inr(live.remaining)} बाकी` : ""}</span>
+                          </div>
+                        </>
+                      ) : (
+                        <div className="mt-2 flex items-baseline justify-between text-[11px] font-semibold text-[#52616D]">
+                          <span>लक्ष्य</span>
+                          <span className="text-sm font-black tabular-nums text-[#12345A]">
+                            {live.goalPublished ? inr(live.goalAmount) : "बजट स्वीकृति के बाद"}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="mt-3 flex items-center gap-2">
+                      <a
+                        href={donorHref(area.slug)}
+                        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#176447] px-3 text-sm font-black text-white transition hover:bg-[#12345A]"
+                      >
+                        दान करें
+                      </a>
+                      <a
+                        href={`https://wa.me/?text=${encodeURIComponent(campaignShareText(area))}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${area.hindi} WhatsApp पर साझा करें`}
+                        title="WhatsApp पर साझा करें"
+                        className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#DCE5EC] bg-white text-lg text-[#176447] transition hover:bg-[#EAF5EF]"
+                      >
+                        <FaWhatsapp aria-hidden="true" />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => copyCampaign(area)}
+                        aria-label={`${area.hindi} का लिंक कॉपी करें`}
+                        title={copiedSlug === area.slug ? "कॉपी हो गया" : "लिंक कॉपी करें"}
+                        className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border transition ${
+                          copiedSlug === area.slug
+                            ? "border-[#176447] bg-[#EAF5EF] text-[#176447]"
+                            : "border-[#DCE5EC] bg-white text-[#52616D] hover:bg-[#F4F7FA]"
+                        }`}
+                      >
+                        <FaShareAlt aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                </MotionArticle>
+              );
+            })}
           </div>
         </div>
       </section>
