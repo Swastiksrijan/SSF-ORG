@@ -326,12 +326,9 @@ export default function FounderPage() {
 
               {/* Philosophy */}
               <section id="philosophy" className="scroll-mt-28 border-t border-[#E7EBEF] pt-10">
-                <div className="flex items-baseline gap-4">
-                  <span className="font-serif text-[13px] font-bold text-[#D5B66A]">04</span>
-                  <div>
-                    <h2 className="font-serif text-2xl font-bold leading-snug text-[#12345A] sm:text-[1.75rem]">Leadership Philosophy</h2>
-                    <p className="font-hindi mt-1.5 text-[14px] font-semibold text-[#8A96A0]">नेतृत्व दर्शन</p>
-                  </div>
+                <div>
+                  <h2 className="font-serif text-2xl font-bold leading-snug text-[#12345A] sm:text-[1.75rem]">Leadership Philosophy</h2>
+                  <p className="font-hindi mt-1.5 text-[14px] font-semibold text-[#8A96A0]">नेतृत्व दर्शन</p>
                 </div>
                 <p className="mt-5 text-[15.5px] leading-8 text-[#53616C]">His approach to life and institutional leadership is guided by:</p>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
