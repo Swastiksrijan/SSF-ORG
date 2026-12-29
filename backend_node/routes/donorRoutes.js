@@ -4,6 +4,7 @@ const path = require('path');
 const crypto = require('crypto');
 const fs = require('fs');
 const { sendMail } = require('../services/mailer');
+const { getDonorNumber, donorCertificateId, markDonationPaid, razorpayAuthorization } = require('../services/donorConfirm');
 const { canonicalSiteUrl } = require('../services/siteUrl');
 const router = express.Router();
 const Donor = require('../models/Donor');
@@ -75,10 +76,6 @@ router.get('/public/campaigns', async (_req, res) => {
     }
 });
 
-// Never reuse a donor number: the next one is the highest already issued plus
-// one, so a deleted record cannot cause a duplicate ID.
-const getDonorNumber = async (date = new Date()) => identity.nextDonorId(Donor, date);
-
 const sendDonorAcknowledgement = async (donor) => {
     if (!donor.email) return;
     await sendMail({
@@ -138,45 +135,12 @@ router.post('/donor', upload.fields([{ name: 'profile_photo', maxCount: 1 }, { n
 // signed callback. Nobody has to mark the payment by hand — the campaign
 // progress is computed from `paymentStatus = paid`, so the bar moves itself.
 // ---------------------------------------------------------------------------
-const razorpayAuthorization = () => {
-    const keyId = process.env.RAZORPAY_KEY_ID;
-    const keySecret = process.env.RAZORPAY_KEY_SECRET;
-    if (!keyId || !keySecret) return null;
-    return `Basic ${Buffer.from(`${keyId}:${keySecret}`).toString('base64')}`;
-};
-
 const signatureMatches = (payload, signature) => {
     const secret = process.env.RAZORPAY_KEY_SECRET || '';
     const expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');
     const supplied = String(signature || '');
     if (!secret || expected.length !== supplied.length) return false;
     return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(supplied));
-};
-
-const markDonationPaid = async (donor, paymentId) => {
-    const updates = {
-        paymentStatus: 'paid',
-        paymentMode: 'Razorpay',
-        paymentId: String(paymentId || '').slice(0, 100) || null
-    };
-    if (!donor.certId) {
-        if (!donor.donorId) updates.donorId = await getDonorNumber();
-        updates.certId = donorCertificateId({ donorId: updates.donorId || donor.donorId });
-    }
-    await donor.update(updates);
-    if (donor.email) {
-        try {
-            await sendMail({
-                to: donor.email,
-                replyTo: process.env.EMAIL_USER || undefined,
-                subject: `Donation received — ${donor.donorId || ''}`.trim(),
-                text: `Dear ${donor.fullName},\n\nYour donation of ₹${Number(donor.amount || 0).toLocaleString('en-IN')} has been received and recorded.\n\nDonor Reference: ${donor.donorId || '—'}\nReceipt Reference: ${donor.certId || '—'}\nPurpose: ${donor.donationPurpose || 'General Donation'}\nPayment: Razorpay (${updates.paymentId || paymentId})\n\n80G: the Samiti holds provisional 80G approval for FY 2025-26 and 2026-27; final approval has been applied for.\n\nFor any correction, reply to this email.\n\nRegards,\nSwastik Srijan Foundation Samiti\nhttps://swastiksrijan.org/`
-            });
-        } catch (emailError) {
-            console.error('Donation receipt email failed:', emailError.message);
-        }
-    }
-    return donor;
 };
 
 // Step 1 — the donor has registered, so a payable link is issued for that record.
@@ -258,11 +222,6 @@ router.get('/admin/donors', requireAdminAuth, async (_req, res) => {
         return res.status(500).json({ message: 'Unable to load donor records.' });
     }
 });
-
-// A donation certificate is issued once the payment is confirmed. Its ID is
-// derived from the donor's own number so the certificate and the receipt stay
-// linked to the same person without a second sequence.
-const donorCertificateId = (donor) => (donor.donorId ? String(donor.donorId).replace('SSF-DON-', 'SSF-DONCERT-') : null);
 
 // One admin endpoint covers the whole donor record: status, payment
 // confirmation and the editable contact fields. Keeping it single means the
