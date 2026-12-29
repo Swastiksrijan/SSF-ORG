@@ -1894,3 +1894,37 @@ a { color: inherit; text-decoration: none; }
 /* Anchored sections must clear the taller fixed header. */
 html { scroll-padding-top: 118px; }
 @media (max-width: 980px) { html { scroll-padding-top: 76px; } }
+
+/* Hero scale-up: the first screen carries the message, so the supporting copy,
+   the focus-area boxes and the founder portrait sit a step larger. The
+   English headline stays on one line below 1400px (its designed fit beside the
+   portrait), so it only grows once the hero gains a wider content area. */
+.hero__support-en { font-size: clamp(1.15rem, 2.1vw, 1.62rem); }
+.hero__support-hi { font-size: clamp(0.82rem, 1.28vw, 1.02rem); }
+.hero__sectors span { min-height: 2.6rem; font-size: clamp(0.72rem, 0.92vw, 0.88rem); }
+
+@media (min-width: 641px) {
+  .hero__portrait { width: clamp(205px, 20.5vw, 282px); }
+  .hero__inner { padding-right: calc(var(--pad) + clamp(205px, 20.5vw, 282px) + clamp(1.6rem, 3vw, 3.2rem)); }
+}
+
+@media (min-width: 1401px) {
+  .hero__inner { max-width: 1460px; }
+  .hero__title-en { white-space: normal; font-size: clamp(2.3rem, 2.8vw, 2.8rem); }
+  .hero__title-hi { font-size: clamp(2.05rem, 2.4vw, 2.85rem); }
+  .hero__portrait { width: clamp(290px, 20vw, 336px); }
+  .hero__inner {
+    padding-right: calc(var(--pad) + clamp(290px, 20vw, 336px) + clamp(2rem, 3vw, 3.4rem));
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__portrait { width: min(58vw, 215px); }
+  /* Keep the scroll cue inside the first screen now that the copy is larger. */
+  .hero__support { margin-top: 1.1rem; }
+  .hero__foot { margin-top: 1.15rem; }
+  .hero__inner { padding-top: 5.4rem; }
+}
+@media (max-width: 420px) {
+  .hero__portrait { width: min(62vw, 205px); }
+}
