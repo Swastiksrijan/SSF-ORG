@@ -69,7 +69,8 @@ const otherAreas = [
     english: "Skills & Rural Livelihoods",
     line: "गाँव में ही छोटा काम, कौशल और आय का ज़रिया।",
     icon: <FaHandsHelping />,
-    image: "/images/real/sonauri-livelihood-training.webp",
+    image: "/images/real/sonauri-training-2026-12.jpg",
+    imagePos: "center 45%",
   },
   {
     slug: "health-wellbeing",
@@ -77,7 +78,8 @@ const otherAreas = [
     english: "Health & Well-being",
     line: "जागरूकता, जाँच शिविर और ज़रूरत आधारित सहयोग।",
     icon: <FaHeartbeat />,
-    image: "/images/real/vision-health-camp.webp",
+    image: "/images/real/medical-support-effort.jpg",
+    imagePos: "center 40%",
   },
   {
     slug: "women-child",
@@ -86,6 +88,7 @@ const otherAreas = [
     line: "महिलाओं के समूह, पोषण और बच्चों की सुरक्षा।",
     icon: <FaFemale />,
     image: "/images/real/women_community_meeting.webp",
+    imagePos: "center 45%",
   },
   {
     slug: "environment",
@@ -93,7 +96,8 @@ const otherAreas = [
     english: "Environment & Conservation",
     line: "वृक्षारोपण, स्वच्छता और जल-संरक्षण।",
     icon: <FaLeaf />,
-    image: "/images/real/tree_plantation.webp",
+    image: "/images/real/tree_planting_2.jpg",
+    imagePos: "center 55%",
   },
   {
     slug: "social-awareness",
@@ -101,7 +105,8 @@ const otherAreas = [
     english: "Social Justice & Awareness",
     line: "जागरूकता अभियान, युवा सहभागिता और नागरिक संवाद।",
     icon: <FaBullhorn />,
-    image: "/images/real/awareness-poster-viewing.webp",
+    image: "/images/real/community-rally-children.webp",
+    imagePos: "center 40%",
   },
   {
     slug: "agriculture-rural",
@@ -109,7 +114,8 @@ const otherAreas = [
     english: "Agriculture & Rural Development",
     line: "किसान प्रशिक्षण, जैविक खेती और स्थानीय बाज़ार।",
     icon: <FaTractor />,
-    image: "/images/real/education-outdoor-class.webp",
+    image: "/images/real/agro-mushroom-training-video.jpg",
+    imagePos: "center 45%",
   },
 ];
 
@@ -484,11 +490,12 @@ export default function CampaignPage() {
                   transition={{ delay: index * 0.05 }}
                   className="group flex scroll-mt-32 flex-col overflow-hidden rounded-3xl border border-[#E1E9EF] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <div className="relative h-36 overflow-hidden">
+                  <div className="relative h-40 overflow-hidden">
                     <img
                       src={area.image}
                       alt={area.line}
                       loading="lazy"
+                      style={{ objectPosition: area.imagePos || "center" }}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#12345A]/70 to-transparent" />
@@ -506,7 +513,7 @@ export default function CampaignPage() {
                       <div className="h-2 w-full overflow-hidden rounded-full bg-[#E1E9EF]">
                         <div
                           className="h-full rounded-full bg-gradient-to-r from-[#176447] via-[#2E9E6B] to-[#F7A814] transition-[width] duration-1000 ease-out"
-                          style={{ width: `${ready ? percent : 0}%` }}
+                          style={{ width: `${ready ? (Number(live.raised) > 0 ? Math.max(percent, 3) : 0) : 0}%` }}
                           role={ready ? "progressbar" : undefined}
                           aria-valuemin={ready ? 0 : undefined}
                           aria-valuemax={ready ? 100 : undefined}
@@ -526,7 +533,7 @@ export default function CampaignPage() {
                                 <span className="text-xs font-bold text-[#B45309]">पहले सहयोगी बनें</span>
                               )}
                             </span>
-                            <span className="font-black text-[#176447]">{Math.round(percent)}%</span>
+                            <span className="font-black text-[#176447]">{percent > 0 && percent < 1 ? percent.toFixed(2) : Math.round(percent)}%</span>
                           </div>
                           <div className="mt-0.5 flex items-baseline justify-between text-[11px] font-semibold text-[#52616D]">
                             <span>लक्ष्य {inr(live.goalAmount)}</span>
