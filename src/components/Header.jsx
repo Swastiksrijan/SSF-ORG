@@ -68,6 +68,9 @@ const Header = () => {
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 
+  const isItemActive = item =>
+    isActive(item.path) || (item.subItems || []).some(sub => isActive(sub.path));
+
   const profilePhoto = user?.profilePhotoPath
     ? (/^(?:https?:\/\/|data:image\/)/i.test(user.profilePhotoPath) ? user.profilePhotoPath : `${API_BASE_URL}${user.profilePhotoPath.startsWith("/") ? "" : "/"}${user.profilePhotoPath}`)
     : null;
@@ -123,7 +126,7 @@ const Header = () => {
         <nav aria-label="Main navigation" className="ssf-nav-scroll order-3 xl:order-none flex w-full xl:w-auto xl:flex-1 min-w-0 flex-wrap xl:flex-nowrap items-center justify-center xl:justify-between gap-x-1 gap-y-0.5 px-1 py-1 xl:py-0 whitespace-nowrap">
           {navItems.slice(0, 6).map(item => (
             <div key={item.name} className="relative group">
-                {item.static ? <a href={item.path} data-active={isActive(item.path)} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">{item.name}{item.subItems && <IoIosArrowDown className="text-[10px] shrink-0" />}</a> : <Link to={item.path} data-active={isActive(item.path)} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">{item.name}{item.subItems && <IoIosArrowDown className="text-[10px] shrink-0" />}</Link>}
+                {item.static ? <a href={item.path} data-active={isItemActive(item)} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">{item.name}{item.subItems && <IoIosArrowDown className="text-[10px] shrink-0" />}</a> : <Link to={item.path} data-active={isItemActive(item)} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">{item.name}{item.subItems && <IoIosArrowDown className="text-[10px] shrink-0" />}</Link>}
               {item.subItems && <div className="absolute top-full left-0 w-72 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200"><div className="ssf-nav-dropdown rounded-2xl p-2">{item.subItems.map(sub => sub.static ? <a key={sub.name} href={sub.path} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:text-[#12345A] hover:bg-[#EAF0F6] rounded-xl">{sub.name}</a> : <Link key={sub.name} to={sub.path} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:text-[#12345A] hover:bg-[#EAF0F6] rounded-xl">{sub.name}</Link>)}</div></div>}
             </div>
           ))}
