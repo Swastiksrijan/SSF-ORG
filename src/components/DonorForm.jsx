@@ -5,9 +5,31 @@ import { Alert, Field, FileField, FormNote, Input, Select, SubmitButton, Textare
 
 const DONATION_PAYMENT_LINK = 'https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view';
 
+const PURPOSES = [
+    'General Donation', 'Education & Digital Education', 'Skill Development & Livelihood',
+    'Women & Child Development', 'Health & Well-being', 'Environment & Conservation',
+    'Agriculture & Rural Development', 'Social Justice & Awareness',
+    'Disability, Elderly & Rehabilitation', 'Animal & Bird Protection', 'Culture & Values', 'Other'
+];
+
+// Campaign pages link here with ?purpose=…&amount=… so a donation is filed under
+// the right campaign the moment the donor registers it.
+const prefill = (() => {
+    if (typeof window === 'undefined') return {};
+    const params = new URLSearchParams(window.location.search);
+    const purpose = (params.get('purpose') || '').trim();
+    const amount = (params.get('amount') || '').trim();
+    const safeAmount = /^\d{1,7}$/.test(amount) ? amount : '';
+    return {
+        donationPurpose: purpose && PURPOSES.includes(purpose) ? purpose : 'General Donation',
+        amount: safeAmount,
+        extraPurpose: purpose && !PURPOSES.includes(purpose) ? purpose : ''
+    };
+})();
+
 const initialForm = {
     fullName: '', email: '', countryCode: '+91', phone: '', city: '', state: '', country: 'India',
-    donationPurpose: 'General Donation', amount: '', pan: '', address: '', paymentMode: 'online',
+    donationPurpose: prefill.donationPurpose, amount: prefill.amount, pan: '', address: '', paymentMode: 'online',
     receiptPreference: 'email', notes: ''
 };
 
@@ -75,7 +97,7 @@ export default function DonorForm() {
                             </div>
                         </Field>
                         <Field label="Donation Amount"><Input type="number" min="0" value={form.amount} onChange={e => update('amount', e.target.value)} placeholder="Amount in INR" /></Field>
-                        <Field label="Donation Purpose"><Select value={form.donationPurpose} onChange={e => update('donationPurpose', e.target.value)}><option>General Donation</option><option>Education & Digital Education</option><option>Skill Development & Livelihood</option><option>Women & Child Development</option><option>Health & Well-being</option><option>Environment & Conservation</option><option>Agriculture & Rural Development</option><option>Social Justice & Awareness</option><option>Disability, Elderly & Rehabilitation</option><option>Animal & Bird Protection</option><option>Culture & Values</option><option>Other</option></Select></Field>
+                        <Field label="Donation Purpose"><Select value={form.donationPurpose} onChange={e => update('donationPurpose', e.target.value)}>{prefill.extraPurpose && <option>{prefill.extraPurpose}</option>}{PURPOSES.map((purpose) => <option key={purpose}>{purpose}</option>)}</Select></Field>
                         <Field label="Payment Mode"><Select value={form.paymentMode} onChange={e => update('paymentMode', e.target.value)}><option value="online">Online Donation</option><option value="upi">UPI</option><option value="bank_transfer">Bank Transfer</option><option value="cash">Cash / Offline</option></Select></Field>
 
                         {form.paymentMode === 'online' && (
