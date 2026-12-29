@@ -1,6 +1,5 @@
-// Campaign goals shown before the live API answers. The backend keeps the
-// authoritative copy (backend_node/data/campaigns.js); keep the slugs, goals and
-// purposes in step with it.
+// Campaign goals shown before the live API answers. The authoritative copy is
+// backend_node/data/campaigns.js — keep slugs, goals and purposes in step.
 export const DONATION_PURPOSE = {
   "education-dadar-pilot": "Education & Digital Education",
   "skill-livelihood": "Skill Development & Livelihood",
@@ -11,29 +10,48 @@ export const DONATION_PURPOSE = {
   "social-awareness": "Social Justice & Awareness",
 };
 
-const goal = 100000;
+const GOALS = {
+  "education-dadar-pilot": 100000,
+  "skill-livelihood": 150000,
+  "health-wellbeing": 75000,
+  "women-child": 100000,
+  "environment": 50000,
+  "agriculture-rural": 125000,
+  "social-awareness": 50000,
+};
+
+const seed = (slug, status, titleHi, titleEn) => {
+  const goalAmount = GOALS[slug] || 0;
+  return {
+    slug,
+    status,
+    titleHi,
+    titleEn,
+    goalAmount,
+    goalPublished: goalAmount > 0,
+    raised: 0,
+    remaining: goalAmount,
+    percent: 0,
+    donors: 0,
+  };
+};
 
 export const CAMPAIGN_FALLBACK = {
   generatedAt: null,
   campaigns: [
-    {
-      slug: "education-dadar-pilot",
-      status: "active",
-      titleHi: "दादर शिक्षा अभियान — हर बच्चे के लिए सीखना",
-      titleEn: "Education for Every Child — Dadar Pilot",
-      goalAmount: goal,
-      goalPublished: true,
-      raised: 0,
-      remaining: goal,
-      percent: 0,
-      donors: 0,
-    },
+    seed("education-dadar-pilot", "active", "दादर शिक्षा अभियान — हर बच्चे के लिए सीखना", "Education for Every Child — Dadar Pilot"),
+    seed("skill-livelihood", "planned", "कौशल एवं स्वरोजगार", "Skills & Rural Livelihoods"),
+    seed("health-wellbeing", "planned", "स्वास्थ्य एवं कल्याण", "Health & Well-being"),
+    seed("women-child", "planned", "महिला एवं बाल विकास", "Women & Child Development"),
+    seed("environment", "planned", "पर्यावरण एवं संरक्षण", "Environment & Conservation"),
+    seed("agriculture-rural", "planned", "कृषि एवं ग्रामीण विकास", "Agriculture & Rural Development"),
+    seed("social-awareness", "planned", "सामाजिक जागरूकता एवं युवा", "Social Justice & Awareness"),
   ],
   overall: {
-    goalAmount: goal,
+    goalAmount: Object.values(GOALS).reduce((sum, value) => sum + value, 0),
     goalPublished: true,
     raised: 0,
-    remaining: goal,
+    remaining: Object.values(GOALS).reduce((sum, value) => sum + value, 0),
     percent: 0,
     donations: 0,
   },
