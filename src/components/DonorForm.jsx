@@ -56,6 +56,10 @@ export default function DonorForm() {
             setResult({ type: 'error', message: 'Please enter a valid PAN (e.g. AAKAS7123H) or leave it blank.' });
             return;
         }
+        if (form.paymentMode === 'online' && !(Number(form.amount) >= 10)) {
+            setResult({ type: 'error', message: 'ऑनलाइन दान के लिए कृपया राशि भरें (कम से कम ₹10)।' });
+            return;
+        }
         if (idDocument && idDocument.size > 5 * 1024 * 1024) {
             setResult({ type: 'error', message: 'Document must be 5MB or smaller.' });
             return;
@@ -70,6 +74,24 @@ export default function DonorForm() {
             const response = await fetch(ENDPOINTS.DONOR, { method: 'POST', body: data });
             const payload = await response.json().catch(() => ({}));
             if (!response.ok) throw new Error(payload.message || 'Unable to submit donor details.');
+
+            // Online donations continue straight into Razorpay; the signed callback
+            // confirms the payment, so the campaign totals update by themselves.
+            const rupees = Number(form.amount);
+            if (form.paymentMode === 'online' && payload.donorId && Number.isFinite(rupees) && rupees >= 10) {
+                const linkResponse = await fetch(ENDPOINTS.DONOR_PAYMENT_LINK, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ donorId: payload.donorId, amount: rupees })
+                });
+                const link = await linkResponse.json().catch(() => ({}));
+                if (linkResponse.ok && link.paymentUrl) {
+                    setResult({ type: 'success', message: `धन्यवाद! भुगतान के लिए Razorpay पर भेजा जा रहा है…` });
+                    window.location.assign(link.paymentUrl);
+                    return;
+                }
+            }
+
             setResult({ type: 'success', message: `Thank you. Your Donor ID is ${payload.donorId}. Please keep it for your records.` });
             setForm(initialForm);
             setIdDocument(null);
@@ -84,7 +106,7 @@ export default function DonorForm() {
                 <div className="text-center mb-10">
                     <div className="inline-flex items-center gap-2 rounded-full bg-[#12345A] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white mb-4"><FaHeart /> Donor Registration</div>
                     <h2 className="text-3xl md:text-4xl font-bold text-[#12345A]">Register as a Donor</h2>
-                    <p className="mt-3 text-zinc-600">दान करने के बाद अपनी donor details यहाँ दर्ज करें, ताकि आपका record और future receipt support सुरक्षित रहे।</p>
+                    <p className="mt-3 text-zinc-600">अपनी जानकारी भरें — ऑनलाइन दान चुनने पर सुरक्षित Razorpay भुगतान तुरंत खुल जाएगा और भुगतान होते ही आपका दान अपने आप दर्ज हो जाएगा।</p>
                 </div>
                 <form onSubmit={submit} className="bg-white rounded-3xl border border-zinc-200 shadow-xl p-6 md:p-10">
                     <div className="ssf-form-grid ssf-form-grid-2">

@@ -197,6 +197,21 @@ export default function CampaignPage() {
   const [copiedSlug, setCopiedSlug] = useState("");
   const [openFaq, setOpenFaq] = useState(0);
   const { data: progressData, state: progressState } = useCampaignProgress();
+  const donationNotice = (() => {
+    if (typeof window === "undefined") return null;
+    const state = new URLSearchParams(window.location.search).get("donation");
+    if (!state) return null;
+    const messages = {
+      paid: { ok: true, text: "धन्यवाद! आपका दान प्राप्त हो गया और रजिस्टर में दर्ज हो गया — आँकड़ा अब अपने आप अपडेट होता रहेगा। रसीद आपके ईमेल पर भेज दी गई है।" },
+      pending: { ok: false, text: "भुगतान अभी पूरा नहीं हुआ। एक बार फिर कोशिश करें; पैसा कटा हो और दर्ज न हुआ हो तो हमें बताएँ।" },
+      invalid: { ok: false, text: "भुगतान की पुष्टि नहीं हो सकी। कृपया दोबारा प्रयास करें या हमसे संपर्क करें।" },
+      unknown: { ok: false, text: "यह भुगतान किसी दान-रिकॉर्ड से नहीं जुड़ पाया। हमें बताएँ, हम जाँच कर दर्ज कर देंगे।" },
+      failed: { ok: false, text: "भुगतान पूरा नहीं हो सका। आप दोबारा कोशिश कर सकते हैं।" },
+      error: { ok: false, text: "भुगतान की जाँच में तकनीकी अड़चन आई। कृपया संपर्क करें — आपका पैसा सुरक्षित है।" }
+    };
+    return messages[state] || null;
+  })();
+
   const campaign = CAMPAIGN_FALLBACK.campaigns[0];
   const shareText = `${campaign.titleHi} — Swastik Srijan Foundation Samiti. ${campaign.titleEn}. सहयोग करें: https://swastiksrijan.org/Campaign`;
   const campaignShareText = (area) =>
@@ -251,6 +266,18 @@ export default function CampaignPage() {
 
       <section id="live-campaign" className="scroll-mt-32 bg-[#F4F7FA] px-5 py-14 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+          {donationNotice && (
+            <div
+              role="status"
+              className={`lg:col-span-2 rounded-2xl border px-5 py-4 text-sm font-semibold leading-6 ${
+                donationNotice.ok
+                  ? "border-[#B7E4CB] bg-[#EAF5EF] text-[#14532D]"
+                  : "border-[#F3D9A4] bg-[#FFF7E8] text-[#8A5B00]"
+              }`}
+            >
+              {donationNotice.text}
+            </div>
+          )}
           <div>
             <p className="text-xs font-black uppercase tracking-[0.2em] text-[#176447]">चल रहा अभियान · Active campaign</p>
             <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-[#12345A] md:text-4xl">{campaign.titleHi}</h2>

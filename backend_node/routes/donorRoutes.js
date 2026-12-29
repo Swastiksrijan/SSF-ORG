@@ -1,8 +1,10 @@
 const express = require('express');
 const multer = require('multer');
 const path = require('path');
+const crypto = require('crypto');
 const fs = require('fs');
 const { sendMail } = require('../services/mailer');
+const { canonicalSiteUrl } = require('../services/siteUrl');
 const router = express.Router();
 const Donor = require('../models/Donor');
 const identity = require('../services/identityService');
@@ -128,6 +130,122 @@ router.post('/donor', upload.fields([{ name: 'profile_photo', maxCount: 1 }, { n
         console.error('❌ Donor registration error:', error);
         if (databaseUnavailableResponse(res, error)) return;
         return res.status(500).json({ message: 'Unable to save donor details right now.' });
+    }
+});
+
+// ---------------------------------------------------------------------------
+// Online donation: a Razorpay payment link per donor record, confirmed by the
+// signed callback. Nobody has to mark the payment by hand — the campaign
+// progress is computed from `paymentStatus = paid`, so the bar moves itself.
+// ---------------------------------------------------------------------------
+const razorpayAuthorization = () => {
+    const keyId = process.env.RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    if (!keyId || !keySecret) return null;
+    return `Basic ${Buffer.from(`${keyId}:${keySecret}`).toString('base64')}`;
+};
+
+const signatureMatches = (payload, signature) => {
+    const secret = process.env.RAZORPAY_KEY_SECRET || '';
+    const expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');
+    const supplied = String(signature || '');
+    if (!secret || expected.length !== supplied.length) return false;
+    return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(supplied));
+};
+
+const markDonationPaid = async (donor, paymentId) => {
+    const updates = {
+        paymentStatus: 'paid',
+        paymentMode: 'Razorpay',
+        paymentId: String(paymentId || '').slice(0, 100) || null
+    };
+    if (!donor.certId) {
+        if (!donor.donorId) updates.donorId = await getDonorNumber();
+        updates.certId = donorCertificateId({ donorId: updates.donorId || donor.donorId });
+    }
+    await donor.update(updates);
+    if (donor.email) {
+        try {
+            await sendMail({
+                to: donor.email,
+                replyTo: process.env.EMAIL_USER || undefined,
+                subject: `Donation received — ${donor.donorId || ''}`.trim(),
+                text: `Dear ${donor.fullName},\n\nYour donation of ₹${Number(donor.amount || 0).toLocaleString('en-IN')} has been received and recorded.\n\nDonor Reference: ${donor.donorId || '—'}\nReceipt Reference: ${donor.certId || '—'}\nPurpose: ${donor.donationPurpose || 'General Donation'}\nPayment: Razorpay (${updates.paymentId || paymentId})\n\n80G: the Samiti holds provisional 80G approval for FY 2025-26 and 2026-27; final approval has been applied for.\n\nFor any correction, reply to this email.\n\nRegards,\nSwastik Srijan Foundation Samiti\nhttps://swastiksrijan.org/`
+            });
+        } catch (emailError) {
+            console.error('Donation receipt email failed:', emailError.message);
+        }
+    }
+    return donor;
+};
+
+// Step 1 — the donor has registered, so a payable link is issued for that record.
+router.post('/donor/payment-link', async (req, res) => {
+    try {
+        const authorization = razorpayAuthorization();
+        if (!authorization) return res.status(503).json({ message: 'Online donation is not configured on the server yet.' });
+        const { donorId, amount } = req.body || {};
+        const reference = String(donorId || '').trim();
+        if (!reference) return res.status(400).json({ message: 'Donor reference is required to create a payment link.' });
+        const donor = await Donor.findOne({ where: { donorId: reference } });
+        if (!donor) return res.status(404).json({ message: 'Donor record not found.' });
+        const rupees = Number(amount || donor.amount || 0);
+        if (!Number.isFinite(rupees) || rupees < 10 || rupees > 10000000) return res.status(400).json({ message: 'Please enter a donation amount between ₹10 and ₹1,00,00,000.' });
+        if (donor.paymentStatus === 'paid') return res.json({ status: 'paid', paymentStatus: 'paid', message: 'This donation is already confirmed.' });
+
+        const backendUrl = (process.env.BACKEND_PUBLIC_URL || 'https://ssf-api-iyyj.onrender.com').replace(/\/$/, '');
+        const body = {
+            amount: Math.round(rupees * 100),
+            currency: 'INR',
+            accept_partial: false,
+            reference_id: `SSF-DON-${donor.id}`.slice(0, 40),
+            description: `Donation — ${donor.donationPurpose || 'General Donation'}`,
+            customer: { name: donor.fullName, email: donor.email, contact: String(donor.phone || '').replace(/\D/g, '').slice(-15) },
+            notify: { email: true, sms: false },
+            reminder_enable: true,
+            notes: { donor_id: donor.id, donor_ref: donor.donorId, purpose: donor.donationPurpose || 'General Donation' },
+            callback_url: `${backendUrl}/api/donor-payment-callback`,
+            callback_method: 'get'
+        };
+        if (donor.address) body.notes.address = String(donor.address).slice(0, 200);
+        const response = await fetch('https://api.razorpay.com/v1/payment_links', {
+            method: 'POST',
+            headers: { Authorization: authorization, 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            console.error('Razorpay donation link error:', result.error?.description || response.status);
+            return res.status(502).json({ message: result.error?.description || 'Unable to start the online payment right now.' });
+        }
+        await donor.update({ paymentLinkId: result.id, amount: rupees, paymentStatus: 'pending' });
+        return res.json({ status: 'success', paymentUrl: result.short_url, paymentLinkId: result.id, amount: rupees });
+    } catch (error) {
+        console.error('Donation payment link error:', error);
+        if (databaseUnavailableResponse(res, error)) return;
+        return res.status(500).json({ message: 'Unable to start the online payment right now.' });
+    }
+});
+
+// Step 2 — Razorpay sends the donor back with a signature; a genuine, paid
+// link confirms the donation and mints its certificate reference.
+router.get('/donor-payment-callback', async (req, res) => {
+    const siteUrl = canonicalSiteUrl(process.env.FRONTEND_URL);
+    const { razorpay_payment_id: paymentId, razorpay_payment_link_id: linkId, razorpay_payment_link_reference_id: referenceId, razorpay_payment_link_status: linkStatus, razorpay_signature: signature } = req.query || {};
+    if (!paymentId || !linkId || !referenceId || !signature) return res.redirect(`${siteUrl}/Campaign?donation=failed#live-campaign`);
+    if (!signatureMatches(`${linkId}|${referenceId}|${linkStatus}|${paymentId}`, signature)) {
+        console.error('Donation callback signature mismatch for link', linkId);
+        return res.redirect(`${siteUrl}/Campaign?donation=invalid#live-campaign`);
+    }
+    try {
+        const donor = await Donor.findOne({ where: { paymentLinkId: linkId } });
+        if (!donor) return res.redirect(`${siteUrl}/Campaign?donation=unknown#live-campaign`);
+        if (String(linkStatus) !== 'paid') return res.redirect(`${siteUrl}/Campaign?donation=pending#live-campaign`);
+        await markDonationPaid(donor, paymentId);
+        return res.redirect(`${siteUrl}/Campaign?donation=paid#live-campaign`);
+    } catch (error) {
+        console.error('Donation callback error:', error);
+        return res.redirect(`${siteUrl}/Campaign?donation=error#live-campaign`);
     }
 });
 
