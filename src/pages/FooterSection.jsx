@@ -30,8 +30,9 @@ const socialItems = [
 const linkClass = "block text-[13px] leading-6 text-white/70 transition-colors hover:translate-x-0.5 hover:text-[#ffc46b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffc46b]";
 const headingClass = "mb-4 border-l-2 border-[#f59e0b] pl-3 text-[11px] font-extrabold uppercase tracking-[.16em] text-white";
 
-function FooterLink({ to, children }) {
-  return <li><Link to={to} className={linkClass}>{children}</Link></li>;
+function FooterLink({ to, children, hard = false }) {
+  // `hard` = full page load, for routes served as standalone documents.
+  return <li>{hard ? <a href={to} className={linkClass}>{children}</a> : <Link to={to} className={linkClass}>{children}</Link>}</li>;
 }
 
 function FooterColumn({ label, children }) {
@@ -110,7 +111,6 @@ export default function FooterSection() {
             <FooterLink to="/Mission">Mission & Vision</FooterLink>
             <FooterLink to="/Objectives">Objectives</FooterLink>
             <FooterLink to="/Team">Our Team</FooterLink>
-            <FooterLink to="/Humanity&Truth">Humanity & Truth</FooterLink>
             <FooterLink to="/Journey">Service Journey</FooterLink>
             <FooterLink to="/Transparency">Transparency & Records</FooterLink>
             <FooterLink to="/NGO-in-Rewa">NGO in Rewa</FooterLink>
@@ -134,6 +134,9 @@ export default function FooterSection() {
           </FooterColumn>
           <FooterColumn label="National Vision">
             <FooterLink to="/BharatVikasModel">Bharat Vikas Model</FooterLink>
+            <FooterLink to="/founders-vision" hard>Founder’s Vision</FooterLink>
+            <FooterLink to="/Founder">Founder Profile</FooterLink>
+            <FooterLink to="/Humanity&Truth">Humanity & Truth</FooterLink>
           </FooterColumn>
           <FooterColumn label="Funding & Support">
             <FooterLink to="/FundingPartnerships">Funding & CSR</FooterLink>
