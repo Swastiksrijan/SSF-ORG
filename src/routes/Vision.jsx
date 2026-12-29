@@ -6,7 +6,7 @@ export const Route = createFileRoute("/Vision")({
   component: VisionPage,
 });
 
-function VisionPage() {
+export function VisionPage() {
   return (
     <div className="w-full bg-white overflow-hidden">
       {/* ================= HERO SECTION ================= */}
