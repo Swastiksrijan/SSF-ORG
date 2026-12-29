@@ -26,6 +26,30 @@ const upload = multer({
 const removeFile = (file) => dropFile(file);
 const donorFileUrl = (file) => fileUrl(file, 'donors');
 
+// Only publish anonymised totals from payment records an administrator has
+// explicitly confirmed. Pending and unverified offline submissions stay private.
+router.get('/public/donation-summary', async (_req, res) => {
+    try {
+        const where = { paymentStatus: 'paid' };
+        const [confirmedAmount, confirmedDonations] = await Promise.all([
+            Donor.sum('amount', { where }),
+            Donor.count({ where }),
+        ]);
+        const amount = Number(confirmedAmount || 0);
+        if (!Number.isFinite(amount)) throw new Error('Confirmed donation total is not numeric.');
+        res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+        return res.json({
+            confirmedAmount: amount,
+            confirmedDonations,
+            generatedAt: new Date().toISOString(),
+        });
+    } catch (error) {
+        console.error('Public donation summary error:', error);
+        if (databaseUnavailableResponse(res, error)) return;
+        return res.status(500).json({ message: 'Unable to load the confirmed donation summary.' });
+    }
+});
+
 // Never reuse a donor number: the next one is the highest already issued plus
 // one, so a deleted record cannot cause a duplicate ID.
 const getDonorNumber = async (date = new Date()) => identity.nextDonorId(Donor, date);

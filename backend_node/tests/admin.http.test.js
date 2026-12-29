@@ -111,8 +111,14 @@ async function main() {
     await Volunteer.create({ fullName: 'Vikram Rao', email: 'vikram@example.com', phone: '9876543212', volunteerType: 'field', status: 'pending' });
     await InternshipApplication.create({ fullName: 'Neha Singh', email: 'neha@example.com', phone: '9876543213', college: 'ABC', course: 'BSc', internshipType: 'summer', duration: '2 months', resumePath: '/uploads/resume.pdf', status: 'pending' });
     await Donor.create({ fullName: 'Rakesh Gupta', email: 'rakesh@example.com', phone: '9876543214', amount: 5000, donationPurpose: 'Education', paymentStatus: 'paid', status: 'completed' });
+    await Donor.create({ fullName: 'Offline Donor', email: 'offline@example.com', phone: '9876543215', amount: 300, donationPurpose: 'Education', paymentStatus: 'offline', status: 'completed' });
+    await Donor.create({ fullName: 'Pending Donor', email: 'pending@example.com', phone: '9876543216', amount: 800, donationPurpose: 'Health', paymentStatus: 'pending', status: 'new' });
 
     console.log('\nAdmin dashboard KPIs:');
+    const publicDonations = await json('/api/public/donation-summary');
+    ok('public confirmed donation summary is available without admin auth', publicDonations.status === 200, String(publicDonations.status));
+    ok('public summary includes paid donations only', publicDonations.body.confirmedAmount === 5000 && publicDonations.body.confirmedDonations === 1, JSON.stringify(publicDonations.body));
+    ok('public summary omits donor personal data', Object.keys(publicDonations.body).sort().join(',') === 'confirmedAmount,confirmedDonations,generatedAt', Object.keys(publicDonations.body).join(','));
     ok('dashboard requires admin auth', (await json('/api/admin/dashboard')).status === 401);
     const dash = await json('/api/admin/dashboard', auth);
     ok('dashboard 200', dash.status === 200, JSON.stringify(dash.body).slice(0, 200));
@@ -121,7 +127,7 @@ async function main() {
     ok('counts real membership records only', dash.body.members?.realMembers === 1, String(dash.body.members?.realMembers));
     ok('counts the pending volunteer', dash.body.volunteers?.pending === 1, String(dash.body.volunteers?.pending));
     ok('counts the internship', dash.body.internships?.total === 1, String(dash.body.internships?.total));
-    ok('sums confirmed donations', dash.body.donations?.confirmedAmount === 5000, String(dash.body.donations?.confirmedAmount));
+    ok('admin dashboard retains its paid and offline donation total', dash.body.donations?.confirmedAmount === 5300, String(dash.body.donations?.confirmedAmount));
     ok('reports a generated timestamp', !!dash.body.generatedAt);
     ok('pending queue lists the member', dash.body.pendingQueue?.some((r) => r.kind === 'member' && r.name === 'Asha Verma'), JSON.stringify(dash.body.pendingQueue?.map((r) => r.kind)));
     ok('pending queue lists the volunteer', dash.body.pendingQueue?.some((r) => r.kind === 'volunteer'), '');

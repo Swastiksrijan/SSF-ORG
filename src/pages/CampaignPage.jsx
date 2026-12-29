@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FaBook,
   FaStethoscope,
@@ -19,10 +19,152 @@ import {
   FaWhatsapp,
   FaFacebookF,
   FaLink,
+  FaBullhorn,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 import BannerHero from "../components/BannerHero";
 import DonationCTA from "../components/DonationCTA";
+import { API_BASE_URL } from "../config/api";
+
+const registeredObjectives = [
+  {
+    id: "education-literacy-skills",
+    number: "01",
+    title: "Education, literacy & skills",
+    hindi: "शिक्षा, साक्षरता एवं कौशल विकास",
+    description: "Learning access, educational awareness and practical skills for children, youth and communities.",
+    hindiDescription: "बच्चों, युवाओं और समुदायों के लिए शिक्षा तक पहुँच, शैक्षिक जागरूकता एवं व्यावहारिक कौशल के अवसर।",
+    image: "/images/real/education-outdoor-class.webp",
+    imageAlt: "Children taking part in an outdoor learning activity",
+    href: "#education",
+    link: "Explore education campaigns",
+  },
+  {
+    id: "health-women-children",
+    number: "02",
+    title: "Health, nutrition, women & child welfare",
+    hindi: "स्वास्थ्य, पोषण, महिला एवं बाल कल्याण",
+    description: "Community health awareness and need-based support, shaped with appropriate safeguards and partners.",
+    hindiDescription: "उचित सुरक्षा उपायों और सहयोगियों के साथ सामुदायिक स्वास्थ्य जागरूकता एवं आवश्यकता-आधारित सहायता।",
+    image: "/images/real/vision-health-camp.webp",
+    imageAlt: "Community health awareness activity",
+    href: "#health",
+    link: "Explore health initiatives",
+  },
+  {
+    id: "rural-livelihoods",
+    number: "03",
+    title: "Rural development & livelihoods",
+    hindi: "ग्रामीण विकास, आजीविका एवं स्वरोजगार",
+    description: "Local participation, livelihood guidance and self-employment opportunities based on community needs.",
+    hindiDescription: "स्थानीय सहभागिता, आजीविका मार्गदर्शन एवं समुदाय की आवश्यकताओं पर आधारित स्वरोजगार के अवसर।",
+    image: "/images/real/sonauri-livelihood-training.webp",
+    imageAlt: "Rural livelihood training activity",
+    href: "#rural-development",
+    link: "Explore community campaigns",
+  },
+  {
+    id: "environment-resources",
+    number: "04",
+    title: "Environment & natural resources",
+    hindi: "पर्यावरण, जल-संरक्षण एवं प्राकृतिक संसाधन",
+    description: "Environmental awareness, cleanliness and responsible stewardship of local resources.",
+    hindiDescription: "पर्यावरण जागरूकता, स्वच्छता और स्थानीय संसाधनों का जिम्मेदार संरक्षण।",
+    image: "/images/real/tree_plantation.webp",
+    imageAlt: "Community tree plantation activity",
+    href: "#environment",
+    link: "Explore environment work",
+  },
+  {
+    id: "social-youth-culture",
+    number: "05",
+    title: "Social welfare, youth, sports & culture",
+    hindi: "सामाजिक कल्याण, युवा, खेल एवं संस्कृति",
+    description: "Public awareness and inclusive participation; activities are planned subject to verified need and capacity.",
+    hindiDescription: "जन-जागरूकता और समावेशी सहभागिता; गतिविधियाँ प्रमाणित आवश्यकता और उपलब्ध क्षमता के अनुसार नियोजित होंगी।",
+    image: "/images/real/awareness-poster-viewing.webp",
+    imageAlt: "Community members viewing an awareness poster",
+    href: "#awareness",
+    link: "Explore awareness initiatives",
+  },
+];
+
+function CampaignGivingSummary() {
+  const [summary, setSummary] = useState(null);
+  const [state, setState] = useState("loading");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/api/public/donation-summary`, { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`Donation summary request failed (${response.status}).`);
+        return response.json();
+      })
+      .then((data) => {
+        if (!Number.isFinite(Number(data.confirmedAmount)) || !Number.isInteger(data.confirmedDonations)) {
+          throw new Error("Donation summary response is invalid.");
+        }
+        setSummary(data);
+        setState("ready");
+      })
+      .catch((error) => {
+        if (error.name === "AbortError") return;
+        console.error("Campaign donation summary unavailable:", error);
+        setState("unavailable");
+      });
+    return () => controller.abort();
+  }, []);
+
+  const amount = summary
+    ? Number(summary.confirmedAmount).toLocaleString("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0,
+      })
+    : null;
+
+  return (
+    <section aria-labelledby="campaign-giving-title" className="bg-[#09271F] px-6 py-12 text-white md:py-14">
+      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F7C66B]">Live giving update · वास्तविक दान स्थिति</p>
+          <h2 id="campaign-giving-title" className="mt-3 font-serif text-2xl font-bold md:text-3xl">
+            Every contribution, counted responsibly
+          </h2>
+          <p className="font-hindi mt-2 text-sm leading-6 text-white/75">
+            हर योगदान का हिसाब — केवल पुष्टि किए गए भुगतान के आधार पर।
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-white/60">Confirmed donations · सभी कार्यक्षेत्र</p>
+            <p className="mt-2 text-2xl font-extrabold tabular-nums text-[#F7C66B]" aria-live="polite">
+              {state === "ready" ? amount : state === "loading" ? "Loading…" : "Temporarily unavailable"}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-white/60">Confirmed records · पुष्टि प्रविष्टियाँ</p>
+            <p className="mt-2 text-2xl font-extrabold tabular-nums text-white" aria-live="polite">
+              {state === "ready" ? summary.confirmedDonations.toLocaleString("en-IN") : "—"}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#F7C66B]/25 bg-[#F7C66B]/[0.07] p-5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#F7C66B]">Campaign goal / लक्ष्य</p>
+            <p className="font-hindi mt-2 text-sm font-bold text-white">Not published · अभी तय नहीं</p>
+            <p className="mt-1 text-xs leading-5 text-white/65">Percentage appears after an approved project budget and target are published.</p>
+            <p className="font-hindi mt-1 text-xs leading-5 text-white/65">स्वीकृत बजट और लक्ष्य प्रकाशित होने पर प्रतिशत दिखेगा।</p>
+          </div>
+        </div>
+      </div>
+      <p className="mx-auto mt-5 max-w-7xl text-xs leading-5 text-white/50">
+        Totals include only payment records marked confirmed in the Foundation’s donor register. They cover all recorded causes—not a project-specific allocation. Donor names and contact details are never displayed here.
+      </p>
+      <p className="font-hindi mx-auto mt-2 max-w-7xl text-xs leading-5 text-white/50">
+        कुल राशि में केवल संस्था के दान रजिस्टर में पुष्टि किए गए भुगतान शामिल हैं। यह सभी कार्यक्षेत्रों का कुल है, किसी एक परियोजना का आवंटन नहीं। दानदाताओं के नाम और संपर्क विवरण यहाँ प्रदर्शित नहीं होते।
+      </p>
+    </section>
+  );
+}
 
 
 function CampaignShare({ title, description, slug }) {
@@ -156,6 +298,16 @@ export default function Campaign() {
         "Responding to identified needs through responsible assistance. The nature and scale of support depend on field assessment and available resources.",
       accent: "text-[#F7A814]",
     },
+    {
+      id: "awareness",
+      shareSlug: "awareness",
+      title: "Social Awareness, Youth & Culture | सामाजिक जागरूकता एवं युवा सहभागिता",
+      icon: <FaBullhorn />,
+      image: "/images/real/awareness-poster-viewing.webp",
+      description:
+        "Promoting public-interest awareness, youth development, sports, culture and responsible community participation. Activities are planned according to verified need, permissions and available capacity.",
+      accent: "text-[#12345A]",
+    },
   ];
 
   const proposalItems = [
@@ -215,6 +367,8 @@ export default function Campaign() {
         hindiSubtitle="शिक्षा • स्वास्थ्य • आजीविका • पर्यावरण • सामुदायिक कल्याण"
       />
 
+      <CampaignGivingSummary />
+
       <section className="max-w-7xl mx-auto px-6 py-16 lg:py-20">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">Our approach</p>
@@ -227,6 +381,50 @@ export default function Campaign() {
             maintain proper records and expand only on the strength of documented experience. The organisation has so far
             relied on its own resources; no unverified funding, beneficiary or impact figures are presented here.
           </p>
+        </div>
+      </section>
+
+      <section id="registered-objectives" className="bg-[#F4F7FA] px-6 py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-11 max-w-4xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#176447]">Registered objectives · पंजीकृत उद्देश्य</p>
+            <h2 className="mt-3 font-serif text-3xl font-bold text-[#12345A] md:text-4xl">
+              Campaigns connected to the Foundation’s public objectives
+            </h2>
+            <p className="font-hindi mt-3 text-lg font-bold text-[#176447]">
+              संस्था के उद्देश्यों से जुड़े अभियान
+            </p>
+            <p className="mt-4 leading-7 text-[#52616D]">
+              Each objective below links to related campaign areas already listed on this page. These are programme priorities—not a claim that every activity is currently funded or active.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {registeredObjectives.map((objective) => (
+              <article key={objective.id} className="group overflow-hidden rounded-3xl border border-[#DCE5EC] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <a href={objective.href} className="block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176447]">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <img
+                      src={objective.image}
+                      alt={objective.imageAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07192C]/75 via-transparent to-transparent" />
+                    <span className="absolute bottom-3 left-4 text-3xl font-serif font-bold text-white/90">{objective.number}</span>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-base font-bold leading-6 text-[#12345A]">{objective.title}</h3>
+                    <p className="font-hindi mt-1 text-sm font-bold leading-6 text-[#176447]">{objective.hindi}</p>
+                    <p className="mt-3 text-sm leading-6 text-[#52616D]">{objective.description}</p>
+                    <p className="font-hindi mt-2 text-sm leading-6 text-[#52616D]">{objective.hindiDescription}</p>
+                    <span className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-[#176447]">
+                      {objective.link} <FaArrowRight aria-hidden="true" />
+                    </span>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
