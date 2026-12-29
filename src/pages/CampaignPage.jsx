@@ -218,7 +218,7 @@ export default function CampaignPage() {
   })();
 
   const campaign = CAMPAIGN_FALLBACK.campaigns[0];
-  const shareText = `${campaign.titleHi} — Swastik Srijan Foundation Samiti. ${campaign.titleEn}. सहयोग करें: https://swastiksrijan.org/Campaign`;
+  const shareText = `${campaign.titleHi} — Swastik Srijan Foundation Samiti. ${campaign.titleEn}. सहयोग करें: https://swastiksrijan.org/Campaign/education-dadar-pilot`;
   // The share URL has its own preview page whose image is this card's own photo,
   // so a WhatsApp forward shows the same picture the card shows here.
   const campaignShareUrl = (area) => `https://swastiksrijan.org/Campaign/${area.slug}`;
