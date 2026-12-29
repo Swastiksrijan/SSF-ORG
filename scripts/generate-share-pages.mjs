@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { JOIN_ROLES, findGroup } from '../src/data/joinRoles.js';
 import { SEO_FAQS } from '../src/data/seoFaqs.js';
-import { buildShareCard, buildPhotoCard } from './lib/share-card.mjs';
+import { buildPhotoCard } from './lib/share-card.mjs';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -79,7 +79,7 @@ const pages = {
   '/NGO-in-Madhya-Pradesh': ['NGO in Madhya Pradesh | Swastik Srijan Foundation', 'NGO working across Madhya Pradesh: Rewa, Satna, Sidhi, Singrauli, Maihar and Mauganj. Registered society with NGO Darpan and CSR-1 records; final 12AB status and CSR eligibility require verification. How a district project starts.', '/images/real/foundation_banner.jpg'],
   '/Donate-NGO-Madhya-Pradesh': ['Donate to an NGO in Madhya Pradesh | Swastik Srijan Foundation', 'Support a registered NGO in Madhya Pradesh (Reg. No. 05/22/03/11448/13). NGO Darpan and CSR-1 records are on file; confirm current tax approval status before claiming any deduction.', '/images/uploads/donate-hero.jpg'],
   '/financial-literacy/register': ['Financial Literacy Training Registration | SSF', 'Register for financial literacy training: budgeting, savings, digital payments, safe borrowing and complaint remedies for families and self-help groups.', '/images/real/community-education-meeting.jpg'],
-  '/Members': ['Join Us · Membership | Swastik Srijan Foundation', 'Become a member of Swastik Srijan Foundation, volunteer, or take up a leadership, department or state role. Apply online / आवेदन करें.', '/images/share/members-hub.jpg'],
+  '/Members': ['Join Us · Membership | Swastik Srijan Foundation', 'सदस्य बनें, स्वयंसेवक बनें, या नेतृत्व/विभाग/राज्य की भूमिका लें। ऑनलाइन आवेदन करें। Become a member, volunteer, or take up a leadership, department or state role.', '/images/share/members-group.jpg'],
   '/Donate': ['Donate to Swastik Srijan Foundation | Support Our Mission', 'Support education, health, livelihoods and community development through Swastik Srijan Foundation.', '/images/uploads/donate-hero.jpg'],
   '/Donor': ['Become a Donor | Swastik Srijan Foundation', 'Support transparent giving and help strengthen education, health and community development initiatives.', '/images/real/direct-relief-women.jpg'],
   '/CSRPartnership': ['CSR Partnership | Corporate Social Responsibility', 'Partner with Swastik Srijan Foundation for meaningful CSR initiatives and sustainable community impact.', '/images/csr-hero.png'],
@@ -299,6 +299,35 @@ function buildHtml(route, [title, description, image, redirectTarget, options]) 
   return html;
 }
 
+// Campaign share previews are the card photograph itself: a plain 1200x630 crop,
+// no poster overlay, so a shared link looks exactly like the card on the page.
+const campaignPhotoCards = [
+  { slug: 'hub', photo: '/images/real/ssf-classroom-2026-12.jpg', position: 'center' },
+  { slug: 'education-dadar-pilot', photo: '/images/real/ssf-classroom-2026-12.jpg', position: 'center' },
+  { slug: 'skill-livelihood', photo: '/images/real/sonauri-training-2026-12.jpg', position: 'center' },
+  { slug: 'health-wellbeing', photo: '/images/real/medical-support-effort.jpg', position: 'center' },
+  { slug: 'women-child', photo: '/images/real/women_community_meeting.webp', position: 'center' },
+  { slug: 'environment', photo: '/images/real/tree_planting_2.jpg', position: 'center' },
+  { slug: 'agriculture-rural', photo: '/images/real/agro-mushroom-training-video.jpg', position: 'center' },
+  { slug: 'social-awareness', photo: '/images/real/community-rally-children.webp', position: 'center' },
+];
+fs.mkdirSync(path.join(distDir, 'images/share'), { recursive: true });
+for (const card of campaignPhotoCards) {
+  await buildPhotoCard({
+    photo: path.join(root, 'public', card.photo.replace(/^\//, '')),
+    position: card.position,
+    out: path.join(distDir, `images/share/campaign-${card.slug}.jpg`),
+  });
+}
+
+const memberShareImage = '/images/share/members-group.jpg';
+await buildPhotoCard({
+  photo: path.join(root, 'public', 'images/uploads/members-group.jpg'),
+  cropTop: 0.22,
+  position: 'centre',
+  out: path.join(distDir, memberShareImage.slice(1)),
+});
+
 for (const [route, data] of Object.entries(pages)) {
   if (route === '/') continue;
   const targetDir = path.join(distDir, route.slice(1));
@@ -332,69 +361,25 @@ for (const route of appRoutes) {
   fs.writeFileSync(path.join(targetDir, 'index.html'), source);
 }
 
-// Campaign share previews are the card photograph itself: a plain 1200x630 crop,
-// no poster overlay, so a shared link looks exactly like the card on the page.
-const campaignPhotoCards = [
-  { slug: 'hub', photo: '/images/real/ssf-classroom-2026-12.jpg', position: 'center' },
-  { slug: 'education-dadar-pilot', photo: '/images/real/ssf-classroom-2026-12.jpg', position: 'center' },
-  { slug: 'skill-livelihood', photo: '/images/real/sonauri-training-2026-12.jpg', position: 'center' },
-  { slug: 'health-wellbeing', photo: '/images/real/medical-support-effort.jpg', position: 'center' },
-  { slug: 'women-child', photo: '/images/real/women_community_meeting.webp', position: 'center' },
-  { slug: 'environment', photo: '/images/real/tree_planting_2.jpg', position: 'center' },
-  { slug: 'agriculture-rural', photo: '/images/real/agro-mushroom-training-video.jpg', position: 'center' },
-  { slug: 'social-awareness', photo: '/images/real/community-rally-children.webp', position: 'center' },
-];
-fs.mkdirSync(path.join(distDir, 'images/share'), { recursive: true });
-for (const card of campaignPhotoCards) {
-  await buildPhotoCard({
-    photo: path.join(root, 'public', card.photo.replace(/^\//, '')),
-    position: card.position,
-    out: path.join(distDir, `images/share/campaign-${card.slug}.jpg`),
-  });
-}
-
-// Every join role gets its own share card: a real photograph of the Foundation
-// with the role name in Hindi and English and the Foundation name over it, so a
-// shared link previews a photo AND shows which role the link is for. The page
-// then redirects to that role's application form.
-const rolePhoto = '/images/uploads/members-group.jpg';
-const brandName = 'Swastik Srijan Foundation';
-const brandHindi = 'स्वास्तिक सृजन फाउंडेशन समिति';
+// Membership previews are one clean photograph of the members group — the same
+// picture the /Members page shows — with the top band cropped so the room numbers
+// painted on the wall are out of frame. No poster overlay and no lettering over
+// the photo: the preview's own title already says which role a link is for.
+// Every join role gets a share URL that previews that photograph, then opens the
+// role's application form.
 for (const role of JOIN_ROLES) {
   const group = findGroup(role.group);
   const groupEn = group ? group.en : 'Membership & Participation';
-  const title = `${role.en} (${role.hi}) | ${brandName}`;
-  const description = `Join ${brandName} as ${role.en} (${role.hi}) — ${groupEn}. Apply online / आवेदन करें.`;
-  const image = `/images/share/members-${role.slug}.jpg`;
-  await buildShareCard({
-    photo: path.join(distDir, rolePhoto.slice(1)),
-    hindi: role.hi,
-    english: role.en,
-    kicker: 'JOIN US · MEMBERSHIP',
-    brand: brandName,
-    brandHindi,
-    out: path.join(distDir, image.slice(1)),
-  });
+  const title = `${role.en} (${role.hi}) | Swastik Srijan Foundation`;
+  const description = `Join Swastik Srijan Foundation as ${role.en} (${role.hi}) — ${groupEn}. Apply online / आवेदन करें.`;
   const targetDir = path.join(distDir, 'Members', role.slug);
   fs.mkdirSync(targetDir, { recursive: true });
-  let html = buildHtml(`/Members/${role.slug}`, [title, description, image, `/Members?role=${role.slug}`]);
+  let html = buildHtml(`/Members/${role.slug}`, [title, description, memberShareImage, `/Members?role=${role.slug}`]);
   // This page exists only for the preview and redirects at once, so it must not
   // boot the app on a route the app does not serve.
   html = html.replace(/<script[^>]*type="module"[^>]*><\/script>\s*/gi, '');
   fs.writeFileSync(path.join(targetDir, 'index.html'), html);
 }
-
-// The join hub itself also previews a photo with the Foundation name on it.
-await buildShareCard({
-  photo: path.join(distDir, rolePhoto.slice(1)),
-  hindi: 'सदस्य बनें',
-  english: 'Join Us · Membership',
-  kicker: 'SWASTIK SRIJAN FOUNDATION',
-  brand: brandName,
-  brandHindi,
-  out: path.join(distDir, 'images/share/members-hub.jpg'),
-});
-
 
 fs.writeFileSync(indexPath, buildHtml('/', pages['/']));
 
