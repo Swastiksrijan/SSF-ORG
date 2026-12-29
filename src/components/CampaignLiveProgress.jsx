@@ -1,8 +1,6 @@
 import { FaCheckCircle, FaClock, FaUsers } from "react-icons/fa";
-import { CONTACT_INFO } from "../config/contact";
 import { CAMPAIGN_FALLBACK, DONATION_PURPOSE, findCampaign } from "../data/campaigns";
 
-const RAZORPAY_PAGE = CONTACT_INFO.social.razorpay;
 const PRESETS = [500, 1000, 2500];
 
 const inr = (value) =>
@@ -119,9 +117,7 @@ export default function CampaignLiveProgress({ data, state, slug = "education-da
         {PRESETS.map((amount) => (
           <a
             key={amount}
-            href={`${RAZORPAY_PAGE}?amount=${amount}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={donorLink(amount)}
             className="rounded-xl border border-[#DCE5EC] bg-white px-2 py-3 text-center text-sm font-black text-[#12345A] transition hover:border-[#176447] hover:bg-[#EAF5EF]"
             aria-label={`₹${amount} का सहयोग करें`}
           >

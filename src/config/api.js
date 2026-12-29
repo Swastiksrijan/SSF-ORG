@@ -37,6 +37,7 @@ export const ENDPOINTS = {
     INTEREST: `${API_BASE_URL}/api/interest`,
     INTERNSHIP: `${API_BASE_URL}/api/internship`,
     DONOR: `${API_BASE_URL}/api/donor`,
+    DONOR_PAYMENT_LINK: `${API_BASE_URL}/api/donor/payment-link`,
     ADMIN_LOGIN: `${API_BASE_URL}/api/admin/login`,
     ADMIN_VOLUNTEERS: `${API_BASE_URL}/api/admin/volunteers`,
     ADMIN_MEMBERS: `${API_BASE_URL}/api/admin/members`,

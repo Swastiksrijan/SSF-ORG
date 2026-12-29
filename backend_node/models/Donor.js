@@ -20,6 +20,10 @@ const Donor = sequelize.define('Donor', {
     receiptPreference: { type: DataTypes.STRING, allowNull: true, defaultValue: 'email' },
     paymentStatus: { type: DataTypes.ENUM('pending', 'paid', 'failed', 'offline'), defaultValue: 'pending' },
     certId: { type: DataTypes.STRING, allowNull: true, unique: true },
+    // Razorpay payment link issued for this donation; the callback matches on it
+    // so a paid donation confirms itself without anyone touching the register.
+    paymentLinkId: { type: DataTypes.STRING, allowNull: true },
+    paymentId: { type: DataTypes.STRING, allowNull: true },
     notes: { type: DataTypes.TEXT, allowNull: true },
     status: { type: DataTypes.ENUM('new', 'contacted', 'completed'), defaultValue: 'new' },
     // Donor ID cards carry the same validity window / active switch.
