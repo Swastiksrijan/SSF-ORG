@@ -28,6 +28,10 @@ const COLUMNS = [
   { table: 'Donors', column: 'profilePhotoPath', type: 'VARCHAR(255)' },
   // A donation certificate is issued once the payment is confirmed.
   { table: 'Donors', column: 'certId', type: 'VARCHAR(255)' },
+  // The Razorpay payment link opened for a donation, so its signed callback can
+  // confirm the payment without an administrator touching the register.
+  { table: 'Donors', column: 'paymentLinkId', type: 'VARCHAR(255)' },
+  { table: 'Donors', column: 'paymentId', type: 'VARCHAR(255)' },
   // Membership approval is gated on a confirmed payment, so the payment mode
   // and the UPI/UTR/receipt reference are recorded for audit.
   // Every successful sign-in is stamped, so "is this account actually used?"
