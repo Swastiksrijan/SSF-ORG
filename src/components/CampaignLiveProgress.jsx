@@ -1,6 +1,4 @@
-import { useEffect, useRef, useState } from "react";
 import { FaCheckCircle, FaClock, FaUsers } from "react-icons/fa";
-import { API_BASE_URL } from "../config/api";
 import { CONTACT_INFO } from "../config/contact";
 import { CAMPAIGN_FALLBACK, DONATION_PURPOSE, findCampaign } from "../data/campaigns";
 
@@ -18,51 +16,13 @@ const timeAgo = (iso) => {
 };
 
 /**
- * Live campaign collection panel. Figures come from /api/public/campaigns, which
- * sums only payments an administrator has marked confirmed, so the bar moves on
- * its own as the donor register is updated.
+ * Live collection panel for one campaign. Figures arrive from `useCampaignProgress`,
+ * so the panel only renders — the bar moves by itself as the donor register is confirmed.
  */
-export default function CampaignLiveProgress({ slug = "education-dadar-pilot", title = "इस अभियान को सहयोग दें" }) {
-  const [data, setData] = useState(CAMPAIGN_FALLBACK);
-  const [state, setState] = useState("loading");
-  const mounted = useRef(true);
-
-  useEffect(() => {
-    mounted.current = true;
-    const controller = new AbortController();
-
-    const load = async () => {
-      try {
-        const response = await fetch(`${API_BASE_URL}/api/public/campaigns`, { signal: controller.signal });
-        if (!response.ok) throw new Error(`Campaign progress request failed (${response.status}).`);
-        const payload = await response.json();
-        if (!Array.isArray(payload?.campaigns)) throw new Error("Campaign progress response is invalid.");
-        if (!mounted.current) return;
-        setData(payload);
-        setState("ready");
-      } catch (error) {
-        if (error.name === "AbortError" || !mounted.current) return;
-        console.error("Campaign progress unavailable:", error);
-        setState((current) => (current === "ready" ? "stale" : "unavailable"));
-      }
-    };
-
-    load();
-    const timer = setInterval(load, 60000);
-    const onFocus = () => load();
-    window.addEventListener("focus", onFocus);
-
-    return () => {
-      mounted.current = false;
-      controller.abort();
-      clearInterval(timer);
-      window.removeEventListener("focus", onFocus);
-    };
-  }, []);
-
+export default function CampaignLiveProgress({ data, state, slug = "education-dadar-pilot", title = "इस अभियान को सहयोग दें" }) {
   const campaign = findCampaign(data, slug) || CAMPAIGN_FALLBACK.campaigns[0];
+  const live = state === "ready" || Number(campaign.raised) > 0;
   const percent = campaign.goalPublished ? Math.min(Math.max(Number(campaign.percent) || 0, 0), 100) : 0;
-  const started = Number(campaign.raised) > 0;
   const purpose = encodeURIComponent(DONATION_PURPOSE[slug] || "General Donation");
   const donorLink = (amount) => `/Donor?purpose=${purpose}${amount ? `&amount=${amount}` : ""}`;
 
@@ -86,10 +46,10 @@ export default function CampaignLiveProgress({ slug = "education-dadar-pilot", t
       </div>
 
       <p className="mt-5 text-3xl font-black tabular-nums text-[#12345A] sm:text-4xl" aria-live="polite">
-        {state === "ready" || started ? inr(campaign.raised) : inr(campaign.goalAmount)}
+        {live ? inr(campaign.raised) : inr(campaign.goalAmount)}
       </p>
       <p className="mt-1 text-sm font-semibold text-[#52616D]">
-        {state === "ready" || started ? (
+        {live ? (
           campaign.goalPublished ? (
             <>
               का सहयोग प्राप्त · लक्ष्य <span className="font-black text-[#12345A]">{inr(campaign.goalAmount)}</span>
@@ -98,13 +58,11 @@ export default function CampaignLiveProgress({ slug = "education-dadar-pilot", t
             "का सहयोग प्राप्त · बजट स्वीकृति के बाद लक्ष्य प्रकाशित होगा"
           )
         ) : (
-          <>
-            पहले चरण का लक्ष्य · 3 महीने का बजट
-          </>
+          "पहले चरण का लक्ष्य · 3 महीने का बजट"
         )}
       </p>
 
-      {state === "ready" || started ? (
+      {live ? (
         <div className="mt-4">
           <div
             className="h-3 w-full overflow-hidden rounded-full bg-[#EDF2F6]"
@@ -129,9 +87,7 @@ export default function CampaignLiveProgress({ slug = "education-dadar-pilot", t
           </div>
         </div>
       ) : (
-        <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-[#EDF2F6]">
-          <div className="h-full w-0 rounded-full bg-gradient-to-r from-[#176447] to-[#F7A814]" />
-        </div>
+        <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-[#EDF2F6]" aria-hidden="true" />
       )}
 
       <div className="mt-5 grid grid-cols-2 gap-3">
@@ -158,7 +114,7 @@ export default function CampaignLiveProgress({ slug = "education-dadar-pilot", t
       )}
 
       <p className="mt-5 text-xs leading-5 text-[#52616D]">
-        {started
+        {Number(campaign.raised) > 0
           ? "आपका योगदान जुड़ते ही यह प्रगति अपने आप बढ़ती है — केवल पुष्टि किए गए भुगतान ही जोड़े जाते हैं।"
           : "अभी पहला सहयोग बाकी है — इस अभियान की शुरुआत आपके योगदान से हो सकती है।"}
       </p>
