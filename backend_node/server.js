@@ -723,6 +723,25 @@ const roleReminderTimer = setInterval(roleReminderTick, 6 * 60 * 60 * 1000);
 if (roleReminderTimer.unref) roleReminderTimer.unref();
 setTimeout(roleReminderTick, 90 * 1000).unref?.();
 
+// A donor who pays inside the UPI app and never comes back to the site leaves the
+// record at `pending` — the signed callback never fires and the campaign bar stays
+// still. Ask Razorpay for the link's real status instead of waiting to be told.
+let donationReconcileRunning = false;
+async function donationReconcileTick() {
+    if (donationReconcileRunning) return;
+    donationReconcileRunning = true;
+    try {
+        await require('./services/donorConfirm').reconcilePendingDonations();
+    } catch (error) {
+        console.error('⚠️ Donation reconciler failed:', error.message);
+    } finally {
+        donationReconcileRunning = false;
+    }
+}
+const donationReconcileTimer = setInterval(donationReconcileTick, 10 * 60 * 1000);
+if (donationReconcileTimer.unref) donationReconcileTimer.unref();
+setTimeout(donationReconcileTick, 60 * 1000).unref?.();
+
 const socialTimer = setInterval(socialTick, 5 * 60 * 1000);
 if (socialTimer.unref) socialTimer.unref();
 
