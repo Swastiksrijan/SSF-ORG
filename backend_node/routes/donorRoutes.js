@@ -7,6 +7,8 @@ const router = express.Router();
 const Donor = require('../models/Donor');
 const identity = require('../services/identityService');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
+const CAMPAIGNS = require('../data/campaigns');
+const { buildCampaignProgress } = require('../services/campaignProgress');
 
 // Donor uploads are optional: a PAN / identity document and a profile photo.
 // JSON bodies (the Join SSF hub and the User Portal) still work unchanged —
@@ -47,6 +49,27 @@ router.get('/public/donation-summary', async (_req, res) => {
         console.error('Public donation summary error:', error);
         if (databaseUnavailableResponse(res, error)) return;
         return res.status(500).json({ message: 'Unable to load the confirmed donation summary.' });
+    }
+});
+
+// Campaign goals and how much of each is already covered by confirmed payments.
+// Only aggregate figures are published; donor identities never leave the register.
+router.get('/public/campaigns', async (_req, res) => {
+    try {
+        const records = await Donor.findAll({
+            where: { paymentStatus: 'paid' },
+            attributes: ['donationPurpose', 'amount'],
+            raw: true,
+        });
+        res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+        return res.json({
+            ...buildCampaignProgress(CAMPAIGNS, records),
+            generatedAt: new Date().toISOString(),
+        });
+    } catch (error) {
+        console.error('Public campaign progress error:', error);
+        if (databaseUnavailableResponse(res, error)) return;
+        return res.status(500).json({ message: 'Unable to load campaign progress.' });
     }
 });
 
