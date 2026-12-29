@@ -46,20 +46,16 @@ export default function CampaignLiveProgress({ data, state, slug = "education-da
       </div>
 
       <p className="mt-5 text-3xl font-black tabular-nums text-[#12345A] sm:text-4xl" aria-live="polite">
-        {live ? inr(campaign.raised) : inr(campaign.goalAmount)}
+        {Number(campaign.raised) > 0 ? inr(campaign.raised) : inr(campaign.goalAmount)}
       </p>
       <p className="mt-1 text-sm font-semibold text-[#52616D]">
-        {live ? (
-          campaign.goalPublished ? (
-            <>
-              का सहयोग प्राप्त · लक्ष्य <span className="font-black text-[#12345A]">{inr(campaign.goalAmount)}</span>
-            </>
-          ) : (
-            "का सहयोग प्राप्त · बजट स्वीकृति के बाद लक्ष्य प्रकाशित होगा"
-          )
-        ) : (
-          "पहले चरण का लक्ष्य · 3 महीने का बजट"
-        )}
+        {Number(campaign.raised) > 0
+          ? campaign.goalPublished
+            ? <>का सहयोग प्राप्त · लक्ष्य <span className="font-black text-[#12345A]">{inr(campaign.goalAmount)}</span></>
+            : "का सहयोग प्राप्त · बजट स्वीकृति के बाद लक्ष्य प्रकाशित होगा"
+          : campaign.goalPublished
+            ? "लक्ष्य · अभी पहला सहयोग बाकी"
+            : "पहले चरण का लक्ष्य · 3 माह का बजट"}
       </p>
 
       {live ? (
