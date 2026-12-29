@@ -30,7 +30,6 @@ const facts = [
 const chapters = [
   {
     id: "journey",
-    no: "01",
     title: "A Journey Rooted in Values and Social Responsibility",
     hindi: "मूल्यों और सामाजिक उत्तरदायित्व में जड़ें",
     paragraphs: [
@@ -43,7 +42,6 @@ const chapters = [
   },
   {
     id: "outlook",
-    no: "02",
     title: "Life Experiences and Independent Outlook",
     hindi: "जीवन अनुभव और स्वतंत्र दृष्टिकोण",
     paragraphs: [
@@ -55,7 +53,6 @@ const chapters = [
   },
   {
     id: "mission",
-    no: "03",
     title: "The Beginning of a Social Mission",
     hindi: "सामाजिक मिशन की शुरुआत",
     paragraphs: [
@@ -109,7 +106,6 @@ const philosophy = [
 const closingChapters = [
   {
     id: "institutional-leadership",
-    no: "05",
     title: "Institutional Leadership and Responsibilities",
     hindi: "संस्थागत नेतृत्व एवं उत्तरदायित्व",
     paragraphs: [
@@ -121,7 +117,6 @@ const closingChapters = [
   },
   {
     id: "vision",
-    no: "06",
     title: "Vision for the Future",
     hindi: "भविष्य की दृष्टि",
     paragraphs: [
@@ -132,7 +127,6 @@ const closingChapters = [
   },
   {
     id: "personal-belief",
-    no: "07",
     title: "A Personal Belief",
     hindi: "एक व्यक्तिगत विश्वास",
     paragraphs: [
@@ -185,7 +179,6 @@ const breadcrumbSchema = {
 const Chapter = ({ chapter }) => (
   <section id={chapter.id} className="scroll-mt-28 border-t border-[#E7EBEF] pt-10 first:border-0 first:pt-0">
     <div className="flex items-baseline gap-4">
-      <span className="font-serif text-[13px] font-bold text-[#D5B66A]">{chapter.no}</span>
       <div>
         <h2 className="font-serif text-2xl font-bold leading-snug text-[#12345A] sm:text-[1.75rem]">{chapter.title}</h2>
         <p className="font-hindi mt-1.5 text-[14px] font-semibold text-[#8A96A0]">{chapter.hindi}</p>
