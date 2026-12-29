@@ -3,6 +3,31 @@
   "use strict";
 
   const nav = document.getElementById("nav");
+  const embedded = new URLSearchParams(window.location.search).get("embed") === "1";
+
+  const reportHeight = () => {
+    if (!embedded || window.parent === window) return;
+    const height = Math.ceil(Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0
+    ));
+    window.parent.postMessage({ type: "ssf-founders-vision-height", height }, window.location.origin);
+  };
+
+  if (embedded) {
+    window.addEventListener("load", reportHeight);
+    window.addEventListener("resize", reportHeight);
+    if ("ResizeObserver" in window) {
+      const resizeObserver = new ResizeObserver(reportHeight);
+      resizeObserver.observe(document.documentElement);
+      if (document.body) resizeObserver.observe(document.body);
+    }
+    if ("MutationObserver" in window) {
+      const mutationObserver = new MutationObserver(reportHeight);
+      mutationObserver.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+    }
+    requestAnimationFrame(reportHeight);
+  }
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -10,6 +35,7 @@
 
   /* --- Sticky nav: become solid after leaving the hero --- */
   const onScroll = () => {
+    if (!nav) return;
     if (window.scrollY > 40) nav.classList.add("is-solid");
     else nav.classList.remove("is-solid");
   };
