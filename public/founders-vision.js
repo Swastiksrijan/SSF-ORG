@@ -16,6 +16,30 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+
+  /* --- Site navigation: mobile panel + collapsible submenus --- */
+  const burger = document.getElementById("navBurger");
+  const siteNav = document.getElementById("siteNav");
+  if (burger && siteNav) {
+    const setOpen = (open) => {
+      siteNav.classList.toggle("is-open", open);
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (open) nav.classList.add("is-solid");
+    };
+    burger.addEventListener("click", () => setOpen(!siteNav.classList.contains("is-open")));
+    siteNav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  }
+
+  document.querySelectorAll(".sub-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const li = btn.closest(".has-sub");
+      const open = li.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+
   /* --- Reveal on scroll (staggered via inline --d) --- */
   const reveals = document.querySelectorAll(".reveal");
   if (prefersReduced || !("IntersectionObserver" in window)) {

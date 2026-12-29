@@ -36,7 +36,7 @@
 
   <!-- ============ NAVIGATION ============ -->
   <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="Swastik Srijan Foundation — home">
+    <a class="brand" href="/" aria-label="Swastik Srijan Foundation — home">
       <span class="brand__mark" aria-hidden="true">
         <img src="/images/favicon-64.png" alt="" />
       </span>
@@ -46,9 +46,55 @@
       </span>
     </a>
 
-    <nav class="site-nav" aria-label="Website navigation">
-      <a href="/">Home</a><a href="/About">About Us</a><a href="/founders-vision" aria-current="page">Founder’s Vision</a><a href="/OurInitiatives">Our Work</a><a href="/Campaign">Campaign</a><a href="/SustainableDevelopment">Sustainable Development</a><a href="/Members">Join Us</a><a href="/Impact">Impact</a><a href="/Media">Gallery</a><a href="/Contact">Contact</a>
+    <button class="nav__burger" id="navBurger" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="Website navigation">
+      <ul class="site-nav__list">
+        <li><a href="/">Home</a></li>
+        <li class="has-sub"><a href="/About">About Us</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show About Us submenu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="submenu">
+            <li><a href="/Organization">Our Organization</a></li>
+            <li><a href="/Mission">Mission &amp; Vision</a></li>
+            <li><a href="/Objectives">Our Objectives</a></li>
+            <li><a href="/Team">Meet Our Team</a></li>
+            <li><a href="/UpcomingProjects">Upcoming Projects</a></li>
+          </ul></li>
+        <li><a href="/founders-vision" aria-current="page">Founder’s Vision</a></li>
+        <li class="has-sub"><a href="/OurInitiatives">Our Initiatives</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show Our Initiatives submenu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="submenu">
+            <li><a href="/AwarenessQuiz">Awareness Quiz &amp; Certificate</a></li>
+            <li><a href="/HelpCentre">SSF Digital HelpCentre</a></li>
+          </ul></li>
+        <li><a href="/Campaign">Campaign</a></li>
+        <li><a href="/SustainableDevelopment">Sustainable Development</a></li>
+        <li class="has-sub"><a href="/Members">Join Us</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show Join Us submenu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="submenu">
+            <li><a href="/Members">Membership / सदस्य बनें</a></li>
+            <li><a href="/Volunteer">Volunteer / स्वयंसेवक</a></li>
+            <li><a href="/Members#roles">Leadership &amp; Coordination Roles</a></li>
+            <li><a href="/Internship">Internship</a></li>
+          </ul></li>
+        <li class="has-sub"><a href="/FundingPartnerships">More</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show More submenu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="submenu">
+            <li><a href="/FundingPartnerships">Funding &amp; Partnerships</a></li>
+            <li><a href="/Donor">Become a Donor</a></li>
+            <li><a href="/CSRPartnership">CSR &amp; Corporate Partnership</a></li>
+            <li><a href="/PartnerOutreach">Donor &amp; CSR Outreach Desk</a></li>
+            <li><a href="/DevelopmentImpact">Impact &amp; Transparency Reports</a></li>
+            <li><a href="/Impact">Impact</a></li>
+            <li><a href="/ComplaintGrievance">Complaints &amp; Grievance</a></li>
+            <li><a href="/Media">Gallery</a></li>
+          </ul></li>
+        <li><a href="/Contact">Contact</a></li>
+      </ul>
     </nav>
+
     <nav class="nav__links" aria-label="On this page"><a href="#vision">Vision</a><a href="#model">Model</a><a href="#approach">Approach</a></nav>
   </header>
 
@@ -578,35 +624,88 @@
 
   <!-- ============ CONTACT / FOOTER ============ -->
   <footer class="footer" id="contact">
-    <div class="section-inner footer__grid">
+    <div class="section-inner footer__top">
       <div class="footer__brand">
         <span class="footer__mark" aria-hidden="true">
           <img src="/images/favicon-64.png" alt="" />
         </span>
         <span class="footer__brand-text">
           <strong>स्वास्तिक सृजन फाउंडेशन समिति</strong>
-          <em>Swastik Srijan Foundation Samiti</em>
+          <em>Swastik Srijan Foundation Samiti · Registered Society · Est. 2013</em>
         </span>
       </div>
 
-      <div class="footer__contact">
-        <p class="footer__label">संपर्क एवं सहभागिता · Get in touch</p>
-        <ul class="footer__links">
-          <li><a href="https://swastiksrijan.org" target="_blank" rel="noopener">
-            <svg class="footer__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"/></svg>
-            <span>swastiksrijan.org</span></a></li>
-          <li><a href="mailto:info@swastiksrijan.org">
-            <svg class="footer__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
-            <span>info@swastiksrijan.org</span></a></li>
-          <li><a href="https://wa.me/919718346691" target="_blank" rel="noopener">
-            <svg class="footer__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.6 19L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5M9.2 8.8c.3-.4.9-.4 1.2 0l.7 1c.2.3.2.6 0 .9l-.4.5c.4.9 1.1 1.6 2 2l.5-.4c.3-.2.6-.2.9 0l1 .7c.4.3.4.9 0 1.2-.5.5-1.3.6-2 .4-2.4-.7-4.3-2.6-5-5-.2-.7-.1-1.5.4-2z"/></svg>
-            <span>व्हाट्सऐप · WhatsApp: 9718346691</span></a></li>
-        </ul>
+      <div class="footer__cols">
+        <nav class="footer__col" aria-label="The Foundation">
+          <p class="footer__col-title">The Foundation</p>
+          <ul>
+            <li><a href="/About">About SSF</a></li>
+            <li><a href="/Mission">Mission &amp; Vision</a></li>
+            <li><a href="/Objectives">Objectives</a></li>
+            <li><a href="/Team">Our Team</a></li>
+            <li><a href="/Journey">Service Journey</a></li>
+            <li><a href="/Transparency">Transparency &amp; Records</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Programs &amp; Work">
+          <p class="footer__col-title">Programs &amp; Work</p>
+          <ul>
+            <li><a href="/OurInitiatives">Initiatives</a></li>
+            <li><a href="/Campaigns">Campaigns</a></li>
+            <li><a href="/SustainableDevelopment">Sustainable Development</a></li>
+            <li><a href="/LearningHub">Learning Hub</a></li>
+            <li><a href="/HelpCentre">Digital Help Centre</a></li>
+            <li><a href="/Impact">Impact &amp; Outcomes</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Get Involved">
+          <p class="footer__col-title">Get Involved</p>
+          <ul>
+            <li><a href="/Members">Membership</a></li>
+            <li><a href="/Volunteer">Volunteer</a></li>
+            <li><a href="/Internship">Internship</a></li>
+            <li><a href="/GetInvolved">Join &amp; Participate</a></li>
+            <li><a href="/Donate">Donate / Support</a></li>
+            <li><a href="/FundingPartnerships">CSR &amp; Partnerships</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Help &amp; Contact">
+          <p class="footer__col-title">Help &amp; Contact</p>
+          <ul>
+            <li><a href="/Contact">Contact &amp; Enquiry</a></li>
+            <li><a href="/ComplaintGrievance">Grievance Redressal</a></li>
+            <li><a href="/Media">Media Gallery</a></li>
+            <li><a href="/PrivacyPolicy">Privacy Policy</a></li>
+            <li><a href="/TermsAndConditions">Terms of Use</a></li>
+            <li><a href="/DonationRefundPolicy">Donation &amp; Refund</a></li>
+          </ul>
+        </nav>
       </div>
 
-      <div class="footer__sign">
-        <p class="footer__name">रमेश पाण्डेय · Ramesh Pandey</p>
-        <p class="footer__role">संस्थापक एवं अध्यक्ष<br />Founder &amp; President<br />Swastik Srijan Foundation Samiti</p>
+      <div class="footer__grid">
+        <div class="footer__contact">
+          <p class="footer__label">संपर्क एवं सहभागिता · Get in touch</p>
+          <ul class="footer__links">
+            <li><a href="https://swastiksrijan.org">
+              <svg class="footer__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"/></svg>
+              <span>swastiksrijan.org</span></a></li>
+            <li><a href="mailto:info@swastiksrijan.org">
+              <svg class="footer__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+              <span>info@swastiksrijan.org</span></a></li>
+            <li><a href="tel:+919718346691">
+              <svg class="footer__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.2 1.4a12 12 0 0 0 5.8 5.8L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg>
+              <span>+91 97183 46691</span></a></li>
+            <li><a href="https://wa.me/919718346691" target="_blank" rel="noopener">
+              <svg class="footer__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.6 19L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5M9.2 8.8c.3-.4.9-.4 1.2 0l.7 1c.2.3.2.6 0 .9l-.4.5c.4.9 1.1 1.6 2 2l.5-.4c.3-.2.6-.2.9 0l1 .7c.4.3.4.9 0 1.2-.5.5-1.3.6-2 .4-2.4-.7-4.3-2.6-5-5-.2-.7-.1-1.5.4-2z"/></svg>
+              <span>व्हाट्सऐप · WhatsApp: 9718346691</span></a></li>
+          </ul>
+          <p class="footer__address">पंजीकृत कार्यालय · Registered office<br />Ward No. 1, Dadar, Post Rahat, District Rewa, Madhya Pradesh – 486446, India</p>
+        </div>
+
+        <div class="footer__sign">
+          <p class="footer__name"><span class="deva">रमेश पाण्डेय</span> · Ramesh Pandey</p>
+          <p class="footer__role">संस्थापक एवं अध्यक्ष<br />Founder &amp; President<br />Swastik Srijan Foundation Samiti</p>
+        </div>
       </div>
     </div>
 
@@ -614,7 +713,25 @@
       <p class="footer__closing">
         एक बेहतर समाज केवल सरकारों या संस्थाओं के प्रयासों से नहीं, बल्कि जागरूक, संवेदनशील और जिम्मेदार नागरिकों की साझा सहभागिता से बनता है।<span class="bilingual-en">A better society is built not only through the efforts of governments or institutions, but through the shared participation of aware, compassionate and responsible citizens.</span>
       </p>
-      <p class="footer__copy">© <span id="year"></span> Swastik Srijan Foundation Samiti. सर्वाधिकार सुरक्षित। &nbsp;·&nbsp; सेवा • सृजन • सद्भाव<br/><span class="bilingual-en">All rights reserved · Service • Creation • Harmony</span></p>
+      <div class="footer__social" aria-label="Social media">
+        <a href="https://www.facebook.com/swastiksrijanfoundationofficial" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/swastiksrijan/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/company/swastiksrijan/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/SSF_India2013" target="_blank" rel="noopener">X</a>
+        <a href="https://t.me/swastiksrijan_official" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://whatsapp.com/channel/0029VbBahNeKwqSK1c8PuD0r" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.youtube.com/@SwastikSrijanOfficial" target="_blank" rel="noopener">YouTube</a>
+      </div>
+      <nav class="footer__legal" aria-label="Legal policies">
+        <a href="/PrivacyPolicy">Privacy Policy</a>
+        <a href="/CookiePolicy">Cookie Policy</a>
+        <a href="/TermsAndConditions">Terms of Use</a>
+        <a href="/Transparency">Transparency</a>
+        <a href="/ComplaintGrievance">Grievance Redressal</a>
+        <a href="/DonationRefundPolicy">Donation &amp; Refund</a>
+        <a href="/Contact">Contact</a>
+      </nav>
+      <p class="footer__copy">© <span id="year"></span> Swastik Srijan Foundation Samiti. सर्वाधिकार सुरक्षित। &nbsp;·&nbsp; सेवा • सृजन • सद्भाव<br/><span class="bilingual-en">All rights reserved · Service • Creation • Harmony · Reg. No. 05/22/03/11448/13</span></p>
     </div>
   </footer>
 

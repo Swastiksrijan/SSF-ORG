@@ -74,8 +74,8 @@ const Header = () => {
 
   const navItems = [
     { name: "Home", path: "/" },
-    { name: "Founder’s Vision", path: "/founders-vision", static: true, subItems: [{ name: "Founder Profile", path: "/Founder" }] },
     { name: "About Us", path: "/About", subItems: [{ name: "Our Organization", path: "/Organization" }, { name: "Mission & Vision", path: "/Mission" }, { name: "Our Objectives", path: "/Objectives" }, { name: "Meet Our Team", path: "/Team" }, { name: "Upcoming Projects", path: "/UpcomingProjects" }] },
+    { name: "Founder’s Vision", path: "/founders-vision", static: true, subItems: [{ name: "Founder Profile", path: "/Founder" }] },
     { name: "Our Initiatives", path: "/OurInitiatives", subItems: [{ name: "Awareness Quiz & Certificate", path: "/AwarenessQuiz" }, { name: "SSF Digital HelpCentre", path: "/HelpCentre" }] },
     { name: "Campaign", path: "/Campaign" },
     { name: "Sustainable Development", path: "/SustainableDevelopment" },
