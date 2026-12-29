@@ -112,3 +112,13 @@ export async function buildShareCard({ photo, hindi, english, kicker, brand, bra
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await sharp(base).composite(layers).jpeg({ quality: 84, chromaSubsampling: '4:4:4' }).toFile(out);
 }
+
+// A plain 1200x630 crop of one real photograph — no text, no overlay. Campaign
+// links preview the same picture the campaign card shows on the site.
+export async function buildPhotoCard({ photo, out, position = 'attention' }) {
+  await sharp(photo)
+    .rotate()
+    .resize(WIDTH, HEIGHT, { fit: 'cover', position })
+    .jpeg({ quality: 86, mozjpeg: true })
+    .toFile(out);
+}

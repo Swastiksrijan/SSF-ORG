@@ -116,7 +116,8 @@ async function planCampaignPost(date = new Date()) {
     bodyEn,
     bodyHi,
     hashtags: campaign.tags,
-    imageUrl: `${WEBSITE}${campaign.image}`,
+    // Same photograph as the card on /Campaign, pre-cropped to 1200x630 for the platforms.
+    imageUrl: campaign.slug ? `${WEBSITE}/images/share/campaign-${campaign.slug}.jpg` : `${WEBSITE}${campaign.image}`,
     kind: 'campaign',
     status: 'draft',
     scheduledFor: new Date(Date.UTC(y, m - 1, d, 7, 0, 0)),

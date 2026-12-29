@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { JOIN_ROLES, findGroup } from '../src/data/joinRoles.js';
 import { SEO_FAQS } from '../src/data/seoFaqs.js';
-import { buildShareCard } from './lib/share-card.mjs';
+import { buildShareCard, buildPhotoCard } from './lib/share-card.mjs';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -99,30 +99,39 @@ const pages = {
   '/Blog/learning-and-responsibility': ['Learning & Responsibility (सीख) | SSF Blog', 'Continuous learning, discipline, teamwork, leadership and responsibility in everyday life.', '/images/og-academy-2026-12.jpg'],
   '/Blog/public-awareness': ['Public Awareness / जन-जागरूकता | SSF Knowledge & Awareness', 'Responsible public-interest information, safety messages, campaigns and community participation.', '/images/real/community-education-meeting.jpg'],
   '/Media': ['Media Gallery | Swastik Srijan Foundation', 'Photos and videos from our programs, events and community impact work.', '/images/gallery.png'],
-  '/Campaign': ['Education for Every Child — Learning Without Barriers | Swastik Srijan Foundation Samiti', 'हर बच्चे के लिए सीखना — दादर (रीवा) शिक्षा अभियान। लक्ष्य ₹1,00,000, लाइव प्रगति, रसीद और उपयोग रिपोर्ट। Support the Dadar education campaign; progress updates automatically as payments are verified.', '/images/og-campaign-2026-12c.jpg'],
-  '/Campaigns': ['Education for Every Child — Learning Without Barriers | Swastik Srijan Foundation Samiti', 'हर बच्चे के लिए सीखना — दादर (रीवा) शिक्षा अभियान। लक्ष्य ₹1,00,000, लाइव प्रगति, रसीद और उपयोग रिपोर्ट। Support the Dadar education campaign; progress updates automatically as payments are verified.', '/images/share/campaign-hub.jpg'],
-  // Every campaign card has a dedicated URL with its own Open Graph image and preview.
-  '/Campaign/education': ['शिक्षा अभियान | Swastik Srijan Foundation Samiti', 'बच्चों और युवाओं की सीखने की यात्रा में जिम्मेदार सहयोग करें। यह प्रस्तावित कार्यक्षेत्र स्थानीय जरूरत, अनुमति और वास्तविक बजट के आधार पर आगे बढ़ेगा।', '/images/share/campaign-education.jpg', '/Campaign#live-campaign'],
-  '/Campaign/digital-learning': ['डिजिटल एवं अनुभवात्मक शिक्षा | Swastik Srijan Foundation Samiti', 'डिजिटल संसाधनों और अनुभवात्मक सीखने तक पहुंच बढ़ाने की प्रस्तावित पहल।', '/images/share/campaign-digital-learning.jpg', '/Campaign#live-campaign'],
-  '/Campaign/health': ['स्वास्थ्य जागरूकता | Swastik Srijan Foundation Samiti', 'समुदायों में स्वास्थ्य जागरूकता और जिम्मेदार स्थानीय सहयोग की पहल।', '/images/share/campaign-health.jpg', '/Campaign#work-areas'],
-  '/Campaign/women-empowerment': ['महिला सशक्तिकरण एवं कौशल विकास | Swastik Srijan Foundation Samiti', 'महिलाओं के लिए कौशल, सीखने और आजीविका के अवसर विकसित करने की प्रस्तावित पहल।', '/images/share/campaign-women-empowerment.jpg', '/Campaign#work-areas'],
-  '/Campaign/rural-development': ['ग्रामीण विकास | Swastik Srijan Foundation Samiti', 'स्थानीय जरूरतों और समुदाय की भागीदारी पर आधारित ग्रामीण विकास की पहल।', '/images/share/campaign-rural-development.jpg', '/Campaign#work-areas'],
-  '/Campaign/environment': ['पर्यावरण संरक्षण | Swastik Srijan Foundation Samiti', 'स्वच्छ और हरित समुदायों के लिए पर्यावरण जागरूकता और स्थानीय भागीदारी।', '/images/share/campaign-environment.jpg', '/Campaign#work-areas'],
-  '/Campaign/child-development': ['बाल एवं सामुदायिक कल्याण | Swastik Srijan Foundation Samiti', 'बच्चों और समुदायों के कल्याण के लिए जरूरत-आधारित और सुरक्षित पहल।', '/images/share/campaign-child-development.jpg', '/Campaign#work-areas'],
-  '/Campaign/direct-assistance': ['प्रत्यक्ष सहायता | Swastik Srijan Foundation Samiti', 'सत्यापित जरूरतों के आधार पर सम्मानजनक और जिम्मेदार प्रत्यक्ष सहायता।', '/images/share/campaign-direct-assistance.jpg', '/Campaign#work-areas'],
-  '/Campaign/education-pilot': ['Education for Every Child — Learning Without Barriers | SSF', 'दादर शिक्षा अभियान — लक्ष्य ₹1,00,000। 3 महीने, 25–50 बच्चे, लाइव प्रगति और हर महीने ईमानदार अपडेट। अभी सहयोग करें।', '/images/share/campaign-education.jpg', '/Campaign#live-campaign'],
-  '/Campaign/public-support': ['Public Support | Swastik Srijan Foundation Samiti', 'SSF के सामान्य संगठनात्मक सहयोग की जानकारी। यह रीवा शिक्षा पायलट के लिए परियोजना-विशिष्ट अपील नहीं है; उसकी सार्वजनिक अपील अनुमति, स्थानीय आकलन, मदवार बजट और भुगतान/रसीद सत्यापन के बाद ही प्रकाशित होगी।', '/images/share/campaign-public-support.jpg', '/DonateAndSupport'],
-  '/Campaign/monthly-giving': ['SSF Monthly Giving Circle | Swastik Srijan Foundation Samiti', 'SSF के प्रस्तावित मासिक सहयोग समूह से जुड़ने की जानकारी। स्वैच्छिक सहयोग, स्पष्ट सहमति और रसीदों के साथ।', '/images/share/campaign-monthly-giving.jpg', '/Campaign#live-campaign'],
-  '/Campaign/csr-partnership': ['CSR एवं संस्थागत संवाद | Swastik Srijan Foundation Samiti', 'संस्थागत परिचय और प्रारंभिक साझेदारी चर्चा। CSR funding eligibility और कानूनी आवश्यकताओं का सत्यापन आवश्यक है।', '/images/share/campaign-csr-partnership.jpg', '/Campaign#work-areas'],
-  // Keep previously shared campaign URLs working; route them to the current canonical cards.
-  '/Campaigns/education': ['शिक्षा अभियान | Swastik Srijan Foundation Samiti', 'बच्चों और युवाओं की सीखने की यात्रा में जिम्मेदार सहयोग करें।', '/images/share/campaign-education.jpg', '/Campaign/education'],
-  '/Campaigns/skills': ['कौशल एवं आजीविका विकास | Swastik Srijan Foundation Samiti', 'कौशल, अवसर और आत्मनिर्भरता की शुरुआत में साथ दें।', '/images/share/campaign-women-empowerment.jpg', '/Campaign/women-empowerment'],
-  '/Campaigns/women-child': ['महिला एवं बाल विकास | Swastik Srijan Foundation Samiti', 'महिलाओं और बच्चों के बेहतर भविष्य के लिए सहयोग करें।', '/images/share/campaign-child-development.jpg', '/Campaign/child-development'],
-  '/Campaigns/health': ['स्वास्थ्य एवं कल्याण | Swastik Srijan Foundation Samiti', 'स्वस्थ और जागरूक समुदाय बनाने में भागीदार बनें।', '/images/share/campaign-health.jpg', '/Campaign/health'],
-  '/Campaigns/environment': ['पर्यावरण संरक्षण | Swastik Srijan Foundation Samiti', 'प्रकृति और आने वाली पीढ़ियों के लिए योगदान दें।', '/images/share/campaign-environment.jpg', '/Campaign/environment'],
-  '/Campaigns/agriculture': ['कृषि एवं ग्रामीण विकास | Swastik Srijan Foundation Samiti', 'गांवों में अवसर और आजीविका बढ़ाने के प्रयासों से जुड़ें।', '/images/share/campaign-rural-development.jpg', '/Campaign/rural-development'],
-  '/Campaigns/social-justice': ['सामाजिक जागरूकता | Swastik Srijan Foundation Samiti', 'जागरूक और संवेदनशील समाज के निर्माण के लिए SSF के कार्यक्षेत्र देखें।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
-  '/Campaigns/disability-rehabilitation': ['समावेशन एवं सामुदायिक कल्याण | Swastik Srijan Foundation Samiti', 'समावेशी और संवेदनशील सामुदायिक कार्यक्षेत्रों की जानकारी।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
+  '/Campaign': ['दादर शिक्षा अभियान — हर बच्चे के लिए सीखना | SSF', 'हर बच्चे के लिए सीखना — दादर (रीवा) शिक्षा अभियान। लक्ष्य ₹1,00,000, लाइव प्रगति, रसीद और उपयोग रिपोर्ट। Support the Dadar education campaign; progress updates automatically as payments are verified.', '/images/share/campaign-hub.jpg'],
+  '/Campaigns': ['दादर शिक्षा अभियान — हर बच्चे के लिए सीखना | SSF', 'हर बच्चे के लिए सीखना — दादर (रीवा) शिक्षा अभियान। लक्ष्य ₹1,00,000, लाइव प्रगति, रसीद और उपयोग रिपोर्ट। Support the Dadar education campaign; progress updates automatically as payments are verified.', '/images/share/campaign-hub.jpg'],
+  // One share URL per campaign area. The preview image is the SAME photograph the
+  // card shows on /Campaign — a plain 1200x630 crop, no poster overlay — and the
+  // URL then redirects to that card's anchor.
+  '/Campaign/education-dadar-pilot': ['दादर शिक्षा अभियान — हर बच्चे के लिए सीखना | SSF', '3 महीने, 25–50 बच्चे: नियमित अभ्यास, स्थानीय शिक्षक और हर महीने प्रगति रिपोर्ट। लक्ष्य ₹1,00,000 — लाइव प्रगति और हर दान की रसीद।', '/images/share/campaign-education-dadar-pilot.jpg', '/Campaign#education-dadar-pilot'],
+  '/Campaign/skill-livelihood': ['कौशल एवं स्वरोजगार | Swastik Srijan Foundation Samiti', 'गाँव में ही छोटा काम, कौशल और आय का ज़रिया। लक्ष्य ₹1,50,000 — लाइव प्रगति और हर दान की रसीद।', '/images/share/campaign-skill-livelihood.jpg', '/Campaign#skill-livelihood'],
+  '/Campaign/health-wellbeing': ['स्वास्थ्य एवं कल्याण | Swastik Srijan Foundation Samiti', 'जागरूकता, जाँच शिविर और ज़रूरत आधारित सहयोग। लक्ष्य ₹75,000 — लाइव प्रगति और हर दान की रसीद।', '/images/share/campaign-health-wellbeing.jpg', '/Campaign#health-wellbeing'],
+  '/Campaign/women-child': ['महिला एवं बाल विकास | Swastik Srijan Foundation Samiti', 'महिलाओं के समूह, पोषण और बच्चों की सुरक्षा। लक्ष्य ₹1,00,000 — लाइव प्रगति और हर दान की रसीद।', '/images/share/campaign-women-child.jpg', '/Campaign#women-child'],
+  '/Campaign/environment': ['पर्यावरण एवं संरक्षण | Swastik Srijan Foundation Samiti', 'वृक्षारोपण, स्वच्छता और जल-संरक्षण। लक्ष्य ₹50,000 — लाइव प्रगति और हर दान की रसीद।', '/images/share/campaign-environment.jpg', '/Campaign#environment'],
+  '/Campaign/agriculture-rural': ['कृषि एवं ग्रामीण विकास | Swastik Srijan Foundation Samiti', 'किसान प्रशिक्षण, जैविक खेती और स्थानीय बाज़ार। लक्ष्य ₹1,25,000 — लाइव प्रगति और हर दान की रसीद।', '/images/share/campaign-agriculture-rural.jpg', '/Campaign#agriculture-rural'],
+  '/Campaign/social-awareness': ['सामाजिक जागरूकता एवं युवा | Swastik Srijan Foundation Samiti', 'जागरूकता अभियान, युवा सहभागिता और नागरिक संवाद। लक्ष्य ₹50,000 — लाइव प्रगति और हर दान की रसीद।', '/images/share/campaign-social-awareness.jpg', '/Campaign#social-awareness'],
+  // Previously shared campaign URLs keep working and now preview the same photo.
+  '/Campaign/education': ['दादर शिक्षा अभियान | Swastik Srijan Foundation Samiti', 'हर बच्चे के लिए सीखना — दादर (रीवा) शिक्षा अभियान। लाइव प्रगति और हर दान की रसीद।', '/images/share/campaign-education-dadar-pilot.jpg', '/Campaign#education-dadar-pilot'],
+  '/Campaign/education-pilot': ['दादर शिक्षा अभियान | Swastik Srijan Foundation Samiti', 'दादर शिक्षा अभियान — लक्ष्य ₹1,00,000। 3 महीने, 25–50 बच्चे, लाइव प्रगति और हर महीने ईमानदार अपडेट।', '/images/share/campaign-education-dadar-pilot.jpg', '/Campaign#education-dadar-pilot'],
+  '/Campaign/digital-learning': ['डिजिटल एवं अनुभवात्मक शिक्षा | Swastik Srijan Foundation Samiti', 'डिजिटल संसाधनों और अनुभवात्मक सीखने तक पहुँच बढ़ाने की पहल — दादर शिक्षा अभियान के साथ।', '/images/share/campaign-education-dadar-pilot.jpg', '/Campaign#education-dadar-pilot'],
+  '/Campaign/health': ['स्वास्थ्य एवं कल्याण | Swastik Srijan Foundation Samiti', 'जागरूकता, जाँच शिविर और ज़रूरत आधारित सहयोग। लक्ष्य ₹75,000 — लाइव प्रगति।', '/images/share/campaign-health-wellbeing.jpg', '/Campaign#health-wellbeing'],
+  '/Campaign/women-empowerment': ['कौशल एवं स्वरोजगार | Swastik Srijan Foundation Samiti', 'महिलाओं के लिए कौशल, सीखने और आजीविका के अवसर। लक्ष्य ₹1,50,000 — लाइव प्रगति।', '/images/share/campaign-skill-livelihood.jpg', '/Campaign#skill-livelihood'],
+  '/Campaign/rural-development': ['कृषि एवं ग्रामीण विकास | Swastik Srijan Foundation Samiti', 'किसान प्रशिक्षण, जैविक खेती और स्थानीय बाज़ार। लक्ष्य ₹1,25,000 — लाइव प्रगति।', '/images/share/campaign-agriculture-rural.jpg', '/Campaign#agriculture-rural'],
+  '/Campaign/child-development': ['महिला एवं बाल विकास | Swastik Srijan Foundation Samiti', 'महिलाओं के समूह, पोषण और बच्चों की सुरक्षा। लक्ष्य ₹1,00,000 — लाइव प्रगति।', '/images/share/campaign-women-child.jpg', '/Campaign#women-child'],
+  '/Campaign/direct-assistance': ['स्वास्थ्य एवं कल्याण | Swastik Srijan Foundation Samiti', 'ज़रूरत आधारित सहयोग और जाँच शिविर। लक्ष्य ₹75,000 — लाइव प्रगति।', '/images/share/campaign-health-wellbeing.jpg', '/Campaign#health-wellbeing'],
+  '/Campaign/public-support': ['स्वास्तिक सृजन फाउंडेशन समिति | अभियान', 'SSF के अभियान और उनकी लाइव प्रगति एक ही पेज पर — हर दान की रसीद।', '/images/share/campaign-hub.jpg', '/Campaign#live-campaign'],
+  '/Campaign/monthly-giving': ['स्वास्तिक सृजन फाउंडेशन समिति | अभियान', 'SSF के अभियान और उनकी लाइव प्रगति एक ही पेज पर — हर दान की रसीद।', '/images/share/campaign-hub.jpg', '/Campaign#live-campaign'],
+  '/Campaign/csr-partnership': ['स्वास्तिक सृजन फाउंडेशन समिति | अभियान', 'SSF के अभियान और उनकी लाइव प्रगति एक ही पेज पर — हर दान की रसीद।', '/images/share/campaign-hub.jpg', '/Campaign#live-campaign'],
+  // Keep previously shared /Campaigns/<area> URLs working too.
+  '/Campaigns/education': ['दादर शिक्षा अभियान | Swastik Srijan Foundation Samiti', 'हर बच्चे के लिए सीखना — दादर (रीवा) शिक्षा अभियान। लाइव प्रगति और हर दान की रसीद।', '/images/share/campaign-education-dadar-pilot.jpg', '/Campaign#education-dadar-pilot'],
+  '/Campaigns/skills': ['कौशल एवं स्वरोजगार | Swastik Srijan Foundation Samiti', 'कौशल, अवसर और आत्मनिर्भरता की शुरुआत में साथ दें।', '/images/share/campaign-skill-livelihood.jpg', '/Campaign#skill-livelihood'],
+  '/Campaigns/women-child': ['महिला एवं बाल विकास | Swastik Srijan Foundation Samiti', 'महिलाओं और बच्चों के बेहतर भविष्य के लिए सहयोग करें।', '/images/share/campaign-women-child.jpg', '/Campaign#women-child'],
+  '/Campaigns/health': ['स्वास्थ्य एवं कल्याण | Swastik Srijan Foundation Samiti', 'स्वस्थ और जागरूक समुदाय बनाने में भागीदार बनें।', '/images/share/campaign-health-wellbeing.jpg', '/Campaign#health-wellbeing'],
+  '/Campaigns/environment': ['पर्यावरण एवं संरक्षण | Swastik Srijan Foundation Samiti', 'प्रकृति और आने वाली पीढ़ियों के लिए योगदान दें।', '/images/share/campaign-environment.jpg', '/Campaign#environment'],
+  '/Campaigns/agriculture': ['कृषि एवं ग्रामीण विकास | Swastik Srijan Foundation Samiti', 'गाँवों में अवसर और आजीविका बढ़ाने के प्रयासों से जुड़ें।', '/images/share/campaign-agriculture-rural.jpg', '/Campaign#agriculture-rural'],
+  '/Campaigns/social-justice': ['सामाजिक जागरूकता एवं युवा | Swastik Srijan Foundation Samiti', 'जागरूक और संवेदनशील समाज के निर्माण में साथ दें।', '/images/share/campaign-social-awareness.jpg', '/Campaign#social-awareness'],
+  '/Campaigns/disability-rehabilitation': ['स्वास्तिक सृजन फाउंडेशन समिति | अभियान', 'SSF के अभियान और उनकी लाइव प्रगति एक ही पेज पर।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
   '/Campaigns/animal-protection': ['समुदाय एवं पर्यावरण | Swastik Srijan Foundation Samiti', 'SSF के वर्तमान घोषित सामाजिक विकास कार्यक्षेत्रों की जानकारी।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
   '/Campaigns/religious-cultural': ['समुदाय एवं सामाजिक विकास | Swastik Srijan Foundation Samiti', 'SSF के वर्तमान घोषित सामाजिक विकास कार्यक्षेत्रों की जानकारी।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
   '/BharatVikasModel': ['Bharat Vikas Model | Swastik Srijan Foundation', 'A long-term vision for integrated education, skills, agriculture, research, health, technology and sustainable development, beginning with a Rewa-first approach.', 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2200&q=85'],
@@ -323,29 +332,23 @@ for (const route of appRoutes) {
   fs.writeFileSync(path.join(targetDir, 'index.html'), source);
 }
 
-// Build a real-photo social preview image for the Campaign hub and every shareable card.
-const campaignShareCards = [
-  { slug: 'hub', photo: '/images/classroom-mat-session.jpg', hindi: 'हर बच्चे के लिए शिक्षा — बिना बाधाओं के सीखना', english: 'Education for Every Child — Learning Without Barriers', kicker: 'SSF PRIORITY PUBLIC CAMPAIGN' },
-  { slug: 'education', photo: '/images/rural-education.jpg', hindi: 'हर बच्चे के लिए शिक्षा', english: 'Education for Every Child', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
-  { slug: 'digital-learning', photo: '/images/rural-education.jpg', hindi: 'डिजिटल एवं अनुभवात्मक शिक्षा', english: 'Digital Experiential Learning', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
-  { slug: 'health', photo: '/images/health-program-masks.jpg', hindi: 'स्वास्थ्य जागरूकता', english: 'Health Awareness', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
-  { slug: 'women-empowerment', photo: '/images/real/women_empowerment_tailoring.jpg', hindi: 'महिला सशक्तिकरण', english: 'Women Empowerment & Skills', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
-  { slug: 'rural-development', photo: '/images/real/cloth-distribution.jpg', hindi: 'ग्रामीण विकास', english: 'Rural Development', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
-  { slug: 'environment', photo: '/images/tree-planting-1.jpg', hindi: 'पर्यावरण संरक्षण', english: 'Environment', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
-  { slug: 'child-development', photo: '/images/real/children-gathering.jpg', hindi: 'बाल एवं सामुदायिक कल्याण', english: 'Child & Community Welfare', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
-  { slug: 'direct-assistance', photo: '/images/real/direct-aid-mask.jpg', hindi: 'प्रत्यक्ष सहायता', english: 'Direct Assistance', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
-  { slug: 'public-support', photo: '/images/real/foundation_banner.jpg', hindi: 'सार्वजनिक सहयोग', english: 'Public Support', kicker: 'DOMESTIC COMMUNITY SUPPORT' },
-  { slug: 'monthly-giving', photo: '/images/real/foundation_banner.jpg', hindi: 'मासिक सहयोग समूह', english: 'SSF Monthly Giving Circle', kicker: 'VOLUNTARY MONTHLY SUPPORT' },
-  { slug: 'csr-partnership', photo: '/images/real/foundation_banner.jpg', hindi: 'संस्थागत साझेदारी संवाद', english: 'CSR & Institutional Discussion', kicker: 'INSTITUTIONAL INTRODUCTION' },
+// Campaign share previews are the card photograph itself: a plain 1200x630 crop,
+// no poster overlay, so a shared link looks exactly like the card on the page.
+const campaignPhotoCards = [
+  { slug: 'hub', photo: '/images/real/ssf-classroom-2026-12.jpg', position: 'center' },
+  { slug: 'education-dadar-pilot', photo: '/images/real/ssf-classroom-2026-12.jpg', position: 'center' },
+  { slug: 'skill-livelihood', photo: '/images/real/sonauri-training-2026-12.jpg', position: 'center' },
+  { slug: 'health-wellbeing', photo: '/images/real/medical-support-effort.jpg', position: 'center' },
+  { slug: 'women-child', photo: '/images/real/women_community_meeting.webp', position: 'center' },
+  { slug: 'environment', photo: '/images/real/tree_planting_2.jpg', position: 'center' },
+  { slug: 'agriculture-rural', photo: '/images/real/agro-mushroom-training-video.jpg', position: 'center' },
+  { slug: 'social-awareness', photo: '/images/real/community-rally-children.webp', position: 'center' },
 ];
-for (const card of campaignShareCards) {
-  await buildShareCard({
-    photo: path.join(distDir, card.photo.slice(1)),
-    hindi: card.hindi,
-    english: card.english,
-    kicker: card.kicker,
-    brand: 'Swastik Srijan Foundation',
-    brandHindi: 'स्वास्तिक सृजन फाउंडेशन समिति',
+fs.mkdirSync(path.join(distDir, 'images/share'), { recursive: true });
+for (const card of campaignPhotoCards) {
+  await buildPhotoCard({
+    photo: path.join(root, 'public', card.photo.replace(/^\//, '')),
+    position: card.position,
     out: path.join(distDir, `images/share/campaign-${card.slug}.jpg`),
   });
 }
