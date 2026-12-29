@@ -154,6 +154,8 @@ async function ensureSevaPost(seva) {
 // A news reel has no post yet either: the headlines are picked by the workflow
 // minutes before it runs. One post per (day, slot), so a morning and an evening
 // digest coexist and a retry of the same run updates the same record.
+const newsEnabled = () => String(process.env.SOCIAL_NEWS_ENABLED || '').trim().toLowerCase() === 'true';
+
 async function ensureNewsPost(news) {
   const date = String(news.date || new Date().toISOString().slice(0, 10));
   const slot = String(news.slot || 'morning').replace(/[^a-z]/gi, '') || 'morning';
@@ -208,6 +210,11 @@ async function checkTag(tag, { fetchImpl = globalThis.fetch, publish = publishRe
   const postId = Number(manifest.postId);
   if (!postId && !manifest.seva && !manifest.news) {
     return { tag, skipped: 'bad-manifest', error: 'postId, seva or news missing' };
+  }
+  // The owner asked for news digests to stop: campaign posts take their place.
+  // Set SOCIAL_NEWS_ENABLED=true to bring them back without a code change.
+  if (!postId && !manifest.seva && manifest.news && !newsEnabled()) {
+    return { tag, skipped: 'news-disabled' };
   }
 
   const post = postId ? await SocialPost.findByPk(postId)

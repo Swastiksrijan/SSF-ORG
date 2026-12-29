@@ -21,6 +21,7 @@ export default function CampaignLiveProgress({ data, state, slug = "education-da
   const campaign = findCampaign(data, slug) || CAMPAIGN_FALLBACK.campaigns[0];
   const live = state === "ready" || Number(campaign.raised) > 0;
   const percent = campaign.goalPublished ? Math.min(Math.max(Number(campaign.percent) || 0, 0), 100) : 0;
+  const percentLabel = percent > 0 && percent < 1 ? percent.toFixed(2) : Math.round(percent);
   const purpose = encodeURIComponent(DONATION_PURPOSE[slug] || "General Donation");
   const donorLink = (amount) => `/Donor?purpose=${purpose}${amount ? `&amount=${amount}` : ""}`;
 
@@ -63,17 +64,17 @@ export default function CampaignLiveProgress({ data, state, slug = "education-da
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-valuenow={Math.round(percent)}
+            aria-valuenow={percentLabel}
             aria-label="अभियान की प्रगति"
           >
             <div
               className="h-full rounded-full bg-gradient-to-r from-[#176447] via-[#2E9E6B] to-[#F7A814] transition-[width] duration-1000 ease-out"
-              style={{ width: `${percent}%` }}
+              style={{ width: `${Number(campaign.raised) > 0 ? Math.max(percent, 3) : percent}%` }}
             />
           </div>
           <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2 text-sm">
             <span className="font-black text-[#12345A]">
-              {campaign.goalPublished ? `${percent}% पूरा` : "लक्ष्य की प्रतीक्षा"}
+              {campaign.goalPublished ? `${percentLabel}% पूरा` : "लक्ष्य की प्रतीक्षा"}
             </span>
             <span className="font-semibold text-[#52616D]">
               {campaign.goalPublished && campaign.remaining !== null ? `अभी ${inr(campaign.remaining)} बाकी` : "—"}

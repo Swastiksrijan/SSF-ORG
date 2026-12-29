@@ -2,22 +2,25 @@
 // Posts are invitations to support registered objective areas, not claims that
 // a project is currently running or that beneficiaries/results have been verified.
 const { SocialPost } = require('../../models/social');
+const Donor = require('../../models/Donor');
+const CAMPAIGN_DEFS = require('../../data/campaigns');
+const { buildCampaignProgress } = require('../campaignProgress');
 
 const CAMPAIGNS = [
-  { id: 'education', en: 'Education & Digital Learning', hi: 'शिक्षा एवं डिजिटल शिक्षा', appeal: 'Help expand access to learning resources, computer education and study support.', appealHi: 'शिक्षण सामग्री, कंप्यूटर शिक्षा और अध्ययन सहयोग तक पहुँच बढ़ाने में साथ दें।', tags: '#Education #DigitalIndia #LearningForAll' },
-  { id: 'skills', en: 'Skill Development & Livelihood', hi: 'कौशल एवं आजीविका विकास', appeal: 'Support skill-building, vocational learning and dignified livelihood opportunities.', appealHi: 'कौशल प्रशिक्षण, व्यावसायिक शिक्षा और सम्मानजनक आजीविका के अवसरों का साथ दें।', tags: '#SkillDevelopment #Livelihood #SelfReliance' },
-  { id: 'women-child', en: 'Women & Child Development', hi: 'महिला एवं बाल विकास', appeal: 'Stand with initiatives for women’s empowerment, child learning and wellbeing.', appealHi: 'महिला सशक्तिकरण, बाल शिक्षा और बेहतर पोषण एवं कल्याण के प्रयासों से जुड़ें।', tags: '#WomenEmpowerment #ChildDevelopment' },
-  { id: 'health', en: 'Health & Well-being', hi: 'स्वास्थ्य एवं कल्याण', appeal: 'Help promote health awareness, nutrition, prevention and community wellbeing.', appealHi: 'स्वास्थ्य जागरूकता, पोषण, बचाव और सामुदायिक कल्याण को बढ़ावा देने में सहयोग करें।', tags: '#HealthAwareness #Wellbeing #Nutrition' },
-  { id: 'environment', en: 'Environment & Conservation', hi: 'पर्यावरण एवं संरक्षण', appeal: 'Support awareness and community action for trees, biodiversity, water and clean surroundings.', appealHi: 'वृक्ष, जैव विविधता, जल संरक्षण और स्वच्छ परिवेश के लिए जागरूकता एवं सामुदायिक प्रयासों का साथ दें।', tags: '#Environment #WaterConservation #Biodiversity' },
-  { id: 'agriculture', en: 'Agriculture & Rural Development', hi: 'कृषि एवं ग्रामीण विकास', appeal: 'Encourage sustainable farming, farmer learning and locally rooted rural livelihoods.', appealHi: 'टिकाऊ खेती, किसान प्रशिक्षण और स्थानीय ग्रामीण आजीविका के अवसरों को प्रोत्साहित करें।', tags: '#RuralDevelopment #Agriculture #Farmers' },
-  { id: 'social-justice', en: 'Social Justice & Awareness', hi: 'सामाजिक न्याय एवं जागरूकता', appeal: 'Promote informed citizenship, equality, social harmony and rights awareness.', appealHi: 'जागरूक नागरिकता, समानता, सामाजिक सद्भाव और अधिकारों की जानकारी को आगे बढ़ाएँ।', tags: '#SocialJustice #Awareness #Equality' },
-  { id: 'disability-rehabilitation', en: 'Disability, Elderly & Rehabilitation', hi: 'दिव्यांग, वृद्धजन एवं पुनर्वास', appeal: 'Support dignity, inclusion, accessibility and rehabilitation-focused community efforts.', appealHi: 'सम्मान, समावेशन, सुगम्यता और पुनर्वास-केंद्रित सामुदायिक प्रयासों का साथ दें।', tags: '#Inclusion #Accessibility #ElderCare' },
-  { id: 'animal-protection', en: 'Animal & Bird Protection', hi: 'पशु-पक्षी संरक्षण', appeal: 'Encourage compassion, responsible care and awareness for animals and birds.', appealHi: 'पशु-पक्षियों के प्रति संवेदना, जिम्मेदार देखभाल और संरक्षण जागरूकता को बढ़ावा दें।', tags: '#AnimalWelfare #BirdProtection #Compassion' },
-  { id: 'religious-cultural', en: 'Culture, Values & Harmony', hi: 'संस्कृति, मूल्य एवं सद्भाव', appeal: 'Help preserve learning, cultural expression, shared values and social harmony.', appealHi: 'शिक्षा, सांस्कृतिक अभिव्यक्ति, साझा मूल्यों और सामाजिक सद्भाव को आगे बढ़ाने में सहयोग करें।', tags: '#Culture #Values #Harmony' },
+  { id: 'education', slug: 'education-dadar-pilot', purpose: 'Education & Digital Education', image: '/images/real/ssf-classroom-2026-12.jpg', en: 'Education & Digital Learning', hi: 'शिक्षा एवं डिजिटल शिक्षा', appeal: 'Help expand access to learning resources, computer education and study support.', appealHi: 'शिक्षण सामग्री, कंप्यूटर शिक्षा और अध्ययन सहयोग तक पहुँच बढ़ाने में साथ दें।', tags: '#Education #DigitalIndia #LearningForAll' },
+  { id: 'skills', slug: 'skill-livelihood', purpose: 'Skill Development & Livelihood', image: '/images/real/sonauri-training-2026-12.jpg', en: 'Skill Development & Livelihood', hi: 'कौशल एवं आजीविका विकास', appeal: 'Support skill-building, vocational learning and dignified livelihood opportunities.', appealHi: 'कौशल प्रशिक्षण, व्यावसायिक शिक्षा और सम्मानजनक आजीविका के अवसरों का साथ दें।', tags: '#SkillDevelopment #Livelihood #SelfReliance' },
+  { id: 'women-child', slug: 'women-child', purpose: 'Women & Child Development', image: '/images/real/women_community_meeting.webp', en: 'Women & Child Development', hi: 'महिला एवं बाल विकास', appeal: 'Stand with initiatives for women’s empowerment, child learning and wellbeing.', appealHi: 'महिला सशक्तिकरण, बाल शिक्षा और बेहतर पोषण एवं कल्याण के प्रयासों से जुड़ें।', tags: '#WomenEmpowerment #ChildDevelopment' },
+  { id: 'health', slug: 'health-wellbeing', purpose: 'Health & Well-being', image: '/images/real/medical-support-effort.jpg', en: 'Health & Well-being', hi: 'स्वास्थ्य एवं कल्याण', appeal: 'Help promote health awareness, nutrition, prevention and community wellbeing.', appealHi: 'स्वास्थ्य जागरूकता, पोषण, बचाव और सामुदायिक कल्याण को बढ़ावा देने में सहयोग करें।', tags: '#HealthAwareness #Wellbeing #Nutrition' },
+  { id: 'environment', slug: 'environment', purpose: 'Environment & Conservation', image: '/images/real/tree_planting_2.jpg', en: 'Environment & Conservation', hi: 'पर्यावरण एवं संरक्षण', appeal: 'Support awareness and community action for trees, biodiversity, water and clean surroundings.', appealHi: 'वृक्ष, जैव विविधता, जल संरक्षण और स्वच्छ परिवेश के लिए जागरूकता एवं सामुदायिक प्रयासों का साथ दें।', tags: '#Environment #WaterConservation #Biodiversity' },
+  { id: 'agriculture', slug: 'agriculture-rural', purpose: 'Agriculture & Rural Development', image: '/images/real/agro-mushroom-training-video.jpg', en: 'Agriculture & Rural Development', hi: 'कृषि एवं ग्रामीण विकास', appeal: 'Encourage sustainable farming, farmer learning and locally rooted rural livelihoods.', appealHi: 'टिकाऊ खेती, किसान प्रशिक्षण और स्थानीय ग्रामीण आजीविका के अवसरों को प्रोत्साहित करें।', tags: '#RuralDevelopment #Agriculture #Farmers' },
+  { id: 'social-justice', slug: 'social-awareness', purpose: 'Social Justice & Awareness', image: '/images/real/community-rally-children.webp', en: 'Social Justice & Awareness', hi: 'सामाजिक न्याय एवं जागरूकता', appeal: 'Promote informed citizenship, equality, social harmony and rights awareness.', appealHi: 'जागरूक नागरिकता, समानता, सामाजिक सद्भाव और अधिकारों की जानकारी को आगे बढ़ाएँ।', tags: '#SocialJustice #Awareness #Equality' },
+  { id: 'disability-rehabilitation', slug: '', purpose: '', image: '/images/real/service-without-asking.jpg', en: 'Disability, Elderly & Rehabilitation', hi: 'दिव्यांग, वृद्धजन एवं पुनर्वास', appeal: 'Support dignity, inclusion, accessibility and rehabilitation-focused community efforts.', appealHi: 'सम्मान, समावेशन, सुगम्यता और पुनर्वास-केंद्रित सामुदायिक प्रयासों का साथ दें।', tags: '#Inclusion #Accessibility #ElderCare' },
+  { id: 'animal-protection', slug: '', purpose: '', image: '/images/real/cow-rescue.jpg', en: 'Animal & Bird Protection', hi: 'पशु-पक्षी संरक्षण', appeal: 'Encourage compassion, responsible care and awareness for animals and birds.', appealHi: 'पशु-पक्षियों के प्रति संवेदना, जिम्मेदार देखभाल और संरक्षण जागरूकता को बढ़ावा दें।', tags: '#AnimalWelfare #BirdProtection #Compassion' },
+  { id: 'religious-cultural', slug: '', purpose: '', image: '/images/real/cultural-program.jpg', en: 'Culture, Values & Harmony', hi: 'संस्कृति, मूल्य एवं सद्भाव', appeal: 'Help preserve learning, cultural expression, shared values and social harmony.', appealHi: 'शिक्षा, सांस्कृतिक अभिव्यक्ति, साझा मूल्यों और सामाजिक सद्भाव को आगे बढ़ाने में सहयोग करें।', tags: '#Culture #Values #Harmony' },
 ];
 
 const WEBSITE = 'https://swastiksrijan.org';
-const DONATE = 'https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view';
+const CAMPAIGN_PAGE = `${WEBSITE}/Campaign`;
 
 function localDateParts(date, tz) {
   const p = {};
@@ -25,28 +28,67 @@ function localDateParts(date, tz) {
   return { y: Number(p.year), m: Number(p.month), d: Number(p.day) };
 }
 
+// The area's own live figure, so a follower reads the real number, not a slogan.
+async function liveProgress(campaign) {
+  if (!campaign.slug) return null;
+  try {
+    const records = await Donor.findAll({
+      where: { paymentStatus: 'paid' },
+      attributes: ['donationPurpose', 'amount'],
+      raw: true,
+    });
+    const { campaigns } = buildCampaignProgress(CAMPAIGN_DEFS, records);
+    const row = campaigns.find((c) => c.slug === campaign.slug);
+    return row && row.goalPublished ? row : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+const inr = (value) => `₹${Number(value || 0).toLocaleString('en-IN')}`;
+
+function progressLines(progress) {
+  if (!progress) return { en: '', hi: '' };
+  if (Number(progress.raised) > 0) {
+    return {
+      en: `Live progress: ${inr(progress.raised)} raised of ${inr(progress.goalAmount)} · ${progress.percent}% · ${progress.donors} supporter(s).`,
+      hi: `लाइव प्रगति: ${inr(progress.raised)} जुटे, लक्ष्य ${inr(progress.goalAmount)} · ${progress.percent}% · ${progress.donors} सहयोगी।`,
+    };
+  }
+  return {
+    en: `Live goal: ${inr(progress.goalAmount)}. The first contribution can be yours.`,
+    hi: `लक्ष्य: ${inr(progress.goalAmount)}। पहला सहयोग आपका हो सकता है।`,
+  };
+}
+
 async function planCampaignPost(date = new Date()) {
   const tz = process.env.SOCIAL_TZ || 'Asia/Kolkata';
   const { y, m, d } = localDateParts(date, tz);
   const localDay = new Date(Date.UTC(y, m - 1, d));
-  const weekday = localDay.getUTCDay();
-  // Three campaign appeals each week (Mon/Wed/Fri), avoiding an excessive feed.
-  if (![1, 3, 5].includes(weekday)) return [];
   const dateKey = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   const existing = await SocialPost.findOne({ where: { postDate: dateKey, kind: 'campaign' } });
   if (existing) return [];
+  // One campaign appeal a day, rotating through the areas the site already shows.
   const dayIndex = Math.floor(localDay.getTime() / 86400000);
-  const campaign = CAMPAIGNS[Math.floor(dayIndex / 2) % CAMPAIGNS.length];
-  const pageUrl = `${WEBSITE}/Campaigns#${campaign.id}`;
+  // Only areas that have a real campaign card, so every post lands on a live figure.
+  const ROTATION = CAMPAIGNS.filter((c) => c.slug);
+  const campaign = ROTATION[dayIndex % ROTATION.length];
+  const progress = await liveProgress(campaign);
+  const lines = progressLines(progress);
+  const pageUrl = campaign.slug ? `${CAMPAIGN_PAGE}#${campaign.slug}` : CAMPAIGN_PAGE;
+  const donateUrl = campaign.purpose
+    ? `${WEBSITE}/Donor?purpose=${encodeURIComponent(campaign.purpose)}`
+    : `${WEBSITE}/Donor`;
   const titleEn = `SSF Campaign: ${campaign.en}`;
   const titleHi = `स्वास्तिक सृजन फाउंडेशन: ${campaign.hi}`;
   const bodyEn = [
     '🤝 Join Swastik Srijan Foundation Samiti in supporting this objective area.',
     campaign.en,
     campaign.appeal,
-    'This is an appeal around the organisation’s stated objectives. Activities will begin according to verified community needs, available resources and applicable permissions.',
-    `Explore: ${pageUrl}`,
-    `Support: ${DONATE}`,
+    lines.en,
+    'Every contribution is receipted, and the progress bar on our campaign page moves as soon as the payment is confirmed.',
+    `See the campaign: ${pageUrl}`,
+    `Support: ${donateUrl}`,
     campaign.tags,
     '#SwastikSrijan #SSF',
   ].join('\n\n');
@@ -54,12 +96,13 @@ async function planCampaignPost(date = new Date()) {
     '🤝 स्वास्तिक सृजन फाउंडेशन समिति के इस उद्देश्य-क्षेत्र से जुड़ें।',
     campaign.hi,
     campaign.appealHi,
-    'यह संस्था के घोषित उद्देश्यों से जुड़ा सहयोग आमंत्रण है। गतिविधियाँ सत्यापित सामुदायिक आवश्यकताओं, उपलब्ध संसाधनों और आवश्यक अनुमतियों के अनुसार शुरू होंगी।',
+    lines.hi,
+    'हर सहयोग की रसीद बनती है, और भुगतान की पुष्टि होते ही हमारे अभियान पेज की प्रगति अपने आप अपडेट हो जाती है।',
     `अभियान देखें: ${pageUrl}`,
-    `सहयोग करें: ${DONATE}`,
+    `सहयोग करें: ${donateUrl}`,
     campaign.tags,
     '#SwastikSrijan #SSF',
-  ].join('\n\n');
+  ].filter(Boolean).join('\n\n');
   const seq = Number((await require('./publisher').getConfig('post_seq', 0)) || 0) + 1;
   await require('./publisher').setConfig('post_seq', seq);
   const post = await SocialPost.create({
@@ -73,7 +116,7 @@ async function planCampaignPost(date = new Date()) {
     bodyEn,
     bodyHi,
     hashtags: campaign.tags,
-    imageUrl: `${WEBSITE}/images/real/community-education-meeting.jpg`,
+    imageUrl: `${WEBSITE}${campaign.image}`,
     kind: 'campaign',
     status: 'draft',
     scheduledFor: new Date(Date.UTC(y, m - 1, d, 7, 0, 0)),
