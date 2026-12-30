@@ -51,3 +51,6 @@ __pycache__/
 # uploaded reels (generated at runtime)
 backend_node/uploads/
 .vercel/
+.env
+.env.local
+.env.*.local

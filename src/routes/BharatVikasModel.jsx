@@ -142,7 +142,7 @@ function BharatVikasModelPage() {
         <div className="absolute inset-0 opacity-[.12]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px)", backgroundSize: "42px 42px" }} />
         <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-36">
           <div className="max-w-4xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFD27A]/40 bg-white/10 px-4 py-2 text-[10px] font-extrabold tracking-[.08em] text-[#FFD27A]">स्वस्तिक सृजन फाउंडेशन की दीर्घकालिक राष्ट्रीय परिकल्पना</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFD27A]/40 bg-white/10 px-4 py-2 text-[10px] font-extrabold tracking-[.08em] text-[#FFD27A]">स्वास्तिक सृजन फाउंडेशन की दीर्घकालिक राष्ट्रीय परिकल्पना</span>
             <h1 className="mt-7 text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">भारत विकास <span className="text-[#F7A814]">मॉडल</span></h1>
             <p className="mt-5 max-w-3xl text-xl font-semibold leading-relaxed text-white sm:text-2xl">शिक्षा से आत्मनिर्भरता तक — समग्र विकास की एक नई परिकल्पना</p>
             <p className="mt-4 max-w-3xl text-sm font-semibold leading-7 text-[#FFD27A] sm:text-base">ज्ञान • विज्ञान • कौशल • स्वास्थ्य • अनुसंधान • नवाचार • रोजगार • सामाजिक विकास</p>

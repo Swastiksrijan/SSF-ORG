@@ -24,6 +24,7 @@ export const roleDocuments = [
   { key: 'donorCertificate', title: 'Donor Appreciation Certificate', subtitle: 'Where applicable', icon: '💚' },
   { key: 'internId', title: 'Intern ID Card', subtitle: 'Official internship identity', icon: '🎓' },
   { key: 'internshipLetter', title: 'Internship Letter', subtitle: 'Engagement / joining letter', icon: '📄' },
+  { key: 'internAssignment', title: 'Internship Work Assignment', subtitle: 'Tasks, outputs and timelines', icon: '🗂️' },
   { key: 'internshipCertificate', title: 'Internship Certificate', subtitle: 'Issued on successful completion', icon: '📜' },
   { key: 'partnerCertificate', title: 'Partnership Acknowledgement', subtitle: 'For approved institutional partners', icon: '🏢' },
 ];

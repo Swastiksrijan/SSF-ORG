@@ -1,8 +1,11 @@
 // Centralized API Configuration
 const configuredBackendUrl = import.meta.env.VITE_BACKEND_URL?.trim();
 // Keep this in step with the live API; VITE_BACKEND_URL overrides it at build time.
+// `same-origin` calls /api on the current host, which a preview server proxies.
 const defaultBackendUrl = import.meta.env.PROD ? 'https://ssf-api-iyyj.onrender.com' : 'http://localhost:5000';
-export const API_BASE_URL = (configuredBackendUrl || defaultBackendUrl).replace(/\/$/, '');
+export const API_BASE_URL = configuredBackendUrl === 'same-origin'
+    ? ''
+    : (configuredBackendUrl || defaultBackendUrl).replace(/\/$/, '');
 
 export const ENDPOINTS = {
     REGISTER: `${API_BASE_URL}/api/register`,
@@ -56,6 +59,8 @@ export const ENDPOINTS = {
     ADMIN_CONTACT_STATUS: (id) => `${API_BASE_URL}/api/admin/contacts/${id}/status`,
     ADMIN_INTEREST_STATUS: (id) => `${API_BASE_URL}/api/admin/interests/${id}/status`,
     ADMIN_INTERNSHIP_STATUS: (id) => `${API_BASE_URL}/api/admin/internships/${id}/status`,
+    ADMIN_INTERNSHIP_ISSUE: (id) => `${API_BASE_URL}/api/admin/internships/${id}/issue`,
+    ADMIN_INTERNSHIP_WITHDRAW: (id, document) => `${API_BASE_URL}/api/admin/internships/${id}/issue/${encodeURIComponent(document)}`,
     ADMIN_APPROVE: (id) => `${API_BASE_URL}/api/admin/approve/${id}`,
     ADMIN_MEMBER_APPROVE: (id) => `${API_BASE_URL}/api/admin/member-approve/${id}`,
     ADMIN_DELETE_VOLUNTEER: (id) => `${API_BASE_URL}/api/admin/volunteers/${id}`,

@@ -27,10 +27,70 @@ const upload = multer({
 const removeFile = (file) => dropStored(file);
 const privateFilePath = (file) => (file ? storedUrl(file, 'internships') : null);
 
-const notifyAdmin = async (application) => { const recipients=(process.env.ADMIN_EMAILS||process.env.ADMIN_EMAIL||'swastiksrijanfoundation@gmail.com').split(',').map(v=>v.trim()).filter(Boolean).join(','); try { await sendMail({from:'"SSF Internship"',to:recipients,subject:`New Internship Application: ${application.fullName}`,text:`New internship application received.\n\nName: ${application.fullName}\nEmail: ${application.email}\nPhone: ${application.phone}\nCollege: ${application.college}\nCourse: ${application.course}\nArea: ${application.internshipType}\nDuration: ${application.duration}\nStart Date: ${application.startDate||'Not specified'}\nResume: ${application.resumePath}\nIdentity proof: ${application.idDocumentPath||'Not provided'}\nPolicy accepted: ${application.policyAcknowledgedAt ? 'yes' : 'no'} (${application.policyVersion||'unspecified version'}) - free and unpaid internship, expenses borne by the intern`}); } catch(error){console.error('⚠️ Internship notification failed:',error.message);} };
+const notifyAdmin = async (application) => { const recipients=(process.env.ADMIN_EMAILS||process.env.ADMIN_EMAIL||'swastiksrijanfoundation@gmail.com').split(',').map(v=>v.trim()).filter(Boolean).join(','); try { await sendMail({from:'"SSF Internship"',to:recipients,subject:`New Internship Application ${application.applicationNo || ''}: ${application.fullName}`,text:`New internship application received.\n\nApplication No: ${application.applicationNo || '-'}\nName: ${application.fullName}\nEmail: ${application.email}\nPhone: ${application.phone}\nCollege: ${application.college}\nCourse: ${application.course}\nProgramme: ${application.programmeType || 'internship'}\nDepartment: ${application.internshipType}\nMode: ${application.mode || 'not specified'}\nPlace: ${[application.district, application.state].filter(Boolean).join(', ') || 'not specified'}\nAvailability: ${application.availability || 'not specified'}\nDuration: ${application.duration}\nStart Date: ${application.startDate||'Not specified'}\nResume: ${application.resumePath}\nIdentity proof: ${application.idDocumentPath||'Not provided'}\nPolicy accepted: ${application.policyAcknowledgedAt ? 'yes' : 'no'} (${application.policyVersion||'unspecified version'}) - free and unpaid internship, expenses borne by the intern`}); } catch(error){console.error('⚠️ Internship notification failed:',error.message);} };
+
+// The applicant needs the reference number as proof even if they close the tab,
+// so the acknowledgement mail repeats what the success screen shows.
+const notifyApplicant = async (application) => {
+    if (!application?.email) return;
+    try {
+        await sendMail({
+            from: '"SSF Internship"',
+            to: application.email,
+            subject: `आवेदन प्राप्त हुआ — ${application.applicationNo || 'SSF Internship'}`,
+            text: `नमस्ते ${application.fullName || ''},
+
+आपका आवेदन संस्था को प्राप्त हो गया है।
+
+आवेदन क्रमांक: ${application.applicationNo || '-'}
+कार्यक्रम: ${application.programmeType || 'internship'}
+विभाग: ${application.internshipType || '-'}
+माध्यम: ${application.mode || '-'}
+अवधि: ${application.duration || '-'}
+
+आगे क्या होगा:
+1. संस्था आपकी प्रविष्टि की समीक्षा करेगी (सामान्यतः 7-10 कार्य दिवस)।
+2. चयन होने पर जॉइनिंग लेटर एवं मार्गदर्शक का विवरण इसी ईमेल पर भेजा जाएगा।
+3. चयन के बाद जॉइनिंग के समय पहचान-पत्र (मतदाता पहचान-पत्र / DL / पासपोर्ट / आधार) केवल दिखाना होगा; कॉपी न भेजें।
+
+कृपया ध्यान दें: संस्था किसी भी चरण पर कोई शुल्क नहीं लेती। यदि कोई पैसे माँगे तो तुरंत swastiksrijanfoundation@gmail.com पर सूचित करें।
+
+स्वास्तिक सृजन फाउंडेशन समिति
+swastiksrijan.org/Internship`,
+        });
+    } catch (error) {
+        console.error('⚠️ Internship acknowledgement failed:', error.message);
+    }
+};
 const requireAdminAuth=(req,res,next)=>{const authHeader=req.headers.authorization||'';const token=authHeader.startsWith('Bearer ')?authHeader.slice(7).trim():'';const expected=process.env.ADMIN_PORTAL_TOKEN||'ssf-admin-portal-token';if(!token||token!==expected)return res.status(401).json({message:'Unauthorized admin access'});next();};
 const nextNumber=async()=> (await InternshipApplication.count({where:{internId:{[Op.ne]:null}}}))+1;
-const code=(prefix,number,date=new Date())=>`${prefix}-${String(date.getMonth()+1).padStart(2,'0')}${String(date.getFullYear()).slice(-2)}-${String(number).padStart(4,'0')}`;
+// Every document of one intern carries the same serial: SSF-INT-2026-0007,
+// SSF-ILTR-2026-0007, SSF-IASG-2026-0007, SSF-ICERT-2026-0007.
+const documentSerial = async (application) => {
+    const issued = String(application?.internId || '').split('-').pop();
+    return /^\d+$/.test(issued) ? issued : String(await nextNumber()).padStart(4, '0');
+};
+// Reference number issued at submission, e.g. SSF/APP/26/0007. The count-based
+// sequence is retried because two applicants can arrive in the same second.
+const nextApplicationNo = async () => {
+    const total = await InternshipApplication.count();
+    const yy = String(new Date().getFullYear()).slice(-2);
+    for (let attempt = 1; attempt <= 25; attempt += 1) {
+        const candidate = `SSF/APP/${yy}/${String(total + attempt).padStart(4, '0')}`;
+        const clash = await InternshipApplication.count({ where: { applicationNo: candidate } });
+        if (!clash) return candidate;
+    }
+    return `SSF/APP/${yy}/${Date.now().toString().slice(-6)}`;
+};
+// Document numbers are quoted by people and also travel inside a URL path, so
+// they use dashes and a full year: SSF-INT-2026-0001.
+const code=(prefix,number,date=new Date())=>`${prefix}-${date.getFullYear()}-${String(number).padStart(4,'0')}`;
+const DOCUMENTS = {
+    id: { field: 'internId', issuedAt: 'idCardIssuedAt', prefix: 'SSF-INT', label: 'Intern ID card' },
+    letter: { field: 'joiningLetterId', issuedAt: 'letterIssuedAt', prefix: 'SSF-ILTR', label: 'Selection letter' },
+    assignment: { field: 'assignmentId', issuedAt: 'assignmentIssuedAt', prefix: 'SSF-IASG', label: 'Work assignment' },
+    certificate: { field: 'completionCertId', issuedAt: 'certIssuedAt', prefix: 'SSF-ICERT', label: 'Completion certificate' },
+};
 
 router.post('/internship', (req, res) => {
     upload.fields([{ name: 'resume', maxCount: 1 }, { name: 'profile_photo', maxCount: 1 }])(req, res, async (uploadError) => {
@@ -39,19 +99,26 @@ router.post('/internship', (req, res) => {
         const cleanup = () => { removeFile(resume); removeFile(profilePhoto); };
         try {
             if (uploadError) return res.status(400).json({ message: uploadError.message || 'Invalid upload.' });
-            const { fullName, email, phone, college, course, internshipType, duration, startDate, message, id_type, identity_number } = req.body || {};
-            const clean = { fullName: String(fullName || '').trim(), email: String(email || '').trim().toLowerCase(), phone: String(phone || '').trim(), college: String(college || '').trim(), course: String(course || '').trim(), internshipType: String(internshipType || '').trim(), duration: String(duration || '').trim(), startDate: String(startDate || '').trim() || null, message: String(message || '').trim() || null };
+            const { fullName, email, phone, college, course, internshipType, duration, startDate, message, id_type, identity_number, programmeType, mode, state, district, availability, skills, portfolio } = req.body || {};
+            const clean = { fullName: String(fullName || '').trim(), email: String(email || '').trim().toLowerCase(), phone: String(phone || '').trim(), college: String(college || '').trim(), course: String(course || '').trim(), internshipType: String(internshipType || '').trim(), duration: String(duration || '').trim(), startDate: String(startDate || '').trim() || null, message: String(message || '').trim() || null, programmeType: String(programmeType || 'internship').trim().toLowerCase(), mode: String(mode || '').trim().toLowerCase() || null, state: String(state || '').trim() || null, district: String(district || '').trim() || null, availability: String(availability || '').trim() || null, skills: String(skills || '').trim() || null, portfolioUrl: String(portfolio || '').trim() || null };
+            const ACADEMIC = new Set(['internship', 'fellowship']);
+            if (!['internship', 'volunteering', 'fellowship', 'research'].includes(clean.programmeType)) { cleanup(); return res.status(400).json({ message: 'Please select a valid programme (internship, volunteering, fellowship or research).' }); }
             if (clean.fullName.length < 3) { cleanup(); return res.status(400).json({ message: 'Please enter your full name.' }); }
             if (!/^\S+@\S+\.\S+$/.test(clean.email)) { cleanup(); return res.status(400).json({ message: 'Please enter a valid email address.' }); }
             if (clean.phone.replace(/\D/g, '').length < 7) { cleanup(); return res.status(400).json({ message: 'Please enter a valid mobile number.' }); }
-            if (!clean.college || !clean.course || !clean.internshipType || !clean.duration) { cleanup(); return res.status(400).json({ message: 'Please complete all required application fields.' }); }
-            if (!resume) { cleanup(); return res.status(400).json({ message: 'Please upload your resume.' }); }
+            // A volunteer can apply without an institution or a CV; an academic
+            // internship or fellowship still needs both.
+            if (ACADEMIC.has(clean.programmeType) && (!clean.college || !clean.course)) { cleanup(); return res.status(400).json({ message: 'Please enter your college and course.' }); }
+            if (!clean.internshipType || !clean.duration) { cleanup(); return res.status(400).json({ message: 'Please complete all required application fields.' }); }
+            if (clean.programmeType !== 'volunteering' && !resume) { cleanup(); return res.status(400).json({ message: 'Please upload your resume.' }); }
             const policyAck = String((req.body || {}).policy_ack || '').toLowerCase() === 'true';
             if (!policyAck) { cleanup(); return res.status(400).json({ message: 'Please accept the internship policy: the internship is free and unpaid, and the intern bears their own expenses.' }); }
             if (profilePhoto && profilePhoto.size > 2 * 1024 * 1024) { cleanup(); return res.status(400).json({ message: 'Profile photo must be 2MB or smaller.' }); }
-            const application = await InternshipApplication.create({ ...clean, resumePath: privateFilePath(resume), profilePhotoPath: privateFilePath(profilePhoto), policyAcknowledgedAt: new Date(), policyVersion: String((req.body || {}).policy_version || '').trim().slice(0, 80) || null, idType: String(id_type || '').trim() || null, identityNumber: String(identity_number || '').trim() || null, status: 'pending' });
+            const applicationNo = await nextApplicationNo();
+            const application = await InternshipApplication.create({ ...clean, applicationNo, resumePath: privateFilePath(resume), profilePhotoPath: privateFilePath(profilePhoto), policyAcknowledgedAt: new Date(), policyVersion: String((req.body || {}).policy_version || '').trim().slice(0, 80) || null, idType: String(id_type || '').trim() || null, identityNumber: String(identity_number || '').trim() || null, status: 'pending' });
             await notifyAdmin(application);
-            return res.status(201).json({ status: 'success', message: 'Internship application submitted successfully.', data: { id: application.id } });
+            await notifyApplicant(application);
+            return res.status(201).json({ status: 'success', message: 'Application submitted successfully.', data: { id: application.id, applicationNo: application.applicationNo } });
         } catch (error) {
             cleanup();
             console.error('❌ Internship submission error:', error);
@@ -107,8 +174,8 @@ router.patch('/admin/internships/:id/status', requireAdminAuth, async (req, res)
         const application = await InternshipApplication.findByPk(req.params.id);
         if (!application) return res.status(404).json({ message: 'Internship application not found.' });
         const now = new Date(); const updates = { status };
-        if (status === 'selected' && !application.internId) { const number = await nextNumber(); updates.internId = code('SSF-INT', number, now); updates.joiningLetterId = code('SSF-ILTR', number, now); updates.selectedAt = now; }
-        if (status === 'completed') { if (!application.internId) { const number = await nextNumber(); updates.internId = code('SSF-INT', number, now); updates.joiningLetterId = code('SSF-ILTR', number, now); } if (!application.completionCertId) { const number = await nextNumber(); updates.completionCertId = code('SSF-ICERT', number, now); } updates.completedAt = now; }
+        if (status === 'selected') updates.selectedAt = application.selectedAt || now;
+        if (status === 'completed') updates.completedAt = now;
         await application.update(updates);
         return res.json({ status: 'success', data: application });
     } catch (error) { console.error('❌ Internship status update error:', error); return res.status(500).json({ message: 'Unable to update status.' }); }
@@ -129,6 +196,58 @@ router.patch('/admin/internships/:id', requireAdminAuth, async (req, res) => {
         await application.update(updates);
         return res.json({ status: 'success', message: 'Internship application updated.', data: application });
     } catch (error) { console.error('❌ Internship update error:', error); return res.status(500).json({ message: 'Unable to update internship application.' }); }
+});
+
+// Issuing a document is the office's act: nothing reaches the intern's login
+// until one of these runs, and withdrawing it takes the document away again.
+router.post('/admin/internships/:id/issue', requireAdminAuth, async (req, res) => {
+    try {
+        const application = await InternshipApplication.findByPk(req.params.id);
+        if (!application) return res.status(404).json({ message: 'Internship application not found.' });
+        const key = String(req.body?.document || '');
+        const spec = DOCUMENTS[key];
+        if (!spec) return res.status(400).json({ message: 'Unknown document type.' });
+        if (['id', 'letter', 'assignment'].includes(key) && application.status === 'rejected') {
+            return res.status(409).json({ message: 'A rejected application cannot receive documents. Change the status first.' });
+        }
+        if (key === 'certificate' && !application.internId) {
+            return res.status(409).json({ message: 'Issue the intern ID card before the completion certificate.' });
+        }
+        if (application[spec.field]) return res.status(409).json({ message: `${spec.label} is already issued (${application[spec.field]}).` });
+
+        const now = new Date();
+        const updates = { [spec.field]: code(spec.prefix, await documentSerial(application), now), [spec.issuedAt]: now };
+        if (key === 'id') { updates.status = 'selected'; updates.selectedAt = application.selectedAt || now; }
+        if (key === 'letter') { updates.status = 'selected'; updates.selectedAt = application.selectedAt || now; }
+        if (key === 'certificate') { updates.status = 'completed'; updates.completedAt = now; }
+        if (req.body?.supervisor !== undefined) updates.supervisor = String(req.body.supervisor || '').trim() || null;
+        if (req.body?.validFrom) updates.validFrom = String(req.body.validFrom).slice(0, 10);
+        if (req.body?.validTill) updates.validTill = String(req.body.validTill).slice(0, 10);
+        await application.update(updates);
+        return res.json({ status: 'success', message: `${spec.label} issued.`, data: application });
+    } catch (error) { console.error('❌ Internship issue error:', error); return res.status(500).json({ message: 'Unable to issue the document.' }); }
+});
+
+router.delete('/admin/internships/:id/issue/:document', requireAdminAuth, async (req, res) => {
+    try {
+        const application = await InternshipApplication.findByPk(req.params.id);
+        if (!application) return res.status(404).json({ message: 'Internship application not found.' });
+        const spec = DOCUMENTS[String(req.params.document)];
+        if (!spec) return res.status(400).json({ message: 'Unknown document type.' });
+        if (!application[spec.field]) return res.status(409).json({ message: `${spec.label} is not issued.` });
+        const updates = { [spec.field]: null, [spec.issuedAt]: null };
+        // A certificate cannot outlive the intern ID, and a withdrawn ID takes the
+        // whole internship record back to "reviewed".
+        if (spec.field === 'internId') {
+            updates.status = 'reviewed';
+            updates.completionCertId = null; updates.certIssuedAt = null;
+            updates.joiningLetterId = null; updates.letterIssuedAt = null;
+            updates.assignmentId = null; updates.assignmentIssuedAt = null;
+        }
+        if (spec.field === 'completionCertId') updates.status = 'selected';
+        await application.update(updates);
+        return res.json({ status: 'success', message: `${spec.label} withdrawn.`, data: application });
+    } catch (error) { console.error('❌ Internship withdraw error:', error); return res.status(500).json({ message: 'Unable to withdraw the document.' }); }
 });
 
 const removeStoredFile = (storedPath) => { if (!storedPath) return; const filePath = path.join(__dirname, '..', String(storedPath).replace(/^\/+/, '')); try { if (fs.existsSync(filePath)) fs.unlinkSync(filePath); } catch (error) { console.warn('Internship upload cleanup failed:', error.message); } };

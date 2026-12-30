@@ -32,6 +32,16 @@ export default defineConfig({
     host: true,
     allowedHosts: true
   },
+  // Preview builds can talk to the API through this origin instead of calling the
+  // Render host directly, which keeps CORS out of the way on review deployments.
+  preview: {
+    port: 12000,
+    host: true,
+    allowedHosts: true,
+    proxy: {
+      '/api': { target: 'https://ssf-api-iyyj.onrender.com', changeOrigin: true, secure: true }
+    }
+  },
   build: {
     rollupOptions: {
       output: {

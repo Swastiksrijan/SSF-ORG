@@ -3,12 +3,25 @@ const sequelize = require('../config/database');
 
 const InternshipApplication = sequelize.define('InternshipApplication', {
     id: { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
+    // Every application gets a reference number on submission so the applicant and
+    // the IMS can quote it before any selection happens.
+    applicationNo: { type: DataTypes.STRING, allowNull: true, unique: true },
     fullName: { type: DataTypes.STRING, allowNull: false },
     email: { type: DataTypes.STRING, allowNull: false },
     phone: { type: DataTypes.STRING, allowNull: false },
     college: { type: DataTypes.STRING, allowNull: false },
     course: { type: DataTypes.STRING, allowNull: false },
+    // `internshipType` holds the department code (rural_dev, women_child, ...).
     internshipType: { type: DataTypes.STRING, allowNull: false },
+    // internship | volunteering | fellowship | research
+    programmeType: { type: DataTypes.STRING, allowNull: true },
+    // online | local | rewa | hybrid
+    mode: { type: DataTypes.STRING, allowNull: true },
+    state: { type: DataTypes.STRING, allowNull: true },
+    district: { type: DataTypes.STRING, allowNull: true },
+    availability: { type: DataTypes.STRING, allowNull: true },
+    skills: { type: DataTypes.TEXT, allowNull: true },
+    portfolioUrl: { type: DataTypes.STRING, allowNull: true },
     duration: { type: DataTypes.STRING, allowNull: false },
     startDate: { type: DataTypes.DATEONLY, allowNull: true },
     resumePath: { type: DataTypes.STRING, allowNull: false },
@@ -22,7 +35,17 @@ const InternshipApplication = sequelize.define('InternshipApplication', {
     status: { type: DataTypes.ENUM('pending', 'reviewed', 'selected', 'completed', 'rejected'), defaultValue: 'pending' },
     internId: { type: DataTypes.STRING, allowNull: true, unique: true },
     joiningLetterId: { type: DataTypes.STRING, allowNull: true, unique: true },
+    assignmentId: { type: DataTypes.STRING, allowNull: true, unique: true },
     completionCertId: { type: DataTypes.STRING, allowNull: true, unique: true },
+    // One timestamp per document: a document exists for the intern only after the
+    // office issues it, and withdrawing it clears the number and the timestamp.
+    idCardIssuedAt: { type: DataTypes.DATE, allowNull: true },
+    letterIssuedAt: { type: DataTypes.DATE, allowNull: true },
+    assignmentIssuedAt: { type: DataTypes.DATE, allowNull: true },
+    certIssuedAt: { type: DataTypes.DATE, allowNull: true },
+    validFrom: { type: DataTypes.DATEONLY, allowNull: true },
+    validTill: { type: DataTypes.DATEONLY, allowNull: true },
+    supervisor: { type: DataTypes.STRING, allowNull: true },
     selectedAt: { type: DataTypes.DATE, allowNull: true },
     completedAt: { type: DataTypes.DATE, allowNull: true }
 }, { timestamps: true });

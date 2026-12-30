@@ -59,8 +59,8 @@ const SOURCES = {
     label: { en: 'Internship', hi: 'इंटर्नशिप' },
     model: InternshipApplication,
     name: (r) => r.fullName,
-    detail: (r) => [r.internshipType, r.college, r.course].filter(Boolean).join(' — '),
-    fields: ['fullName', 'email', 'phone', 'college', 'course', 'internshipType', 'duration', 'message', 'status'],
+    detail: (r) => [r.applicationNo, r.programmeType, r.internshipType, r.mode].filter(Boolean).join(' — '),
+    fields: ['applicationNo', 'fullName', 'email', 'phone', 'programmeType', 'internshipType', 'mode', 'college', 'course', 'state', 'district', 'duration', 'startDate', 'availability', 'skills', 'portfolioUrl', 'message', 'status', 'internId', 'joiningLetterId', 'assignmentId', 'completionCertId', 'idCardIssuedAt', 'letterIssuedAt', 'assignmentIssuedAt', 'certIssuedAt', 'validFrom', 'validTill', 'supervisor', 'policyVersion'],
   },
   contact: {
     label: { en: 'Contact', hi: 'संपर्क' },
