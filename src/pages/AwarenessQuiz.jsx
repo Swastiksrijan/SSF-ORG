@@ -3,7 +3,6 @@ import { FaGraduationCap, FaCheckCircle, FaTimesCircle, FaWhatsapp, FaArrowLeft,
 import { Link } from "@tanstack/react-router";
 import AuthModal from "../components/AuthModal";
 import { API_BASE_URL, ENDPOINTS } from "../config/api";
-import { generateCertificate } from "../utils/generateCertificate";
 
 const SESSION_KEY = "ssf_user_session";
 const QUIZ_ID = "ssf-awareness-1";
@@ -105,6 +104,8 @@ export default function AwarenessQuiz() {
   const download = async () => {
     const cert = result?.certificate;
     if (!cert) return;
+    // The PDF library is ~130 KB; fetch it when the learner asks for the certificate.
+    const { generateCertificate } = await import("../utils/generateCertificate");
     await generateCertificate(cert.learnerName, cert.courseTitle || "SSF Quiz", new Date(cert.issuedAt || Date.now()), cert.certificateId, null, cert.courseTitle || "SSF Quiz");
   };
 

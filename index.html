@@ -9,6 +9,10 @@
   <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Loaded as a link, not an @import: an import is discovered only after the
+       main stylesheet arrives, which delayed the font swap and reflowed the hero
+       (CLS 0.17 on /Internship). -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;700&family=Merriweather:wght@400;700&display=swap" />
   <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />

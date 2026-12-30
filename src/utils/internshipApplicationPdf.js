@@ -4,8 +4,12 @@
 // and jsPDF cannot shape Indic script — so the sheet is rendered as HTML,
 // rasterised with html2canvas and stamped on A4. When that fails (older phone
 // and in-app browsers), the caller falls back to a print window instead.
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
+// Both libraries are ~175 KB together and are only needed when a PDF is
+// actually built, so they are fetched at that moment (see loaders below).
+let pdfLib;
+let canvasLib;
+const loadJsPdf = async () => (pdfLib ||= (await import('jspdf')).default);
+const loadHtml2canvas = async () => (canvasLib ||= (await import('html2canvas')).default);
 import latinUrl from '../assets/fonts/PlusJakartaSans-Variable.ttf?url';
 import devaRegularUrl from '../assets/fonts/NotoSansDevanagari-Regular.ttf?url';
 import devaBoldUrl from '../assets/fonts/NotoSansDevanagari-Bold.ttf?url';
@@ -228,6 +232,7 @@ async function renderSheet(html) {
     await Promise.all([
       "700 14px 'SSFDeva'", "400 11px 'SSFDeva'", "700 13px 'SSFLatin'", "400 10px 'SSFLatin'",
     ].map((f) => document.fonts.load(f).catch(() => {})));
+    const html2canvas = await loadHtml2canvas();
     return await html2canvas(host, { scale: 2, backgroundColor: '#ffffff', logging: false, width: 794, windowWidth: 794 });
   } finally {
     host.remove();
@@ -236,6 +241,7 @@ async function renderSheet(html) {
 
 export async function buildInternshipApplicationPdf(payload) {
   const canvas = await renderSheet(sheetHtml({ ...payload, rows: applicationRows(payload) }));
+  const jsPDF = await loadJsPdf();
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const pageW = pdf.internal.pageSize.getWidth();
   const pageH = pdf.internal.pageSize.getHeight();

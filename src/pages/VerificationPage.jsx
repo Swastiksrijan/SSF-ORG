@@ -3,7 +3,6 @@ import { useParams } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { FaCertificate, FaDownload, FaCheckCircle, FaTimesCircle, FaShieldAlt, FaIdCard, FaBuilding } from "react-icons/fa";
 import { ENDPOINTS } from "../config/api";
-import { generateCertificate } from "../utils/generateCertificate";
 
 export default function VerificationPage() {
     const { certId } = useParams();
@@ -35,6 +34,7 @@ export default function VerificationPage() {
         const issuedDate = data.issuedAt || data.approvedAt || new Date();
         const date = new Date(issuedDate).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
         const role = data.certificateType === "Membership Certificate" ? "member" : (data.volunteerType || "volunteer");
+        const { generateCertificate } = await import("../utils/generateCertificate");
         await generateCertificate(data.fullName, role, date, data.certId);
         setDownloaded(true);
     };

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { generateCertificate } from '../utils/generateCertificate';
 import { FaDownload, FaCertificate, FaCheckCircle, FaSpinner, FaExclamationCircle, FaLock, FaShieldAlt, FaTimesCircle } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { CONTACT_INFO } from '../config/contact';
@@ -40,6 +39,8 @@ export default function CertificateGenerator({ role }) {
                 day: 'numeric', month: 'long', year: 'numeric'
             });
 
+            // jsPDF is ~130 KB: load it only when a certificate is actually asked for.
+            const { generateCertificate } = await import('../utils/generateCertificate');
             await generateCertificate(record.fullName, record.volunteerType, today, record.certId);
             setGenerated(true);
         } catch (error) {
