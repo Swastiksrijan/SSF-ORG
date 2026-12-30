@@ -1607,7 +1607,7 @@ export default function Home() {
               Be Part of the Journey
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-              आज Swastik Srijan Foundation से जुड़िए। हर नागरिक, पेशेवर और संस्था के लिए सहयोग का एक सार्थक मार्ग है — अपनी भूमिका चुनिए।
+              आज स्वास्तिक सृजन फाउंडेशन समिति से जुड़िए। हर नागरिक, पेशेवर और संस्था के लिए सहयोग का एक सार्थक मार्ग है — अपनी भूमिका चुनिए।
             </p>
           </div>
 

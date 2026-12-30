@@ -82,7 +82,7 @@ export default function JourneyPage() {
                   “Since its inception in 2013, Swastik Srijan Foundation has been nurturing young lives from the grassroots. Children who joined our programs at a very young age have grown alongside our initiatives — participating, learning, and contributing to community development. Every step of this journey reflects our commitment to empowering underprivileged communities across India.”
                 </p>
                 <p className="font-hindi text-zinc-500 text-base border-l-4 border-[#176447]/30 pl-6 italic">
-                  “2013 में अपनी शुरुआत से, स्वास्तिक सृजन फाउंडेशन ने जमीनी स्तर से बच्चों और समुदायों का सशक्तिकरण किया है। जो बच्चे हमारे कार्यक्रमों में बहुत छोटे उम्र में जुड़े थे, वे अब हमारी पहल के साथ बढ़े हैं — भाग ले रहे हैं, सीख रहे हैं और समाज के विकास में योगदान दे रहे हैं। इस यात्रा का हर कदम वंचित समुदायों को सशक्त बनाने के हमारे संकल्प को दर्शाता है।”
+                  “2013 में अपनी शुरुआत से, स्वास्तिक सृजन फाउंडेशन समिति ने जमीनी स्तर से बच्चों और समुदायों का सशक्तिकरण किया है। जो बच्चे हमारे कार्यक्रमों में बहुत छोटे उम्र में जुड़े थे, वे अब हमारी पहल के साथ बढ़े हैं — भाग ले रहे हैं, सीख रहे हैं और समाज के विकास में योगदान दे रहे हैं। इस यात्रा का हर कदम वंचित समुदायों को सशक्त बनाने के हमारे संकल्प को दर्शाता है।”
                 </p>
               </div>
 

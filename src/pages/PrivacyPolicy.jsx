@@ -34,7 +34,7 @@ export default function PrivacyPolicy() {
       title: "1. Introduction",
       hindi: "परिचय",
       content:
-        "Swastik Srijan Foundation (“SSF”, “we”, “our”) respects your privacy and is committed to responsible handling of personal information. This Privacy Policy explains what information may be collected when you visit or interact with our website, why it may be used, how it may be protected, and how you can contact us about your information."
+        "Swastik Srijan Foundation Samiti (“SSF”, “we”, “our”) respects your privacy and is committed to responsible handling of personal information. This Privacy Policy explains what information may be collected when you visit or interact with our website, why it may be used, how it may be protected, and how you can contact us about your information."
     },
     {
       id: "collection",
@@ -191,7 +191,7 @@ export default function PrivacyPolicy() {
                     Privacy <span className="text-[#176447]">Policy</span>
                   </motion.h1>
                   <p className="mt-4 text-base sm:text-lg lg:text-xl text-slate-200 leading-relaxed max-w-3xl">
-                    How Swastik Srijan Foundation collects, uses, protects and manages personal information.
+                    How Swastik Srijan Foundation Samiti collects, uses, protects and manages personal information.
                   </p>
                   <p className="mt-3 text-sm sm:text-base text-orange-200 font-serif font-bold italic">
                     आपकी जानकारी की सुरक्षा, जिम्मेदार उपयोग और पारदर्शी डेटा प्रबंधन के लिए हमारी नीति।
@@ -210,7 +210,7 @@ export default function PrivacyPolicy() {
               </div>
             </motion.div>
             <div className="mt-4 flex flex-wrap justify-between gap-2 px-2 text-xs text-slate-400">
-              <span>Swastik Srijan Foundation</span>
+              <span>Swastik Srijan Foundation Samiti</span>
               <span>Last reviewed: 24 November 2026</span>
             </div>
           </div>
@@ -225,7 +225,7 @@ export default function PrivacyPolicy() {
             <div className="shrink-0 w-14 h-14 rounded-2xl bg-[#12345A]/5 border border-[#12345A]/10 flex items-center justify-center text-2xl text-[#176447]"><FaCheckCircle /></div>
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 mb-3">Your Privacy Matters to Us</h2>
-              <p className="text-base sm:text-lg text-zinc-600 leading-relaxed">Swastik Srijan Foundation is committed to transparency, accountability and responsible handling of personal information entrusted to us. This page is designed to explain our approach in clear, accessible language.</p>
+              <p className="text-base sm:text-lg text-zinc-600 leading-relaxed">Swastik Srijan Foundation Samiti is committed to transparency, accountability and responsible handling of personal information entrusted to us. This page is designed to explain our approach in clear, accessible language.</p>
               <div className="mt-5 inline-flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500">
                 <span className="rounded-full bg-zinc-100 px-3 py-1.5">Privacy</span>
                 <span className="rounded-full bg-zinc-100 px-3 py-1.5">Security</span>
@@ -269,7 +269,7 @@ export default function PrivacyPolicy() {
           <div className="p-8 sm:p-10 lg:p-14 text-center relative z-10">
             <div className="w-16 h-16 bg-[#176447] text-white rounded-2xl mx-auto flex items-center justify-center text-2xl mb-5 shadow-lg"><FaEnvelope /></div>
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">Privacy Questions or Data Request?</h2>
-            <p className="text-slate-300 text-base sm:text-lg mb-7 max-w-2xl mx-auto leading-relaxed">For access, correction, deletion, consent withdrawal, privacy questions or a grievance, please contact Swastik Srijan Foundation through the official details below.</p>
+            <p className="text-slate-300 text-base sm:text-lg mb-7 max-w-2xl mx-auto leading-relaxed">For access, correction, deletion, consent withdrawal, privacy questions or a grievance, please contact Swastik Srijan Foundation Samiti through the official details below.</p>
             <div className="bg-white/10 backdrop-blur-sm p-5 sm:p-6 rounded-2xl border border-white/15 inline-block max-w-full">
               <p className="text-xs text-slate-400 uppercase tracking-wider mb-2">Official Privacy Contact</p>
               <button

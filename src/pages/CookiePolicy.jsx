@@ -11,7 +11,7 @@ const items = [
     {
         title: "How We Use Them",
         icon: FaShieldAlt,
-        text: "Swastik Srijan Foundation uses cookies or similar technologies only where they are needed to operate, secure or improve the website. Where optional technologies are introduced, their purpose should be explained clearly."
+        text: "Swastik Srijan Foundation Samiti uses cookies or similar technologies only where they are needed to operate, secure or improve the website. Where optional technologies are introduced, their purpose should be explained clearly."
     },
     {
         title: "Essential Functionality",

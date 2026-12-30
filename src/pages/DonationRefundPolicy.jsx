@@ -31,7 +31,7 @@ export default function DonationRefundPolicy() {
           <section>
             <h3 className="text-2xl font-semibold mb-3 text-[#12345A]">1. Voluntary Donations</h3>
             <p className="text-zinc-600">
-              All donations made to Swastik Srijan Foundation are voluntary. Donors may choose the amount and purpose of their contribution where options are provided during the donation process. By donating, the donor acknowledges that the donation is made willingly to support the Foundation's charitable activities.
+              All donations made to Swastik Srijan Foundation Samiti are voluntary. Donors may choose the amount and purpose of their contribution where options are provided during the donation process. By donating, the donor acknowledges that the donation is made willingly to support the Foundation's charitable activities.
             </p>
           </section>
 

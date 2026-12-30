@@ -76,7 +76,7 @@ export const POLICY_MANUAL_MARKDOWN = `# SWASTIK SRIJAN FOUNDATION
 
 # 1. Purpose — उद्देश्य
 
-यह Integrated Policy & Procedure Manual Swastik Srijan Foundation (SSF) के पूरे संस्थागत कार्य को एक समान, पारदर्शी, जिम्मेदार, रिकॉर्ड-आधारित और audit-ready तरीके से संचालित करने के लिए बनाया गया है।
+यह Integrated Policy & Procedure Manual स्वास्तिक सृजन फाउंडेशन समिति (SSF) के पूरे संस्थागत कार्य को एक समान, पारदर्शी, जिम्मेदार, रिकॉर्ड-आधारित और audit-ready तरीके से संचालित करने के लिए बनाया गया है।
 
 इस Manual का उद्देश्य है:
 

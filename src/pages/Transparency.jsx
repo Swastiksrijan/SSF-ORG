@@ -20,8 +20,8 @@ const policies = [
 ];
 
 const sections = [
-    { title: "Commitment to Transparency", hindi: "पारदर्शिता के प्रति हमारी प्रतिबद्धता", icon: <FaLock />, content: ["Transparency is a core value of Swastik Srijan Foundation. We believe that openness in operations, finances, and reporting builds trust and strengthens our commitment to social responsibility.", "We ensure that our governance, financial practices, and program implementation are conducted with integrity, responsibility, and openness."] },
-    { title: "Legal & Registration Details", hindi: "कानूनी और पंजीकरण विवरण", icon: <FaGavel />, content: ["Swastik Srijan Foundation is a registered non-profit organization operating in accordance with applicable laws and regulations."], details: [
+    { title: "Commitment to Transparency", hindi: "पारदर्शिता के प्रति हमारी प्रतिबद्धता", icon: <FaLock />, content: ["Transparency is a core value of Swastik Srijan Foundation Samiti. We believe that openness in operations, finances, and reporting builds trust and strengthens our commitment to social responsibility.", "We ensure that our governance, financial practices, and program implementation are conducted with integrity, responsibility, and openness."] },
+    { title: "Legal & Registration Details", hindi: "कानूनी और पंजीकरण विवरण", icon: <FaGavel />, content: ["Swastik Srijan Foundation Samiti is a registered non-profit organization operating in accordance with applicable laws and regulations."], details: [
         { label: "Registration Act", value: "Madhya Pradesh Societies Registration Act, 1973" },
         { label: "Registration Number", value: "05/22/03/11448/13" },
         { label: "Year of Registration", value: "2013" },
@@ -30,8 +30,8 @@ const sections = [
         { label: "Primary Focus Area", value: "Rewa, Madhya Pradesh, India" }
     ] },
     { title: "Governance & Compliance", hindi: "शासन और अनुपालन", icon: <FaBalanceScale />, content: ["The foundation is governed by its duly constituted Governing Body, which oversees policy decisions, compliance, and strategic direction.", "All activities are carried out in alignment with the organization’s rules, regulations, and objectives."] },
-    { title: "Financial Transparency", hindi: "वित्तीय पारदर्शिता", icon: <FaHandHoldingUsd />, content: ["Swastik Srijan Foundation follows responsible financial management practices to ensure that resources are utilized effectively and ethically.", "Financial information and reports are maintained to reflect the proper use of funds in support of our programs and initiatives."] },
-    { title: "Ethical Practices", hindi: "नैतिक व्यवहार", icon: <FaFileContract />, content: ["Swastik Srijan Foundation adheres to ethical practices, fairness, and accountability in all interactions.", "We uphold principles of honesty, non-discrimination, and respect for human dignity in our work."] }
+    { title: "Financial Transparency", hindi: "वित्तीय पारदर्शिता", icon: <FaHandHoldingUsd />, content: ["Swastik Srijan Foundation Samiti follows responsible financial management practices to ensure that resources are utilized effectively and ethically.", "Financial information and reports are maintained to reflect the proper use of funds in support of our programs and initiatives."] },
+    { title: "Ethical Practices", hindi: "नैतिक व्यवहार", icon: <FaFileContract />, content: ["Swastik Srijan Foundation Samiti adheres to ethical practices, fairness, and accountability in all interactions.", "We uphold principles of honesty, non-discrimination, and respect for human dignity in our work."] }
 ];
 
 export default function Transparency() {

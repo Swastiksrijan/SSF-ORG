@@ -319,13 +319,13 @@ const HumanityAndTruth = () => {
           </div>
         </section>
 
-        {/* 13. Swastik Srijan Foundation का अनुभव */}
+        {/* 13. स्वास्तिक सृजन फाउंडेशन समिति का अनुभव */}
         <section className="bg-[#12345A] text-white p-8 md:p-12 rounded-2xl relative overflow-hidden shadow-[0_26px_60px_-30px_rgba(18,52,90,0.9)]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16"></div>
           <div className="mb-8 flex items-center gap-4 relative z-10">
             <EmblemChip tone="dark"><EmblemHands /></EmblemChip>
             <h2 className="text-2xl md:text-3xl font-hindi font-bold">
-              13. Swastik Srijan Foundation का अनुभव <span className="block text-xl font-merriweather font-normal opacity-60 mt-1">Experience of Swastik Srijan Foundation</span>
+              13. स्वास्तिक सृजन फाउंडेशन समिति का अनुभव <span className="block text-xl font-merriweather font-normal opacity-60 mt-1">Experience of Swastik Srijan Foundation</span>
             </h2>
           </div>
           <div className="grid md:grid-cols-3 gap-8 text-center relative z-10">

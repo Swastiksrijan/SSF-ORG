@@ -30,7 +30,7 @@ export default function TermsAndConditions() {
       icon: <FaFileContract />,
       title: "1. Acceptance of Terms",
       content:
-        "By accessing or using the Swastik Srijan Foundation website, you acknowledge that you have read and understood these Terms of Use and agree to follow them. If you do not agree, please discontinue use of the website.",
+        "By accessing or using the Swastik Srijan Foundation Samiti website, you acknowledge that you have read and understood these Terms of Use and agree to follow them. If you do not agree, please discontinue use of the website.",
     },
     {
       id: "website-use",
@@ -51,7 +51,7 @@ export default function TermsAndConditions() {
       icon: <FaCopyright />,
       title: "4. Website Content & Intellectual Property",
       content:
-        "Unless otherwise stated, website text, graphics, logos, photographs, designs, documents and other original materials are owned by or used by Swastik Srijan Foundation with appropriate rights. They must not be copied, reproduced, modified, distributed or commercially exploited without permission, except where permitted by applicable law.",
+        "Unless otherwise stated, website text, graphics, logos, photographs, designs, documents and other original materials are owned by or used by Swastik Srijan Foundation Samiti with appropriate rights. They must not be copied, reproduced, modified, distributed or commercially exploited without permission, except where permitted by applicable law.",
     },
     {
       id: "user-content",
@@ -85,7 +85,7 @@ export default function TermsAndConditions() {
       icon: <FaExternalLinkAlt />,
       title: "8. External Links & Third-Party Services",
       content:
-        "The website may link to external websites, portals or services for convenience, including services used for payments, documents, forms or other activities. Such third-party services operate under their own terms and policies. Swastik Srijan Foundation is not responsible for the content, availability or policies of external websites.",
+        "The website may link to external websites, portals or services for convenience, including services used for payments, documents, forms or other activities. Such third-party services operate under their own terms and policies. Swastik Srijan Foundation Samiti is not responsible for the content, availability or policies of external websites.",
     },
     {
       id: "privacy",
@@ -162,7 +162,7 @@ export default function TermsAndConditions() {
                     Terms <span className="text-[#176447]">&</span> Conditions
                   </h1>
                   <p className="mt-4 text-base font-medium leading-relaxed text-zinc-200 sm:text-lg">
-                    Please read these terms carefully before using the Swastik Srijan Foundation website.
+                    Please read these terms carefully before using the Swastik Srijan Foundation Samiti website.
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-400 sm:text-base">
                     नियम और शर्तें — हमारी वेबसाइट का उपयोग करने से पहले कृपया इन शर्तों को ध्यान से पढ़ें।
@@ -192,7 +192,7 @@ export default function TermsAndConditions() {
             <span>Effective for website use</span>
             <span className="rounded-full bg-zinc-100 px-3 py-2 tracking-normal text-zinc-500">Last Updated: 24 November 2026</span>
           </div>
-          <h2 className="mb-4 text-2xl font-black text-zinc-900 sm:text-3xl">Welcome to Swastik Srijan Foundation</h2>
+          <h2 className="mb-4 text-2xl font-black text-zinc-900 sm:text-3xl">Welcome to Swastik Srijan Foundation Samiti</h2>
           <p className="text-base leading-8 text-zinc-600 sm:text-lg">
             These Terms of Use explain the basic rules governing access to and use of our website and online facilities. They are designed to support responsible use, transparency and respectful interaction with the Foundation.
           </p>

@@ -90,8 +90,8 @@ export default function FooterSection() {
             <Link to="/" className="inline-flex w-fit shrink-0 items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffc46b]">
               <img src={logoImg} alt="Swastik Srijan Foundation Samiti logo" className="h-[68px] w-[68px] rounded-full bg-white p-1.5 object-contain shadow-xl" />
               <span>
-                <span className="block text-lg font-extrabold leading-tight sm:text-xl">Swastik Srijan Foundation</span>
-                <span className="mt-1 block text-[10px] font-bold uppercase tracking-[.22em] text-[#ffc46b]">Samiti · Established 2013</span>
+                <span className="block text-lg font-extrabold leading-tight sm:text-xl">Swastik Srijan Foundation Samiti</span>
+                <span className="mt-1 block text-[10px] font-bold uppercase tracking-[.22em] text-[#ffc46b]">Established 2013 · Rewa, Madhya Pradesh</span>
               </span>
             </Link>
             <div className="max-w-2xl sm:border-l sm:border-white/15 sm:pl-5">

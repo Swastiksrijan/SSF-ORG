@@ -25,7 +25,7 @@ The archived account describes these support activities:
 3. Debunk myths surrounding the donation process to encourage more volunteers.
 
 The process involves separating plasma from the blood and returning the remaining components to the donor. Plasma donation must be assessed and carried out by an authorized blood centre, following medical screening and applicable guidelines. This historical account should not be read as a current donor registry or medical service announcement.`,
-      hi: `प्लाज्मा दान को अक्सर 'जीवन का उपहार' कहा जाता है। COVID-19 महामारी के चरम के दौरान, स्वस्थ हो चुके व्यक्तियों के प्लाज्मा की मांग आसमान छू गई, जिससे कई लोगों के लिए जीवन और मृत्यु के बीच एक महत्वपूर्ण पुल बन गया। स्वास्तिक सृजन फाउंडेशन (SSF) ने इस तात्कालिकता को पहचाना और एक समर्पित प्लाज्मा सपोर्ट सेल लॉन्च किया।
+      hi: `प्लाज्मा दान को अक्सर 'जीवन का उपहार' कहा जाता है। COVID-19 महामारी के चरम के दौरान, स्वस्थ हो चुके व्यक्तियों के प्लाज्मा की मांग आसमान छू गई, जिससे कई लोगों के लिए जीवन और मृत्यु के बीच एक महत्वपूर्ण पुल बन गया। स्वास्तिक सृजन फाउंडेशन समिति (SSF) ने इस तात्कालिकता को पहचाना और एक समर्पित प्लाज्मा सपोर्ट सेल लॉन्च किया।
 
 हमारी टीम ने चौबीसों घंटे काम किया:
 1. संकट में फंसे परिवारों के साथ सत्यापित दाताओं को जोड़ना।
@@ -51,7 +51,7 @@ The process involves separating plasma from the blood and returning the remainin
       en: `During the COVID-19 pandemic, Swastik Srijan Foundation carried out community-service and relief activities to support people affected by the crisis. The Foundation’s work during this period was reported in newspapers on multiple occasions.
 
 The archived coverage and activity records document the Foundation’s contribution during an exceptionally difficult period. This is a historical account; specific activities and beneficiary numbers should be read from the corresponding newspaper reports and original records.`,
-      hi: `COVID-19 महामारी के दौरान स्वास्तिक सृजन फाउंडेशन ने संकट से प्रभावित लोगों की सहायता के लिए सामुदायिक सेवा और राहत के कई कार्य किए। इस अवधि में फाउंडेशन के कार्यों की खबरें कई बार अखबारों में प्रकाशित हुईं।
+      hi: `COVID-19 महामारी के दौरान स्वास्तिक सृजन फाउंडेशन समिति ने संकट से प्रभावित लोगों की सहायता के लिए सामुदायिक सेवा और राहत के कई कार्य किए। इस अवधि में फाउंडेशन के कार्यों की खबरें कई बार अखबारों में प्रकाशित हुईं।
 
 अभिलेखित समाचार और गतिविधि संबंधी रिकॉर्ड उस कठिन समय में फाउंडेशन के योगदान का विवरण देते हैं। यह एक ऐतिहासिक विवरण है; विशेष गतिविधियों और लाभार्थियों की संख्या के लिए संबंधित समाचार-कतरनों और मूल रिकॉर्ड को देखा जाना चाहिए।`
     }
@@ -72,7 +72,7 @@ The archived coverage and activity records document the Foundation’s contribut
       en: `At Dadar School, Swastik Srijan Foundation provided computer support to strengthen teaching and learning facilities. The initiative was also covered in newspaper reports.
 
 Following the support, the school’s results improved; some students subsequently scored 98 and 95 marks. These are individual students’ reported marks, not a percentage improvement attributed solely to the computers. The result details should be read alongside the school’s examination records and related news coverage.`,
-      hi: `दादर स्कूल में स्वास्तिक सृजन फाउंडेशन ने शिक्षण और अध्ययन सुविधाओं को बेहतर बनाने के लिए कंप्यूटर सहायता दी। इस पहल की खबर अखबार में भी प्रकाशित हुई थी।
+      hi: `दादर स्कूल में स्वास्तिक सृजन फाउंडेशन समिति ने शिक्षण और अध्ययन सुविधाओं को बेहतर बनाने के लिए कंप्यूटर सहायता दी। इस पहल की खबर अखबार में भी प्रकाशित हुई थी।
 
 इस सहायता के बाद स्कूल के परिणामों में सुधार हुआ और कुछ विद्यार्थियों ने आगे चलकर 98 और 95 अंक प्राप्त किए। ये विद्यार्थियों के व्यक्तिगत प्राप्तांक हैं, कंप्यूटर सहायता के कारण परिणाम में हुई प्रतिशत वृद्धि नहीं। परिणामों के विवरण को स्कूल के परीक्षा रिकॉर्ड और संबंधित समाचारों के साथ देखा जाना चाहिए।`
     }
@@ -156,7 +156,7 @@ Essential supplies, hygiene kits, and educational materials were distributed. Vo
       en: `Swastik Srijan Foundation is at the forefront of empowering women, recognizing their pivotal role in community development. We are committed to dismantling barriers and providing opportunities for women to realize their full potential.
 
 Our medical outreach programs focus on holistic well-being, while self-defense workshops aim to enhance safety and confidence. We also support women entrepreneurs with mentorship and financial assistance, and actively advocate for their legal rights, ensuring a secure and equitable environment for all.`,
-      hi: `स्वास्तिक सृजन फाउंडेशन महिलाओं को सशक्त बनाने में सबसे आगे है, सामुदायिक विकास में उनकी महत्वपूर्ण भूमिका को पहचानता है। हम बाधाओं को दूर करने और महिलाओं को उनकी पूरी क्षमता का एहसास करने के अवसर प्रदान करने के लिए प्रतिबद्ध हैं।
+      hi: `स्वास्तिक सृजन फाउंडेशन समिति महिलाओं को सशक्त बनाने में सबसे आगे है, सामुदायिक विकास में उनकी महत्वपूर्ण भूमिका को पहचानता है। हम बाधाओं को दूर करने और महिलाओं को उनकी पूरी क्षमता का एहसास करने के अवसर प्रदान करने के लिए प्रतिबद्ध हैं।
 
 हमारे चिकित्सा आउटरीच कार्यक्रम समग्र कल्याण पर ध्यान केंद्रित करते हैं, जबकि आत्मरक्षा कार्यशालाओं का उद्देश्य सुरक्षा और आत्मविश्वास बढ़ाना है। हम महिला उद्यमियों को परामर्श और वित्तीय सहायता के साथ भी समर्थन करते हैं, और उनके कानूनी अधिकारों के लिए सक्रिय रूप से वकालत करते हैं, जो सभी के लिए एक सुरक्षित और समान वातावरण सुनिश्चित करते हैं।`
     }
@@ -198,7 +198,7 @@ This direct interaction helps us build a deeper bond with the community and unde
       en: `At Swastik Srijan Foundation, we believe that 'Seva' (Service) extends to all living beings. Recently, our volunteers successfully rescued a cow from a deep village ditch, showing that no life is too small for our attention.
 
 Our animal welfare wing works to protect strays and wildlife, providing medical care and emergency response. We encourage everyone to be compassionate towards the creatures we share our environment with.`,
-      hi: `स्वास्तिक सृजन फाउंडेशन में, हमारा मानना है कि 'सेवा' सभी जीवित प्राणियों तक विस्तृत है। हाल ही में, हमारे स्वयंसेवकों ने एक गहरे ग्रामीण गड्ढे से एक गाय को सफलतापूर्वक बचाया, यह दिखाते हुए कि हमारे ध्यान के लिए कोई भी जीवन छोटा नहीं है।
+      hi: `स्वास्तिक सृजन फाउंडेशन समिति में, हमारा मानना है कि 'सेवा' सभी जीवित प्राणियों तक विस्तृत है। हाल ही में, हमारे स्वयंसेवकों ने एक गहरे ग्रामीण गड्ढे से एक गाय को सफलतापूर्वक बचाया, यह दिखाते हुए कि हमारे ध्यान के लिए कोई भी जीवन छोटा नहीं है।
 
 हमारा पशु कल्याण विंग लावारिस पशुओं और वन्यजीवों की रक्षा के लिए काम करता है, चिकित्सा देखभाल और आपातकालीन प्रतिक्रिया प्रदान करता है। हम सभी को उन प्राणियों के प्रति दयालु होने के लिए प्रोत्साहित करते हैं जिनके साथ हम अपना वातावरण साझा करते हैं।`
     }

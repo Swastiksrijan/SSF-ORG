@@ -32,7 +32,7 @@ export default function LegalPolicies() {
                         <div className="space-y-3">
                             <h3 className="text-lg font-semibold text-zinc-800">1.1 Introduction</h3>
                             <p className="text-zinc-600 leading-relaxed">
-                                Swastik Srijan Foundation ("SSF", "we", "us", or "our") is committed to protecting
+                                Swastik Srijan Foundation Samiti ("SSF", "we", "us", or "our") is committed to protecting
                                 the privacy and security of personal information of our donors, beneficiaries,
                                 volunteers, and website visitors. This Privacy Policy outlines how we collect,
                                 use, store, and protect your personal data with reference to the Digital Personal Data Protection Act, 2023 (DPDP Act), rules brought into force, and other applicable Indian laws, as applicable.
@@ -146,7 +146,7 @@ export default function LegalPolicies() {
                         <div className="space-y-3">
                             <h3 className="text-lg font-semibold text-zinc-800">2.1 Acceptance of Terms</h3>
                             <p className="text-zinc-600 leading-relaxed">
-                                By accessing or using the Swastik Srijan Foundation website and services, you
+                                By accessing or using the Swastik Srijan Foundation Samiti website and services, you
                                 agree to comply with and be bound by these Terms and Conditions. If you do not
                                 agree with any part of these terms, please do not use our website or services.
                             </p>
@@ -175,7 +175,7 @@ export default function LegalPolicies() {
                             <h3 className="text-lg font-semibold text-zinc-800">2.3 Intellectual Property Rights</h3>
                             <p className="text-zinc-600 leading-relaxed">
                                 All content on this website, including text, images, logos, graphics, videos,
-                                and software, is the property of Swastik Srijan Foundation or its content suppliers
+                                and software, is the property of Swastik Srijan Foundation Samiti or its content suppliers
                                 and is protected by Indian and international copyright laws. Unauthorized use,
                                 reproduction, or distribution of this content is strictly prohibited.
                             </p>
@@ -208,7 +208,7 @@ export default function LegalPolicies() {
                         <div className="space-y-3">
                             <h3 className="text-lg font-semibold text-zinc-800">2.6 Limitation of Liability</h3>
                             <p className="text-zinc-600 leading-relaxed">
-                                Swastik Srijan Foundation shall not be liable for any direct, indirect, incidental,
+                                Swastik Srijan Foundation Samiti shall not be liable for any direct, indirect, incidental,
                                 consequential, or punitive damages arising from your use of or inability to use our
                                 website or services, even if we have been advised of the possibility of such damages.
                             </p>
@@ -240,7 +240,7 @@ export default function LegalPolicies() {
                         <div className="space-y-3">
                             <h3 className="text-lg font-semibold text-zinc-800">3.1 General Policy</h3>
                             <p className="text-zinc-600 leading-relaxed">
-                                Donations made to Swastik Srijan Foundation are generally non-refundable as they
+                                Donations made to Swastik Srijan Foundation Samiti are generally non-refundable as they
                                 are considered voluntary contributions towards our charitable activities. However,
                                 we understand that errors may occur.
                             </p>
@@ -306,7 +306,7 @@ export default function LegalPolicies() {
                         </p>
                         <div className="bg-zinc-50 p-4 rounded-lg mt-3">
                             <p className="text-zinc-700"><strong>Grievance Contact</strong></p>
-                            <p className="text-zinc-600">Swastik Srijan Foundation</p>
+                            <p className="text-zinc-600">Swastik Srijan Foundation Samiti</p>
                             <p className="text-zinc-600">Email: {CONTACT_INFO.dataProtectionOfficer.email}</p>
                             <p className="text-zinc-600">Phone: {CONTACT_INFO.dataProtectionOfficer.phone}</p>
                             <p className="text-zinc-600 mt-2">
@@ -351,7 +351,7 @@ export default function LegalPolicies() {
                             For any questions, concerns, or requests regarding these policies:
                         </p>
                         <div className="bg-zinc-50 p-4 rounded-lg mt-3">
-                            <p className="text-zinc-700"><strong>Swastik Srijan Foundation</strong></p>
+                            <p className="text-zinc-700"><strong>Swastik Srijan Foundation Samiti</strong></p>
                             <p className="text-zinc-600">Email: {CONTACT_INFO.primaryEmail}</p>
                             <p className="text-zinc-600">Website: www.swastiksrijan.org</p>
                             <p className="text-zinc-600">Address: {CONTACT_INFO.address.registered}</p>

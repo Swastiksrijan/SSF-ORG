@@ -3,7 +3,7 @@ import pageHeader from "../assets/page-header.webp";
 import { FaArrowRight, FaHandsHelping, FaHeart, FaHandshake, FaUsers, FaClock, FaLightbulb, FaTools, FaNetworkWired, FaBuilding, FaGraduationCap, FaStethoscope, FaLaptopCode, FaUserTie, FaPeopleCarry, FaCheckCircle } from "react-icons/fa";
 
 const roles = [
-  { icon: FaUsers, title: "BECOME A MEMBER", text: "Swastik Srijan Foundation की दीर्घकालिक यात्रा का हिस्सा बनिए।", href: "/GetInvolved#member", tone: "blue" },
+  { icon: FaUsers, title: "BECOME A MEMBER", text: "स्वास्तिक सृजन फाउंडेशन समिति की दीर्घकालिक यात्रा का हिस्सा बनिए।", href: "/GetInvolved#member", tone: "blue" },
   { icon: FaHandsHelping, title: "BECOME A VOLUNTEER", text: "अपना समय, ज्ञान या skill समाज के काम में लगाइए।", href: "/GetInvolved#volunteer", tone: "green" },
   { icon: FaHeart, title: "BECOME A DONOR", text: "अपनी क्षमता के अनुसार किसी पहल को support कीजिए।", href: "/Donor", tone: "emerald" },
   { icon: FaHandshake, title: "COLLABORATE / PARTNER", text: "School, Hospital, Company, Institution, Professional या NGO के साथ मिलकर काम कीजिए।", href: "/PartnerWithUs", tone: "blue" },
@@ -59,7 +59,7 @@ export default function PremiumJoinPage() {
               2013 से — Humanity • Truth • Education • Health • Livelihood
             </p>
             <p className="mt-4 text-base md:text-xl leading-relaxed text-white/85 max-w-2xl">
-              आप सिर्फ देखने वाले नहीं हैं। Swastik Srijan Foundation की इस यात्रा में आपकी भी एक जगह हो सकती है।
+              आप सिर्फ देखने वाले नहीं हैं। स्वास्तिक सृजन फाउंडेशन समिति की इस यात्रा में आपकी भी एक जगह हो सकती है।
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="#choose" className="inline-flex items-center gap-3 rounded-2xl bg-[#176447] text-white px-7 py-4 font-extrabold shadow-xl hover:-translate-y-0.5 transition">
@@ -89,7 +89,7 @@ export default function PremiumJoinPage() {
 
       <section id="choose" className="py-24 md:py-32 px-5">
         <div className="max-w-7xl mx-auto">
-          <SectionTitle eyebrow="CHOOSE YOUR PATH">Swastik Srijan Foundation के साथ आप किस तरह जुड़ना चाहते हैं?</SectionTitle>
+          <SectionTitle eyebrow="CHOOSE YOUR PATH">स्वास्तिक सृजन फाउंडेशन समिति के साथ आप किस तरह जुड़ना चाहते हैं?</SectionTitle>
           <div className="grid md:grid-cols-2 gap-6">
             {roles.map(({icon:Icon,title,text,href,tone},i) => (
               <motion.a key={title} href={href} initial={{opacity:0,y:25}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.08}} className="group rounded-[2rem] border border-slate-200 bg-white p-7 md:p-9 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all">
@@ -124,7 +124,7 @@ export default function PremiumJoinPage() {
 
       <section id="your-place" className="py-24 md:py-32 px-5">
         <div className="max-w-7xl mx-auto">
-          <SectionTitle eyebrow="FIND YOUR PLACE">Swastik Srijan Foundation में आपकी जगह कहाँ है?</SectionTitle>
+          <SectionTitle eyebrow="FIND YOUR PLACE">स्वास्तिक सृजन फाउंडेशन समिति में आपकी जगह कहाँ है?</SectionTitle>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {places.map(([Icon,title,text]) => (
               <div key={title} className="rounded-3xl border border-slate-200 p-6 bg-white hover:shadow-xl transition">
@@ -167,7 +167,7 @@ export default function PremiumJoinPage() {
             <div>
               <p className="text-sm font-extrabold tracking-[.2em] text-[#176447] uppercase">A REAL JOURNEY</p>
               <h2 className="mt-4 text-4xl md:text-5xl font-black text-[#12345A]">2013 से एक यात्रा।</h2>
-              <p className="mt-5 text-lg leading-relaxed text-slate-600">Swastik Srijan Foundation की यात्रा लोगों, volunteers, members, well-wishers और अपने संसाधनों के सहयोग से आगे बढ़ती रही है।</p>
+              <p className="mt-5 text-lg leading-relaxed text-slate-600">स्वास्तिक सृजन फाउंडेशन समिति की यात्रा लोगों, volunteers, members, well-wishers और अपने संसाधनों के सहयोग से आगे बढ़ती रही है।</p>
               <p className="mt-4 font-bold text-[#12345A]">हम बड़े दावे नहीं करना चाहते। हम वास्तविक सहभागिता बनाना चाहते हैं।</p>
             </div>
             <div className="space-y-4">

@@ -70,7 +70,7 @@ function drawFrame(ctx, post, lang, progress) {
   ctx.fillText('SSF', 100, 102);
   ctx.font = '600 26px "Segoe UI", system-ui, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.85)';
-  ctx.fillText(hi ? 'स्वास्तिक सृजन फाउंडेशन' : 'Swastik Srijan Foundation', 340, 100);
+  ctx.fillText(hi ? 'स्वास्तिक सृजन फाउंडेशन समिति' : 'Swastik Srijan Foundation', 340, 100);
 
   // title (fades + rises in the first 15%)
   const tIn = Math.min(1, progress / 0.15);

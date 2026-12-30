@@ -85,8 +85,8 @@ export default function RegistrationDetails() {
       <PageHero
         image="/images/real/academy-board-compliance.webp"
         title="Registration Details"
-        subtitle="Official legal registration and governance information of Swastik Srijan Foundation."
-        hindiSubtitle="पंजीकरण विवरण - स्वास्तिक सृजन फाउंडेशन की आधिकारिक कानूनी पंजीकरण और शासन जानकारी।"
+        subtitle="Official legal registration and governance information of Swastik Srijan Foundation Samiti."
+        hindiSubtitle="पंजीकरण विवरण - स्वास्तिक सृजन फाउंडेशन समिति की आधिकारिक कानूनी पंजीकरण और शासन जानकारी।"
       />
 
       <div className="max-w-7xl mx-auto py-14 sm:py-20 lg:py-28 px-4 sm:px-6">

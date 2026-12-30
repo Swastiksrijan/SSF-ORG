@@ -2,7 +2,7 @@
 // Data is language-neutral; only fixed labels/messages live here.
 export const DICT = {
   app_name: { en: 'SSF OneOffice', hi: 'एस.एस.एफ. वनऑफिस' },
-  app_full: { en: 'Swastik Srijan Foundation — Integrated Management System', hi: 'स्वास्तिक सृजन फाउंडेशन — एकीकृत प्रबंधन प्रणाली' },
+  app_full: { en: 'Swastik Srijan Foundation — Integrated Management System', hi: 'स्वास्तिक सृजन फाउंडेशन समिति — एकीकृत प्रबंधन प्रणाली' },
   working_name: { en: 'SSF OneOffice', hi: 'एस.एस.एफ. वनऑफिस' },
   tagline: { en: 'One Organisation • One Record • Complete Accountability', hi: 'एक संस्था • एक रिकॉर्ड • पूर्ण जवाबदेही' },
   management_system: { en: 'Integrated Management System', hi: 'एकीकृत प्रबंधन प्रणाली' },
@@ -631,7 +631,7 @@ export const DICT = {
   message: { en: 'Message', hi: 'संदेश' },
   message_ph: { en: 'Type the message to send…', hi: 'भेजने के लिए संदेश लिखें…' },
   send: { en: 'Open app', hi: 'ऐप खोलें' },
-  wa_greeting: { en: 'Namaste, this is Swastik Srijan Foundation.', hi: 'नमस्ते, यह स्वास्तिक सृजन फाउंडेशन है।' },
+  wa_greeting: { en: 'Namaste, this is Swastik Srijan Foundation.', hi: 'नमस्ते, यह स्वास्तिक सृजन फाउंडेशन समिति है।' },
   paste_list: { en: 'Paste list', hi: 'सूची चिपकाएँ' },
   paste_hint: { en: 'One person per line: Name, email — matched to a person by name.', hi: 'प्रति पंक्ति एक व्यक्ति: नाम, ईमेल — नाम से व्यक्ति मिलाया जाएगा।' },
   paste_matched: { en: 'Matched', hi: 'मिलान' },

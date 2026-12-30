@@ -18,7 +18,7 @@ const ANSWERS = {
   "इतिहास / स्थापना": "Swastik Srijan Foundation Samiti का registration year 2013 है। संस्था का registered office Rewa, Madhya Pradesh में है।",
   "Registration Details": "SSF का Registration No. 05/22/03/11448/13 है। Registration Madhya Pradesh Societies Registration Act, 1973 के अंतर्गत है।",
   "संस्था के Objectives": "Registered objectives में education, skill development, women & child welfare, health, environment, agriculture & rural development, social justice, disability & rehabilitation, animal protection तथा cultural/social development के क्षेत्र शामिल हैं।",
-  "कार्य क्षेत्र — All India": "Swastik Srijan Foundation Samiti का कार्यक्षेत्र All India है। संस्था अपने registered objectives के अनुसार भारत के विभिन्न राज्यों और क्षेत्रों में आवश्यकता, उपलब्ध संसाधनों और सहयोग के आधार पर सामाजिक विकास से जुड़े कार्य कर सकती है।",
+  "कार्य क्षेत्र — All India": "स्वास्तिक सृजन फाउंडेशन समिति का कार्यक्षेत्र All India है। संस्था अपने registered objectives के अनुसार भारत के विभिन्न राज्यों और क्षेत्रों में आवश्यकता, उपलब्ध संसाधनों और सहयोग के आधार पर सामाजिक विकास से जुड़े कार्य कर सकती है।",
   "Website": "SSF की official website: https://swastiksrijan.org/",
   "कार्य क्षेत्र / Website": "Swastik Srijan Foundation Samiti का कार्यक्षेत्र All India है। Official website: https://swastiksrijan.org/",
   "Volunteer कैसे बनें?": "Volunteer के रूप में जुड़ने के लिए अपनी रुचि, location और skills के अनुसार Join/Get Involved section से interest submit करें। WhatsApp +91 9718346691 पर भी संपर्क कर सकते हैं।",

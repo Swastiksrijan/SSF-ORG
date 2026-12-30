@@ -28,7 +28,7 @@ export default function JoinFormPage() {
             <FaCheckCircle /> Swastik Srijan Foundation
           </div>
           <h1 className="mt-5 text-4xl md:text-6xl font-black tracking-tight text-[#12345A]">
-            Swastik Srijan Foundation से जुड़िए
+            स्वास्तिक सृजन फाउंडेशन समिति से जुड़िए
           </h1>
           <p className="mt-4 text-base md:text-xl leading-relaxed text-slate-600">
             आपका पहला कदम यहीं से शुरू होता है। अपनी भूमिका चुनिए और नीचे दिया गया form भरिए।

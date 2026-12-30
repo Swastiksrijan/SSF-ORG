@@ -251,7 +251,7 @@ export default function CampaignPage() {
         <div className="absolute inset-0 z-0">
           <img
             src="/images/real/ssf-classroom-2026-12.jpg"
-            alt="स्वास्तिक सृजन फाउंडेशन — शिक्षा, स्वास्थ्य और आजीविका की पहल"
+            alt="स्वास्तिक सृजन फाउंडेशन समिति — शिक्षा, स्वास्थ्य और आजीविका की पहल"
             className="h-full w-full object-cover object-[center_42%] md:object-[center_35%]"
             style={{ filter: "brightness(0.86) saturate(1.06) contrast(1.03)" }}
             fetchPriority="high"

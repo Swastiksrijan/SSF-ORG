@@ -99,7 +99,7 @@ export default function VolunteerHardcopy() {
 
         <section className="mt-5">
           <h2 className="section-heading">5. स्वयंसेवा हेतु प्रेरणा एवं योगदान / MOTIVATION & CONTRIBUTION</h2>
-          <p className="mb-1 text-xs">आप स्वास्तिक सृजन फाउंडेशन के साथ स्वयंसेवा क्यों करना चाहते हैं और किस प्रकार योगदान दे सकते हैं? / Why would you like to volunteer with Swastik Srijan Foundation, and how would you like to contribute?</p>
+          <p className="mb-1 text-xs">आप स्वास्तिक सृजन फाउंडेशन समिति के साथ स्वयंसेवा क्यों करना चाहते हैं और किस प्रकार योगदान दे सकते हैं? / Why would you like to volunteer with Swastik Srijan Foundation, and how would you like to contribute?</p>
           <div className="write-area"><div/><div/><div/><div/></div>
           <div className="form-grid mt-4">
             {line("उपलब्धता / Availability (दिन / समय)")}
