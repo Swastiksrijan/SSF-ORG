@@ -35,6 +35,16 @@ const COLUMNS = [
   { table: 'InternshipApplications', column: 'portfolioUrl', type: 'VARCHAR(255)' },
   // A reference number is issued the moment the application arrives.
   { table: 'InternshipApplications', column: 'applicationNo', type: 'VARCHAR(255)' },
+  // Four documents are issued by the office, one at a time, each with its own
+  // number and issue stamp; withdrawing one clears both.
+  { table: 'InternshipApplications', column: 'assignmentId', type: 'VARCHAR(255)' },
+  { table: 'InternshipApplications', column: 'idCardIssuedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'InternshipApplications', column: 'letterIssuedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'InternshipApplications', column: 'assignmentIssuedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'InternshipApplications', column: 'certIssuedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'InternshipApplications', column: 'validFrom', type: 'DATE' },
+  { table: 'InternshipApplications', column: 'validTill', type: 'DATE' },
+  { table: 'InternshipApplications', column: 'supervisor', type: 'VARCHAR(255)' },
   // Donors can attach a PAN / identity document and a profile photo.
   { table: 'Donors', column: 'idDocumentPath', type: 'VARCHAR(255)' },
   { table: 'Donors', column: 'profilePhotoPath', type: 'VARCHAR(255)' },
