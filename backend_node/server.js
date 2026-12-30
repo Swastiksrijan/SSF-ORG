@@ -229,6 +229,7 @@ const donorRoutes = require('./routes/donorRoutes');
 const roleDocumentRoutes = require('./routes/roleDocumentRoutes');
 const passwordResetRoutes = require('./routes/passwordResetRoutes');
 const imsRoutes = require('./routes/imsRoutes');
+const publicTeamRoutes = require('./routes/publicTeamRoutes');
 const socialRoutes = require('./routes/socialRoutes');
 const quizRoutes = require('./routes/quizRoutes');
 const adminDashboardRoutes = require('./routes/adminDashboardRoutes');
@@ -301,6 +302,7 @@ app.use('/api', donorRoutes);
 // Account password recovery.
 app.use('/api', passwordResetRoutes);
 app.use('/api', imsRoutes);
+app.use('/api', publicTeamRoutes);
 app.use('/api', socialRoutes);
 // Awareness quiz + automatic certificate issuance.
 app.use('/api', quizRoutes);

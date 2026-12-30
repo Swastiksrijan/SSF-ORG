@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
+import { API_BASE_URL } from "../config/api";
 import { FaArrowRight } from "react-icons/fa";
 import { Crown, Landmark, FileText, Coins, ScrollText, Users } from "lucide-react";
 
@@ -33,9 +35,11 @@ const POST_ICON = {
 const PRESIDENT_INTRO =
   "Founder & President of Swastik Srijan Foundation Samiti (SSF), guiding the Foundation’s mission, governance and community work since December 2013.";
 
-// Mirrors backend_node/data/managingCommittee.js — the single source of truth
-// for the current committee.
-const committee = [
+// The live roster comes from the IMS Managing Committee register through
+// GET /api/public/team, so an office bearer can be changed in the office app
+// without touching React. This list is the fallback for a cold or unreachable
+// register — the page must never show an empty team.
+const FALLBACK_COMMITTEE = [
   { name: "Mr. Ramesh Pandey", designation: "Founder & President", location: "Rewa, Madhya Pradesh", img: "/Teams_Images/founder-ramesh-pandey.jpg?v=2" },
   { name: "Ms. Preeti Shukla", designation: "Vice President", location: "Rewa, Madhya Pradesh", img: "/Teams_Images/image_19.webp" },
   { name: "Mr. Amit Kumar Pandey", designation: "Secretary", location: "Rewa, Madhya Pradesh", img: "/Teams_Images/image_15.jpg" },
@@ -68,11 +72,42 @@ const volunteers = [
 const nameOf = (p) => p.name.replace(/^(Mr\.|Ms\.|Mrs\.)\s*/, "");
 const isMember = (m) => /member/i.test(m.designation);
 const isPresident = (m) => /president/i.test(m.designation) && !/vice/i.test(m.designation);
-
-const president = committee.find(isPresident) || committee[0];
-const bearers = committee.filter((m) => !isPresident(m) && !isMember(m));
-const executives = committee.filter(isMember);
 const displayPost = (d) => (d === "Member" ? "Executive Member" : d);
+
+// Photos stay in the repo (public/Teams_Images) while the register holds names
+// and posts, so a known name keeps its photograph and an unknown one falls back
+// to a raised initials badge.
+const photoKey = (name) => String(name || "").toLowerCase().replace(/^(mr|ms|mrs)\.?\s+/, "").replace(/[^a-z]/g, "");
+const PHOTOS = new Map(
+  [...FALLBACK_COMMITTEE, ...advisory, ...stateLeadership, ...volunteers].map((p) => [photoKey(p.name), p.img]),
+);
+
+// The register stores the constitutional post ("President"); the site has always
+// credited the founder with the full designation.
+const cardFromRegister = (member) => ({
+  name: member.name,
+  designation: /^president$/i.test(member.position) ? "Founder & President" : member.position || "Member",
+  location: member.location || null,
+  img: PHOTOS.get(photoKey(member.name)) || member.photoUrl || null,
+  responsibility: member.responsibility || null,
+});
+
+function useCommittee() {
+  const [roster, setRoster] = useState(FALLBACK_COMMITTEE);
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/api/public/team`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const members = Array.isArray(data?.members) ? data.members : [];
+        if (active && members.length) setRoster(members.map(cardFromRegister));
+      })
+      .catch(() => {});
+    return () => { active = false; controller.abort(); };
+  }, []);
+  return roster;
+}
 
 const GRAIN =
   "radial-gradient(circle at 15% 12%, rgba(214,181,109,.14), transparent 42%), radial-gradient(circle at 85% 88%, rgba(23,75,58,.20), transparent 46%)";
@@ -183,7 +218,7 @@ function MatrixNode({ person, size = "md", ring, badge }) {
   );
 }
 
-function GovernanceMatrix() {
+function GovernanceMatrix({ president, bearers, executives }) {
   return (
     <div className="relative overflow-hidden rounded-[2rem] border border-[#E3E9F0] bg-white p-5 shadow-[0_40px_90px_-60px_rgba(0,35,68,.6)] sm:p-8 md:p-12">
       <span className="pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(circle at 50% 0%, rgba(0,35,68,.05), transparent 60%), radial-gradient(circle at 100% 100%, rgba(23,75,58,.05), transparent 55%)" }} aria-hidden="true" />
@@ -288,6 +323,11 @@ function SectionHeading({ eyebrow, title, subtitle }) {
 }
 
 export default function Team() {
+  const committee = useCommittee();
+  const president = committee.find(isPresident) || committee[0];
+  const bearers = committee.filter((m) => !isPresident(m) && !isMember(m));
+  const executives = committee.filter(isMember);
+
   return (
     <main className="min-h-screen bg-white font-sans">
       <section className=" relative isolate overflow-hidden bg-[#002344] px-5 pb-24 text-white md:pb-28">
@@ -335,7 +375,7 @@ export default function Team() {
 
       <section className="bg-white px-5 py-16 sm:px-8 md:py-20">
         <div className="mx-auto max-w-6xl">
-          <GovernanceMatrix />
+          <GovernanceMatrix president={president} bearers={bearers} executives={executives} />
         </div>
       </section>
 
