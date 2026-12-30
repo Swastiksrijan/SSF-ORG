@@ -6,11 +6,11 @@ import {
 
 // Shown the moment an application is accepted: the applicant keeps the number,
 // sees exactly what was stored, and leaves with a copy on their own phone.
-export default function InternshipApplicationReceipt({ applicationNo, data, resumeName, photoName, submittedAt, onClose }) {
+export default function InternshipApplicationReceipt({ applicationNo, data, resumeName, photoName, nocName, submittedAt, onClose }) {
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
   const [copied, setCopied] = useState(false);
-  const payload = { applicationNo, data, resumeName, photoName, submittedAt };
+  const payload = { applicationNo, data, resumeName, photoName, nocName, submittedAt };
   const rows = applicationRows(payload);
 
   const download = async () => {

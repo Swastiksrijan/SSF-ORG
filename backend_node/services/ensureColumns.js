@@ -16,6 +16,7 @@ const COLUMNS = [
   // Internship applications gained an optional photo + identity document so an
   // intern ID card can be issued (the form already promises one on selection).
   { table: 'InternshipApplications', column: 'profilePhotoPath', type: 'VARCHAR(255)' },
+  { table: 'InternshipApplications', column: 'nocPath', type: 'VARCHAR(255)' },
   { table: 'InternshipApplications', column: 'idDocumentPath', type: 'VARCHAR(255)' },
   { table: 'InternshipApplications', column: 'idType', type: 'VARCHAR(255)' },
   { table: 'InternshipApplications', column: 'identityNumber', type: 'VARCHAR(255)' },

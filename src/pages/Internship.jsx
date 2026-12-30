@@ -285,9 +285,14 @@ export default function Internship() {
 
         <div className="mx-auto grid w-full max-w-7xl items-center gap-9 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl space-y-4">
-            <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-black tracking-[.18em] text-[#F7D9A0] uppercase">
-              Internship · Volunteering · Fellowship · Research
-            </p>
+            <div className="space-y-2">
+              <p className="font-display text-[13px] font-black tracking-[.2em] text-[#F7C66B] uppercase sm:text-sm">
+                Swastik Srijan Foundation Samiti
+              </p>
+              <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-black tracking-[.18em] text-[#F7D9A0] uppercase">
+                Internship · Volunteering · Fellowship · Research
+              </p>
+            </div>
             <h1 className="font-display text-4xl leading-[1.08] font-black sm:text-5xl xl:text-6xl">
               Learn. Lead. <span className="text-[#F7C66B]">Serve.</span>
             </h1>

@@ -21,7 +21,7 @@ const SOURCE_LABELS = {
 };
 // Internal columns and raw stamps: the operator reads documents in the issuer
 // panel, not as ISO timestamps and storage paths in the field grid.
-const HIDDEN_DETAIL = new Set(['id', 'resumePath', 'profilePhotoPath', 'idDocumentPath', 'identityNumber', 'policyVersion', 'idCardIssuedAt', 'letterIssuedAt', 'assignmentIssuedAt', 'certIssuedAt']);
+const HIDDEN_DETAIL = new Set(['id', 'resumePath', 'profilePhotoPath', 'nocPath', 'idDocumentPath', 'identityNumber', 'policyVersion', 'idCardIssuedAt', 'letterIssuedAt', 'assignmentIssuedAt', 'certIssuedAt']);
 const detailValue = (v) => {
   const text = String(v ?? '').trim();
   if (!text || text === 'null' || text === 'undefined') return '';

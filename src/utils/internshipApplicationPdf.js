@@ -76,7 +76,7 @@ function educationRows(json) {
 }
 
 /** Every field the applicant filled, grouped the way the office reads it. */
-export function applicationRows({ data, resumeName, photoName }) {
+export function applicationRows({ data, resumeName, photoName, nocName }) {
   const value = (v) => (String(v ?? '').trim() ? String(v).trim() : '—');
   const phone = [data.countryCode, data.phone].filter(Boolean).join(' ');
   return [
@@ -133,6 +133,7 @@ export function applicationRows({ data, resumeName, photoName }) {
       rows: [
         ['बायोडाटा', 'Resume / CV', value(resumeName || 'Not attached')],
         ['फोटो', 'Profile photo', value(photoName || 'Not attached')],
+        ['कॉलेज अनुशंसा / NOC', 'College NOC', value(nocName || 'Not attached')],
       ],
     },
   ];

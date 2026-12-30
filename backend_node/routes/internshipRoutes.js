@@ -23,6 +23,7 @@ const upload = multer({
     fileFilter: (_req, file, cb) => {
         if (file.fieldname === 'resume') return RESUME_TYPES.includes(file.mimetype) ? cb(null, true) : cb(new Error('Resume must be a PDF, DOC, DOCX or a photo (JPG/PNG).'));
         if (file.fieldname === 'profile_photo') return IMAGE_TYPES.includes(file.mimetype) ? cb(null, true) : cb(new Error('Profile photo must be JPG, PNG or WebP.'));
+        if (file.fieldname === 'noc') return RESUME_TYPES.includes(file.mimetype) ? cb(null, true) : cb(new Error('The NOC must be a PDF, DOC, DOCX or a photo (JPG/PNG).'));
         return cb(new Error('Unexpected upload field.'));
     }
 });
@@ -30,7 +31,7 @@ const upload = multer({
 const removeFile = (file) => dropStored(file);
 const privateFilePath = (file) => (file ? storedUrl(file, 'internships') : null);
 
-const notifyAdmin = async (application) => { const recipients=(process.env.ADMIN_EMAILS||process.env.ADMIN_EMAIL||'info@swastiksrijan.org,swastiksrijanfoundation@gmail.com').split(',').map(v=>v.trim()).filter(Boolean).join(','); try { await sendMail({from:'"SSF Internship"',to:recipients,subject:`New Internship Application ${application.applicationNo || ''}: ${application.fullName}`,text:`New internship application received.\n\nApplication No: ${application.applicationNo || '-'}\nName: ${application.fullName}\nEmail: ${application.email}\nPhone: ${application.phone}\nCollege: ${application.college}\nCourse: ${application.course}\nProgramme: ${application.programmeType || 'internship'}\nDepartment: ${application.internshipType}\nMode: ${application.mode || 'not specified'}\nPlace: ${[application.district, application.state].filter(Boolean).join(', ') || 'not specified'}\nAddress: ${[application.addressLine, application.pincode].filter(Boolean).join(' — ') || 'not provided'}\nDate of birth: ${application.dateOfBirth || 'not provided'}${application.gender ? ' | Gender: ' + application.gender : ''}${application.guardianName ? ' | Guardian: ' + application.guardianName : ''}\nLanguages: ${application.languages || 'not provided'}\nHeard about us: ${application.sourceChannel || 'not provided'}\nPrior experience: ${application.priorExperience || 'not provided'}${application.guardianConsentName ? `\nGuardian consent (under 18): ${application.guardianConsentName} (${application.guardianConsentRelation || 'guardian'}), ${application.guardianConsentPhone || 'no mobile'}` : ''}\nAvailability: ${application.availability || 'not specified'}\nDuration: ${application.duration}\nStart Date: ${application.startDate||'Not specified'}\nResume: ${application.resumePath}\nIdentity proof: ${application.idDocumentPath||'Not provided'}\nPolicy accepted: ${application.policyAcknowledgedAt ? 'yes' : 'no'} (${application.policyVersion||'unspecified version'}) - free and unpaid internship, expenses borne by the intern`}); } catch(error){console.error('⚠️ Internship notification failed:',error.message);} };
+const notifyAdmin = async (application) => { const recipients=(process.env.ADMIN_EMAILS||process.env.ADMIN_EMAIL||'info@swastiksrijan.org,swastiksrijanfoundation@gmail.com').split(',').map(v=>v.trim()).filter(Boolean).join(','); try { await sendMail({from:'"SSF Internship"',to:recipients,subject:`New Internship Application ${application.applicationNo || ''}: ${application.fullName}`,text:`New internship application received.\n\nApplication No: ${application.applicationNo || '-'}\nName: ${application.fullName}\nEmail: ${application.email}\nPhone: ${application.phone}\nCollege: ${application.college}\nCourse: ${application.course}\nProgramme: ${application.programmeType || 'internship'}\nDepartment: ${application.internshipType}\nMode: ${application.mode || 'not specified'}\nPlace: ${[application.district, application.state].filter(Boolean).join(', ') || 'not specified'}\nAddress: ${[application.addressLine, application.pincode].filter(Boolean).join(' — ') || 'not provided'}\nDate of birth: ${application.dateOfBirth || 'not provided'}${application.gender ? ' | Gender: ' + application.gender : ''}${application.guardianName ? ' | Guardian: ' + application.guardianName : ''}\nLanguages: ${application.languages || 'not provided'}\nHeard about us: ${application.sourceChannel || 'not provided'}\nPrior experience: ${application.priorExperience || 'not provided'}${application.guardianConsentName ? `\nGuardian consent (under 18): ${application.guardianConsentName} (${application.guardianConsentRelation || 'guardian'}), ${application.guardianConsentPhone || 'no mobile'}` : ''}\nAvailability: ${application.availability || 'not specified'}\nDuration: ${application.duration}\nStart Date: ${application.startDate||'Not specified'}\nResume: ${application.resumePath}\nNOC: ${application.nocPath || 'not attached'}\nIdentity proof: ${application.idDocumentPath||'Not provided'}\nPolicy accepted: ${application.policyAcknowledgedAt ? 'yes' : 'no'} (${application.policyVersion||'unspecified version'}) - free and unpaid internship, expenses borne by the intern`}); } catch(error){console.error('⚠️ Internship notification failed:',error.message);} };
 
 // The applicant needs the reference number as proof even if they close the tab,
 // so the acknowledgement mail repeats what the success screen shows.
@@ -98,10 +99,11 @@ const DOCUMENTS = {
 };
 
 router.post('/internship', (req, res) => {
-    upload.fields([{ name: 'resume', maxCount: 1 }, { name: 'profile_photo', maxCount: 1 }])(req, res, async (uploadError) => {
+    upload.fields([{ name: 'resume', maxCount: 1 }, { name: 'profile_photo', maxCount: 1 }, { name: 'noc', maxCount: 1 }])(req, res, async (uploadError) => {
         const resume = req.files?.resume?.[0];
         const profilePhoto = req.files?.profile_photo?.[0];
-        const cleanup = () => { removeFile(resume); removeFile(profilePhoto); };
+        const noc = req.files?.noc?.[0];
+        const cleanup = () => { removeFile(resume); removeFile(profilePhoto); removeFile(noc); };
         try {
             if (uploadError) return res.status(400).json({ message: uploadError.message || 'Invalid upload.' });
             const { fullName, email, phone, college, course, internshipType, duration, startDate, message, id_type, identity_number, programmeType, mode, state, district, availability, skills, portfolio, dateOfBirth, gender, guardianName, addressLine, pincode, currentSemester, collegeAddress, educationHistory, otherDepartment, languages, referenceName, referencePhone, sourceChannel, priorExperience, guardianConsentName, guardianConsentRelation, guardianConsentPhone, signedName, signedPlace } = req.body || {};
@@ -127,6 +129,7 @@ router.post('/internship', (req, res) => {
             const policyAck = String((req.body || {}).policy_ack || '').toLowerCase() === 'true';
             if (!policyAck) { cleanup(); return res.status(400).json({ message: 'Please accept the internship policy: the internship is free and unpaid, and the intern bears their own expenses.' }); }
             if (profilePhoto && profilePhoto.size > 2 * 1024 * 1024) { cleanup(); return res.status(400).json({ message: 'Profile photo must be 2MB or smaller.' }); }
+            if (noc && noc.size > 5 * 1024 * 1024) { cleanup(); return res.status(400).json({ message: 'The NOC must be 5MB or smaller.' }); }
             if (clean.pincode && !/^[0-9]{4,8}$/.test(clean.pincode)) { cleanup(); return res.status(400).json({ message: 'PIN code should be 4–8 digits.' }); }
             if (clean.dateOfBirth) {
                 const dob = new Date(clean.dateOfBirth);
@@ -157,7 +160,7 @@ router.post('/internship', (req, res) => {
                 } catch { clean.educationHistory = null; }
             }
             const applicationNo = await nextApplicationNo();
-            const application = await InternshipApplication.create({ ...clean, applicationNo, resumePath: privateFilePath(resume), profilePhotoPath: privateFilePath(profilePhoto), policyAcknowledgedAt: new Date(), policyVersion: String((req.body || {}).policy_version || '').trim().slice(0, 80) || null, idType: String(id_type || '').trim() || null, identityNumber: String(identity_number || '').trim() || null, status: 'pending' });
+            const application = await InternshipApplication.create({ ...clean, applicationNo, resumePath: privateFilePath(resume), profilePhotoPath: privateFilePath(profilePhoto), nocPath: privateFilePath(noc), policyAcknowledgedAt: new Date(), policyVersion: String((req.body || {}).policy_version || '').trim().slice(0, 80) || null, idType: String(id_type || '').trim() || null, identityNumber: String(identity_number || '').trim() || null, status: 'pending' });
             await notifyAdmin(application);
             await notifyApplicant(application);
             return res.status(201).json({ status: 'success', message: 'Application submitted successfully.', data: { id: application.id, applicationNo: application.applicationNo } });
@@ -172,7 +175,7 @@ router.post('/internship', (req, res) => {
 
 router.get('/admin/internships/:id/files/:kind', requireAdminAuth, async (req, res) => {
     try {
-        const fields = { resume: 'resumePath', photo: 'profilePhotoPath', 'id-document': 'idDocumentPath' };
+        const fields = { resume: 'resumePath', photo: 'profilePhotoPath', noc: 'nocPath', 'id-document': 'idDocumentPath' };
         const field = fields[String(req.params.kind || '')];
         if (!field) return res.status(400).json({ message: 'Invalid internship file type.' });
         if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(req.params.id || ''))) {
@@ -205,7 +208,7 @@ router.get('/admin/internships/:id/files/:kind', requireAdminAuth, async (req, r
 router.get('/admin/internships', requireAdminAuth, async (_req, res) => {
     try {
         const rows = await InternshipApplication.findAll({ order: [['createdAt', 'DESC']] });
-        return res.json(rows.map((r) => ({ ...r.toJSON(), resumeUrl: null, profilePhotoUrl: null, idDocumentUrl: null, resumeAvailable: Boolean(r.resumePath), profilePhotoAvailable: Boolean(r.profilePhotoPath), idDocumentAvailable: Boolean(r.idDocumentPath) })));
+        return res.json(rows.map((r) => ({ ...r.toJSON(), resumeUrl: null, profilePhotoUrl: null, nocUrl: null, idDocumentUrl: null, resumeAvailable: Boolean(r.resumePath), profilePhotoAvailable: Boolean(r.profilePhotoPath), nocAvailable: Boolean(r.nocPath), idDocumentAvailable: Boolean(r.idDocumentPath) })));
     } catch (error) { console.error('❌ Admin internships fetch error:', error); return res.status(500).json({ message: 'Unable to load internship applications.' }); }
 });
 
@@ -396,7 +399,7 @@ const deleteInternship = async (req, res) => {
     try {
         const application = await InternshipApplication.findByPk(req.params.id);
         if (!application) return res.status(404).json({ message: 'Internship application not found.' });
-        removeStoredFile(application.resumePath); removeStoredFile(application.profilePhotoPath); removeStoredFile(application.idDocumentPath);
+        removeStoredFile(application.resumePath); removeStoredFile(application.profilePhotoPath); removeStoredFile(application.nocPath); removeStoredFile(application.idDocumentPath);
         await application.destroy();
         return res.json({ status: 'success', message: 'Internship application deleted permanently.' });
     } catch (error) { console.error('❌ Internship delete error:', error); return res.status(500).json({ message: 'Unable to delete internship application.' }); }

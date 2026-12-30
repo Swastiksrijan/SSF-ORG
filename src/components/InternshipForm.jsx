@@ -90,6 +90,7 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
   const [qualifications, setQualifications] = useState([{ ...EMPTY_QUALIFICATION }]);
   const [resume, setResume] = useState(null);
   const [profilePhoto, setProfilePhoto] = useState(null);
+  const [noc, setNoc] = useState(null);
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [unpaidAck, setUnpaidAck] = useState(false);
   const [status, setStatus] = useState("idle");
@@ -124,6 +125,7 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
     if (form.programmeType !== "volunteering" && !resume) return setError("Please upload your resume — a PDF, or a clear photo of it from your phone.");
     if (resume && resume.size > 5 * 1024 * 1024) return setError("Resume must be 5 MB or smaller.");
     if (profilePhoto && profilePhoto.size > 2 * 1024 * 1024) return setError("Profile photo must be 2 MB or smaller.");
+    if (noc && noc.size > 5 * 1024 * 1024) return setError("The NOC / recommendation letter must be 5 MB or smaller.");
     if (!privacyConsent) return setError("Please confirm that you have read the application privacy notice.");
     if (!unpaidAck) return setError("Please confirm that you understand this is an unpaid internship with no fee and no expenses paid by SSF.");
     setStatus("submitting"); setError("");
@@ -138,6 +140,7 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
       data.set("educationHistory", JSON.stringify(filledQualifications));
       if (resume) data.append("resume", resume);
       if (profilePhoto) data.append("profile_photo", profilePhoto);
+      if (noc) data.append("noc", noc);
       data.append("policy_ack", "true");
       data.append("policy_version", POLICY_VERSION);
       const response = await fetch(ENDPOINTS.INTERNSHIP, { method: "POST", body: data, signal: controller.signal });
@@ -149,6 +152,7 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
         data: { ...form, educationHistory: JSON.stringify(filledQualifications) },
         resumeName: resume?.name || "",
         photoName: profilePhoto?.name || "",
+        nocName: noc?.name || "",
       });
       setStatus("success");
     } catch (err) {
@@ -252,29 +256,28 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
         <Field label="Preferred Start Date"><Input type="date" value={form.startDate} onChange={e => update("startDate", e.target.value)} /></Field>
       </div>
 
-      <Section n="5" hi="कौशल एवं अनुभव" en="Skills & experience" />
-      <div className="ssf-form-grid ssf-form-grid-2">
-        <Field label="Skills / कौशल"><Input value={form.skills} onChange={e => update("skills", e.target.value)} placeholder="e.g. writing, design, data, computer, fieldwork" /></Field>
-        <Field label="Portfolio / Work Link"><Input value={form.portfolio} onChange={e => update("portfolio", e.target.value)} placeholder="Optional — Drive, GitHub, LinkedIn or blog link" /></Field>
-      </div>
-      <div className="ssf-form-grid ssf-form-grid-2">
-        <Field label="Languages / भाषाएँ" hint="पढ़ना / लिखना / बोलना"><Input value={form.languages} onChange={e => update("languages", e.target.value)} placeholder="e.g. Hindi, English, Bundeli" /></Field>
-        <Field label="Prior experience / पूर्व अनुभव"><Input value={form.priorExperience} onChange={e => update("priorExperience", e.target.value)} placeholder="Volunteering, internship or work — if any" /></Field>
-      </div>
-
-      <Section n="6" hi="अतिरिक्त जानकारी" en="Additional details" />
+      <Section n="5" hi="अतिरिक्त जानकारी" en="Additional details" />
+      <Field label="Languages / भाषाएँ" hint="पढ़ना / लिखना / बोलना"><Input value={form.languages} onChange={e => update("languages", e.target.value)} placeholder="e.g. Hindi, English, Bundeli" /></Field>
       <div className="ssf-form-grid ssf-form-grid-2">
         <Field label="Reference person / संदर्भ व्यक्ति" hint="Optional"><Input value={form.referenceName} onChange={e => update("referenceName", e.target.value)} placeholder="Name" /></Field>
         <Field label="Reference mobile"><Input type="tel" inputMode="numeric" value={form.referencePhone} onChange={e => update("referencePhone", e.target.value.replace(/[^\d+ ]/g, ""))} placeholder="Mobile number" /></Field>
       </div>
       <Field label="How did you hear about this programme? / कैसे पता चला?"><Select value={form.sourceChannel} onChange={e => update("sourceChannel", e.target.value)}><option value="">Select</option>{sources.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</Select></Field>
 
+      <Section n="6" hi="कौशल एवं अनुभव" en="Skills & experience" />
+      <div className="ssf-form-grid ssf-form-grid-2">
+        <Field label="Skills / कौशल"><Input value={form.skills} onChange={e => update("skills", e.target.value)} placeholder="e.g. writing, design, data, computer, fieldwork" /></Field>
+        <Field label="Portfolio / Work Link"><Input value={form.portfolio} onChange={e => update("portfolio", e.target.value)} placeholder="Optional — Drive, GitHub, LinkedIn or blog link" /></Field>
+      </div>
+      <Field label="Prior experience / पूर्व अनुभव"><Input value={form.priorExperience} onChange={e => update("priorExperience", e.target.value)} placeholder="Volunteering, internship or work — if any" /></Field>
+      <Field label="Why do you want to work with SSF? / आप SSF के साथ क्यों जुड़ना चाहते हैं?"><Textarea rows={4} value={form.message} onChange={e => update("message", e.target.value)} placeholder="अपनी रुचि, कौशल और अपेक्षाएँ लिखें।" /></Field>
+
       <Section n="7" hi="संलग्न दस्तावेज़" en="Enclosures" />
       <div className="ssf-form-grid ssf-form-grid-2">
         <FileField label="Resume / CV (not required for volunteering)" required={form.programmeType !== "volunteering"} accept=".pdf,.doc,.docx,image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hint="PDF, DOC or DOCX — or a clear photo of your CV from the phone · maximum 5 MB" onChange={e => setResume(e.target.files?.[0] || null)} />
         <FileField label="Profile Photo" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hint="Optional · JPG, PNG or WebP · max 2MB · requested only if needed after selection for an ID card" onChange={e => setProfilePhoto(e.target.files?.[0] || null)} />
       </div>
-      <Field label="Why do you want to work with SSF? / आप SSF के साथ क्यों जुड़ना चाहते हैं?"><Textarea rows={4} value={form.message} onChange={e => update("message", e.target.value)} placeholder="अपनी रुचि, कौशल और अपेक्षाएँ लिखें।" /></Field>
+      <FileField label="College NOC / recommendation letter / कॉलेज अनुशंसा" hint="Optional · only if your institution issues one · PDF, DOC or a clear photo · maximum 5 MB" accept=".pdf,.doc,.docx,image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={e => setNoc(e.target.files?.[0] || null)} />
 
       {minor && (
         <>
