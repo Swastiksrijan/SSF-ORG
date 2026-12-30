@@ -439,7 +439,7 @@ export default function AdminApplicationDashboard() {
   const applyInternshipDocuments = (updated) => {
     if (!updated || !updated.id) return;
     const merged = (row) => ({ ...row, ...updated, applicationId: updated.internId || row.applicationId, status: updated.status || row.status });
-    setRecords((prev) => prev.map((row) => (row.kind === 'internship' && row.id === updated.id ? merged(row) : row)));
+    setData((prev) => ({ ...prev, internships: prev.internships.map((row) => (row.id === updated.id ? merged(row) : row)) }));
     setDetail((prev) => (prev && prev.kind === 'internship' && prev.id === updated.id ? merged(prev) : prev));
   };
 
