@@ -81,7 +81,7 @@ router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async
         const [volunteersResult, donorsResult, internshipsResult, interestsResult, roleDocsResult] = await Promise.allSettled([
             Volunteer.findAll({ where: { email }, attributes: ['id','fullName','email','phone','volunteerType','position','status','isVerified','volunteerId','certId','approvedAt','reviewNote','idType','identityNumber','createdAt'], order: [['createdAt','DESC']] }),
             Donor.findAll({ where: { email }, attributes: ['id','donorId','fullName','email','amount','donationPurpose','paymentMode','paymentStatus','status','createdAt'], order: [['createdAt','DESC']] }),
-            InternshipApplication.findAll({ where: { email }, attributes: ['id','fullName','email','college','course','internshipType','duration','startDate','status','internId','joiningLetterId','completionCertId','selectedAt','completedAt','createdAt'], order: [['createdAt','DESC']] }),
+            InternshipApplication.findAll({ where: { email }, attributes: ['id','fullName','email','college','course','internshipType','programmeType','mode','duration','startDate','status','internId','joiningLetterId','assignmentId','completionCertId','idCardIssuedAt','letterIssuedAt','assignmentIssuedAt','certIssuedAt','validFrom','validTill','supervisor','selectedAt','completedAt','createdAt'], order: [['createdAt','DESC']] }),
             Interest.findAll({ where: { email }, attributes: ['id','interestType','fullName','email','phone','category','message','status','createdAt'], order: [['createdAt','DESC']] }),
             // Role IDs, joining letters and appreciation certificates issued by
             // the office desk belong to the same person in their own account.
@@ -106,7 +106,19 @@ router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async
 
         const safeVolunteers = volunteers.map(v => ({ ...v.toJSON(), idCardUrl: v.status === 'approved' && v.volunteerId ? documentUrl('volunteer-id', v.volunteerId, member.id, req.account.token) : null, certificateUrl: v.status === 'approved' && v.certId ? documentUrl('volunteer-certificate', v.certId, member.id, req.account.token) : null }));
         const safeDonors = donors.map(d => ({ ...d.toJSON(), receiptUrl: ['paid','offline'].includes(String(d.paymentStatus).toLowerCase()) && d.donorId ? documentUrl('donation-receipt', d.donorId, member.id, req.account.token) : null, idCardUrl: ['paid','offline'].includes(String(d.paymentStatus).toLowerCase()) && d.donorId ? documentUrl('donor-id', d.donorId, member.id, req.account.token) : null, certificateUrl: ['paid','offline'].includes(String(d.paymentStatus).toLowerCase()) && (d.certId || d.donorId) ? documentUrl('donor-certificate', d.donorId, member.id, req.account.token) : null }));
-        const safeInternships = internships.map(i => ({ ...i.toJSON(), idCardUrl: ['selected','completed'].includes(String(i.status).toLowerCase()) && i.internId ? documentUrl('intern-id', i.internId, member.id, req.account.token) : null, joiningLetterUrl: ['selected','completed'].includes(String(i.status).toLowerCase()) && i.joiningLetterId ? documentUrl('intern-letter', i.id, member.id, req.account.token) : null, completionCertificateUrl: String(i.status).toLowerCase() === 'completed' && i.completionCertId ? documentUrl('intern-certificate', i.id, member.id, req.account.token) : null }));
+        const safeInternships = internships.map((i) => {
+            const selected = ['selected', 'completed'].includes(String(i.status).toLowerCase());
+            const completed = String(i.status).toLowerCase() === 'completed';
+            // Each document appears in the intern's account only after the office
+            // issued it; a withdrawn document simply has no number.
+            return {
+                ...i.toJSON(),
+                idCardUrl: selected && i.internId ? documentUrl('intern-id', i.internId, member.id, req.account.token) : null,
+                joiningLetterUrl: selected && i.joiningLetterId ? documentUrl('intern-letter', i.id, member.id, req.account.token) : null,
+                workAssignmentUrl: selected && i.assignmentId ? documentUrl('intern-assignment', i.id, member.id, req.account.token) : null,
+                completionCertificateUrl: completed && i.completionCertId ? documentUrl('intern-certificate', i.id, member.id, req.account.token) : null,
+            };
+        });
 
         const safeRoleDocuments = roleDocuments.map((doc) => ({
             ...doc.toJSON(),

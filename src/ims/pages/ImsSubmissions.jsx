@@ -5,6 +5,7 @@ import { Card, Button, SectionHero, Tabs, Badge, DataTable, DetailModal, Field2 
 import { useLang } from '../LangContext';
 import { ims } from '../api';
 import { exportRecordsExcel } from '../excel';
+import InternshipDocumentIssuer from '../../components/InternshipDocumentIssuer';
 
 const SOURCE_LABELS = {
   interest: { en: 'Join / Interest', hi: 'जुड़ाव / रुचि' },
@@ -17,6 +18,17 @@ const SOURCE_LABELS = {
   governance: { en: 'Governance Verification', hi: 'शासन सत्यापन' },
   training: { en: 'Training Registration', hi: 'प्रशिक्षण पंजीकरण' },
   learning: { en: 'Learning Certificate', hi: 'लर्निंग प्रमाणपत्र' },
+};
+// Internal columns and raw stamps: the operator reads documents in the issuer
+// panel, not as ISO timestamps and storage paths in the field grid.
+const HIDDEN_DETAIL = new Set(['id', 'resumePath', 'profilePhotoPath', 'idDocumentPath', 'identityNumber', 'policyVersion', 'idCardIssuedAt', 'letterIssuedAt', 'assignmentIssuedAt', 'certIssuedAt']);
+const detailValue = (v) => {
+  const text = String(v ?? '').trim();
+  if (!text || text === 'null' || text === 'undefined') return '';
+  if (/^\d{4}-\d{2}-\d{2}T/.test(text)) {
+    return new Date(text).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+  return text;
 };
 const TYPE_TONE = {
   interest: 'bg-indigo-100 text-indigo-700',
@@ -294,10 +306,23 @@ export default function ImsSubmissions() {
       >
         {detail && (
           <div className="space-y-5">
+            {detail.sourceType === 'internship' && (
+              <InternshipDocumentIssuer
+                hi={hi}
+                record={{ id: detail.sourceId, ...(detail.data || {}) }}
+                onChange={(updated) => {
+                  setDetail((prev) => (prev ? { ...prev, data: { ...prev.data, ...updated } } : prev));
+                  load();
+                }}
+              />
+            )}
+
             <div className="grid gap-3 sm:grid-cols-2">
-              {Object.entries(detail.data || {}).map(([k, v]) => (
-                <Field2 key={k} label={L(FIELD_LABELS[k], prettyKey(k))} value={String(v)} full={String(v).length > 60} />
-              ))}
+              {Object.entries(detail.data || {})
+                .filter(([k, v]) => !HIDDEN_DETAIL.has(k) && detailValue(v))
+                .map(([k, v]) => (
+                  <Field2 key={k} label={L(FIELD_LABELS[k], prettyKey(k))} value={detailValue(v)} full={detailValue(v).length > 60} />
+                ))}
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">

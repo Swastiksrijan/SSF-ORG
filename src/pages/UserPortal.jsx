@@ -328,9 +328,12 @@ export default function UserPortal() {
     ...donors.filter((item) => item.receiptUrl).map((item) => ({ title: "Donation Receipt", id: item.donorId, href: item.receiptUrl, kind: "receipt" })),
     ...donors.filter((item) => item.idCardUrl).map((item) => ({ title: "Donor ID Card", id: item.donorId, href: item.idCardUrl, kind: "donor-id", donor: item })),
     ...donors.filter((item) => item.certificateUrl).map((item) => ({ title: "Donation Certificate", id: item.certId || item.donorId, href: item.certificateUrl, kind: "donor-cert", donor: item })),
-    selectedIntern?.internId && { title: "Internship ID Card", id: selectedIntern.internId, href: selectedIntern.idCardUrl, kind: "intern-id" },
-    selectedIntern?.joiningLetterId && { title: "Internship Joining Letter", id: selectedIntern.joiningLetterId, href: selectedIntern.joiningLetterUrl, kind: "intern-letter" },
-    selectedIntern?.completionCertId && { title: "Internship Completion Certificate", id: selectedIntern.completionCertId, href: selectedIntern.completionCertificateUrl, kind: "intern-cert" },
+    // Internship papers are issued one by one from the office, so each appears
+    // here only once the office has issued it.
+    selectedIntern?.internId && { title: "Internship ID Card", id: selectedIntern.internId, href: selectedIntern.idCardUrl, kind: "intern-id", validTill: selectedIntern.validTill, issueDate: selectedIntern.idCardIssuedAt },
+    selectedIntern?.joiningLetterId && { title: "Internship Selection Letter", id: selectedIntern.joiningLetterId, href: selectedIntern.joiningLetterUrl, kind: "intern-letter", issueDate: selectedIntern.letterIssuedAt },
+    selectedIntern?.assignmentId && { title: "Internship Work Assignment", id: selectedIntern.assignmentId, href: selectedIntern.workAssignmentUrl, kind: "intern-assignment", issueDate: selectedIntern.assignmentIssuedAt },
+    selectedIntern?.completionCertId && { title: "Internship Completion Certificate", id: selectedIntern.completionCertId, href: selectedIntern.completionCertificateUrl, kind: "intern-cert", issueDate: selectedIntern.certIssuedAt },
     // Role IDs, joining letters and appreciation certificates issued by the office.
     ...roleDocuments.map((doc) => ({
       title: ROLE_DOCUMENT_LABELS[doc.documentType] || "Official Document",
@@ -658,13 +661,13 @@ export default function UserPortal() {
           {tab === "documents" && (
             <SectionCard eyebrow="Official records" title="Certificates & ID cards" subtitle="Every document carries a verification ID that can be checked on the public verify page.">
               {documents.length === 0 ? (
-                <EmptyState title="No documents issued yet">After the SSF team approves your membership or volunteer application, your official ID card and certificate appear here for download.</EmptyState>
+                <EmptyState title="No documents issued yet">Documents appear here only when the SSF office issues them to you — membership and volunteer ID cards after approval, and internship ID card, selection letter, work assignment and completion certificate as the internship moves forward.</EmptyState>
               ) : (
                 <div className="grid sm:grid-cols-2 gap-3">
                   {documents.map((doc) => (
                     <div key={`${doc.kind}-${doc.id || doc.title}`} className="rounded-2xl border border-[#D8E1EA] bg-[#FAF9F5] p-4">
                       <div className="flex items-start justify-between gap-3">
-                        <div><p className="font-black text-[#12345A]">{doc.title}</p><p className="text-xs text-zinc-500 mt-1 break-all">ID: {doc.id || "—"}</p>{doc.subtitle && <p className="text-xs font-bold text-[#176447] mt-1">{doc.subtitle}</p>}{doc.validTill && <p className="text-xs text-zinc-500 mt-1">Valid till {dateText(doc.validTill)}</p>}</div>
+                        <div><p className="font-black text-[#12345A]">{doc.title}</p><p className="text-xs text-zinc-500 mt-1 break-all">ID: {doc.id || "—"}</p>{doc.subtitle && <p className="text-xs font-bold text-[#176447] mt-1">{doc.subtitle}</p>}{doc.issueDate && <p className="text-xs text-zinc-500 mt-1">Issued {dateText(doc.issueDate)}</p>}{doc.validTill && <p className="text-xs text-zinc-500 mt-1">Valid till {dateText(doc.validTill)}</p>}</div>
                         <FaDownload className="text-[#176447] mt-1" />
                       </div>
                       <div className="flex flex-wrap gap-2 mt-4">

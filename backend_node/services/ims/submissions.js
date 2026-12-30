@@ -60,7 +60,7 @@ const SOURCES = {
     model: InternshipApplication,
     name: (r) => r.fullName,
     detail: (r) => [r.applicationNo, r.programmeType, r.internshipType, r.mode].filter(Boolean).join(' — '),
-    fields: ['applicationNo', 'fullName', 'email', 'phone', 'programmeType', 'internshipType', 'mode', 'college', 'course', 'state', 'district', 'duration', 'startDate', 'availability', 'skills', 'portfolioUrl', 'message', 'status', 'internId', 'policyVersion'],
+    fields: ['applicationNo', 'fullName', 'email', 'phone', 'programmeType', 'internshipType', 'mode', 'college', 'course', 'state', 'district', 'duration', 'startDate', 'availability', 'skills', 'portfolioUrl', 'message', 'status', 'internId', 'joiningLetterId', 'assignmentId', 'completionCertId', 'idCardIssuedAt', 'letterIssuedAt', 'assignmentIssuedAt', 'certIssuedAt', 'validFrom', 'validTill', 'supervisor', 'policyVersion'],
   },
   contact: {
     label: { en: 'Contact', hi: 'संपर्क' },

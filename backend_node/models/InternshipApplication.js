@@ -35,7 +35,17 @@ const InternshipApplication = sequelize.define('InternshipApplication', {
     status: { type: DataTypes.ENUM('pending', 'reviewed', 'selected', 'completed', 'rejected'), defaultValue: 'pending' },
     internId: { type: DataTypes.STRING, allowNull: true, unique: true },
     joiningLetterId: { type: DataTypes.STRING, allowNull: true, unique: true },
+    assignmentId: { type: DataTypes.STRING, allowNull: true, unique: true },
     completionCertId: { type: DataTypes.STRING, allowNull: true, unique: true },
+    // One timestamp per document: a document exists for the intern only after the
+    // office issues it, and withdrawing it clears the number and the timestamp.
+    idCardIssuedAt: { type: DataTypes.DATE, allowNull: true },
+    letterIssuedAt: { type: DataTypes.DATE, allowNull: true },
+    assignmentIssuedAt: { type: DataTypes.DATE, allowNull: true },
+    certIssuedAt: { type: DataTypes.DATE, allowNull: true },
+    validFrom: { type: DataTypes.DATEONLY, allowNull: true },
+    validTill: { type: DataTypes.DATEONLY, allowNull: true },
+    supervisor: { type: DataTypes.STRING, allowNull: true },
     selectedAt: { type: DataTypes.DATE, allowNull: true },
     completedAt: { type: DataTypes.DATE, allowNull: true }
 }, { timestamps: true });

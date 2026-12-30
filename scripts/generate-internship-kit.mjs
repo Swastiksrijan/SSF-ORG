@@ -84,7 +84,7 @@ const idCard = (side) => {
     <div class="who">
       <div class="nm">आवेदक का नाम / Name</div>
       <div class="role">Internship Trainee</div>
-      <div class="idrow"><span class="idlab">ID</span><span class="idval">SSF/INT/2027/001</span><span class="pill">Active</span></div>
+      <div class="idrow"><span class="idlab">ID</span><span class="idval">SSF-INT-2027-0001</span><span class="pill">Active</span></div>
       <div class="pr">Internship Programme — January 2027</div>
     </div>
   </div>
@@ -172,7 +172,7 @@ body{font-size:9pt}
 .step span{font-size:7.4pt;color:#5a6a75;line-height:1.4}
 .foot{margin-top:auto;border-top:1px solid #d6dee2;padding-top:3px;font-size:7pt;color:#8b9ba8;display:flex;justify-content:space-between}
 </style></head><body><div class="sheet">
-  <div class="head"><div><b>इंटर्न पहचान-पत्र · Internship Identity Card</b><br><span>मुद्रण हेतु शीट — काटकर कार्ड बनाएँ (CR80 · 85.6 × 54 mm)</span></div><div><span>SSF/INT/2027/001</span></div></div>
+  <div class="head"><div><b>इंटर्न पहचान-पत्र · Internship Identity Card</b><br><span>मुद्रण हेतु शीट — काटकर कार्ड बनाएँ (CR80 · 85.6 × 54 mm)</span></div><div><span>SSF-INT-2027-0001</span></div></div>
 
   ${idPair('प्रति 1 — इंटर्न हेतु · Copy 1 for the intern', 'सामने का भाग (Front) एक ओर, पीछे का भाग (Back) दूसरी ओर — लेमिनेशन के बाद।')}
   ${idPair('प्रति 2 — कार्यालय अभिलेख हेतु · Copy 2 for the office file', 'कार्यालय प्रति पर मुहर लगाकर IMS अभिलेख के साथ रखें।')}
@@ -183,7 +183,7 @@ body{font-size:9pt}
 
   <div class="steps">
     <div class="step"><b>1. चयन</b><span>चयन पत्र जारी + स्वीकृति प्राप्त</span></div>
-    <div class="step"><b>2. ID क्रमांक</b><span>IMS में रिकॉर्ड बनते ही SSF/INT/… जारी</span></div>
+    <div class="step"><b>2. ID क्रमांक</b><span>IMS में रिकॉर्ड बनते ही SSF-INT-… जारी</span></div>
     <div class="step"><b>3. कार्ड</b><span>फोटो सहित डिजिटल कार्ड इंटर्न पोर्टल पर</span></div>
     <div class="step"><b>4. कार्यकाल</b><span>समाप्ति पर कार्ड स्वतः अमान्य</span></div>
   </div>
@@ -213,16 +213,16 @@ ol li{margin-bottom:3px}
 .sig{display:grid;grid-template-columns:repeat(12,1fr);column-gap:14px;margin-top:auto}
 </style></head><body><div class="sheet">
   ${LETTERHEAD('चयन पत्र<br>Selection Letter')}
-  <div class="ref"><span>संदर्भ / Ref: <b>SSF/INT/2027/001/SL</b></span><span>दिनांक / Date: ____________</span></div>
+  <div class="ref"><span>संदर्भ / Ref: <b>SSF-ILTR-2027-0001</b></span><span>दिनांक / Date: ____________</span></div>
   <p style="font-size:9pt">प्रति / To,<br><b style="font-size:10.4pt">आवेदक का नाम / Applicant name</b><br>
   <span class="small">पता / Address · मोबाइल · ईमेल</span></p>
   <div class="subject">विषय: इंटर्नशिप हेतु चयन — Selected for Internship Programme</div>
   <p>आदरणीय / Dear <b>____________</b>,</p>
   <p>हमें यह सूचित करते हुए प्रसन्नता है कि <b>स्वास्तिक सृजन फाउंडेशन समिति</b> ने आपके आवेदन
-  (<b>SSF/APP/____/____</b>) की समीक्षा के बाद आपका चयन <b>इंटर्नशिप कार्यक्रम</b> हेतु किया है।
+  (<b>SSF/APP/27/____</b>) की समीक्षा के बाद आपका चयन <b>इंटर्नशिप कार्यक्रम</b> हेतु किया है।
   यह पत्र आपके कार्यकाल की शर्तें दर्शाता है और जॉइनिंग की तिथि से प्रभावी होगा।</p>
   <table class="terms" style="margin-top:8px">
-    <tr><td>इंटर्न आईडी / Intern ID</td><td>SSF/INT/2027/001</td></tr>
+    <tr><td>इंटर्न आईडी / Intern ID</td><td>SSF-INT-2027-0001</td></tr>
     <tr><td>कार्यक्षेत्र / Internship area</td><td>________________</td></tr>
     <tr><td>कार्यक्रम / Programme</td><td>Internship / Volunteering / Fellowship / Research</td></tr>
     <tr><td>माध्यम / Mode</td><td>Online · Remote / Field / On-site / Hybrid</td></tr>
@@ -353,10 +353,10 @@ body{font-size:10.5pt}
     <b>________</b> विभाग में <b>________</b> से <b>________</b> तक सफलतापूर्वक कार्य किया।
   </div>
   <div class="meta">
-    <span>इंटर्न आईडी: <b>SSF/INT/2027/001</b></span>
+    <span>इंटर्न आईडी: <b>SSF-INT-2027-0001</b></span>
     <span>अवधि: <b>____ माह</b></span>
     <span>माध्यम: <b>Online / Field</b></span>
-    <span>प्रमाण-पत्र क्रमांक: <b>SSF/INT/2027/001/CC</b></span>
+    <span>प्रमाण-पत्र क्रमांक: <b>SSF-ICERT-2027-0001</b></span>
   </div>
   <div class="assess"><span>कार्य-मूल्यांकन: उत्कृष्ट / संतोषजनक</span><span>उपस्थिति: ______ %</span></div>
   <div class="sign">
