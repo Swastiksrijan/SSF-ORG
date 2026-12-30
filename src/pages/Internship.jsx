@@ -35,7 +35,7 @@ const DEPARTMENTS = [
 const AT_A_GLANCE = [
   { icon: <FaRegClock />, label: "अवधि · Duration", value: "15 दिन – 6 माह", note: "न्यूनतम 15 दिन; वास्तविक अवधि Offer Letter में" },
   { icon: <FaGlobe />, label: "स्थान · Location", value: "पूरे भारत से", note: "Online · आपके जिले में फील्डवर्क · संस्था कार्यालय · Hybrid" },
-  { icon: <FaRupeeSign />, label: "शुल्क · Fee", value: "₹0 — कहीं से भी नहीं", note: "आवेदन, चयन या प्रमाण-पत्र का कोई शुल्क नहीं" },
+  { icon: <FaRupeeSign />, label: "शुल्क · Fee", value: "₹0 — पूर्णतः निःशुल्क", note: "आवेदन, चयन या प्रमाण-पत्र का कोई शुल्क नहीं" },
   { icon: <FaCertificate />, label: "प्रमाण-पत्र · Certificate", value: "पूर्णता पर", note: "वास्तविक कार्य और मूल्यांकन के आधार पर" },
 ];
 
@@ -146,7 +146,7 @@ const KIT = [
 ];
 
 const FAQS = [
-  { q: "क्या internship के लिए कोई शुल्क लगता है?", a: "नहीं। स्वास्तिक सृजन फाउंडेशन पूर्णतः निःशुल्क Internship देता है — आवेदन, चयन, प्रशिक्षण, पहचान-पत्र या प्रमाण-पत्र किसी भी चरण पर कोई शुल्क, दान, security deposit या caution money नहीं ली जाती।" },
+  { q: "क्या internship के लिए कोई शुल्क लगता है?", a: "नहीं। स्वास्तिक सृजन फाउंडेशन पूर्णतः निःशुल्क Internship देता है — आवेदन, चयन, प्रशिक्षण, पहचान-पत्र या प्रमाण-पत्र किसी भी चरण पर कोई शुल्क, दान, security deposit या caution money नहीं ली जाती। इससे अलग, अगर कोई अपनी इच्छा से संस्था के सामाजिक कार्यों को सहयोग देना चाहे तो /Donate पर स्वेच्छा से दे सकता है — वह शुल्क नहीं है, चयन या प्रमाण-पत्र पर उसका कोई असर नहीं पड़ता।" },
   { q: "क्या stipend या वेतन मिलता है?", a: "नहीं, Internship अवैतनिक है। कोई stipend, वेतन, मानदेय या भत्ता देय नहीं है। यात्रा, भोजन, आवास, इंटरनेट और अन्य खर्च Intern स्वयं वहन करता है।" },
   { q: "अवधि कितनी होती है?", a: "अवधि सामान्यतः 4–8 सप्ताह होती है। वास्तविक अवधि चयन के बाद Offer Letter में लिखी जाती है; बदलाव केवल Foundation की लिखित स्वीकृति से।" },
   { q: "ऑनलाइन जॉइनिंग में पहचान कौन देखेगा, और प्रमाण क्या रहेगा?", a: "संस्था का अधिकृत सत्यापनकर्ता (Programme Coordinator / HR) वीडियो कॉल पर मूल पहचान-पत्र देखकर नाम, फोटो और आयु मिलाता है। कॉपी या स्क्रीनशॉट नहीं लिया जाता; एक सत्यापन पर्ची भरकर उसमें सिर्फ पहचान-पत्र का प्रकार और अंतिम 4 अंक दर्ज होते हैं। उस पर आवेदक और सत्यापनकर्ता दोनों के हस्ताक्षर होते हैं और सत्यापन क्रमांक (SSF/VER/…) आपके ईमेल/WhatsApp पर भेजा जाता है — यही आपका प्रमाण है, और IMS में आवेदन के साथ जुड़ जाता है।" },
@@ -164,7 +164,7 @@ const FAQS = [
   { q: "चयन के बाद मुझे कौन-कौन से दस्तावेज़ मिलेंगे?", a: "चार दस्तावेज़: (1) इंटर्न पहचान-पत्र (Digital Internship ID Card) — चयन के बाद, इंटर्न आईडी के साथ; (2) चयन पत्र (Selection Letter) — कार्य शुरू होने से पहले; (3) कार्य आवंटन (Work Assignment) — जॉइनिंग के साथ, जिसमें काम, परिणाम, समय-सीमा और मार्गदर्शक लिखे होते हैं; (4) पूर्णता प्रमाण-पत्र (Completion Certificate) — सफल समापन पर। सभी दस्तावेज़ों के नमूने पेज पर 'जॉइनिंग किट' में देखे जा सकते हैं।" },
   { q: "इंटर्न पहचान-पत्र का क्रमांक कैसे बनता है, और उसका अभिलेख कहाँ रहता है?", a: "इंटर्न आईडी SSF-INT-वर्ष-क्रम के रूप में जारी होती है (जैसे SSF-INT-2027-0001)। आवेदन, फोटो, चयन, कार्य आवंटन और प्रमाण-पत्र — सब उसी एक इंटर्न रिकॉर्ड में संस्था के डिजिटल कार्यालय (IMS) में जुड़े रहते हैं, और इंटर्न अपना कार्ड/पत्र अपने पोर्टल से डाउनलोड कर सकता है।" },
   { q: "क्या इंटर्न आईडी कार्ड से कर्मचारी जैसा अधिकार मिलता है?", a: "नहीं। यह केवल पहचान के लिए है — नौकरी, वेतन, संस्था की ओर से हस्ताक्षर या प्रतिनिधित्व का अधिकार नहीं देता, और कार्यकाल समाप्त होते ही स्वतः अमान्य हो जाता है। कार्ड पर यह बात स्पष्ट लिखी होती है ताकि किसी को भ्रम न हो।" },
-  { q: "कोई पैसे मांगे तो क्या करें?", a: "SSF किसी व्यक्तिगत बैंक खाते, UPI, QR कोड या Paytm/PhonePe/Google Pay पर शुल्क या दान नहीं मांगता। ऐसी मांग अनधिकृत है — swastiksrijanfoundation@gmail.com पर सूचित करें और साइबर क्राइम हेल्पलाइन 1930 या स्थानीय पुलिस में शिकायत करें।" },
+  { q: "कोई पैसे मांगे तो क्या करें?", a: "SSF किसी व्यक्तिगत बैंक खाते, UPI, QR कोड या Paytm/PhonePe/Google Pay पर शुल्क या दान नहीं मांगता। ऐसी मांग अनधिकृत है — swastiksrijanfoundation@gmail.com पर सूचित करें और साइबर क्राइम हेल्पलाइन 1930 या स्थानीय पुलिस में शिकायत करें। स्वैच्छिक सहयोग भी केवल आधिकारिक माध्यम से — वेबसाइट का /Donate पेज (Razorpay/UPI) या संस्था का लिखित बैंक विवरण; किसी व्यक्तिगत खाते या नंबर पर कुछ न भेजें।" },
 ];
 
 const NAV = [
@@ -227,6 +227,35 @@ function Accordion({ title, children, defaultOpen = false, highlight = false }) 
   );
 }
 
+const HERO_FACTS = [
+  { icon: <FaRegClock />, label: "अवधि · Duration", value: "15 दिन – 6 माह", en: "15 days – 6 months" },
+  { icon: <FaGlobe />, label: "स्थान · Location", value: "पूरे भारत से", en: "From anywhere in India" },
+  { icon: <FaHandsHelping />, label: "माध्यम · Mode", value: "Online · फील्ड · Hybrid", en: "Remote, field or hybrid" },
+  { icon: <FaRupeeSign />, label: "शुल्क · Fee", value: "₹0 — कोई फीस नहीं", en: "No fee at any stage" },
+];
+
+/** The programme is free; a contribution to the Foundation is a separate, optional choice. */
+function SupportNote({ tone = "light", className = "" }) {
+  const dark = tone === "dark";
+  return (
+    <div className={`${className} text-[12.5px] leading-relaxed ${dark ? "text-white/75" : "text-zinc-600"}`}>
+      <p className="flex items-start gap-2">
+        <FaHandsHelping className={`mt-0.5 shrink-0 ${dark ? "text-[#F7C66B]" : "text-[#176447]"}`} />
+        <span>
+          कोई शुल्क नहीं — और सहयोग पूर्णतः स्वैच्छिक। अगर आप अपनी इच्छा से संस्था के सामाजिक कार्यों को सहयोग देना चाहें, तो{" "}
+          <a href="/Donate" className={`font-black underline underline-offset-2 ${dark ? "text-[#F7C66B]" : "text-[#176447]"}`}>
+            /Donate
+          </a>{" "}
+          पर दे सकते हैं। इससे चयन, रैंकिंग या प्रमाण-पत्र पर कोई असर नहीं पड़ता।
+        </span>
+      </p>
+      <p className={`mt-1 pl-6 text-[11.5px] ${dark ? "text-white/55" : "text-zinc-500"}`}>
+        Free of cost. A contribution is voluntary, is never a fee, and does not influence selection, ranking or the certificate.
+      </p>
+    </div>
+  );
+}
+
 export default function Internship() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [formDefaults, setFormDefaults] = useState({ department: "", programme: "" });
@@ -241,7 +270,7 @@ export default function Internship() {
     <div className="w-full overflow-hidden bg-[#FAF9F5] font-sans text-zinc-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="ssf-hero-offset relative isolate flex min-h-[62vh] items-center overflow-hidden bg-[#0E2C4C] px-5 pt-10 pb-16 text-white sm:px-8">
+      <section className="ssf-hero-offset relative isolate overflow-hidden bg-[#0E2C4C] px-5 pt-10 pb-14 text-white sm:px-8 sm:pb-16">
         <div aria-hidden="true" className="absolute inset-0 -z-10">
           <OptimizedImage
             src="/images/real/education_girls.webp"
@@ -249,22 +278,25 @@ export default function Internship() {
             className="h-full w-full"
             objectFit="cover"
           />
-          <div className="absolute inset-0 bg-[#0E2C4C]/80" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0E2C4C] via-[#0E2C4C]/85 to-[#0E2C4C]/40" />
+          <div className="absolute inset-0 bg-[#0E2C4C]/85" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E2C4C] via-[#0E2C4C]/90 to-[#0E2C4C]/55" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0E2C4C] to-transparent" />
         </div>
 
-        <div className="mx-auto w-full max-w-7xl">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl space-y-5">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-black tracking-[.2em] text-[#F7D9A0] uppercase">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-9 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl space-y-4">
+            <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-black tracking-[.18em] text-[#F7D9A0] uppercase">
               Internship · Volunteering · Fellowship · Research
             </p>
-            <h1 className="font-display text-4xl leading-[1.1] font-black sm:text-6xl md:text-7xl">
+            <h1 className="font-display text-4xl leading-[1.08] font-black sm:text-5xl xl:text-6xl">
               Learn. Lead. <span className="text-[#F7C66B]">Serve.</span>
             </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-white/90 md:text-xl">
+            <p className="font-display text-lg font-black text-[#F7D9A0] sm:text-xl">सीखें · नेतृत्व करें · सेवा करें</p>
+            <p className="max-w-xl text-[15px] leading-relaxed text-white/90 md:text-lg">
               स्वास्तिक सृजन फाउंडेशन में इंटर्नशिप — असली ज़मीनी काम, मार्गदर्शन और अनुभव-प्रमाण-पत्र।
-              Gain practical experience while contributing to meaningful social change.
+              <span className="mt-1 block text-[14px] text-white/70 md:text-[15px]">
+                Gain practical experience while contributing to meaningful social change.
+              </span>
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               {["15 दिन – 6 माह", "पूरे भारत से", "Online · फील्ड · Hybrid", "निःशुल्क — कोई फीस नहीं"].map((chip) => (
@@ -297,6 +329,36 @@ export default function Internship() {
               </a>
             </div>
           </motion.div>
+
+          <motion.aside
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.12 }}
+            className="w-full rounded-3xl border border-white/15 bg-white/[0.08] p-5 shadow-2xl backdrop-blur-md sm:p-6"
+          >
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-[10.5px] font-black tracking-[.22em] text-[#F7C66B] uppercase">एक नज़र में · At a glance</p>
+              <p className="text-[10.5px] font-bold text-white/50">आवेदन सतत खुले</p>
+            </div>
+            <ul className="mt-3 divide-y divide-white/10">
+              {HERO_FACTS.map((fact) => (
+                <li key={fact.label} className="flex items-start gap-3 py-2.5">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#F7C66B]">
+                    {fact.icon}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[10px] font-black tracking-[.14em] text-white/55 uppercase">{fact.label}</span>
+                    <span className="block text-[14.5px] leading-snug font-bold text-white">{fact.value}</span>
+                    <span className="block text-[11.5px] leading-snug text-white/60">{fact.en}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 flex items-center gap-2 rounded-xl bg-[#176447]/25 px-3 py-2 text-[12.5px] font-bold text-white/90">
+              <FaCertificate className="shrink-0 text-[#F7C66B]" /> प्रमाण-पत्र पूर्णता पर · Certificate on completion
+            </p>
+            <SupportNote tone="dark" className="mt-3 border-t border-white/10 pt-3" />
+          </motion.aside>
         </div>
       </section>
 
@@ -318,7 +380,7 @@ export default function Internship() {
       <section id="overview" className="scroll-mt-32 px-5 py-14 sm:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHead
-            eyebrow="At a glance · एक नज़र में"
+            eyebrow="Programme overview · कार्यक्रम परिचय"
             title="कार्यक्रम क्या है, और क्या अपेक्षित है"
             lede="स्वास्तिक सृजन फाउंडेशन समिति में इंटर्नशिप एक supervised learning engagement है — आवेदन की समीक्षा उपलब्ध कार्य, मार्गदर्शक की उपलब्धता और संस्था की स्वीकृति के आधार पर होती है। आवेदन करना चयन या Internship की गारंटी नहीं है।"
           />
@@ -332,6 +394,8 @@ export default function Internship() {
               </div>
             ))}
           </div>
+
+          <SupportNote className="mt-5 rounded-2xl border border-[#B89B62]/40 bg-[#FDF9F0] px-5 py-4" />
 
           <p className="mt-6 rounded-2xl border border-zinc-200 bg-white px-5 py-4 text-[15px] leading-relaxed text-zinc-700">
             ऑनलाइन आवेदन में किसी कारण दिक्कत हो तो{" "}
@@ -631,7 +695,7 @@ export default function Internship() {
             lede="यह सार्वजनिक नीति सामान्य संस्थागत दिशानिर्देश है। किसी विशेष Internship की शर्तें उसके Offer Letter / लिखित स्वीकृति में दी जाएँगी।"
           />
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { icon: <FaRupeeSign />, t: "निःशुल्क", s: "किसी भी चरण पर शुल्क नहीं" },
               { icon: <FaBriefcase />, t: "अवैतनिक", s: "कोई stipend, वेतन या भत्ता नहीं" },
@@ -643,6 +707,17 @@ export default function Internship() {
                 <p className="text-xs leading-relaxed text-zinc-600">{c.s}</p>
               </div>
             ))}
+            <a
+              href="/Donate"
+              className="group rounded-2xl border border-[#B89B62]/45 bg-[#FDF9F0] p-4 transition hover:border-[#B89B62] hover:shadow-sm"
+            >
+              <span className="text-lg text-[#B8860B]"><FaHandsHelping /></span>
+              <p className="mt-2 text-sm font-black text-[#12345A]">स्वैच्छिक सहयोग · Voluntary</p>
+              <p className="text-xs leading-relaxed text-zinc-600">
+                चाहें तो संस्था के सामाजिक कार्यों को सहयोग दें — चयन से कोई संबंध नहीं{" "}
+                <span className="font-black text-[#B8860B] group-hover:underline">/Donate →</span>
+              </p>
+            </a>
           </div>
 
           <div className="mt-8 space-y-3">
@@ -666,9 +741,10 @@ export default function Internship() {
 
             <Accordion title="3. No Fee • Unpaid • Expenses Borne by the Intern | निःशुल्क • अवैतनिक • खर्च स्वयं" highlight>
               <ul className={bulletList}>
-                <li>स्वास्तिक सृजन फाउंडेशन एक गैर-लाभकारी (non-profit) संस्था है। Internship कार्यक्रम पूर्णतः निःशुल्क है — आवेदन, चयन, प्रशिक्षण, पहचान-पत्र, प्रमाण-पत्र या किसी भी अन्य चरण पर Foundation किसी व्यक्ति से शुल्क, दान, security deposit, caution money या किसी अन्य नाम से कोई राशि नहीं लेता।</li>
+                <li>स्वास्तिक सृजन फाउंडेशन एक गैर-लाभकारी (non-profit) संस्था है। Internship कार्यक्रम पूर्णतः निःशुल्क है — आवेदन, चयन, प्रशिक्षण, पहचान-पत्र, प्रमाण-पत्र या किसी भी अन्य चरण पर Internship के संबंध में किसी व्यक्ति से शुल्क, security deposit, caution money या किसी अन्य नाम से कोई राशि नहीं ली जाती। संस्था के सामाजिक कार्यों को स्वैच्छिक सहयोग देना इससे अलग और पूर्णतः वैकल्पिक बात है (अगला बिंदु)।</li>
                 <li>Internship अवैतनिक (unpaid) है। कोई stipend, वेतन, मानदेय, allowance, यात्रा भत्ता, DA, बोनस या किसी प्रकार का आर्थिक लाभ देय नहीं है। आवेदन, चयन, joining या प्रमाण-पत्र किसी भी भुगतान का अधिकार या वादा उत्पन्न नहीं करते।</li>
                 <li>यात्रा, भोजन, आवास, इंटरनेट/डेटा, मोबाइल या लैपटॉप, दस्तावेज़, छपाई, बीमा, चिकित्सा तथा अन्य सभी खर्च स्वयं Intern वहन करेगा। Foundation किसी खर्च की प्रतिपूर्ति (reimbursement), अग्रिम (advance) या भत्ता नहीं देगा; किसी भी स्थिति में Internship से Foundation पर कोई आर्थिक दायित्व नहीं बनेगा।</li>
+                <li>इससे अलग, कोई भी व्यक्ति अपनी इच्छा से संस्था के सामाजिक कार्यों को सहयोग दे सकता है — केवल आधिकारिक माध्यम से: वेबसाइट का <a className="font-bold text-[#176447] underline" href="/Donate">/Donate</a> पेज (Razorpay/UPI) या संस्था का लिखित बैंक विवरण। यह सहयोग शुल्क नहीं है, Internship से जोड़ा नहीं जाता, चयन/रैंकिंग/प्रमाण-पत्र को प्रभावित नहीं करता और इससे किसी सेवा या लाभ का दावा नहीं बनता। नीति: <a className="font-bold text-[#176447] underline" href="/DonationRefundPolicy">दान एवं वापसी नीति</a>। विदेश से सहयोग भेजने से पहले संस्था की FCRA स्थिति अवश्य जाँच लें।</li>
                 <li>Foundation किसी व्यक्तिगत बैंक खाते, UPI, QR कोड, Paytm/PhonePe/Google Pay या किसी अन्य माध्यम से शुल्क या दान नहीं मांगता। यदि कोई व्यक्ति SSF के नाम पर &quot;सीट पक्की करने&quot;, &quot;प्रमाण-पत्र&quot;, &quot;ID कार्ड&quot; या चयन के नाम पर पैसा मांगे तो वह अनधिकृत है — तुरंत swastiksrijanfoundation@gmail.com पर सूचित करें तथा साइबर क्राइम हेल्पलाइन 1930 या स्थानीय पुलिस में शिकायत करें। ऐसे भुगतान की Foundation कोई ज़िम्मेदारी नहीं लेती और वह वापस नहीं मिलेगा।</li>
                 <li>यह एक अवैतनिक शैक्षणिक/स्वयंसेवी शिक्षण-अनुभव है, रोज़गार या नियुक्ति नहीं। इससे नियोक्ता-कर्मचारी संबंध या सेवा-अनुबंध उत्पन्न नहीं होता; वेतन, न्यूनतम मजदूरी, PF/ESI, ग्रेच्युटी, अवकाश या सेवा-लाभ का कोई दावा नहीं बनता। प्रमाण-पत्र अनुभव का प्रमाण है, भुगतान या नौकरी की गारंटी नहीं।</li>
                 <li>आवेदन से पहले आवेदक को यह स्वीकार करना अनिवार्य है कि उसने ऊपर की निःशुल्क, अवैतनिक और स्वयं-खर्च शर्तें पढ़कर स्वीकार की हैं; बिना सहमति आवेदन जमा नहीं होगा और सहमति की तिथि अभिलेख में सुरक्षित रहेगी।</li>
@@ -827,7 +903,7 @@ export default function Internship() {
 
           <div className="mt-6 rounded-2xl border-l-4 border-[#B89B62] bg-[#FDF9F0] p-5 text-[15px] leading-relaxed text-[#3B3122]">
             <strong className="text-[#7A5C1E]">ज़रूरी:</strong> ऑनलाइन आवेदन जमा करने के बाद अपनी भरी हुई Application PDF डाउनलोड करके{" "}
-            <a className="font-bold text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> पर ईमेल करें। ऑफलाइन आवेदन कर रहे हैं तो डाउनलोड किए गए फॉर्म को भरकर हस्ताक्षर सहित स्कैन कॉपी ईमेल करें। किसी भी चरण पर कोई शुल्क नहीं है — किसी व्यक्ति द्वारा पैसे मांगे जाने पर तुरंत सूचित करें।
+            <a className="font-bold text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> पर ईमेल करें। ऑफलाइन आवेदन कर रहे हैं तो डाउनलोड किए गए फॉर्म को भरकर हस्ताक्षर सहित स्कैन कॉपी ईमेल करें। किसी भी चरण पर कोई शुल्क नहीं है — किसी व्यक्ति द्वारा पैसे मांगे जाने पर तुरंत सूचित करें। संस्था के सामाजिक कार्यों को सहयोग देना चाहें तो वह अलग, पूर्णतः स्वैच्छिक विकल्प है — <a className="font-bold text-[#176447] underline" href="/Donate">/Donate</a>।
           </div>
         </div>
       </section>
@@ -842,6 +918,7 @@ export default function Internship() {
                 एक फॉर्म, एक CV — बाकी प्रक्रिया ईमेल पर। आवेदन से पहले नीति की निःशुल्क और अवैतनिक शर्तें अवश्य पढ़ें। प्रश्न हों तो{" "}
                 <a className="underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> पर लिखें।
               </p>
+              <SupportNote tone="dark" className="mt-4 max-w-xl" />
             </div>
             <div className="flex shrink-0 flex-col gap-3">
               <button
