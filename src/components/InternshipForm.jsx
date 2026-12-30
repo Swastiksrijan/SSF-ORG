@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import { ENDPOINTS } from "../config/api";
-import { Alert, Field, FileField, FormHead, FormNote, Input, Select, SubmitButton, SuccessPanel, Textarea } from "./forms/FormUI";
+import { Alert, Field, FileField, FormHead, FormNote, Input, Select, SubmitButton, Textarea } from "./forms/FormUI";
+import InternshipApplicationReceipt from "./InternshipApplicationReceipt";
 
 const INITIAL = {
   fullName: "", email: "", countryCode: "+91", phone: "", college: "", course: "",
@@ -55,7 +56,7 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
   const [unpaidAck, setUnpaidAck] = useState(false);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
-  const [reference, setReference] = useState("");
+  const [receipt, setReceipt] = useState(null);
   const update = (name, value) => setForm((p) => ({ ...p, [name]: value }));
 
   const submit = async (e) => {
@@ -70,12 +71,16 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
     if (!form.internshipType) return setError("Please select the department you want to work with.");
     if (!form.mode) return setError("Please select how you would like to work — online, field, on-site or hybrid.");
     if (!form.duration) return setError("Please select your preferred duration.");
-    if (form.programmeType !== "volunteering" && !resume) return setError("Please upload your resume (PDF, DOC or DOCX).");
-    if (resume.size > 5 * 1024 * 1024) return setError("Resume must be 5 MB or smaller.");
+    if (form.programmeType !== "volunteering" && !resume) return setError("Please upload your resume — a PDF, or a clear photo of it from your phone.");
+    if (resume && resume.size > 5 * 1024 * 1024) return setError("Resume must be 5 MB or smaller.");
     if (profilePhoto && profilePhoto.size > 2 * 1024 * 1024) return setError("Profile photo must be 2 MB or smaller.");
     if (!privacyConsent) return setError("Please confirm that you have read the application privacy notice.");
     if (!unpaidAck) return setError("Please confirm that you understand this is an unpaid internship with no fee and no expenses paid by SSF.");
     setStatus("submitting"); setError("");
+    const controller = new AbortController();
+    // A phone on a weak network can hang for minutes behind a cold server; a
+    // clear failure the applicant can act on beats a spinner that never ends.
+    const timeout = setTimeout(() => controller.abort(), 60000);
     try {
       const data = new FormData();
       Object.entries(form).forEach(([key, value]) => data.append(key, value));
@@ -84,36 +89,31 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
       if (profilePhoto) data.append("profile_photo", profilePhoto);
       data.append("policy_ack", "true");
       data.append("policy_version", POLICY_VERSION);
-      const response = await fetch(ENDPOINTS.INTERNSHIP, { method: "POST", body: data });
+      const response = await fetch(ENDPOINTS.INTERNSHIP, { method: "POST", body: data, signal: controller.signal });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || "Unable to submit right now. Please try again.");
-      setReference(result?.data?.applicationNo || "");
+      setReceipt({
+        applicationNo: result?.data?.applicationNo || "",
+        submittedAt: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
+        data: { ...form },
+        resumeName: resume?.name || "",
+        photoName: profilePhoto?.name || "",
+      });
       setStatus("success");
     } catch (err) {
       console.error("Internship submission error:", err);
       setStatus("error");
-      setError(err instanceof TypeError
-        ? "सर्वर से संपर्क नहीं हो सका। कृपया इंटरनेट जाँचें और दोबारा कोशिश करें — या फॉर्म डाउनलोड करके swastiksrijanfoundation@gmail.com पर भेज दें।"
-        : (err.message || "Unable to submit right now. Please try again."));
+      setError(err?.name === "AbortError"
+        ? "सर्वर ने समय पर उत्तर नहीं दिया। इंटरनेट जाँचकर दोबारा कोशिश करें — या नीचे दिए फॉर्म की कॉपी भरकर info@swastiksrijan.org पर भेज दें।"
+        : err instanceof TypeError
+          ? "सर्वर से संपर्क नहीं हो सका। कृपया इंटरनेट जाँचें और दोबारा कोशिश करें — या नीचे दिए फॉर्म की कॉपी भरकर info@swastiksrijan.org पर भेज दें।"
+          : (err.message || "Unable to submit right now. Please try again."));
+    } finally {
+      clearTimeout(timeout);
     }
   };
 
-  if (status === "success") return (
-    <div className="p-8 md:p-12">
-      <SuccessPanel
-        title="आवेदन प्राप्त हुआ · Application received"
-        reference={reference}
-        actions={
-          <>
-            <a href="/forms/SSF-Internship-Application-Form.pdf" download className="px-6 py-3 rounded-xl border border-[#176447] text-[#176447] font-bold hover:bg-[#176447] hover:text-white transition-colors">फॉर्म की कॉपी डाउनलोड करें (PDF)</a>
-            {onClose ? <button onClick={onClose} className="px-7 py-3 rounded-xl bg-[#12345A] text-white font-bold hover:bg-[#176447] transition-colors">Close</button> : null}
-          </>
-        }
-      >
-        धन्यवाद। आपका आवेदन दर्ज हो गया है और संस्था के रिकॉर्ड (IMS) में स्वतः जुड़ गया है। आगे की सूचना ईमेल या फोन पर दी जाएगी। आवेदन, चयन या प्रमाण-पत्र के किसी भी चरण पर कोई शुल्क नहीं है — किसी व्यक्ति द्वारा पैसे मांगे जाने पर swastiksrijanfoundation@gmail.com पर सूचित करें।
-      </SuccessPanel>
-    </div>
-  );
+  if (status === "success" && receipt) return <InternshipApplicationReceipt {...receipt} onClose={onClose} />;
 
   return <div className="p-6 md:p-10">
     <FormHead eyebrow="Internship Application" title="Apply for an Internship" subtitle="इंटर्नशिप के लिए आवेदन करें" />
@@ -157,18 +157,18 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
         <Field label="Portfolio / Work Link"><Input value={form.portfolio} onChange={e => update("portfolio", e.target.value)} placeholder="Optional — Drive, GitHub, LinkedIn or blog link" /></Field>
       </div>
       <div className="ssf-form-grid ssf-form-grid-2">
-        <FileField label="Resume / CV (not required for volunteering)" required={form.programmeType !== "volunteering"} accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hint="PDF, DOC or DOCX · maximum 5 MB" onChange={e => setResume(e.target.files?.[0] || null)} />
+        <FileField label="Resume / CV (not required for volunteering)" required={form.programmeType !== "volunteering"} accept=".pdf,.doc,.docx,image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hint="PDF, DOC or DOCX — or a clear photo of your CV from the phone · maximum 5 MB" onChange={e => setResume(e.target.files?.[0] || null)} />
         <FileField label="Profile Photo" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hint="Optional · JPG, PNG or WebP · max 2MB · requested only if needed after selection for an ID card" onChange={e => setProfilePhoto(e.target.files?.[0] || null)} />
       </div>
       <Field label="Why do you want to work with SSF? / आप SSF के साथ क्यों जुड़ना चाहते हैं?"><Textarea rows={4} value={form.message} onChange={e => update("message", e.target.value)} placeholder="अपनी रुचि, कौशल और अपेक्षाएँ लिखें।" /></Field>
-      <FormNote>We use your name, contact details, education information and CV to review and administer this application. Access is restricted to authorised team members; data is not sold. A profile photo is optional and may be requested separately after selection if an ID card is needed. Do not upload Aadhaar, PAN or any government identity document here. For privacy questions, correction or deletion requests, contact swastiksrijanfoundation@gmail.com. Applicants under 18 must arrange written parent/guardian consent before any internship activity.</FormNote>
+      <FormNote>We use your name, contact details, education information and CV to review and administer this application. Access is restricted to authorised team members; data is not sold. A profile photo is optional and may be requested separately after selection if an ID card is needed. Do not upload Aadhaar, PAN or any government identity document here. For privacy questions, correction or deletion requests, write to info@swastiksrijan.org. Applicants under 18 must arrange written parent/guardian consent before any internship activity.</FormNote>
       <label className="flex items-start gap-3 text-sm text-zinc-600 leading-relaxed"><input type="checkbox" className="mt-1 h-4 w-4 accent-[#176447]" checked={privacyConsent} onChange={e => setPrivacyConsent(e.target.checked)} /><span>I have read the application privacy notice above and agree that SSF may use the information I submit to assess and respond to this internship application. <strong className="text-red-600">*</strong></span></label>
       <label className="flex items-start gap-3 text-sm text-zinc-600 leading-relaxed"><input type="checkbox" className="mt-1 h-4 w-4 accent-[#176447]" checked={unpaidAck} onChange={e => setUnpaidAck(e.target.checked)} /><span>मैं समझता/समझती हूँ कि यह Internship निःशुल्क और अवैतनिक है — SSF कोई शुल्क नहीं लेता, कोई stipend/वेतन/भत्ता नहीं देता, और यात्रा, भोजन, आवास तथा अन्य खर्च मैं स्वयं वहन करूँगा/करूँगी। <strong className="text-red-600">*</strong></span></label>
       {status === "error" && <Alert tone="error">{error}</Alert>}
       <p className="text-sm leading-relaxed text-zinc-600">
         ऑनलाइन आवेदन में दिक्कत हो तो यही फॉर्म भरकर भेजें:{" "}
         <a className="font-bold text-[#176447] underline" href="/forms/SSF-Internship-Application-Form.pdf" download>आवेदन फॉर्म (PDF) डाउनलोड करें</a>
-        {" "}· ईमेल <a className="font-bold text-[#176447] underline" href="mailto:swastiksrijanfoundation@gmail.com">swastiksrijanfoundation@gmail.com</a>
+        {" "}· ईमेल <a className="font-bold text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a>
         {" "}· WhatsApp <a className="font-bold text-[#176447] underline" href="https://wa.me/919718346691" target="_blank" rel="noreferrer">+91 97183 46691</a>
       </p>
       <SubmitButton busy={status === "submitting"} busyLabel="Submitting securely…">Submit Internship Application <FaArrowRight /></SubmitButton>

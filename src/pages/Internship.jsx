@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   FaArrowRight, FaBriefcase, FaCertificate, FaCheckCircle, FaChevronDown, FaClipboardList,
   FaExclamationTriangle, FaGlobe, FaHandsHelping, FaRegClock, FaRupeeSign, FaShieldAlt,
-  FaLock, FaTimes, FaUserGraduate,
+  FaLock, FaTimes, FaUserGraduate, FaRegFilePdf,
 } from "react-icons/fa";
 import InternshipForm from "../components/InternshipForm";
 import OptimizedImage from "../components/OptimizedImage";
@@ -173,6 +173,7 @@ const NAV = [
   { id: "departments", label: "विभाग" },
   { id: "duration", label: "अवधि व माध्यम" },
   { id: "process", label: "प्रक्रिया" },
+  { id: "how-to-apply", label: "आवेदन कैसे करें" },
   { id: "kit", label: "जॉइनिंग किट" },
   { id: "eligibility", label: "पात्रता" },
   { id: "policy", label: "नीति" },
@@ -335,7 +336,7 @@ export default function Internship() {
           <p className="mt-6 rounded-2xl border border-zinc-200 bg-white px-5 py-4 text-[15px] leading-relaxed text-zinc-700">
             ऑनलाइन आवेदन में किसी कारण दिक्कत हो तो{" "}
             <a className="font-bold text-[#176447] underline" href="/forms/SSF-Internship-Application-Form.pdf" download>यही फॉर्म PDF में डाउनलोड</a>
-            {" "}करके भरें और <a className="font-bold text-[#176447] underline" href="mailto:swastiksrijanfoundation@gmail.com">swastiksrijanfoundation@gmail.com</a> या WhatsApp{" "}
+            {" "}करके भरें और <a className="font-bold text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> या WhatsApp{" "}
             <a className="font-bold text-[#176447] underline" href="https://wa.me/919718346691" target="_blank" rel="noreferrer">+91 97183 46691</a> पर भेजें। हार्ड कॉपी संस्था के कार्यालय पर भी जमा की जा सकती है।
           </p>
 
@@ -697,7 +698,7 @@ export default function Internship() {
                 <li>आवेदन में केवल चयन/संपर्क के लिए आवश्यक जानकारी मांगी जाएगी। प्रारंभिक आवेदन के लिए Aadhaar, PAN या अन्य सरकारी ID नंबर/कॉपी आवश्यक नहीं हैं; इन्हें इस फॉर्म से न भेजें।</li>
                 <li>आवेदक का नाम, संपर्क, शैक्षणिक विवरण और CV केवल आवेदन की समीक्षा, संपर्क, चयन तथा आवश्यक प्रशासनिक अभिलेख के लिए अधिकृत टीम द्वारा उपयोग किए जाएंगे। इन्हें बेचा नहीं जाएगा; अनधिकृत साझा करना निषिद्ध है।</li>
                 <li>डेटा तक पहुंच सीमित रखी जाएगी। आवेदन असफल होने पर जानकारी केवल आवश्यक/उचित अवधि तक रखी जाएगी और लागू कानूनी/लेखा/विवाद संबंधी दायित्वों के अधीन सुरक्षित रूप से हटाई जा सकती है।</li>
-                <li>अपने आवेदन की जानकारी/सुधार या हटाने के अनुरोध के लिए <a className="text-[#176447] underline" href="mailto:swastiksrijanfoundation@gmail.com">swastiksrijanfoundation@gmail.com</a> पर लिखें। वैधानिक अधिकार और लागू कानून प्रभावी commencement के अनुसार लागू होंगे।</li>
+                <li>अपने आवेदन की जानकारी/सुधार या हटाने के अनुरोध के लिए <a className="text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> पर लिखें। वैधानिक अधिकार और लागू कानून प्रभावी commencement के अनुसार लागू होंगे।</li>
                 <li>लाभार्थियों/बच्चों की फोटो, वीडियो, कहानी, संपर्क या पहचान-संबंधी जानकारी साझा/प्रकाशित करने से पहले संस्था की अनुमति और जहां आवश्यक हो, वैध सहमति जरूरी है। Intern बिना अनुमति डेटा की कॉपी, निजी डिवाइस/क्लाउड पर संग्रह या तीसरे पक्ष को हस्तांतरण नहीं करेगा।</li>
               </ul>
             </Accordion>
@@ -714,7 +715,7 @@ export default function Internship() {
             <Accordion title="8. Workplace Safety & Complaints | सुरक्षा और शिकायत">
               <ul className={bulletList}>
                 <li>सभी Interns को सुरक्षित, गरिमापूर्ण और उत्पीड़न-मुक्त वातावरण का अधिकार है। प्रतिशोध, धमकी या शिकायत दबाने का प्रयास स्वीकार्य नहीं है।</li>
-                <li>शिकायत/सुरक्षा चिंता लिखित रूप में <a className="text-[#176447] underline" href="mailto:swastiksrijanfoundation@gmail.com">swastiksrijanfoundation@gmail.com</a> पर भेजी जा सकती है। विषय में “Internship – Confidential Complaint” लिखें। इसे संस्था का सामान्य संपर्क माध्यम समझें, वैधानिक Internal Committee का विकल्प नहीं।</li>
+                <li>शिकायत/सुरक्षा चिंता लिखित रूप में <a className="text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> पर भेजी जा सकती है। विषय में “Internship – Confidential Complaint” लिखें। इसे संस्था का सामान्य संपर्क माध्यम समझें, वैधानिक Internal Committee का विकल्प नहीं।</li>
                 <li>POSH Act, 2013 के तहत जहां कार्यस्थल पर 10 या अधिक कर्मचारी हों वहां विधि अनुसार Internal Committee गठित करना आवश्यक है। 10 से कम कर्मचारियों वाले कार्यस्थल या नियोक्ता के विरुद्ध शिकायत के लिए संबंधित जिले की Local Committee का वैधानिक मार्ग उपलब्ध है। Foundation किसी समिति के गठन का दावा तभी करता है जब उसका विधिवत लिखित गठन किया गया हो।</li>
                 <li>शिकायतकर्ता संबंधित District Officer/Local Committee, पुलिस या अन्य सक्षम प्राधिकरण से सीधे भी संपर्क कर सकता है। आपात स्थिति में 112 पर संपर्क करें। गोपनीयता और निष्पक्ष प्रक्रिया का सम्मान किया जाएगा।</li>
               </ul>
@@ -761,7 +762,7 @@ export default function Internship() {
 
           <p className="mt-6 text-sm leading-relaxed text-zinc-500">
             <strong className="text-[#12345A]">Policy administration:</strong> Swastik Srijan Foundation Samiti · Rewa, Madhya Pradesh, India ·{" "}
-            <a className="text-[#176447] underline" href="mailto:swastiksrijanfoundation@gmail.com">swastiksrijanfoundation@gmail.com</a>
+            <a className="text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a>
           </p>
         </div>
       </section>
@@ -788,6 +789,49 @@ export default function Internship() {
         </div>
       </section>
 
+      <section id="how-to-apply" className="scroll-mt-32 px-5 pb-16 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <SectionHead
+            eyebrow="आवेदन कैसे करें · How to apply"
+            title="दो रास्ते — ऑनलाइन फॉर्म या हार्ड कॉपी"
+            lede="जो ऑनलाइन भर सकते हैं, वे फॉर्म जमा करते ही अपनी भरी हुई आवेदन PDF डाउनलोड कर सकते हैं। जो ऑनलाइन नहीं भरना चाहते, वे खाली फॉर्म डाउनलोड करके हाथ से भरकर ईमेल कर सकते हैं। दोनों रास्तों से आए आवेदन एक ही संस्था रिकॉर्ड (IMS) में दर्ज होते हैं।"
+          />
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+            <div className="rounded-2xl border border-[#176447]/25 bg-white p-6 shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#176447]/10 px-3 py-1 text-[10px] font-black tracking-[.18em] text-[#176447] uppercase">
+                <FaClipboardList /> ऑनलाइन · Online
+              </span>
+              <h3 className="mt-3 text-xl font-black text-[#12345A]">वेबसाइट पर फॉर्म भरें</h3>
+              <ol className="mt-3 space-y-2 text-[15px] leading-relaxed text-zinc-700">
+                <li><strong className="text-[#12345A]">1.</strong> नीचे “आवेदन करें” दबाकर फॉर्म भरें और Submit करें।</li>
+                <li><strong className="text-[#12345A]">2.</strong> सफल होते ही आपको <strong>आवेदन क्रमांक</strong> मिलेगा (जैसे SSF/APP/26/0001) — उसे संभाल कर रखें।</li>
+                <li><strong className="text-[#12345A]">3.</strong> उसी स्क्रीन से <strong>“आवेदन PDF डाउनलोड करें”</strong> — आपकी भरी हुई जानकारी की PDF मिलेगी। चाहें तो प्रिंट भी कर लें।</li>
+                <li><strong className="text-[#12345A]">4.</strong> वही PDF <a className="font-bold text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> पर ईमेल कर दें — दोबारा कुछ भरने की ज़रूरत नहीं।</li>
+              </ol>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#EAF0F6] px-3 py-1 text-[10px] font-black tracking-[.18em] text-[#12345A] uppercase">
+                <FaRegFilePdf /> हार्ड कॉपी · Offline
+              </span>
+              <h3 className="mt-3 text-xl font-black text-[#12345A]">फॉर्म डाउनलोड करके भरें</h3>
+              <ol className="mt-3 space-y-2 text-[15px] leading-relaxed text-zinc-700">
+                <li><strong className="text-[#12345A]">1.</strong> <a className="font-bold text-[#176447] underline" href="/forms/SSF-Internship-Application-Form.pdf" download>खाली आवेदन फॉर्म (PDF) डाउनलोड</a> करें।</li>
+                <li><strong className="text-[#12345A]">2.</strong> हाथ से भरें और हस्ताक्षर करें।</li>
+                <li><strong className="text-[#12345A]">3.</strong> साफ स्कैन या फोटो <a className="font-bold text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> पर भेजें।</li>
+                <li><strong className="text-[#12345A]">4.</strong> ईमेल के विषय (Subject) में अपना नाम और “Internship Application” लिखें, और मोबाइल नंबर अवश्य लिखें।</li>
+              </ol>
+            </div>
+          </div>
+
+          <div className="mt-6 rounded-2xl border-l-4 border-[#B89B62] bg-[#FDF9F0] p-5 text-[15px] leading-relaxed text-[#3B3122]">
+            <strong className="text-[#7A5C1E]">ज़रूरी:</strong> ऑनलाइन आवेदन जमा करने के बाद अपनी भरी हुई Application PDF डाउनलोड करके{" "}
+            <a className="font-bold text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> पर ईमेल करें। ऑफलाइन आवेदन कर रहे हैं तो डाउनलोड किए गए फॉर्म को भरकर हस्ताक्षर सहित स्कैन कॉपी ईमेल करें। किसी भी चरण पर कोई शुल्क नहीं है — किसी व्यक्ति द्वारा पैसे मांगे जाने पर तुरंत सूचित करें।
+          </div>
+        </div>
+      </section>
+
       <section id="apply" className="scroll-mt-32 px-5 pt-4 pb-20 sm:px-8">
         <div className="mx-auto max-w-6xl rounded-[2rem] bg-[#12345A] p-8 text-white shadow-2xl md:p-12">
           <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -796,7 +840,7 @@ export default function Internship() {
               <h2 className="mt-3 font-display text-3xl font-black md:text-4xl">आवेदन करें · Apply for an internship</h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/80">
                 एक फॉर्म, एक CV — बाकी प्रक्रिया ईमेल पर। आवेदन से पहले नीति की निःशुल्क और अवैतनिक शर्तें अवश्य पढ़ें। प्रश्न हों तो{" "}
-                <a className="underline" href="mailto:swastiksrijanfoundation@gmail.com">swastiksrijanfoundation@gmail.com</a> पर लिखें।
+                <a className="underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> पर लिखें।
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3">
