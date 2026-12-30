@@ -71,7 +71,9 @@ async function seedOfficialWorkbook({ force = false, actor = 'system' } = {}) {
         const direction = reg.id === 'donations' ? _R.in : (inKind ? 'none' : _R.out);
         const fyLabel = _fyOf(date);
         const fy = await ensureFinancialYear(fyLabel, t);
-        const transactionNo = 'FIN-' + fyLabel + '-' + String(seq).padStart(6, '0');
+        // The register id must be part of the number: donations and expenses each
+        // count from 1, so a bare FY+seq collides and rolls back the whole seed.
+        const transactionNo = 'FIN-' + fyLabel + '-' + (reg.id === 'expenses' ? 'EXP' : 'DON') + '-' + String(seq).padStart(6, '0');
         const party = ci.particulars >= 0 ? (row[ci.particulars] || '') : (ci.memberName >= 0 ? row[ci.memberName] : '');
         const typeOf = reg.id === 'donations' ? (/contribution/i.test(String(row[ci.type] || '')) ? 'membership' : 'donation') : 'expense';
         await models.ImsTransaction.create({

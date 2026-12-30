@@ -46,7 +46,7 @@ export default function ImsNoticeGenerator() {
     type: 'agm',
     meetingDate: shift(today(), 45),
     meetingTime: '11:00',
-    venue: 'संस्था कार्यालय, महराजगंज',
+    venue: 'संस्था कार्यालय, रीवा (मध्य प्रदेश)',
     agenda: AGENDA.join('\n'),
     signatoryName: 'Amit Kumar Pandey',
     signatoryDesignation: 'सचिव',

@@ -29,7 +29,7 @@ const upload = multer({
 const removeFile = (file) => dropStored(file);
 const privateFilePath = (file) => (file ? storedUrl(file, 'internships') : null);
 
-const notifyAdmin = async (application) => { const recipients=(process.env.ADMIN_EMAILS||process.env.ADMIN_EMAIL||'info@swastiksrijan.org,swastiksrijanfoundation@gmail.com').split(',').map(v=>v.trim()).filter(Boolean).join(','); try { await sendMail({from:'"SSF Internship"',to:recipients,subject:`New Internship Application ${application.applicationNo || ''}: ${application.fullName}`,text:`New internship application received.\n\nApplication No: ${application.applicationNo || '-'}\nName: ${application.fullName}\nEmail: ${application.email}\nPhone: ${application.phone}\nCollege: ${application.college}\nCourse: ${application.course}\nProgramme: ${application.programmeType || 'internship'}\nDepartment: ${application.internshipType}\nMode: ${application.mode || 'not specified'}\nPlace: ${[application.district, application.state].filter(Boolean).join(', ') || 'not specified'}\nAvailability: ${application.availability || 'not specified'}\nDuration: ${application.duration}\nStart Date: ${application.startDate||'Not specified'}\nResume: ${application.resumePath}\nIdentity proof: ${application.idDocumentPath||'Not provided'}\nPolicy accepted: ${application.policyAcknowledgedAt ? 'yes' : 'no'} (${application.policyVersion||'unspecified version'}) - free and unpaid internship, expenses borne by the intern`}); } catch(error){console.error('⚠️ Internship notification failed:',error.message);} };
+const notifyAdmin = async (application) => { const recipients=(process.env.ADMIN_EMAILS||process.env.ADMIN_EMAIL||'info@swastiksrijan.org,swastiksrijanfoundation@gmail.com').split(',').map(v=>v.trim()).filter(Boolean).join(','); try { await sendMail({from:'"SSF Internship"',to:recipients,subject:`New Internship Application ${application.applicationNo || ''}: ${application.fullName}`,text:`New internship application received.\n\nApplication No: ${application.applicationNo || '-'}\nName: ${application.fullName}\nEmail: ${application.email}\nPhone: ${application.phone}\nCollege: ${application.college}\nCourse: ${application.course}\nProgramme: ${application.programmeType || 'internship'}\nDepartment: ${application.internshipType}\nMode: ${application.mode || 'not specified'}\nPlace: ${[application.district, application.state].filter(Boolean).join(', ') || 'not specified'}\nAddress: ${[application.addressLine, application.pincode].filter(Boolean).join(' — ') || 'not provided'}\nDate of birth: ${application.dateOfBirth || 'not provided'}${application.gender ? ' | Gender: ' + application.gender : ''}${application.guardianName ? ' | Guardian: ' + application.guardianName : ''}\nLanguages: ${application.languages || 'not provided'}\nHeard about us: ${application.sourceChannel || 'not provided'}\nPrior experience: ${application.priorExperience || 'not provided'}${application.guardianConsentName ? `\nGuardian consent (under 18): ${application.guardianConsentName} (${application.guardianConsentRelation || 'guardian'}), ${application.guardianConsentPhone || 'no mobile'}` : ''}\nAvailability: ${application.availability || 'not specified'}\nDuration: ${application.duration}\nStart Date: ${application.startDate||'Not specified'}\nResume: ${application.resumePath}\nIdentity proof: ${application.idDocumentPath||'Not provided'}\nPolicy accepted: ${application.policyAcknowledgedAt ? 'yes' : 'no'} (${application.policyVersion||'unspecified version'}) - free and unpaid internship, expenses borne by the intern`}); } catch(error){console.error('⚠️ Internship notification failed:',error.message);} };
 
 // The applicant needs the reference number as proof even if they close the tab,
 // so the acknowledgement mail repeats what the success screen shows.
@@ -103,8 +103,16 @@ router.post('/internship', (req, res) => {
         const cleanup = () => { removeFile(resume); removeFile(profilePhoto); };
         try {
             if (uploadError) return res.status(400).json({ message: uploadError.message || 'Invalid upload.' });
-            const { fullName, email, phone, college, course, internshipType, duration, startDate, message, id_type, identity_number, programmeType, mode, state, district, availability, skills, portfolio } = req.body || {};
-            const clean = { fullName: String(fullName || '').trim(), email: String(email || '').trim().toLowerCase(), phone: String(phone || '').trim(), college: String(college || '').trim(), course: String(course || '').trim(), internshipType: String(internshipType || '').trim(), duration: String(duration || '').trim(), startDate: String(startDate || '').trim() || null, message: String(message || '').trim() || null, programmeType: String(programmeType || 'internship').trim().toLowerCase(), mode: String(mode || '').trim().toLowerCase() || null, state: String(state || '').trim() || null, district: String(district || '').trim() || null, availability: String(availability || '').trim() || null, skills: String(skills || '').trim() || null, portfolioUrl: String(portfolio || '').trim() || null };
+            const { fullName, email, phone, college, course, internshipType, duration, startDate, message, id_type, identity_number, programmeType, mode, state, district, availability, skills, portfolio, dateOfBirth, gender, guardianName, addressLine, pincode, currentSemester, collegeAddress, educationHistory, otherDepartment, languages, referenceName, referencePhone, sourceChannel, priorExperience, guardianConsentName, guardianConsentRelation, guardianConsentPhone, signedName, signedPlace } = req.body || {};
+            const txt = (v, max = 200) => String(v == null ? '' : v).trim().slice(0, max) || null;
+            const clean = { fullName: String(fullName || '').trim(), email: String(email || '').trim().toLowerCase(), phone: String(phone || '').trim(), college: String(college || '').trim(), course: String(course || '').trim(), internshipType: String(internshipType || '').trim(), duration: String(duration || '').trim(), startDate: String(startDate || '').trim() || null, message: String(message || '').trim() || null, programmeType: String(programmeType || 'internship').trim().toLowerCase(), mode: String(mode || '').trim().toLowerCase() || null, state: String(state || '').trim() || null, district: String(district || '').trim() || null, availability: String(availability || '').trim() || null, skills: String(skills || '').trim() || null, portfolioUrl: String(portfolio || '').trim() || null,
+                dateOfBirth: txt(dateOfBirth, 10), gender: txt(gender, 20), guardianName: txt(guardianName, 120),
+                addressLine: txt(addressLine, 400), pincode: txt(pincode, 10), currentSemester: txt(currentSemester, 60),
+                collegeAddress: txt(collegeAddress, 200), otherDepartment: txt(otherDepartment, 120), languages: txt(languages, 120),
+                referenceName: txt(referenceName, 120), referencePhone: txt(referencePhone, 30), sourceChannel: txt(sourceChannel, 60),
+                priorExperience: txt(priorExperience, 1200), guardianConsentName: txt(guardianConsentName, 120),
+                guardianConsentRelation: txt(guardianConsentRelation, 40), guardianConsentPhone: txt(guardianConsentPhone, 30),
+                signedName: txt(signedName, 120), signedPlace: txt(signedPlace, 80) };
             const ACADEMIC = new Set(['internship', 'fellowship']);
             if (!['internship', 'volunteering', 'fellowship', 'research'].includes(clean.programmeType)) { cleanup(); return res.status(400).json({ message: 'Please select a valid programme (internship, volunteering, fellowship or research).' }); }
             if (clean.fullName.length < 3) { cleanup(); return res.status(400).json({ message: 'Please enter your full name.' }); }
@@ -118,6 +126,35 @@ router.post('/internship', (req, res) => {
             const policyAck = String((req.body || {}).policy_ack || '').toLowerCase() === 'true';
             if (!policyAck) { cleanup(); return res.status(400).json({ message: 'Please accept the internship policy: the internship is free and unpaid, and the intern bears their own expenses.' }); }
             if (profilePhoto && profilePhoto.size > 2 * 1024 * 1024) { cleanup(); return res.status(400).json({ message: 'Profile photo must be 2MB or smaller.' }); }
+            if (clean.pincode && !/^[0-9]{4,8}$/.test(clean.pincode)) { cleanup(); return res.status(400).json({ message: 'PIN code should be 4–8 digits.' }); }
+            if (clean.dateOfBirth) {
+                const dob = new Date(clean.dateOfBirth);
+                if (Number.isNaN(dob.getTime()) || dob > new Date()) { cleanup(); return res.status(400).json({ message: 'Please enter a valid date of birth.' }); }
+                const age = (Date.now() - dob.getTime()) / 31557600000;
+                if (age < 10) { cleanup(); return res.status(400).json({ message: 'Please check the date of birth — the applicant must be at least 10 years old.' }); }
+                if (age < 18 && (!clean.guardianConsentName || !clean.guardianConsentPhone)) {
+                    cleanup();
+                    return res.status(400).json({ message: 'Applicants under 18 need a parent/guardian consent — please add the guardian name and mobile number.' });
+                }
+            }
+            // The education table is stored as JSON; keep only the fields we render
+            // and drop anything the applicant's browser sent that we do not expect.
+            if (educationHistory) {
+                try {
+                    const rows = JSON.parse(String(educationHistory));
+                    if (Array.isArray(rows)) {
+                        const keep = rows.slice(0, 6).map((r) => ({
+                            exam: String(r?.exam || '').trim().slice(0, 120),
+                            institution: String(r?.institution || '').trim().slice(0, 120),
+                            subject: String(r?.subject || '').trim().slice(0, 120),
+                            year: String(r?.year || '').trim().slice(0, 12),
+                            marks: String(r?.marks || '').trim().slice(0, 20),
+                            status: String(r?.status || '').trim().slice(0, 40),
+                        })).filter((r) => Object.values(r).some(Boolean));
+                        clean.educationHistory = keep.length ? JSON.stringify(keep) : null;
+                    }
+                } catch { clean.educationHistory = null; }
+            }
             const applicationNo = await nextApplicationNo();
             const application = await InternshipApplication.create({ ...clean, applicationNo, resumePath: privateFilePath(resume), profilePhotoPath: privateFilePath(profilePhoto), policyAcknowledgedAt: new Date(), policyVersion: String((req.body || {}).policy_version || '').trim().slice(0, 80) || null, idType: String(id_type || '').trim() || null, identityNumber: String(identity_number || '').trim() || null, status: 'pending' });
             await notifyAdmin(application);
@@ -191,12 +228,18 @@ router.patch('/admin/internships/:id', requireAdminAuth, async (req, res) => {
     try {
         const application = await InternshipApplication.findByPk(req.params.id);
         if (!application) return res.status(404).json({ message: 'Internship application not found.' });
-        const allowed = ['fullName', 'email', 'phone', 'college', 'course', 'internshipType', 'duration', 'startDate', 'message', 'idType', 'identityNumber'];
+        const allowed = ['fullName', 'email', 'phone', 'college', 'course', 'internshipType', 'duration', 'startDate', 'message', 'idType', 'identityNumber',
+            'programmeType', 'mode', 'state', 'district', 'availability', 'skills', 'portfolioUrl',
+            'dateOfBirth', 'gender', 'guardianName', 'addressLine', 'pincode', 'currentSemester', 'collegeAddress',
+            'otherDepartment', 'languages', 'referenceName', 'referencePhone', 'sourceChannel', 'priorExperience',
+            'guardianConsentName', 'guardianConsentRelation', 'guardianConsentPhone', 'signedName', 'signedPlace'];
         const updates = {};
         for (const field of allowed) if (Object.prototype.hasOwnProperty.call(req.body || {}, field)) updates[field] = req.body[field];
         if (updates.email) { updates.email = String(updates.email).trim().toLowerCase(); if (!/^\S+@\S+\.\S+$/.test(updates.email)) return res.status(400).json({ message: 'Please enter a valid email address.' }); }
         if (updates.fullName !== undefined) { updates.fullName = String(updates.fullName || '').trim(); if (updates.fullName.length < 3) return res.status(400).json({ message: 'Please enter the applicant name.' }); }
         if (updates.startDate !== undefined) updates.startDate = String(updates.startDate || '').trim() || null;
+        if (updates.dateOfBirth !== undefined) updates.dateOfBirth = String(updates.dateOfBirth || '').trim() || null;
+        if (updates.pincode !== undefined) updates.pincode = String(updates.pincode || '').trim() || null;
         await application.update(updates);
         return res.json({ status: 'success', message: 'Internship application updated.', data: application });
     } catch (error) { console.error('❌ Internship update error:', error); return res.status(500).json({ message: 'Unable to update internship application.' }); }

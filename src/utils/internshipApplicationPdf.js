@@ -13,7 +13,7 @@ import devaBoldUrl from '../assets/fonts/NotoSansDevanagari-Bold.ttf?url';
 const ORG = {
   hi: 'स्वास्तिक सृजन फाउंडेशन समिति',
   en: 'Swastik Srijan Foundation Samiti',
-  office: 'महराजगंज, उत्तर प्रदेश · Madhya Pradesh field office: Rewa',
+  office: 'पंजीकृत कार्यालय: वार्ड नं. 1, दादर, पोस्ट ऑफिस राहत, जिला रीवा, मध्य प्रदेश – 486446',
   contact: 'info@swastiksrijan.org · +91 97183 46691 · swastiksrijan.org',
 };
 
@@ -48,6 +48,33 @@ const DEPARTMENT_LABEL = {
   culture_ethics: 'Culture, Ethics & National Awareness',
 };
 
+const GENDERS = {
+  female: 'महिला / Female',
+  male: 'पुरुष / Male',
+  other: 'अन्य / Other',
+  skip: 'नहीं बताना / Prefer not to say',
+};
+
+const SOURCES = {
+  website: 'वेबसाइट / Website',
+  whatsapp: 'WhatsApp / सोशल मीडिया',
+  friend: 'मित्र / साथी',
+  college: 'कॉलेज / विश्वविद्यालय',
+  event: 'संस्था का कार्यक्रम',
+  other: 'अन्य',
+};
+
+function educationRows(json) {
+  let rows = [];
+  try { rows = JSON.parse(json || '[]'); } catch { rows = []; }
+  if (!Array.isArray(rows)) return [];
+  return rows.slice(0, 6).map((r, i) => [
+    `परीक्षा / डिग्री ${i + 1}`,
+    'Exam / degree',
+    [r.exam, r.institution, r.subject, r.year, r.marks, r.status].filter(Boolean).join(' · ') || '—',
+  ]);
+}
+
 /** Every field the applicant filled, grouped the way the office reads it. */
 export function applicationRows({ data, resumeName, photoName }) {
   const value = (v) => (String(v ?? '').trim() ? String(v).trim() : '—');
@@ -57,10 +84,15 @@ export function applicationRows({ data, resumeName, photoName }) {
       title: 'Applicant / आवेदक',
       rows: [
         ['पूरा नाम', 'Full name', value(data.fullName)],
+        ['जन्म तिथि', 'Date of birth', value(data.dateOfBirth)],
+        ['लिंग', 'Gender', value(GENDERS[data.gender] || data.gender)],
+        ['पिता / माता का नाम', "Father's / mother's name", value(data.guardianName)],
         ['ईमेल', 'Email', value(data.email)],
         ['मोबाइल', 'Mobile', value(phone)],
-        ['आज का पता — राज्य', 'State', value(data.state)],
+        ['पता', 'Address', value(data.addressLine)],
+        ['राज्य', 'State', value(data.state)],
         ['जिला', 'District', value(data.district)],
+        ['पिन कोड', 'PIN code', value(data.pincode)],
       ],
     },
     {
@@ -79,8 +111,21 @@ export function applicationRows({ data, resumeName, photoName }) {
       rows: [
         ['संस्था', 'Institution', value(data.college)],
         ['पाठ्यक्रम', 'Course / qualification', value(data.course)],
+        ['सेमेस्टर / वर्ष', 'Current semester', value(data.currentSemester)],
+        ['कॉलेज का पता', 'Institution address', value(data.collegeAddress)],
         ['कौशल', 'Skills', value(data.skills)],
         ['पोर्टफोलियो', 'Portfolio link', value(data.portfolio)],
+        ['भाषाएँ', 'Languages', value(data.languages)],
+        ...educationRows(data.educationHistory),
+      ],
+    },
+    {
+      title: 'Additional details / अतिरिक्त जानकारी',
+      rows: [
+        ['अन्य विषय / क्षेत्र', 'Other subject / field', value(data.otherDepartment)],
+        ['संदर्भ व्यक्ति', 'Reference', value([data.referenceName, data.referencePhone].filter(Boolean).join(' · '))],
+        ['पूर्व अनुभव', 'Prior experience', value(data.priorExperience)],
+        ['कैसे पता चला', 'How they heard about us', value(SOURCES[data.sourceChannel] || data.sourceChannel)],
       ],
     },
     {
@@ -117,7 +162,7 @@ function sheetHtml({ applicationNo, submittedAt, rows, data }) {
     ${note}
     <p class="declare">मैं घोषणा करता/करती हूँ कि ऊपर दी गई जानकारी सत्य है। मैं समझता/समझती हूँ कि यह इंटर्नशिप निःशुल्क एवं अवैतनिक है — यात्रा, भोजन, आवास आदि का व्यय स्वयं वहन करना होगा। किसी भी चरण पर कोई शुल्क नहीं लिया जाता।</p>
     <p class="declare-en">I confirm the information above is true. I understand this internship is free and unpaid and that I bear my own expenses. No fee is charged at any stage.</p>
-    <div class="sign"><div><span class="line"></span><span class="cap">आवेदक के हस्ताक्षर / Applicant's signature</span></div></div>
+    <div class="sign"><div><strong class="signed">${esc(data.signedName || '')}</strong><span class="line"></span><span class="cap">आवेदक के हस्ताक्षर / Applicant's signature${data.signedPlace ? ` · स्थान / place: ${esc(data.signedPlace)}` : ''}</span></div></div>
     <p class="foot">यह प्रति आवेदक के लिए है। इसे ${esc(ORG.contact.split(' · ')[0])} पर ईमेल भी भेजें। · Keep this copy — email it to info@swastiksrijan.org.</p>
   </div>`;
 }
@@ -166,6 +211,7 @@ const SHEET_CSS = `
   .declare-en{margin:3px 0 0;font-size:8.5px;line-height:1.45;color:#5B6B7A;}
   .sign{display:flex;justify-content:flex-end;margin-top:16px;}
   .sign>div{width:220px;text-align:center;}
+  .sign .signed{display:block;font-size:13px;color:#12345A;margin-bottom:8px;}
   .line{display:block;border-top:1px solid #26343D;margin-bottom:5px;}
   .cap{font-size:9px;color:#5B6B7A;}
   .foot{margin:12px 0 0;padding-top:6px;border-top:1px solid #C7D2DE;font-size:8.5px;color:#5B6B7A;text-align:center;}
