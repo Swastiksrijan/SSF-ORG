@@ -87,6 +87,12 @@ async function main() {
     ok('series endpoint reports progress after planning', true);
 
     console.log('\nPlan / publish draft lifecycle:');
+    // Ordinary days are quiet by default; the switch must be readable and able
+    // to bring the generic daily post back before planning can create anything.
+    const cfgOff = await get('/api/social/config', auth);
+    ok('ordinary-day post switch is exposed and off by default', cfgOff.body.dailyLibraryPost === false, JSON.stringify(cfgOff.body.dailyLibraryPost));
+    const cfgOn = await send('/api/social/config', 'POST', { dailyLibraryPost: true });
+    ok('ordinary-day post switch can be turned on', cfgOn.body.dailyLibraryPost === true, JSON.stringify(cfgOn.body.dailyLibraryPost));
     const plan = await send('/api/social/plan', 'POST', {});
     ok('plan creates drafts', plan.body.created >= 1, JSON.stringify(plan.body));
     const dash2 = await get('/api/social/dashboard', auth);

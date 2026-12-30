@@ -3,6 +3,7 @@ import { FaSearch, FaShareAlt, FaArrowRight, FaCheckCircle, FaTimes } from "reac
 import { API_BASE_URL } from "../config/api";
 import { JOIN_GROUPS, JOIN_ROLES, findGroup, findRole } from "../data/joinRoles";
 import { useLanguage } from "../context/LanguageContext";
+import { shareUrl } from "../utils/siteUrl";
 
 const ROADMAP = [
   { hi: "अपनी भूमिका चुनें", en: "Choose your role" },
@@ -109,7 +110,7 @@ export default function JoinRolesSection() {
   const shareRole = async role => {
     // Share the crawlable card /Members/<slug>: social previews show the role
     // name, and the page redirects straight to that role's form.
-    const link = `${window.location.origin}/Members/${role.slug}`;
+    const link = shareUrl(`/Members/${role.slug}`);
     try {
       if (navigator.share) { await navigator.share({ title: `${role.en} — Swastik Srijan Foundation`, text: t.shareText(`${role.hi} (${role.en})`), url: link }); return; }
       await navigator.clipboard.writeText(link);

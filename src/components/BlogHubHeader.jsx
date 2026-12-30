@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "@tanstack/react-router";
+import { shareUrl } from "../utils/siteUrl";
 
 const CATEGORIES = [
   { label: "Awareness", hi: "जागरूकता", icon: "💡", intro: "जागरूकता सही जानकारी को समझकर जिम्मेदार व्यवहार में बदलने की शुरुआत है।", points: ["सामाजिक और नागरिक जिम्मेदारी समझें", "अधिकार और कर्तव्य के बारे में जानें", "गलत सूचना और अफवाह से सावधान रहें", "महत्वपूर्ण विषयों पर तथ्य आधारित जानकारी लें"], action: "किसी जानकारी को आगे साझा करने से पहले उसके स्रोत और संदर्भ की जाँच करें।" },
@@ -135,7 +136,7 @@ export default function BlogHubHeader({ initialTopic = "" }) {
                 <p className="mt-2 text-sm text-zinc-500">इस विषय की जानकारी दूसरों तक पहुँचाएँ / Share this learning with others.</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <button type="button" onClick={async () => {
-                    const url = `${window.location.origin}/Blog/${getCategorySlug(activeCategory.label)}`;
+                    const url = shareUrl(`/Blog/${getCategorySlug(activeCategory.label)}`);
                     const text = `${activeCategory.label} / ${activeCategory.hi} — SSF Knowledge & Awareness`;
                     if (navigator.share) {
                       try { await navigator.share({ title: text, text: `${text}\n${activeCategory.intro}`, url }); } catch {}
@@ -145,10 +146,10 @@ export default function BlogHubHeader({ initialTopic = "" }) {
                     }
                   }} className="rounded-xl bg-[#12345A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#12345A]">↗ Share / शेयर</button>
                   <button type="button" onClick={async () => {
-                    await navigator.clipboard?.writeText(`${window.location.origin}/Blog/${getCategorySlug(activeCategory.label)}`);
+                    await navigator.clipboard?.writeText(shareUrl(`/Blog/${getCategorySlug(activeCategory.label)}`));
                     alert("Link copied / लिंक कॉपी हो गया");
                   }} className="rounded-xl border border-zinc-300 px-4 py-2.5 text-sm font-bold text-zinc-700 hover:bg-zinc-100">🔗 Copy Link / लिंक कॉपी</button>
-                  <a href={`https://wa.me/?text=${encodeURIComponent(`${activeCategory.label} / ${activeCategory.hi} — SSF Knowledge & Awareness\n${window.location.origin}/Blog/${getCategorySlug(activeCategory.label)}`)}`} target="_blank" rel="noreferrer" className="rounded-xl border border-zinc-300 px-4 py-2.5 text-sm font-bold text-zinc-700 hover:bg-zinc-100">WhatsApp</a>
+                  <a href={`https://wa.me/?text=${encodeURIComponent(`${activeCategory.label} / ${activeCategory.hi} — SSF Knowledge & Awareness\n${shareUrl(`/Blog/${getCategorySlug(activeCategory.label)}`)}`)}`} target="_blank" rel="noreferrer" className="rounded-xl border border-zinc-300 px-4 py-2.5 text-sm font-bold text-zinc-700 hover:bg-zinc-100">WhatsApp</a>
                 </div>
               </div>
               <p className="mt-6 text-sm leading-6 text-zinc-500">इस विषय से संबंधित SSF Blog stories और Learning Hub resources को आगे पढ़ें / Explore related SSF Blog stories and Learning Hub resources. जानकारी को अपने संदर्भ में उपयोग करते समय उचित स्रोत और विशेषज्ञ सलाह को प्राथमिकता दें / Use reliable sources and professional advice where appropriate.</p>

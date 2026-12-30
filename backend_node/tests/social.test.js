@@ -125,9 +125,22 @@ async function main() {
     ok('scheduled time is stored as the configured-timezone wall clock', wall.join(',') === '07:00,19:00', wall.join(','));
   }
 
+  console.log('\nOrdinary days stay quiet (generic library post off by default):');
+  await SocialPost.destroy({ where: {} });
+  await publisher.setConfig('daily_library_post', false);
+  await SocialEvent.destroy({ where: {} });
+  const quiet = await publisher.planDue({ date: new Date(2026, 6, 20), rebuild: false });
+  ok('no post on an ordinary day when the library post is off', quiet.length === 0, `got=${quiet.length}`);
+  await publisher.setConfig('daily_library_post', true);
+  const loud = await publisher.planDue({ date: new Date(2026, 6, 20), rebuild: false });
+  ok('the library post returns when the switch is on', loud.length === 1, `got=${loud.length}`);
+  await publisher.setConfig('daily_library_post', false);
+  await SocialPost.destroy({ where: {} });
+
   console.log('\nDedup / idempotency / published history:');
   await SocialPost.destroy({ where: {} });
   await publisher.setConfig('post_seq', 0);
+  await publisher.setConfig('daily_library_post', true);
   const made1 = await publisher.planDue({ date: new Date(2026, 6, 20), rebuild: false });
   const made2 = await publisher.planDue({ date: new Date(2026, 6, 20), rebuild: false });
   ok('first planDue creates 1 post (one per day)', made1.length === 1, `got=${made1.length}`);

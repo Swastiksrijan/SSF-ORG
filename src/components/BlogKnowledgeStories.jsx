@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Share2, X } from "lucide-react";
+import { shareUrl } from "../utils/siteUrl";
 
 const KNOWLEDGE_STORIES = [
   {
@@ -41,7 +42,7 @@ const KNOWLEDGE_STORIES = [
 ];
 
 async function shareStory(story) {
-  const url = `${window.location.origin}/Blog#knowledge-${story.id}`;
+  const url = shareUrl(`/Blog#knowledge-${story.id}`);
   const text = `SSF | ${story.title}\n${story.hi}`;
   if (navigator.share) {
     try {

@@ -20,6 +20,7 @@ import {
   FaShareAlt,
 } from "react-icons/fa";
 import { BRAND } from "../data/brandAssets";
+import { shareUrl } from "../utils/siteUrl";
 
 export const Route = createFileRoute("/Objectives")({
   component: ObjectivesPage,
@@ -39,7 +40,7 @@ const detailedObjectives = [
 ];
 
 const shareObjective = async (objective) => {
-  const url = `${window.location.origin}/Objectives`;
+  const url = shareUrl('/Objectives');
   const text = `SSF — ${objective.title}\n${objective.tagline}`;
 
   if (navigator.share) {

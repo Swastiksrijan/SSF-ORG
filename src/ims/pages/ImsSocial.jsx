@@ -696,6 +696,10 @@ export default function ImsSocial() {
             {lang === 'hi' ? 'दैनिक जागरूकता पोस्ट' : 'Daily awareness post'}:{' '}
             <Toggle on={!!data?.dailyAwareness} onChange={(v) => run(() => ims.socialSaveConfig({ dailyAwareness: v }), v ? (lang === 'hi' ? 'जोड़ा' : 'Added') : (lang === 'hi' ? 'हटाया' : 'Off'))} label={data?.dailyAwareness ? 'ON' : 'OFF'} />
           </span>
+          <span className="inline-flex items-center gap-2">
+            {lang === 'hi' ? 'सामान्य दिनों में भी पोस्ट' : 'Post on ordinary days too'}:{' '}
+            <Toggle on={!!data?.dailyLibraryPost} onChange={(v) => run(() => ims.socialSaveConfig({ dailyLibraryPost: v }), v ? (lang === 'hi' ? 'चालू' : 'On') : (lang === 'hi' ? 'बंद' : 'Off'))} label={data?.dailyLibraryPost ? 'ON' : 'OFF'} />
+          </span>
           <span className="text-white/70">🌐 {data?.timezone || 'Asia/Kolkata'}</span>
         </div>
       </SectionHero>

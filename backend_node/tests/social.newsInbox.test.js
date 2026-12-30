@@ -5,6 +5,9 @@
 //   node backend_node/tests/social.newsInbox.test.js
 process.env.NODE_ENV = 'test';
 process.env.REEL_INBOX_TAGS = 'news-inbox';
+// News digests are off by default (the owner replaced them with campaign posts);
+// this file exercises the path that runs when they are switched back on.
+process.env.SOCIAL_NEWS_ENABLED = 'true';
 
 const fs = require('fs');
 const path = require('path');

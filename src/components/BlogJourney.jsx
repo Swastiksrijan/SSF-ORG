@@ -6,9 +6,10 @@ import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Languages, X, Search, Share2, Calendar } from 'lucide-react';
 import { JOURNEY_POSTS, BLOG_CATEGORIES, categoryLabel } from '../data/blogJourney';
+import { shareUrl } from "../utils/siteUrl";
 
 function sharePost(post, lang) {
-  const url = `${window.location.origin}/Blog#${post.id}`;
+  const url = shareUrl(`/Blog#${post.id}`);
   const text = `${post.title[lang]}\n${post.short[lang]}`;
   if (navigator.share) {
     navigator.share({ title: post.title[lang], text, url }).catch(() => {});

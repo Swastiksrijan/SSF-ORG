@@ -124,6 +124,10 @@ async function chooseDailyPlan(date, usedKeys) {
   for (const ev of events) {
     if (!usedKeys || !usedKeys.has(`evt-${ev.key}`)) return { plan: planEventPost(ev, 'daily', date), eventId: ev.id };
   }
+  // Nothing to greet today. The owner found the generic library post ("World
+  // Tourism Day" style copy) filler, so an ordinary day stays quiet unless the
+  // IMS switch `daily_library_post` is turned on.
+  if ((await getConfig('daily_library_post', false)) !== true) return { plan: null, eventId: null };
   return { plan: planLibraryPost(date, 'daily', usedKeys), eventId: null };
 }
 function ymd(d) { const pad = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
@@ -315,6 +319,7 @@ async function planDue({ date = new Date(), rebuild = false } = {}) {
   for (const r of await recentTopicKeys(RECENT_TOPIC_DAYS)) used.add(r);
 
   const { plan, eventId } = await chooseDailyPlan(day, used);
+  if (!plan) return created;
   const enriched = { ...plan, ...(eventId ? { eventId } : {}), contentHash: contentHash(plan) };
   const { row, extra } = splitPlan(enriched);
   seq += 1;
