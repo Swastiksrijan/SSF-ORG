@@ -84,10 +84,18 @@ const Header = () => {
     { name: "Sustainable Development", path: "/SustainableDevelopment" },
     { name: "Funding & Partnerships", path: "/FundingPartnerships", subItems: [{ name: "Funding & CSR Overview", path: "/FundingPartnerships" }, { name: "Campaign work areas", path: "/Campaign#work-areas" }, { name: "Become a Donor / Donor Registration", path: "/Donor" }, { name: "CSR & Corporate Partnership", path: "/CSRPartnership" }, { name: "Donor & CSR Outreach Desk", path: "/PartnerOutreach" }, { name: "Donate Now", path: "/Donate" }, { name: "Impact & Transparency Reports", path: "/DevelopmentImpact" }] },
     { name: "Impact", path: "/Impact" },
-    { name: "Join Us", path: "/Members", subItems: [{ name: "Membership / सदस्य बनें", path: "/Members" }, { name: "Volunteer / स्वयंसेवक", path: "/Volunteer" }, { name: "Leadership & Coordination Roles", path: "/Members#roles" }, { name: "Internship", path: "/Internship" }] },
+    { name: "Join Us", path: "/Members", subItems: [{ name: "Membership / सदस्य बनें", path: "/Members" }, { name: "Volunteer / स्वयंसेवक", path: "/Volunteer" }, { name: "Internship", path: "/Internship" }, { name: "Join & Participate / जुड़ें", path: "/GetInvolved" }, { name: "Leadership & Coordination Roles", path: "/Members#roles" }] },
     { name: "Complaints", path: "/ComplaintGrievance" },
     { name: "Gallery", path: "/Media" }
   ];
+
+  const joinLinks = [
+    { to: "/Volunteer", label: "Volunteer / स्वयंसेवक" },
+    { to: "/Members", label: "Membership / सदस्यता" },
+    { to: "/Internship", label: "Internship / इंटर्नशिप" },
+    { to: "/GetInvolved", label: "Join & Participate / जुड़ें" },
+  ];
+  const joinActive = joinLinks.some(link => isActive(link.to));
 
   const moreLinks = [
     { to: "/FundingPartnerships", label: "Funding & Partnerships" },
@@ -143,7 +151,12 @@ const Header = () => {
               {item.subItems && <div className="absolute top-full left-0 w-72 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200"><div className="ssf-nav-dropdown rounded-2xl p-2">{item.subItems.map(sub => sub.static ? <a key={sub.name} href={sub.path} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:text-[#12345A] hover:bg-[#EAF0F6] rounded-xl">{sub.name}</a> : <Link key={sub.name} to={sub.path} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:text-[#12345A] hover:bg-[#EAF0F6] rounded-xl">{sub.name}</Link>)}</div></div>}
             </div>
           ))}
-          <Link to="/Members" data-active={isActive("/Members")} className="ssf-nav-link flex items-center justify-center px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">Join Us</Link>
+          <div className="relative group">
+            <Link to="/Members" data-active={joinActive} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">Join Us <IoIosArrowDown className="text-[10px] shrink-0" /></Link>
+            <div className="absolute top-full left-0 w-72 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200"><div className="ssf-nav-dropdown rounded-2xl p-2">
+              {joinLinks.map(link => <Link key={link.to} to={link.to} data-active={isActive(link.to)} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:text-[#12345A] hover:bg-[#EAF0F6] rounded-xl">{link.label}</Link>)}
+            </div></div>
+          </div>
           <div className="relative group">
             <button type="button" aria-haspopup="true" data-active={moreActive} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">More <IoIosArrowDown className="text-[10px]" /></button>
             <div className="absolute top-full right-0 w-80 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200"><div className="ssf-nav-dropdown rounded-2xl p-2 max-h-[75vh] overflow-y-auto">
