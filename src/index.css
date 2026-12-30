@@ -547,7 +547,11 @@ a { text-underline-offset: .18em; }
 :root { --ssf-header-h: 206px; }
 @media (min-width:640px) { :root { --ssf-header-h: 212px; } }
 @media (min-width:1280px) { :root { --ssf-header-h: 130px; } }
-.ssf-hero-offset { padding-top: var(--ssf-header-h) !important; }
+/* The header is fixed; every public page is pushed below its measured height. */
+.ssf-page-offset { padding-top: var(--ssf-header-h); }
+/* Deep links (#campaign-area, /SustainableDevelopment#livelihood-options …) scroll
+   the target to the very top, where the fixed header would cover it. */
+[id] { scroll-margin-top: calc(var(--ssf-header-h) + 12px); }
 
 /* ---- 1. TOP CONTACT BAR -------------------------------------------------- */
 .ssf-contact-bar {

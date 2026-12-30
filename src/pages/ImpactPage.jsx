@@ -122,7 +122,7 @@ export default function ImpactPage() {
     return (
         <div className="w-full bg-white font-sans text-[#12345A] overflow-hidden">
             {/* ================= HERO ================= */}
-            <section className="ssf-hero-offset relative isolate min-h-[620px] overflow-hidden bg-[#12345A] text-white sm:min-h-[680px] lg:min-h-[740px]">
+            <section className=" relative isolate min-h-[620px] overflow-hidden bg-[#12345A] text-white sm:min-h-[680px] lg:min-h-[740px]">
                 <div className="absolute inset-0" aria-hidden="true">
                     <img
                         src={impactHeroPhoto}

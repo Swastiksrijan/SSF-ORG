@@ -205,7 +205,7 @@ export default function FounderPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Hero */}
-      <section className="ssf-hero-offset relative isolate overflow-hidden border-b border-[#D5B66A]/20 bg-[#0B2A22] px-5 pb-14 text-white sm:px-8 md:pb-20">
+      <section className=" relative isolate overflow-hidden border-b border-[#D5B66A]/20 bg-[#0B2A22] px-5 pb-14 text-white sm:px-8 md:pb-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[linear-gradient(135deg,#123D31_0%,#0B2A22_52%,#071E19_100%)]" />
           <div className="absolute -right-28 -top-28 h-[34rem] w-[34rem] rounded-full border border-[#D99A34]/20" />

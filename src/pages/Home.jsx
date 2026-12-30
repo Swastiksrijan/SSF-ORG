@@ -268,7 +268,7 @@ export default function Home() {
     <main className="w-full overflow-hidden bg-[#FAF9F5] font-sans text-[#26343D] antialiased selection:bg-[#F59E0B]/30">
       
       {/* ================= HERO SECTION ================= */}
-      <section className="ssf-hero-offset relative isolate flex min-h-[680px] items-center overflow-hidden bg-[#12345A] pb-20 text-white sm:min-h-[720px] sm:pb-20 md:min-h-[780px] md:pb-[10rem]">
+      <section className=" relative isolate flex min-h-[680px] items-center overflow-hidden bg-[#12345A] pb-20 text-white sm:min-h-[720px] sm:pb-20 md:min-h-[780px] md:pb-[10rem]">
         
         {/* Visual backdrop: children in an SSF learning session. On phones the
             banner sits as a band that fades into the hero, so the copy stays on

@@ -17,7 +17,7 @@ function BlogHero() {
   if (pathname !== "/Blog") return null;
 
   return (
-    <section className="ssf-hero-offset relative min-h-[48vh] md:min-h-[56vh] flex items-center justify-center overflow-hidden bg-[#12345A] text-white">
+    <section className="relative min-h-[48vh] md:min-h-[56vh] flex items-center justify-center overflow-hidden bg-[#12345A] text-white">
       <div className="absolute inset-0">
         <OptimizedImage
           src="/images/real/education_girls.webp"
@@ -70,8 +70,15 @@ function RootChrome() {
         {!isConsole && <ScrollToHash />}
         {!isConsole && <ScrollToTopButton />}
         {!isConsole && <SSFSupportChatPro />}
-        <BlogHero />
-        <Outlet />
+        {/* The site header is `fixed`, so every public page starts below its
+            real rendered height. One offset here instead of a per-hero class
+            that any new page could forget. */}
+        {isConsole ? <Outlet /> : (
+          <div className="ssf-page-offset">
+            <BlogHero />
+            <Outlet />
+          </div>
+        )}
         {!isConsole && <GlobalSupportBar />}
         {!isConsole && <FooterSection />}
       </div>

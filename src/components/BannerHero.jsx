@@ -32,7 +32,7 @@ export default function BannerHero({
   children,
 }) {
   return (
-    <section className="ssf-hero-offset relative overflow-hidden bg-[#0B2740] text-white">
+    <section className=" relative overflow-hidden bg-[#0B2740] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -left-24 -top-16 h-72 w-72 rounded-full bg-[#176447]/30 blur-3xl" />
         <div className="absolute -right-16 top-0 h-80 w-80 rounded-full bg-[#F7A814]/10 blur-3xl" />

@@ -10,7 +10,7 @@ const MembershipHardcopy = () => {
   const printForm = () => window.print();
 
   return (
-    <main className="ssf-hero-offset min-h-screen bg-slate-100 px-3 py-8 text-[#172B45] sm:px-6">
+    <main className=" min-h-screen bg-slate-100 px-3 py-8 text-[#172B45] sm:px-6">
       <div className="mx-auto mb-5 flex max-w-[820px] flex-wrap items-center justify-between gap-3 print:hidden">
         <a href="/Members" className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold">← सदस्यता पेज</a>
         <a href={PDF_PATH} download="SSF-Membership-Application-Form.pdf" className="rounded-xl bg-[#176447] px-5 py-3 text-center font-bold text-white shadow">PDF डाउनलोड करें / Download PDF</a>
@@ -92,8 +92,9 @@ const MembershipHardcopy = () => {
         @media print {
           @page { size: A4; margin: 12mm; }
           body { background: white !important; }
-          .ssf-root-shell > *:not(main) { display: none !important; }
-          main, main.ssf-hero-offset { padding: 0 !important; background: white !important; }
+          .ssf-root-shell > header, .ssf-root-shell > footer, .ssf-page-offset > :not(main) { display: none !important; }
+          .ssf-page-offset { padding-top: 0 !important; }
+          main { padding: 0 !important; background: white !important; }
           .membership-print { max-width: none !important; padding: 0 !important; box-shadow: none !important; }
           .form-field { break-inside: avoid; }
           section { break-inside: avoid; }

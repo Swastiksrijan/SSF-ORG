@@ -290,7 +290,7 @@ function SectionHeading({ eyebrow, title, subtitle }) {
 export default function Team() {
   return (
     <main className="min-h-screen bg-white font-sans">
-      <section className="ssf-hero-offset relative isolate overflow-hidden bg-[#002344] px-5 pb-24 text-white md:pb-28">
+      <section className=" relative isolate overflow-hidden bg-[#002344] px-5 pb-24 text-white md:pb-28">
         <div className="absolute inset-0 -z-10" style={{ backgroundImage: GRAIN }} aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-px" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }} aria-hidden="true" />
         <div className="mx-auto max-w-4xl pt-10 text-center md:pt-14">

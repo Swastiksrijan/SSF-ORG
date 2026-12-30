@@ -247,7 +247,7 @@ export default function CampaignPage() {
 
   return (
     <div className="bg-white font-inria">
-      <section className="ssf-hero-offset relative flex min-h-[72vh] items-center justify-center overflow-hidden bg-[#071B32] px-5 py-16 text-white md:min-h-[76vh]">
+      <section className=" relative flex min-h-[72vh] items-center justify-center overflow-hidden bg-[#071B32] px-5 py-16 text-white md:min-h-[76vh]">
         <div className="absolute inset-0 z-0">
           <img
             src="/images/real/ssf-classroom-2026-12.jpg"

@@ -270,7 +270,7 @@ export default function Internship() {
     <div className="w-full overflow-hidden bg-[#FAF9F5] font-sans text-zinc-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="ssf-hero-offset relative isolate overflow-hidden bg-[#0E2C4C] px-5 pt-10 pb-14 text-white sm:px-8 sm:pb-16">
+      <section className=" relative isolate overflow-hidden bg-[#0E2C4C] px-5 pt-10 pb-14 text-white sm:px-8 sm:pb-16">
         <div aria-hidden="true" className="absolute inset-0 -z-10">
           <OptimizedImage
             src="/images/real/education_girls.webp"
