@@ -41,6 +41,7 @@ export const DICT = {
   global_search: { en: 'Global Search', hi: 'खोज' },
   join_requests: { en: 'Join Requests', hi: 'जुड़ने के आवेदन' },
   submissions: { en: 'Submissions & Registrations', hi: 'आवेदन एवं पंजीकरण' },
+  verification_slips: { en: 'Identity Verification Slips', hi: 'पहचान सत्यापन पर्ची' },
   notifications: { en: 'Notifications', hi: 'सूचनाएँ' },
   notification_centre: { en: 'Notification Centre', hi: 'सूचना केंद्र' },
   contacts: { en: 'Contacts', hi: 'संपर्क' },

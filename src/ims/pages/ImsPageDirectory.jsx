@@ -55,6 +55,7 @@ const GROUPS = [
       { href: '/ims/impact', icon: 'TrendingUp', en: 'Impact & outcomes', hi: 'प्रभाव एवं परिणाम' },
       { href: '/ims/learning-certificates', icon: 'GraduationCap', en: 'Learning certificates', hi: 'प्रशिक्षण प्रमाणपत्र' },
       { href: '/ims/submissions', icon: 'Inbox', en: 'Applications received from the website', hi: 'वेबसाइट से प्राप्त आवेदन' },
+      { href: '/ims/verification-slips', icon: 'ShieldCheck', en: 'Identity verification slips', hi: 'पहचान सत्यापन पर्ची' },
     ],
   },
   {
