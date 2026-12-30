@@ -169,7 +169,7 @@ export default function FinancialLiteracyRegister() {
                 </div>
                 <label className="flex items-start gap-3 rounded-xl bg-[#F7F9FB] px-4 py-3 text-xs leading-6 text-[#53616C]">
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-[#176447]" />
-                  <span>मैं स्वस्तिक सृजन फाउंडेशन को इस प्रशिक्षण के संबंध में मुझसे संपर्क करने की अनुमति देता/देती हूँ। / I allow SSF to contact me about this training.</span>
+                  <span>मैं स्वास्तिक सृजन फाउंडेशन को इस प्रशिक्षण के संबंध में मुझसे संपर्क करने की अनुमति देता/देती हूँ। / I allow SSF to contact me about this training.</span>
                 </label>
                 {error ? <p className="rounded-xl border border-[#F5C2C0] bg-[#FDF1F0] px-4 py-3 text-sm font-semibold text-[#9B2C22]">{error}</p> : null}
                 <button type="submit" disabled={busy || !open} className="w-full rounded-xl bg-[#176447] px-6 py-4 text-base font-black text-white transition hover:bg-[#12345A] disabled:cursor-not-allowed disabled:bg-[#9AA7B2]">

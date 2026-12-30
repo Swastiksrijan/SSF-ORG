@@ -103,10 +103,10 @@ export default function OurInitiativesPage() {
             <div className="flex flex-col justify-center px-7 py-9 md:px-10">
               <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#176447]">Environment & Sustainability</p>
               <h3 className="mt-3 text-2xl font-black text-[#12345A] md:text-3xl">हरियाली की दिशा में एक नई पहल</h3>
-              <p className="mt-4 leading-8 text-[#26343D]">स्वस्तिक सृजन फाउंडेशन समिति द्वारा प्रस्तावित नर्सरी की स्थापना की दिशा में 50 से अधिक पौधों की व्यवस्था हेतु पहल की गई है। नर्सरी को विकसित करने और व्यवस्थित रूप से प्रारंभ करने की दिशा में कार्य प्रगति पर है।</p>
+              <p className="mt-4 leading-8 text-[#26343D]">स्वास्तिक सृजन फाउंडेशन समिति द्वारा प्रस्तावित नर्सरी की स्थापना की दिशा में 50 से अधिक पौधों की व्यवस्था हेतु पहल की गई है। नर्सरी को विकसित करने और व्यवस्थित रूप से प्रारंभ करने की दिशा में कार्य प्रगति पर है।</p>
               <p className="mt-4 font-semibold leading-7 text-[#176447]">यह पहल पर्यावरण संरक्षण, हरियाली के विस्तार और प्रकृति के प्रति सामूहिक जिम्मेदारी की भावना को आगे बढ़ाने का एक प्रयास है।</p>
               <p className="mt-5 border-t border-[#EAF0F6] pt-4 text-sm font-bold text-[#12345A]">हरियाली की ओर एक छोटा कदम, प्रकृति के नाम।</p>
-              <p className="mt-2 text-sm font-extrabold text-[#12345A]">स्वस्तिक सृजन फाउंडेशन समिति</p>
+              <p className="mt-2 text-sm font-extrabold text-[#12345A]">स्वास्तिक सृजन फाउंडेशन समिति</p>
             </div>
           </div>
         </div>
