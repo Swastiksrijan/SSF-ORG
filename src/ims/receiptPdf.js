@@ -26,7 +26,7 @@ export const ORG = {
   en: 'Swastik Srijan Foundation Samiti',
   reg: 'पंजीकरण संख्या 05/22/03/11448/13 · सोसाइटी पंजीकरण अधिनियम, 1973',
   tax: 'आयकर अधिनियम 1961 की धारा 12A एवं 80G के अंतर्गत पंजीकृत',
-  office: 'पंजीकृत कार्यालय: वार्ड नं. 1, दादर, पोस्ट ऑफिस राहत, जिला रीवा, मध्य प्रदेश – 486446 · swastiksrijan.org',
+  office: 'पंजीकृत कार्यालय / Registered office: Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh – 486446 · swastiksrijan.org',
 };
 
 const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',

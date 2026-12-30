@@ -84,6 +84,7 @@ import { Route as LearningHubIndexRouteImport } from './routes/LearningHub/index
 import { Route as VerifyCodeRouteImport } from './routes/verify.$code'
 import { Route as VerifyCertIdRouteImport } from './routes/verify.$certId'
 import { Route as ImsVolunteerNetworkRouteImport } from './routes/ims/volunteer-network'
+import { Route as ImsVerificationSlipsRouteImport } from './routes/ims/verification-slips'
 import { Route as ImsUsersRouteImport } from './routes/ims/users'
 import { Route as ImsTrainingRegistrationsRouteImport } from './routes/ims/training-registrations'
 import { Route as ImsSystemMapRouteImport } from './routes/ims/system-map'
@@ -529,6 +530,11 @@ const VerifyCertIdRoute = VerifyCertIdRouteImport.update({
 const ImsVolunteerNetworkRoute = ImsVolunteerNetworkRouteImport.update({
   id: '/ims/volunteer-network',
   path: '/ims/volunteer-network',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImsVerificationSlipsRoute = ImsVerificationSlipsRouteImport.update({
+  id: '/ims/verification-slips',
+  path: '/ims/verification-slips',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImsUsersRoute = ImsUsersRouteImport.update({
@@ -1020,6 +1026,7 @@ export interface FileRoutesByFullPath {
   '/ims/system-map': typeof ImsSystemMapRoute
   '/ims/training-registrations': typeof ImsTrainingRegistrationsRoute
   '/ims/users': typeof ImsUsersRoute
+  '/ims/verification-slips': typeof ImsVerificationSlipsRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
   '/verify/$certId': typeof VerifyCertIdRoute
   '/verify/$code': typeof VerifyCodeRoute
@@ -1166,6 +1173,7 @@ export interface FileRoutesByTo {
   '/ims/system-map': typeof ImsSystemMapRoute
   '/ims/training-registrations': typeof ImsTrainingRegistrationsRoute
   '/ims/users': typeof ImsUsersRoute
+  '/ims/verification-slips': typeof ImsVerificationSlipsRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
   '/verify/$certId': typeof VerifyCertIdRoute
   '/verify/$code': typeof VerifyCodeRoute
@@ -1314,6 +1322,7 @@ export interface FileRoutesById {
   '/ims/system-map': typeof ImsSystemMapRoute
   '/ims/training-registrations': typeof ImsTrainingRegistrationsRoute
   '/ims/users': typeof ImsUsersRoute
+  '/ims/verification-slips': typeof ImsVerificationSlipsRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
   '/verify/$certId': typeof VerifyCertIdRoute
   '/verify/$code': typeof VerifyCodeRoute
@@ -1463,6 +1472,7 @@ export interface FileRouteTypes {
     | '/ims/system-map'
     | '/ims/training-registrations'
     | '/ims/users'
+    | '/ims/verification-slips'
     | '/ims/volunteer-network'
     | '/verify/$certId'
     | '/verify/$code'
@@ -1609,6 +1619,7 @@ export interface FileRouteTypes {
     | '/ims/system-map'
     | '/ims/training-registrations'
     | '/ims/users'
+    | '/ims/verification-slips'
     | '/ims/volunteer-network'
     | '/verify/$certId'
     | '/verify/$code'
@@ -1756,6 +1767,7 @@ export interface FileRouteTypes {
     | '/ims/system-map'
     | '/ims/training-registrations'
     | '/ims/users'
+    | '/ims/verification-slips'
     | '/ims/volunteer-network'
     | '/verify/$certId'
     | '/verify/$code'
@@ -1900,6 +1912,7 @@ export interface RootRouteChildren {
   ImsSystemMapRoute: typeof ImsSystemMapRoute
   ImsTrainingRegistrationsRoute: typeof ImsTrainingRegistrationsRoute
   ImsUsersRoute: typeof ImsUsersRoute
+  ImsVerificationSlipsRoute: typeof ImsVerificationSlipsRoute
   ImsVolunteerNetworkRoute: typeof ImsVolunteerNetworkRoute
   VerifyCertIdRoute: typeof VerifyCertIdRoute
   VerifyCodeRoute: typeof VerifyCodeRoute
@@ -2440,6 +2453,13 @@ declare module '@tanstack/react-router' {
       path: '/ims/volunteer-network'
       fullPath: '/ims/volunteer-network'
       preLoaderRoute: typeof ImsVolunteerNetworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ims/verification-slips': {
+      id: '/ims/verification-slips'
+      path: '/ims/verification-slips'
+      fullPath: '/ims/verification-slips'
+      preLoaderRoute: typeof ImsVerificationSlipsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ims/users': {
@@ -3092,6 +3112,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImsSystemMapRoute: ImsSystemMapRoute,
   ImsTrainingRegistrationsRoute: ImsTrainingRegistrationsRoute,
   ImsUsersRoute: ImsUsersRoute,
+  ImsVerificationSlipsRoute: ImsVerificationSlipsRoute,
   ImsVolunteerNetworkRoute: ImsVolunteerNetworkRoute,
   VerifyCertIdRoute: VerifyCertIdRoute,
   VerifyCodeRoute: VerifyCodeRoute,

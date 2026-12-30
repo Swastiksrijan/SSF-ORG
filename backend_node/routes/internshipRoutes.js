@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const { sendMail } = require('../services/mailer');
 const InternshipApplication = require('../models/InternshipApplication');
+const InternshipVerification = require('../models/InternshipVerification');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
 const { Op } = require('sequelize');
 const router = express.Router();
@@ -273,6 +274,99 @@ router.post('/admin/internships/:id/issue', requireAdminAuth, async (req, res) =
         await application.update(updates);
         return res.json({ status: 'success', message: `${spec.label} issued.`, data: application });
     } catch (error) { console.error('❌ Internship issue error:', error); return res.status(500).json({ message: 'Unable to issue the document.' }); }
+});
+
+// ---- Identity verification slip (office) ---------------------------------
+// The applicant shows the original identity document at joining — in person or
+// on a video call — and the office records only the document type, the last four
+// digits and the checks made. No copy, scan or photo is stored.
+const ID_TYPES = new Set(['voter', 'dl', 'passport', 'aadhaar', 'other']);
+const VER_STATUS = new Set(['complete', 'incomplete', 'rejected']);
+
+const verificationPayload = (body = {}) => {
+    const str = (v, max = 200) => String(v == null ? '' : v).trim().slice(0, max) || null;
+    const bool = (v) => (v === true || v === 'true' ? true : v === false || v === 'false' ? false : null);
+    const date = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null);
+    return {
+        applicantName: str(body.applicantName, 120),
+        programme: str(body.programme, 60),
+        department: str(body.department, 60),
+        joiningDate: date(body.joiningDate),
+        medium: body.medium === 'inperson' ? 'inperson' : 'online',
+        verifiedOn: date(body.verifiedOn),
+        verifiedTime: str(body.verifiedTime, 40),
+        platform: str(body.platform, 120),
+        idType: ID_TYPES.has(String(body.idType || '')) ? String(body.idType) : null,
+        idOther: str(body.idOther, 60),
+        idLast4: (String(body.idLast4 || '').replace(/\D/g, '').slice(-4)) || null,
+        nameMatch: bool(body.nameMatch),
+        photoMatch: bool(body.photoMatch),
+        ageMatch: bool(body.ageMatch),
+        addressMatch: bool(body.addressMatch),
+        signatureMatch: bool(body.signatureMatch),
+        discrepancy: str(body.discrepancy, 600),
+        consentAccepted: bool(body.consentAccepted),
+        verifierName: str(body.verifierName, 120),
+        verifierDesignation: str(body.verifierDesignation, 80),
+        status: VER_STATUS.has(String(body.status || '')) ? String(body.status) : 'complete',
+        recordedOn: date(body.recordedOn),
+        recordedBy: str(body.recordedBy, 120),
+        officeNote: str(body.officeNote, 600),
+    };
+};
+
+const nextVerificationNo = async () => {
+    const yy = String(new Date().getFullYear()).slice(-2);
+    const prefix = `SSF/VER/${yy}/`;
+    const count = await InternshipVerification.count({ where: { verificationNo: { [Op.like]: `${prefix}%` } } });
+    return `${prefix}${String(count + 1).padStart(4, '0')}`;
+};
+
+router.get('/admin/verifications', requireAdminAuth, async (_req, res) => {
+    try {
+        const rows = await InternshipVerification.findAll({ order: [['createdAt', 'DESC']], limit: 300 });
+        return res.json({ status: 'success', data: rows });
+    } catch (error) {
+        console.error('❌ Verification list error:', error.message);
+        return res.status(500).json({ message: 'Unable to load verification slips.' });
+    }
+});
+
+router.get('/admin/internships/:id/verification', requireAdminAuth, async (req, res) => {
+    try {
+        const row = await InternshipVerification.findOne({ where: { applicationId: req.params.id }, order: [['createdAt', 'DESC']] });
+        return res.json({ status: 'success', data: row });
+    } catch (error) {
+        console.error('❌ Verification read error:', error.message);
+        return res.status(500).json({ message: 'Unable to load the verification slip.' });
+    }
+});
+
+router.post('/admin/internships/:id/verification', requireAdminAuth, async (req, res) => {
+    try {
+        const application = await InternshipApplication.findByPk(req.params.id);
+        if (!application) return res.status(404).json({ message: 'Internship application not found.' });
+        const payload = verificationPayload(req.body || {});
+        if (!payload.applicantName) return res.status(400).json({ message: 'Applicant name is required on the slip.' });
+        if (payload.idLast4 && payload.idLast4.length !== 4) return res.status(400).json({ message: 'Enter only the last four digits of the identity document.' });
+        const existing = await InternshipVerification.findOne({ where: { applicationId: application.id }, order: [['createdAt', 'DESC']] });
+        const data = {
+            ...payload,
+            applicationId: application.id,
+            applicationNo: application.applicationNo || null,
+            recordedOn: payload.recordedOn || new Date().toISOString().slice(0, 10),
+        };
+        if (existing) {
+            await existing.update({ ...data, verificationNo: existing.verificationNo || await nextVerificationNo() });
+            return res.json({ status: 'success', message: 'Verification slip updated.', data: existing });
+        }
+        const created = await InternshipVerification.create({ ...data, verificationNo: await nextVerificationNo() });
+        return res.status(201).json({ status: 'success', message: 'Verification slip issued.', data: created });
+    } catch (error) {
+        console.error('❌ Verification save error:', error);
+        if (databaseUnavailableResponse(res, error)) return;
+        return res.status(500).json({ message: 'Unable to save the verification slip.' });
+    }
 });
 
 router.delete('/admin/internships/:id/issue/:document', requireAdminAuth, async (req, res) => {

@@ -13,7 +13,7 @@ import devaBoldUrl from '../assets/fonts/NotoSansDevanagari-Bold.ttf?url';
 const ORG = {
   hi: 'स्वास्तिक सृजन फाउंडेशन समिति',
   en: 'Swastik Srijan Foundation Samiti',
-  office: 'पंजीकृत कार्यालय: वार्ड नं. 1, दादर, पोस्ट ऑफिस राहत, जिला रीवा, मध्य प्रदेश – 486446',
+  office: 'पंजीकृत कार्यालय / Registered office: Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh – 486446',
   contact: 'info@swastiksrijan.org · +91 97183 46691 · swastiksrijan.org',
 };
 

@@ -251,6 +251,8 @@ require('./models/IdIssuance');
 require('./models/GovernanceVerification');
 // Financial-literacy training registrations (public form + IMS inbox).
 require('./models/TrainingRegistration');
+// Identity verification slips issued at joining (office-filled, keyed to an application).
+require('./models/InternshipVerification');
 require('./models/MemberAction');
 
 // Watchdog (registered BEFORE the routes so it runs on every request): any

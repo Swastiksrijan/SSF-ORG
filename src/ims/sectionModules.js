@@ -207,6 +207,7 @@ export const SECTIONS = {
       { labelKey: 'grp_records', items: [
         { key: 'join_requests', icon: 'UserPlus', path: '/ims/join-requests' },
         { key: 'submissions', icon: 'Inbox', path: '/ims/submissions' },
+        { key: 'verification_slips', icon: 'ShieldCheck', path: '/ims/verification-slips' },
         { key: 'correspondence', icon: 'MessageSquare', path: '/ims/correspondence' },
         { key: 'inward_register', icon: 'Inbox', path: '/ims/correspondence?tab=inward' },
         { key: 'outward_register', icon: 'Send', path: '/ims/correspondence?tab=outward' },
