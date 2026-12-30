@@ -80,7 +80,7 @@ export default function GetInvolvedInterestForm({ type = "movement", onClose }) 
           <Textarea rows={5} value={form.message} onChange={e => update("message", e.target.value)} placeholder={type === "partner" ? "Tell us about your company, CSR interest, collaboration or partnership idea." : "Tell us how you would like to participate, support or stay connected."} />
         </Field>
         <FormNote>Your request is recorded for the SSF team to review and follow up. No payment is involved at this step.</FormNote>
-        {status === "error" && <Alert tone="error">{error}</Alert>}
+        {error && <Alert tone="error">{error}</Alert>}
         <SubmitButton busy={status === "submitting"} busyLabel="Submitting securely…">Submit Request <FaArrowRight /></SubmitButton>
       </form>
     </div>

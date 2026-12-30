@@ -251,6 +251,8 @@ require('./models/IdIssuance');
 require('./models/GovernanceVerification');
 // Financial-literacy training registrations (public form + IMS inbox).
 require('./models/TrainingRegistration');
+// Identity verification slips issued at joining (office-filled, keyed to an application).
+require('./models/InternshipVerification');
 require('./models/MemberAction');
 
 // Watchdog (registered BEFORE the routes so it runs on every request): any
@@ -502,7 +504,7 @@ async function runSeeds() {
             console.log(`✅ Official workbook: ${wb.created} finance transaction(s), ${wb.auditYearsCreated} audited year(s)`);
         }
     } catch (e) {
-        console.error('⚠️ Official workbook seed skipped:', e.message);
+        console.error('⚠️ Official workbook seed skipped:', e.parent?.detail || e.errors?.[0]?.message || e.message);
     }
     // Multicultural festival & observance calendar. Seeds only MISSING keys, so
     // an admin's edits, approvals or exclusions are never overwritten.

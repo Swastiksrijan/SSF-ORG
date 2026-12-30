@@ -295,6 +295,13 @@ export const ims = {
   submissionsDelete: (id) => fetch(`${API_BASE_URL}/api/ims/submissions/${encodeURIComponent(id)}`, {
     method: 'DELETE', headers: headers(),
   }).then(handle),
+
+  // ---- Identity verification slips (office-filled at joining) ----
+  verifications: () => fetch(`${API_BASE_URL}/api/admin/verifications`, { headers: headers() }).then(handle),
+  internshipVerification: (applicationId) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(applicationId)}/verification`, { headers: headers() }).then(handle),
+  saveInternshipVerification: (applicationId, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(applicationId)}/verification`, {
+    method: 'POST', headers: headers(), body: JSON.stringify(payload),
+  }).then(handle),
 };
 
 // Public (no auth) social feed for the website News/Blog section.

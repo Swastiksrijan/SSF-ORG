@@ -19,6 +19,30 @@ const InternshipApplication = sequelize.define('InternshipApplication', {
     mode: { type: DataTypes.STRING, allowNull: true },
     state: { type: DataTypes.STRING, allowNull: true },
     district: { type: DataTypes.STRING, allowNull: true },
+    // The printed form has always asked for these; the online form now asks for
+    // the same details so both routes carry an identical application.
+    dateOfBirth: { type: DataTypes.DATEONLY, allowNull: true },
+    gender: { type: DataTypes.STRING, allowNull: true },
+    guardianName: { type: DataTypes.STRING, allowNull: true },
+    addressLine: { type: DataTypes.TEXT, allowNull: true },
+    pincode: { type: DataTypes.STRING, allowNull: true },
+    currentSemester: { type: DataTypes.STRING, allowNull: true },
+    collegeAddress: { type: DataTypes.STRING, allowNull: true },
+    // [{ exam, institution, subject, year, marks, status }] as a JSON string.
+    educationHistory: { type: DataTypes.TEXT, allowNull: true },
+    otherDepartment: { type: DataTypes.STRING, allowNull: true },
+    languages: { type: DataTypes.STRING, allowNull: true },
+    referenceName: { type: DataTypes.STRING, allowNull: true },
+    referencePhone: { type: DataTypes.STRING, allowNull: true },
+    sourceChannel: { type: DataTypes.STRING, allowNull: true },
+    priorExperience: { type: DataTypes.TEXT, allowNull: true },
+    guardianConsentName: { type: DataTypes.STRING, allowNull: true },
+    guardianConsentRelation: { type: DataTypes.STRING, allowNull: true },
+    guardianConsentPhone: { type: DataTypes.STRING, allowNull: true },
+    // Electronic signature: the applicant types their name, which the receipt
+    // and the office copy print as the signature line.
+    signedName: { type: DataTypes.STRING, allowNull: true },
+    signedPlace: { type: DataTypes.STRING, allowNull: true },
     availability: { type: DataTypes.STRING, allowNull: true },
     skills: { type: DataTypes.TEXT, allowNull: true },
     portfolioUrl: { type: DataTypes.STRING, allowNull: true },
