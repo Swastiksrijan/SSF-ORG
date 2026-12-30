@@ -638,6 +638,11 @@ a { text-underline-offset: .18em; }
   border: 1px solid #EAF0F6;
   box-shadow: 0 26px 60px -24px rgba(6,20,38,.35);
 }
+.ssf-nav-dropdown a[data-active="true"] {
+  color: #12345A;
+  background: #EAF0F6;
+  box-shadow: inset 3px 0 0 #F7A814;
+}
 .ssf-nav-join {
   background: #FAF9F5;
   color: #12345A;

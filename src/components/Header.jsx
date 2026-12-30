@@ -89,6 +89,19 @@ const Header = () => {
     { name: "Gallery", path: "/Media" }
   ];
 
+  const moreLinks = [
+    { to: "/FundingPartnerships", label: "Funding & Partnerships" },
+    { to: "/Donor", label: "Become a Donor / Donor Registration" },
+    { to: "/CSRPartnership", label: "CSR & Corporate Partnership" },
+    { to: "/PartnerOutreach", label: "Donor & CSR Outreach Desk" },
+    { to: "/DevelopmentImpact", label: "Impact & Transparency Reports" },
+    { to: "/Impact", label: "Impact" },
+    { to: "/Internship", label: "Internship Programme / इंटर्नशिप" },
+    { to: "/ComplaintGrievance", label: "Complaints & Grievance" },
+    { to: "/Media", label: "Gallery" },
+  ];
+  const moreActive = moreLinks.some(link => isActive(link.to));
+
   const getInvolvedItems = [
     { name: "Nation-Building Movement", path: "/GetInvolved", form: "movement" },
     { name: "Partnership", path: "/GetInvolved", form: "partner" }
@@ -132,16 +145,9 @@ const Header = () => {
           ))}
           <Link to="/Members" data-active={isActive("/Members")} className="ssf-nav-link flex items-center justify-center px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">Join Us</Link>
           <div className="relative group">
-            <button type="button" aria-haspopup="true" className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">More <IoIosArrowDown className="text-[10px]" /></button>
-            <div className="absolute top-full right-0 w-64 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200"><div className="ssf-nav-dropdown rounded-2xl p-2 max-h-[75vh] overflow-y-auto">
-              <Link to="/FundingPartnerships" className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">Funding & Partnerships</Link>
-              <Link to="/Donor" className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">Become a Donor / Donor Registration</Link>
-              <Link to="/CSRPartnership" className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">CSR & Corporate Partnership</Link>
-              <Link to="/PartnerOutreach" className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">Donor & CSR Outreach Desk</Link>
-              <Link to="/DevelopmentImpact" className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">Impact & Transparency Reports</Link>
-              <Link to="/Impact" className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">Impact</Link>
-              <Link to="/ComplaintGrievance" className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">Complaints & Grievance</Link>
-              <Link to="/Media" className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">Gallery</Link>
+            <button type="button" aria-haspopup="true" data-active={moreActive} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">More <IoIosArrowDown className="text-[10px]" /></button>
+            <div className="absolute top-full right-0 w-80 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200"><div className="ssf-nav-dropdown rounded-2xl p-2 max-h-[75vh] overflow-y-auto">
+              {moreLinks.map(link => <Link key={link.to} to={link.to} data-active={isActive(link.to)} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">{link.label}</Link>)}
               <div className="my-1 border-t border-[#EAF0F6]" />
               {getInvolvedItems.map(item => <Link key={item.name} to={item.path} onClick={e => { if (item.form) e.preventDefault(); if (item.form) { openGetInvolvedForm(item.form); window.location.assign(item.path); } }} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">{item.name}</Link>)}
             </div></div>
