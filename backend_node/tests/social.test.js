@@ -403,7 +403,7 @@ async function main() {
   ok('other series still run', sp3.length === 7, `got=${sp3.length}`);
   await publisher.setConfig('seriesEnabled', {});
 
-  console.log('\nDaily membership post:');
+  console.log('\nMembership post (Mon + Thu by default):');
   {
     const { planMembersPost, ANGLES, IMAGES } = require('../services/social/members');
     await SocialPost.destroy({ where: { kind: 'members' } });
@@ -426,14 +426,22 @@ async function main() {
     }
     const again = await planMembersPost(mday);
     ok('a repeated tick creates no second post', again.length === 0, `got=${again.length}`);
-    const m2 = await planMembersPost(new Date(2026, 10, 3));
-    ok('the next day rotates to a different angle', m2.length === 1 && m2[0].topicKey !== mp.topicKey, `${mp.topicKey} vs ${m2[0] && m2[0].topicKey}`);
+    // Twice a week (Mon + Thu) by default: a Tuesday stays quiet.
+    const quietDay = await planMembersPost(new Date(2026, 10, 3));
+    ok('no membership post on an off day', quietDay.length === 0, `got=${quietDay.length}`);
+    const m2 = await planMembersPost(new Date(2026, 10, 5)); // Thursday
+    ok('the next scheduled day rotates to a different angle', m2.length === 1 && m2[0].topicKey !== mp.topicKey, `${mp.topicKey} vs ${m2[0] && m2[0].topicKey}`);
     await publisher.setConfig('membersTime', '10:00');
     ok('slot time defaults to 10:00 IST (04:30 UTC)', mp.scheduledFor.toISOString().endsWith('04:30:00.000Z'), mp.scheduledFor.toISOString());
     await publisher.setConfig('membersTime', 'nonsense');
-    const m3 = await planMembersPost(new Date(2026, 10, 4));
+    const m3 = await planMembersPost(new Date(2026, 10, 9)); // next Monday
     ok('a broken membersTime falls back to 10:00', m3.length === 1 && m3[0].scheduledFor.toISOString().endsWith('04:30:00.000Z'), m3[0] && m3[0].scheduledFor.toISOString());
     await publisher.setConfig('membersTime', '10:00');
+    // The cadence is configurable, so the owner can go back to daily.
+    await publisher.setConfig('membersDays', [1, 2, 3, 4, 5, 6, 7]);
+    const everyDay = await planMembersPost(new Date(2026, 10, 4)); // Wednesday
+    ok('membersDays can be widened back to daily', everyDay.length === 1, `got=${everyDay.length}`);
+    await publisher.setConfig('membersDays', [1, 4]);
     await SocialPost.destroy({ where: { kind: 'members' } });
   }
 

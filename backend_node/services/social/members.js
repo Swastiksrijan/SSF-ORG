@@ -1,9 +1,14 @@
-// Daily membership invitation for the Social Publisher.
+// Membership invitation for the Social Publisher.
 //
-// One post a day that sends readers to the real /Members page, where every way
-// of joining SSF (ordinary / life / patron member, volunteer, donor, partner)
-// and the share options live. The angles rotate by calendar day, so the stream
-// never runs dry and never repeats the same wording two days running.
+// Sends readers to the real /Members page, where every way of joining SSF
+// (ordinary / life / patron member, volunteer, donor, partner) and the share
+// options live. The angles rotate by calendar day, so the stream never runs dry
+// and never repeats the same wording two days running.
+//
+// It runs twice a week (Monday and Thursday by default) rather than daily: with
+// the page tour, the campaign appeal and the daily learning post already going
+// out, a seventh membership post every week was noise. `membersDays` holds the
+// ISO weekdays (1 = Monday).
 //
 // Every figure here is taken from SSF's own published pages: the three tiers and
 // their contributions from `src/components/MemberForm.jsx`, the hard-copy
@@ -266,8 +271,8 @@ function buildBody(angle, lang) {
   return lines.join('\n\n');
 }
 
-// One post a day, rotating through ANGLES by calendar day. Idempotent per
-// postDate so the 5-minute timer can never mint two membership posts a day.
+// Rotates through ANGLES by calendar day, on the configured weekdays only.
+// Idempotent per postDate so the 5-minute timer can never mint two posts a day.
 async function planMembersPost(date = new Date()) {
   const publisher = require('./publisher');
   const tz = await publisher.timezone();
@@ -275,6 +280,11 @@ async function planMembersPost(date = new Date()) {
   const dateKey = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   const existing = await SocialPost.findOne({ where: { postDate: dateKey, kind: 'members' } });
   if (existing) return [];
+
+  const configured = await publisher.getConfig('membersDays', [1, 4]);
+  const days = Array.isArray(configured) ? configured.map(Number).filter((n) => n >= 1 && n <= 7) : [1, 4];
+  const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay() || 7; // 1 = Monday … 7 = Sunday
+  if (days.length && !days.includes(weekday)) return [];
 
   const dayIndex = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
   const angle = ANGLES[dayIndex % ANGLES.length];

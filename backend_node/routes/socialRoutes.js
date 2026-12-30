@@ -256,10 +256,11 @@ router.get('/social/config', requireAuth, wrap(async (_req, r) => r.json({
   seriesEnabled: await seriesEnabled(),
   membersTime: await getConfig('membersTime', '10:00'),
   membersEnabled: (await getConfig('members_enabled', true)) !== false,
+  membersDays: await getConfig('membersDays', [1, 4]),
 })));
 
 router.post('/social/config', requireAuth, wrap(async (req, r) => {
-  const { dailyTime, times, autoApprove, timezone: tz, dailyAwareness, dailyLibraryPost, pageShareEnabled, pageShareTime, courseTimes, seriesTimes: stimes, seriesEnabled: senabled, membersTime, membersEnabled } = req.body || {};
+  const { dailyTime, times, autoApprove, timezone: tz, dailyAwareness, dailyLibraryPost, pageShareEnabled, pageShareTime, courseTimes, seriesTimes: stimes, seriesEnabled: senabled, membersTime, membersEnabled, membersDays } = req.body || {};
   if (dailyTime) await setConfig('dailyTime', String(dailyTime));
   if (times) await setConfig('times', times);
   if (typeof autoApprove === 'boolean') await setConfig('auto_approve', autoApprove);
@@ -293,11 +294,15 @@ router.post('/social/config', requireAuth, wrap(async (req, r) => {
   }
   if (typeof membersTime === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(membersTime)) await setConfig('membersTime', membersTime);
   if (typeof membersEnabled === 'boolean') await setConfig('members_enabled', membersEnabled);
+  if (Array.isArray(membersDays)) {
+    const clean = membersDays.map(Number).filter((n) => n >= 1 && n <= 7);
+    if (clean.length) await setConfig('membersDays', [...new Set(clean)].sort((a, b) => a - b));
+  }
   if (tz) {
     try { new Intl.DateTimeFormat('en-GB', { timeZone: String(tz) }).format(new Date()); } catch { return r.status(400).json({ ok: false, message: 'Invalid IANA timezone.' }); }
     await setConfig('timezone', String(tz));
   }
-  r.json({ ok: true, dailyTime: (await getConfig('dailyTime', null)) || '08:00', autoApprove: await getConfig('auto_approve'), dailyAwareness: (await getConfig('daily_awareness', true)) !== false, dailyLibraryPost: (await getConfig('daily_library_post', false)) === true, pageShareEnabled: (await getConfig('page_share_enabled', true)) !== false, pageShareTime: await getConfig('pageShareTime', '11:00'), timezone: await getConfig('timezone', DEFAULT_TZ), courseTimes: await getConfig('courseTimes', COURSE_TIMES), seriesTimes: await seriesTimes(), seriesEnabled: await seriesEnabled(), membersTime: await getConfig('membersTime', '10:00'), membersEnabled: (await getConfig('members_enabled', true)) !== false });
+  r.json({ ok: true, dailyTime: (await getConfig('dailyTime', null)) || '08:00', autoApprove: await getConfig('auto_approve'), dailyAwareness: (await getConfig('daily_awareness', true)) !== false, dailyLibraryPost: (await getConfig('daily_library_post', false)) === true, pageShareEnabled: (await getConfig('page_share_enabled', true)) !== false, pageShareTime: await getConfig('pageShareTime', '11:00'), timezone: await getConfig('timezone', DEFAULT_TZ), courseTimes: await getConfig('courseTimes', COURSE_TIMES), seriesTimes: await seriesTimes(), seriesEnabled: await seriesEnabled(), membersTime: await getConfig('membersTime', '10:00'), membersEnabled: (await getConfig('members_enabled', true)) !== false, membersDays: await getConfig('membersDays', [1, 4]) });
 }));
 
 // Daily awareness series: what each stream is, how far it has run, and its time.
