@@ -8,8 +8,26 @@
 // actually built, so they are fetched at that moment (see loaders below).
 let pdfLib;
 let canvasLib;
-const loadJsPdf = async () => (pdfLib ||= (await import('jspdf')).default);
-const loadHtml2canvas = async () => (canvasLib ||= (await import('html2canvas')).default);
+// `jspdf` exposes the constructor as both `default` and `jsPDF` depending on
+// how the bundler interops the package, and one of those can be the namespace
+// object instead of the class — so take the first value that is callable.
+const callable = (...candidates) => candidates.find((value) => typeof value === 'function') || null;
+const loadJsPdf = async () => {
+  if (!pdfLib) {
+    const mod = await import('jspdf');
+    pdfLib = callable(mod.jsPDF, mod.default?.jsPDF, mod.default, mod);
+    if (!pdfLib) throw new Error('jsPDF could not be loaded');
+  }
+  return pdfLib;
+};
+const loadHtml2canvas = async () => {
+  if (!canvasLib) {
+    const mod = await import('html2canvas');
+    canvasLib = callable(mod.default, mod);
+    if (!canvasLib) throw new Error('html2canvas could not be loaded');
+  }
+  return canvasLib;
+};
 import latinUrl from '../assets/fonts/PlusJakartaSans-Variable.ttf?url';
 import devaRegularUrl from '../assets/fonts/NotoSansDevanagari-Regular.ttf?url';
 import devaBoldUrl from '../assets/fonts/NotoSansDevanagari-Bold.ttf?url';
