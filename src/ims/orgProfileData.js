@@ -134,7 +134,7 @@ export const PROFILE_RENDER = {
           kv('Registration Number', 'पंजीकरण संख्या', '05/22/03/11448/13', '05/22/03/11448/13'),
           kv('Registration Date', 'पंजीकरण दिनांक', '30-12-2013', '30-12-2013'),
           kv('Registration Act', 'पंजीकरण अधिनियम', 'Madhya Pradesh Societies Registration Act, 1973', 'मध्य प्रदेश सोसाइटी पंजीकरण अधिनियम, 1973'),
-          kv('Registered Office', 'पंजीकृत कार्यालय', 'Ward No. 1, Dadar, Post Rahat, District Rewa, Madhya Pradesh – 486446', 'वार्ड नं. 1, दादर, पोस्ट राहत, जिला रीवा, मध्य प्रदेश – 486446'),
+          kv('Registered Office', 'पंजीकृत कार्यालय', CONTACT_INFO.address.fullRegistered, CONTACT_INFO.address.fullRegistered),
           kv('Operational Scope', 'कार्यक्षेत्र', 'Pan India', 'सम्पूर्ण भारत'),
           kv('Website', 'वेबसाइट', 'www.swastiksrijan.org', 'www.swastiksrijan.org'),
           kv('Official Email', 'आधिकारिक ईमेल', CONTACT_INFO.primaryEmail, CONTACT_INFO.primaryEmail),
@@ -420,7 +420,7 @@ export const PROFILE_RENDER = {
       intro: T('Reach the Foundation and follow its work.', 'संस्था से जुड़ें एवं उसके कार्य से जुड़े रहें।'),
       blocks: [
         { type: 'kv', rows: [
-          kv('Registered Office', 'पंजीकृत कार्यालय', CONTACT_INFO.address.fullRegistered, 'वार्ड नं. 1, दादर, पोस्ट राहत, जिला रीवा, मध्य प्रदेश – 486446, भारत'),
+          kv('Registered Office', 'पंजीकृत कार्यालय', CONTACT_INFO.address.fullRegistered, CONTACT_INFO.address.fullRegistered),
           kv('Operational Scope', 'कार्यक्षेत्र', 'Pan India', 'सम्पूर्ण भारत'),
           kv('Official Email', 'आधिकारिक ईमेल', CONTACT_INFO.primaryEmail, CONTACT_INFO.primaryEmail),
           kv('Phone', 'दूरभाष', `${CONTACT_INFO.phones.primaryFormatted} · ${CONTACT_INFO.phones.secondaryFormatted}`, `${CONTACT_INFO.phones.primaryFormatted} · ${CONTACT_INFO.phones.secondaryFormatted}`),

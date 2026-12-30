@@ -25,8 +25,7 @@ const MembershipHardcopy = () => {
         </header>
         <section className="mt-4 rounded-lg border border-slate-300 bg-slate-50 p-3 text-xs leading-5">
           <p className="font-bold text-[#12345A]">पंजीकृत कार्यालय / REGISTERED OFFICE</p>
-          <p>वार्ड नं. 1, दादर, पोस्ट ऑफिस राहत, जिला रीवा, मध्य प्रदेश – 486446, भारत</p>
-          <p>Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh – 486446</p>
+          <p>Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh – 486446, India</p>
           <p>वेबसाइट / Website: swastiksrijan.org | ईमेल / Email: info@swastiksrijan.org | फोन / Phone: +91 97183 46691</p>
         </section>
         <div className="mt-4 flex flex-wrap justify-between gap-2 text-xs">
