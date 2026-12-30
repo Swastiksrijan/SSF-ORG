@@ -12,7 +12,7 @@ const { databaseUnavailableResponse } = require('../services/dbHealth');
 
 // Constitutional order of precedence, not alphabetical: the President leads.
 const POSITION_RANK = [
-    'president', 'vice president', 'secretary', 'joint secretary', 'treasurer',
+    'president', 'vice president', 'secretary', 'treasurer', 'joint secretary',
     'organising secretary', 'executive member', 'member'
 ];
 const rankOf = (position) => {
