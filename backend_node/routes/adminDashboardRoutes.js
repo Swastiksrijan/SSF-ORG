@@ -144,8 +144,8 @@ router.get('/admin/overview.csv', requireAdminAuth, async (req, res) => {
       const rows = (await Donor.findAll({ order: [['createdAt', 'DESC']] })).map((d) => ({ id: d.id, fullName: d.fullName, email: d.email, phone: d.phone, amount: d.amount, purpose: d.donationPurpose, paymentMode: d.paymentMode, paymentStatus: d.paymentStatus, donorId: d.donorId, createdAt: d.createdAt }));
       csv = toCsv(['id', 'fullName', 'email', 'phone', 'amount', 'purpose', 'paymentMode', 'paymentStatus', 'donorId', 'createdAt'], rows);
     } else if (type === 'internships') {
-      const rows = (await InternshipApplication.findAll({ order: [['createdAt', 'DESC']] })).map((i) => ({ id: i.id, fullName: i.fullName, email: i.email, phone: i.phone, college: i.college, course: i.course, internshipType: i.internshipType, duration: i.duration, status: i.status, internId: i.internId, createdAt: i.createdAt }));
-      csv = toCsv(['id', 'fullName', 'email', 'phone', 'college', 'course', 'internshipType', 'duration', 'status', 'internId', 'createdAt'], rows);
+      const rows = (await InternshipApplication.findAll({ order: [['createdAt', 'DESC']] })).map((i) => ({ id: i.id, applicationNo: i.applicationNo, fullName: i.fullName, email: i.email, phone: i.phone, college: i.college, course: i.course, programmeType: i.programmeType, internshipType: i.internshipType, mode: i.mode, state: i.state, district: i.district, duration: i.duration, status: i.status, internId: i.internId, createdAt: i.createdAt }));
+      csv = toCsv(['applicationNo', 'id', 'fullName', 'email', 'phone', 'college', 'course', 'programmeType', 'internshipType', 'mode', 'state', 'district', 'duration', 'status', 'internId', 'createdAt'], rows);
     } else {
       filename = 'members.csv';
       const rows = (await Member.findAll({ order: [['createdAt', 'DESC']], attributes: { exclude: ['passwordHash', 'profilePhotoData'] } })).map((m) => ({ id: m.id, fullName: m.fullName, email: m.email, phone: m.phone, memberType: m.memberType, status: m.status, paymentStatus: m.paymentStatus, memberId: m.memberId, certId: m.certId, createdAt: m.createdAt }));

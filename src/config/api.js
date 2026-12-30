@@ -1,8 +1,11 @@
 // Centralized API Configuration
 const configuredBackendUrl = import.meta.env.VITE_BACKEND_URL?.trim();
 // Keep this in step with the live API; VITE_BACKEND_URL overrides it at build time.
+// `same-origin` calls /api on the current host, which a preview server proxies.
 const defaultBackendUrl = import.meta.env.PROD ? 'https://ssf-api-iyyj.onrender.com' : 'http://localhost:5000';
-export const API_BASE_URL = (configuredBackendUrl || defaultBackendUrl).replace(/\/$/, '');
+export const API_BASE_URL = configuredBackendUrl === 'same-origin'
+    ? ''
+    : (configuredBackendUrl || defaultBackendUrl).replace(/\/$/, '');
 
 export const ENDPOINTS = {
     REGISTER: `${API_BASE_URL}/api/register`,

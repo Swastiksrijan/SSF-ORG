@@ -34,7 +34,7 @@ const DEPARTMENTS = [
 
 const AT_A_GLANCE = [
   { icon: <FaRegClock />, label: "अवधि · Duration", value: "15 दिन – 6 माह", note: "न्यूनतम 15 दिन; वास्तविक अवधि Offer Letter में" },
-  { icon: <FaGlobe />, label: "स्थान · Location", value: "अपने स्थान से · फील्ड · रीवा", note: "Online, Local Fieldwork, Rewa on-site या Hybrid" },
+  { icon: <FaGlobe />, label: "स्थान · Location", value: "पूरे भारत से", note: "Online · आपके जिले में फील्डवर्क · संस्था कार्यालय · Hybrid" },
   { icon: <FaRupeeSign />, label: "शुल्क · Fee", value: "₹0 — कहीं से भी नहीं", note: "आवेदन, चयन या प्रमाण-पत्र का कोई शुल्क नहीं" },
   { icon: <FaCertificate />, label: "प्रमाण-पत्र · Certificate", value: "पूर्णता पर", note: "वास्तविक कार्य और मूल्यांकन के आधार पर" },
 ];
@@ -48,10 +48,10 @@ const DURATIONS = [
 ];
 
 const MODES = [
-  { icon: <FaGlobe />, hi: "Online / Remote", text: "देश के किसी भी राज्य से — शोध, सामग्री, डेटा और दस्तावेज़ीकरण।" },
-  { icon: <FaHandsHelping />, hi: "Local Fieldwork", text: "अपने गाँव, शहर या जिले में — SSF की पूर्व स्वीकृति और दिशा-निर्देशों के अनुसार।" },
-  { icon: <FaBriefcase />, hi: "Rewa On-site", text: "SSF कार्यालय या परियोजना क्षेत्र (रीवा, मध्य प्रदेश) में — आवश्यकता और सहमति से।" },
-  { icon: <FaShieldAlt />, hi: "Hybrid", text: "ऑनलाइन कार्य और निर्धारित फील्ड विजिट/रीवा दोनों।" },
+  { icon: <FaGlobe />, hi: "Online / Remote", text: "देश के किसी भी राज्य, जिले या गाँव से — शोध, सामग्री, डेटा और दस्तावेज़ीकरण।" },
+  { icon: <FaHandsHelping />, hi: "Field / Local", text: "आपके अपने गाँव, शहर या जिले में फील्डवर्क — संस्था की पूर्व स्वीकृति और दिशा-निर्देशों के अनुसार।" },
+  { icon: <FaBriefcase />, hi: "On-site / Office", text: "संस्था के कार्यालय या किसी परियोजना स्थल पर — आवश्यकता और आपसी सहमति से, यात्रा अपने खर्च पर।" },
+  { icon: <FaShieldAlt />, hi: "Hybrid", text: "ऑनलाइन कार्य और निर्धारित फील्ड विजिट या ऑन-साइट कार्य दोनों।" },
 ];
 
 const BACKGROUNDS = [
@@ -117,14 +117,14 @@ const FAQS = [
   { q: "क्या internship के लिए कोई शुल्क लगता है?", a: "नहीं। स्वस्तिक सृजन फाउंडेशन पूर्णतः निःशुल्क Internship देता है — आवेदन, चयन, प्रशिक्षण, पहचान-पत्र या प्रमाण-पत्र किसी भी चरण पर कोई शुल्क, दान, security deposit या caution money नहीं ली जाती।" },
   { q: "क्या stipend या वेतन मिलता है?", a: "नहीं, Internship अवैतनिक है। कोई stipend, वेतन, मानदेय या भत्ता देय नहीं है। यात्रा, भोजन, आवास, इंटरनेट और अन्य खर्च Intern स्वयं वहन करता है।" },
   { q: "अवधि कितनी होती है?", a: "अवधि सामान्यतः 4–8 सप्ताह होती है। वास्तविक अवधि चयन के बाद Offer Letter में लिखी जाती है; बदलाव केवल Foundation की लिखित स्वीकृति से।" },
-  { q: "क्या घर से (online) internship संभव है?", a: "हाँ। कार्य की प्रकृति के अनुसार Online, Offline (रीवा, मध्य प्रदेश) या Hybrid व्यवस्था दी जा सकती है। कार्य-समय, स्थान और reporting joining से पहले बताई जाती है।" },
+  { q: "क्या घर से (online) internship संभव है?", a: "हाँ। भारत के किसी भी राज्य से Online काम किया जा सकता है। कार्य की प्रकृति के अनुसार फील्डवर्क (आपके जिले में), ऑन-साइट या Hybrid व्यवस्था भी दी जा सकती है। कार्य-समय, स्थान और reporting joining से पहले लिखित रूप में बताई जाती है।" },
   { q: "प्रमाण-पत्र कब मिलता है?", a: "अवधि पूरी होने, आवश्यक कार्य/रिपोर्ट जमा होने और संतोषजनक मूल्यांकन के बाद Completion Certificate जारी होता है। यह नौकरी, वेतन या शैक्षणिक क्रेडिट की गारंटी नहीं है।" },
   { q: "क्या कॉलेज/विश्वविद्यालय के लिए फॉर्मेट मिल सकता है?", a: "University-specific format या आवश्यक दस्तावेज़ पहले उपलब्ध कराना Intern की जिम्मेदारी है। संस्था Offer Letter और Completion Certificate जारी करती है; अंतिम स्वीकृति संबंधित विश्वविद्यालय की होती है।" },
   { q: "क्या नाबालिग आवेदन कर सकते हैं?", a: "18 वर्ष से कम आयु के आवेदक के लिए अभिभावक की लिखित सहमति और उपयुक्त सुरक्षा व्यवस्था आवश्यक है; उपयुक्त व्यवस्था न होने पर आवेदन स्वीकार नहीं किया जा सकता।" },
   { q: "क्या internship के बाद नौकरी मिलेगी?", a: "नहीं। यह अवैतनिक शैक्षणिक/स्वयंसेवी अनुभव है, नियुक्ति नहीं। इससे नियोक्ता-कर्मचारी संबंध या सेवा-अनुबंध उत्पन्न नहीं होता।" },
   { q: "क्या किसी भी विषय का विद्यार्थी आवेदन कर सकता है?", a: "हाँ। संस्था में 14 कार्य-विभाग हैं और आवेदन किसी भी विषय के विद्यार्थी, स्नातक, फ्रेशर या युवा कर सकते हैं। विभाग योग्यता, रुचि, कौशल और उपलब्ध कार्य के अनुसार तय होता है।" },
   { q: "अधिकतम और न्यूनतम अवधि क्या है?", a: "इंटर्नशिप सामान्यतः 15 दिन से 6 माह तक होती है। वास्तविक अवधि Offer Letter में लिखी जाती है; विशेष शोध या परियोजना में अधिक अवधि अलग लिखित स्वीकृति पर। स्वयंसेवा एक दिन से निरंतर सहयोग तक हो सकती है।" },
-  { q: "क्या रीवा आना जरूरी है?", a: "नहीं। अधिकांश कार्य अपने स्थान से ऑनलाइन हो सकता है। फील्डवर्क अपने गाँव, शहर या जिले में संस्था की पूर्व स्वीकृति से; रीवा में कार्य केवल आवश्यकता और आपसी सहमति पर।" },
+  { q: "क्या मुझे संस्था के कार्यालय आना होगा?", a: "नहीं। संस्था का कार्यक्षेत्र सम्पूर्ण भारत है और अधिकांश कार्य आपके अपने स्थान से हो सकता है। फील्डवर्क आपके जिले में संस्था की सहमति से; कार्यालय या परियोजना स्थल पर काम केवल आवश्यकता और आपसी सहमति पर। कोई यात्रा अनिवार्य नहीं।" },
   { q: "क्या साल में कभी भी आवेदन किया जा सकता है?", a: "हाँ, आवेदन लगातार स्वीकार किए जाते हैं। चयन उपलब्ध विभाग, कार्य और मार्गदर्शक की उपलब्धता पर निर्भर करता है।" },
   { q: "कौन-कौन से प्रमाण-पत्र मिल सकते हैं?", a: "पूर्णता और संतोषजनक मूल्यांकन पर Completion Certificate; बीच में छोड़ने पर आवश्यकता अनुसार Participation/Duration Confirmation; अच्छे प्रदर्शन पर Recommendation Letter विचाराधीन। कोई भी प्रमाण-पत्र नौकरी या वेतन की गारंटी नहीं है।" },
   { q: "कोई पैसे मांगे तो क्या करें?", a: "SSF किसी व्यक्तिगत बैंक खाते, UPI, QR कोड या Paytm/PhonePe/Google Pay पर शुल्क या दान नहीं मांगता। ऐसी मांग अनधिकृत है — swastiksrijanfoundation@gmail.com पर सूचित करें और साइबर क्राइम हेल्पलाइन 1930 या स्थानीय पुलिस में शिकायत करें।" },
@@ -151,7 +151,7 @@ const faqSchema = {
   })),
 };
 
-const bulletList = "list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-600";
+const bulletList = "list-disc space-y-2.5 pl-5 text-[15px] leading-relaxed text-zinc-700 md:text-base";
 
 function jumpTo(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -160,12 +160,12 @@ function jumpTo(id) {
 function SectionHead({ eyebrow, title, hindi, lede }) {
   return (
     <div className="max-w-3xl">
-      <p className="text-[11px] font-black uppercase tracking-[.22em] text-[#176447]">{eyebrow}</p>
-      <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#12345A] md:text-4xl">
+      <p className="text-xs font-black uppercase tracking-[.18em] text-[#176447] md:text-[13px]">{eyebrow}</p>
+      <h2 className="mt-3 font-display text-[2rem] font-black leading-tight text-[#12345A] md:text-[2.75rem]">
         {title}
         {hindi && <span className="text-[#12345A]/75"> · {hindi}</span>}
       </h2>
-      {lede && <p className="mt-3 text-[15px] leading-relaxed text-zinc-600">{lede}</p>}
+      {lede && <p className="mt-3 text-base leading-relaxed text-zinc-700 md:text-lg">{lede}</p>}
     </div>
   );
 }
@@ -228,8 +228,8 @@ export default function Internship() {
               Gain practical experience while contributing to meaningful social change.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
-              {["15 दिन – 6 माह", "Online · फील्ड · रीवा", "निःशुल्क एवं अवैतनिक", "All India"].map((chip) => (
-                <span key={chip} className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-white/90">
+              {["15 दिन – 6 माह", "पूरे भारत से", "Online · फील्ड · Hybrid", "निःशुल्क — कोई फीस नहीं"].map((chip) => (
+                <span key={chip} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-[13px] font-bold text-white/90">
                   {chip}
                 </span>
               ))}
@@ -249,6 +249,13 @@ export default function Internship() {
               >
                 नीति पढ़ें
               </button>
+              <a
+                href="/forms/SSF-Internship-Application-Form.pdf"
+                download
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-base font-bold text-white transition hover:bg-white/20"
+              >
+                फॉर्म डाउनलोड (PDF)
+              </a>
             </div>
           </motion.div>
         </div>
@@ -261,7 +268,7 @@ export default function Internship() {
               key={item.id}
               type="button"
               onClick={() => jumpTo(item.id)}
-              className="shrink-0 rounded-full border border-zinc-200 px-3.5 py-1.5 text-xs font-bold text-[#12345A] transition hover:border-[#176447] hover:text-[#176447]"
+              className="shrink-0 rounded-full border border-zinc-200 px-4 py-2 text-[13.5px] font-bold text-[#12345A] transition hover:border-[#176447] hover:text-[#176447]"
             >
               {item.label}
             </button>
@@ -282,18 +289,25 @@ export default function Internship() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#176447]/10 text-[#176447]">{item.icon}</span>
                 <p className="mt-4 text-[10px] font-black tracking-[.18em] text-zinc-400 uppercase">{item.label}</p>
                 <p className="mt-1 text-lg leading-tight font-black text-[#12345A]">{item.value}</p>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-500">{item.note}</p>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-zinc-600">{item.note}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <p className="mt-6 rounded-2xl border border-zinc-200 bg-white px-5 py-4 text-[15px] leading-relaxed text-zinc-700">
+            ऑनलाइन आवेदन में किसी कारण दिक्कत हो तो{" "}
+            <a className="font-bold text-[#176447] underline" href="/forms/SSF-Internship-Application-Form.pdf" download>यही फॉर्म PDF में डाउनलोड</a>
+            {" "}करके भरें और <a className="font-bold text-[#176447] underline" href="mailto:swastiksrijanfoundation@gmail.com">swastiksrijanfoundation@gmail.com</a> या WhatsApp{" "}
+            <a className="font-bold text-[#176447] underline" href="https://wa.me/919718346691" target="_blank" rel="noreferrer">+91 97183 46691</a> पर भेजें। हार्ड कॉपी संस्था के कार्यालय पर भी जमा की जा सकती है।
+          </p>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {WHY.map((item) => (
               <div key={item.title} className="rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm">
                 <span className="text-2xl text-[#176447]">{item.icon}</span>
                 <h3 className="mt-3 text-base font-black text-[#12345A]">{item.title}</h3>
                 <p className="text-[10px] font-black tracking-[.18em] text-zinc-400 uppercase">{item.en}</p>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{item.text}</p>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-zinc-700 md:text-base">{item.text}</p>
               </div>
             ))}
           </div>
@@ -312,14 +326,14 @@ export default function Internship() {
               <article key={item.en} className="flex flex-col rounded-2xl border border-zinc-200 bg-[#FCFCFB] p-5">
                 <p className="text-[10px] font-black tracking-[.18em] text-zinc-400 uppercase">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 text-lg leading-tight font-black text-[#12345A]">{item.hi}</h3>
-                <p className="text-xs font-bold tracking-[.1em] text-zinc-400 uppercase">{item.en}</p>
+                <p className="text-[13px] font-bold tracking-[.09em] text-zinc-500 uppercase">{item.en}</p>
                 <p className="mt-3 inline-flex w-fit rounded-full bg-[#176447]/10 px-3 py-1 text-[11px] font-black text-[#176447]">{item.when}</p>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600">{item.text}</p>
-                <p className="mt-4 border-t border-zinc-100 pt-3 text-xs font-bold text-[#12345A]">{item.out}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-zinc-700 md:text-base">{item.text}</p>
+                <p className="mt-4 border-t border-zinc-100 pt-3 text-[13.5px] font-bold leading-relaxed text-[#12345A]">{item.out}</p>
                 <button
                   type="button"
                   onClick={() => openForm({ programme: item.code })}
-                  className="mt-3 inline-flex items-center gap-1.5 self-start text-xs font-black text-[#176447] hover:underline"
+                  className="mt-3 inline-flex items-center gap-1.5 self-start text-[13.5px] font-black text-[#176447] hover:underline"
                 >
                   आवेदन करें <FaArrowRight className="text-[10px]" />
                 </button>
@@ -348,7 +362,7 @@ export default function Internship() {
                     <p className="text-[10px] font-bold tracking-[.08em] text-zinc-400 uppercase">{dept.en}</p>
                   </div>
                 </div>
-                <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-zinc-600">
+                <ul className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-zinc-700">
                   {dept.work.map((w) => (
                     <li key={w} className="flex gap-2">
                       <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#176447]" />
@@ -359,7 +373,7 @@ export default function Internship() {
                 <button
                   type="button"
                   onClick={() => openForm({ department: dept.code })}
-                  className="mt-4 inline-flex items-center gap-1.5 self-start text-xs font-black text-[#176447] hover:underline"
+                  className="mt-4 inline-flex items-center gap-1.5 self-start text-[13.5px] font-black text-[#176447] hover:underline"
                 >
                   इस विभाग में आवेदन <FaArrowRight className="text-[10px]" />
                 </button>
@@ -378,7 +392,7 @@ export default function Internship() {
           />
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <div className="overflow-hidden rounded-2xl border border-zinc-200">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-left text-[15px]">
                 <thead className="bg-[#12345A] text-white">
                   <tr>
                     <th className="px-4 py-3 text-xs font-black tracking-[.14em] uppercase">अवधि</th>
@@ -401,14 +415,14 @@ export default function Internship() {
               {MODES.map((mode) => (
                 <div key={mode.hi} className="rounded-2xl border border-zinc-200 bg-[#FCFCFB] p-5">
                   <span className="text-xl text-[#176447]">{mode.icon}</span>
-                  <h3 className="mt-2 text-sm font-black text-[#12345A]">{mode.hi}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">{mode.text}</p>
+                  <h3 className="mt-2 text-base font-black text-[#12345A]">{mode.hi}</h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-zinc-700">{mode.text}</p>
                 </div>
               ))}
             </div>
           </div>
           <p className="mt-5 rounded-2xl border border-[#176447]/25 bg-[#176447]/5 px-5 py-4 text-sm leading-relaxed text-[#12345A]">
-            <strong>रीवा आना अनिवार्य नहीं है।</strong> अधिकांश काम अपने स्थान से ऑनलाइन हो सकता है; फील्डवर्क अपने गाँव/जिले में संस्था की सहमति से, और रीवा में कार्य केवल आवश्यकता तथा आपसी सहमति पर। यात्रा और ठहरने की व्यवस्था पहले स्पष्ट की जाती है।
+            <strong>संस्था का कार्यक्षेत्र सम्पूर्ण भारत है।</strong> किसी भी राज्य, जिले या गाँव से काम शुरू किया जा सकता है — अधिकांश कार्य ऑनलाइन, फील्डवर्क अपने क्षेत्र में संस्था की सहमति से, और कार्यालय/परियोजना स्थल पर कार्य केवल आवश्यकता तथा आपसी सहमति पर। पंजीकृत कार्यालय रीवा (मध्य प्रदेश) में है, पर कार्य देशभर में चलता है; किसी भी स्थान से आवेदन करने पर कोई स्थानीय सीमा नहीं है।
           </p>
         </div>
       </section>
@@ -426,7 +440,7 @@ export default function Internship() {
                 <span className="absolute -top-3 left-5 rounded-full bg-[#12345A] px-2.5 py-0.5 text-[11px] font-black text-white">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-2 text-base font-black text-[#12345A]">{step.title}</h3>
                 <p className="text-[10px] font-black tracking-[.18em] text-zinc-400 uppercase">{step.en}</p>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{step.text}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-zinc-700 md:text-base">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -440,7 +454,7 @@ export default function Internship() {
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-6">
               <h3 className="flex items-center gap-2 text-lg font-black"><FaCheckCircle className="text-[#7BD6A8]" /> आपको क्या मिलेगा</h3>
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-white/85">
+              <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-white/90">
                 {GETS.map((g) => (
                   <li key={g} className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F7C66B]" />{g}</li>
                 ))}
@@ -448,7 +462,7 @@ export default function Internship() {
             </div>
             <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-6">
               <h3 className="flex items-center gap-2 text-lg font-black"><FaShieldAlt className="text-[#F7C66B]" /> आपसे अपेक्षित</h3>
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-white/85">
+              <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-white/90">
                 {EXPECTS.map((g) => (
                   <li key={g} className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7BD6A8]" />{g}</li>
                 ))}
@@ -468,7 +482,7 @@ export default function Internship() {
               {ELIGIBILITY.map((e) => <li key={e}>{e}</li>)}
             </ul>
             <div className="mt-5 overflow-hidden rounded-xl border border-zinc-200">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-[13.5px]">
                 <thead className="bg-zinc-50 text-zinc-500">
                   <tr>
                     <th className="px-3 py-2 font-black tracking-[.1em] uppercase">पृष्ठभूमि</th>
@@ -678,24 +692,33 @@ export default function Internship() {
                 <a className="underline" href="mailto:swastiksrijanfoundation@gmail.com">swastiksrijanfoundation@gmail.com</a> पर लिखें।
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => openForm()}
-              className="inline-flex shrink-0 items-center gap-3 rounded-2xl bg-[#176447] px-8 py-4 text-base font-black transition hover:bg-white hover:text-[#12345A]"
-            >
-              आवेदन करें <FaArrowRight />
-            </button>
+            <div className="flex shrink-0 flex-col gap-3">
+              <button
+                type="button"
+                onClick={() => openForm()}
+                className="inline-flex items-center justify-center gap-3 rounded-2xl bg-[#176447] px-8 py-4 text-base font-black transition hover:bg-white hover:text-[#12345A]"
+              >
+                आवेदन करें <FaArrowRight />
+              </button>
+              <a
+                href="/forms/SSF-Internship-Application-Form.pdf"
+                download
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/40 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+              >
+                हार्ड कॉपी फॉर्म डाउनलोड (PDF)
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 p-3 backdrop-blur md:hidden">
-        <div className="flex items-center gap-3">
-          <button type="button" onClick={() => openForm()} className="flex-1 rounded-xl bg-[#176447] px-4 py-3 text-sm font-black text-white">
-            आवेदन करें · Apply
-          </button>
-          <button type="button" onClick={() => jumpTo("policy")} className="rounded-xl border border-zinc-300 px-4 py-3 text-sm font-bold text-[#12345A]">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 px-3 py-2.5 pr-[76px] backdrop-blur md:hidden">
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => jumpTo("policy")} className="shrink-0 rounded-xl border border-zinc-300 px-3.5 py-3 text-sm font-bold text-[#12345A]">
             नीति
+          </button>
+          <button type="button" onClick={() => openForm()} className="flex-1 truncate rounded-xl bg-[#176447] px-4 py-3 text-sm font-black text-white">
+            आवेदन करें
           </button>
         </div>
       </div>

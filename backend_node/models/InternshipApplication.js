@@ -3,6 +3,9 @@ const sequelize = require('../config/database');
 
 const InternshipApplication = sequelize.define('InternshipApplication', {
     id: { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
+    // Every application gets a reference number on submission so the applicant and
+    // the IMS can quote it before any selection happens.
+    applicationNo: { type: DataTypes.STRING, allowNull: true, unique: true },
     fullName: { type: DataTypes.STRING, allowNull: false },
     email: { type: DataTypes.STRING, allowNull: false },
     phone: { type: DataTypes.STRING, allowNull: false },

@@ -37,8 +37,8 @@ const departments = [
 const modes = [
   ["online", "Online / Remote — अपने स्थान से"],
   ["local", "Local Fieldwork — अपने गाँव / शहर / जिले में"],
-  ["rewa", "Rewa on-site — SSF कार्यालय / परियोजना क्षेत्र"],
-  ["hybrid", "Hybrid — ऑनलाइन + फील्ड / रीवा"]
+  ["onsite", "On-site / Office — संस्था कार्यालय या परियोजना स्थल"],
+  ["hybrid", "Hybrid — ऑनलाइन + फील्ड / ऑन-साइट"]
 ];
 
 const POLICY_VERSION = "internship-policy-2026-11-26";
@@ -55,6 +55,7 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
   const [unpaidAck, setUnpaidAck] = useState(false);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const [reference, setReference] = useState("");
   const update = (name, value) => setForm((p) => ({ ...p, [name]: value }));
 
   const submit = async (e) => {
@@ -67,7 +68,7 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
     if (academic && !form.course.trim()) return setError("Please enter your course / qualification.");
     if (!form.programmeType) return setError("Please select the programme you are applying for.");
     if (!form.internshipType) return setError("Please select the department you want to work with.");
-    if (!form.mode) return setError("Please select how you would like to work (online, field, Rewa or hybrid).");
+    if (!form.mode) return setError("Please select how you would like to work — online, field, on-site or hybrid.");
     if (!form.duration) return setError("Please select your preferred duration.");
     if (form.programmeType !== "volunteering" && !resume) return setError("Please upload your resume (PDF, DOC or DOCX).");
     if (resume.size > 5 * 1024 * 1024) return setError("Resume must be 5 MB or smaller.");
@@ -86,19 +87,30 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
       const response = await fetch(ENDPOINTS.INTERNSHIP, { method: "POST", body: data });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || "Unable to submit right now. Please try again.");
+      setReference(result?.data?.applicationNo || "");
       setStatus("success");
     } catch (err) {
       console.error("Internship submission error:", err);
-      setStatus("error"); setError(err.message || "Unable to submit right now. Please try again.");
+      setStatus("error");
+      setError(err instanceof TypeError
+        ? "सर्वर से संपर्क नहीं हो सका। कृपया इंटरनेट जाँचें और दोबारा कोशिश करें — या फॉर्म डाउनलोड करके swastiksrijanfoundation@gmail.com पर भेज दें।"
+        : (err.message || "Unable to submit right now. Please try again."));
     }
   };
 
   if (status === "success") return (
     <div className="p-8 md:p-12">
-      <SuccessPanel title="Application Submitted" actions={
-        onClose ? <button onClick={onClose} className="px-7 py-3 rounded-xl bg-[#12345A] text-white font-bold hover:bg-[#176447] transition-colors">Close</button> : null
-      }>
-        Thank you. Your internship application has been received. Our team will review it and contact you by email or phone. This internship is free and unpaid — SSF never asks for any fee or payment; report anyone demanding money in SSF's name to swastiksrijanfoundation@gmail.com.
+      <SuccessPanel
+        title="आवेदन प्राप्त हुआ · Application received"
+        reference={reference}
+        actions={
+          <>
+            <a href="/forms/SSF-Internship-Application-Form.pdf" download className="px-6 py-3 rounded-xl border border-[#176447] text-[#176447] font-bold hover:bg-[#176447] hover:text-white transition-colors">फॉर्म की कॉपी डाउनलोड करें (PDF)</a>
+            {onClose ? <button onClick={onClose} className="px-7 py-3 rounded-xl bg-[#12345A] text-white font-bold hover:bg-[#176447] transition-colors">Close</button> : null}
+          </>
+        }
+      >
+        धन्यवाद। आपका आवेदन दर्ज हो गया है और संस्था के रिकॉर्ड (IMS) में स्वतः जुड़ गया है। आगे की सूचना ईमेल या फोन पर दी जाएगी। आवेदन, चयन या प्रमाण-पत्र के किसी भी चरण पर कोई शुल्क नहीं है — किसी व्यक्ति द्वारा पैसे मांगे जाने पर swastiksrijanfoundation@gmail.com पर सूचित करें।
       </SuccessPanel>
     </div>
   );
@@ -130,7 +142,7 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
       </div>
       <div className="ssf-form-grid ssf-form-grid-2">
         <Field label="State / राज्य" required><Input value={form.state} onChange={e => update("state", e.target.value)} placeholder="e.g. Madhya Pradesh" autoComplete="address-level1" /></Field>
-        <Field label="District / City"><Input value={form.district} onChange={e => update("district", e.target.value)} placeholder="e.g. Rewa" autoComplete="address-level2" /></Field>
+        <Field label="District / City"><Input value={form.district} onChange={e => update("district", e.target.value)} placeholder="e.g. Rewa / Prayagraj / Patna" autoComplete="address-level2" /></Field>
       </div>
       <div className="ssf-form-grid ssf-form-grid-2">
         <Field label="How will you work?" required><Select value={form.mode} onChange={e => update("mode", e.target.value)}><option value="">Select mode</option>{modes.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</Select></Field>
@@ -153,6 +165,12 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
       <label className="flex items-start gap-3 text-sm text-zinc-600 leading-relaxed"><input type="checkbox" className="mt-1 h-4 w-4 accent-[#176447]" checked={privacyConsent} onChange={e => setPrivacyConsent(e.target.checked)} /><span>I have read the application privacy notice above and agree that SSF may use the information I submit to assess and respond to this internship application. <strong className="text-red-600">*</strong></span></label>
       <label className="flex items-start gap-3 text-sm text-zinc-600 leading-relaxed"><input type="checkbox" className="mt-1 h-4 w-4 accent-[#176447]" checked={unpaidAck} onChange={e => setUnpaidAck(e.target.checked)} /><span>मैं समझता/समझती हूँ कि यह Internship निःशुल्क और अवैतनिक है — SSF कोई शुल्क नहीं लेता, कोई stipend/वेतन/भत्ता नहीं देता, और यात्रा, भोजन, आवास तथा अन्य खर्च मैं स्वयं वहन करूँगा/करूँगी। <strong className="text-red-600">*</strong></span></label>
       {status === "error" && <Alert tone="error">{error}</Alert>}
+      <p className="text-sm leading-relaxed text-zinc-600">
+        ऑनलाइन आवेदन में दिक्कत हो तो यही फॉर्म भरकर भेजें:{" "}
+        <a className="font-bold text-[#176447] underline" href="/forms/SSF-Internship-Application-Form.pdf" download>आवेदन फॉर्म (PDF) डाउनलोड करें</a>
+        {" "}· ईमेल <a className="font-bold text-[#176447] underline" href="mailto:swastiksrijanfoundation@gmail.com">swastiksrijanfoundation@gmail.com</a>
+        {" "}· WhatsApp <a className="font-bold text-[#176447] underline" href="https://wa.me/919718346691" target="_blank" rel="noreferrer">+91 97183 46691</a>
+      </p>
       <SubmitButton busy={status === "submitting"} busyLabel="Submitting securely…">Submit Internship Application <FaArrowRight /></SubmitButton>
     </form>
   </div>;

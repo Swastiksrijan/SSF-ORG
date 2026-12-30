@@ -33,6 +33,8 @@ const COLUMNS = [
   { table: 'InternshipApplications', column: 'availability', type: 'VARCHAR(255)' },
   { table: 'InternshipApplications', column: 'skills', type: 'TEXT' },
   { table: 'InternshipApplications', column: 'portfolioUrl', type: 'VARCHAR(255)' },
+  // A reference number is issued the moment the application arrives.
+  { table: 'InternshipApplications', column: 'applicationNo', type: 'VARCHAR(255)' },
   // Donors can attach a PAN / identity document and a profile photo.
   { table: 'Donors', column: 'idDocumentPath', type: 'VARCHAR(255)' },
   { table: 'Donors', column: 'profilePhotoPath', type: 'VARCHAR(255)' },
