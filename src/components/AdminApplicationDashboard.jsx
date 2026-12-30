@@ -125,7 +125,14 @@ const EDIT_FIELDS = {
     { name: 'phone', label: 'Mobile number' },
     { name: 'college', label: 'College' },
     { name: 'course', label: 'Course' },
-    { name: 'internshipType', label: 'Internship area' },
+    { name: 'programmeType', label: 'Programme', options: [['internship', 'Internship'], ['volunteering', 'Volunteering'], ['fellowship', 'Project Fellowship'], ['research', 'Research']] },
+    { name: 'internshipType', label: 'Department' },
+    { name: 'mode', label: 'Mode', options: [['online', 'Online'], ['local', 'Local fieldwork'], ['rewa', 'Rewa on-site'], ['hybrid', 'Hybrid']] },
+    { name: 'state', label: 'State' },
+    { name: 'district', label: 'District / city' },
+    { name: 'availability', label: 'Weekly availability' },
+    { name: 'skills', label: 'Skills' },
+    { name: 'portfolioUrl', label: 'Portfolio link' },
     { name: 'duration', label: 'Duration' },
     { name: 'startDate', label: 'Start date', type: 'date' },
     { name: 'message', label: 'Message / notes', type: 'textarea' },
@@ -245,7 +252,7 @@ export default function AdminApplicationDashboard() {
 
   const records = useMemo(() => {
     const contacts = data.contacts.map(x => ({ ...x, kind: 'contact', title: `${x.firstName || ''} ${x.lastName || ''}`.trim(), subtitle: x.email, detail: 'Contact inquiry', date: x.createdAt }));
-    const internships = data.internships.map(x => ({ ...x, kind: 'internship', title: x.fullName, subtitle: x.email, detail: `${x.college || '—'} • ${x.course || '—'} • ${x.internshipType || 'Internship'} • ${x.duration || '—'}`, date: x.createdAt, applicationId: x.internId || `Application ${x.id}`, photoUrl: null, idDocumentUrl: null, resumeUrl: null, resumeAvailable: Boolean(x.resumeAvailable || x.resumePath), profilePhotoAvailable: Boolean(x.profilePhotoAvailable || x.profilePhotoPath), idDocumentAvailable: Boolean(x.idDocumentAvailable || x.idDocumentPath), proofType: x.idType, proofNumber: x.identityNumber }));
+    const internships = data.internships.map(x => ({ ...x, kind: 'internship', title: x.fullName, subtitle: x.email, detail: `${x.programmeType || 'internship'} • ${x.internshipType || '—'} • ${x.mode || 'mode n/a'} • ${[x.district, x.state].filter(Boolean).join(', ') || 'place n/a'} • ${x.duration || '—'}`, date: x.createdAt, applicationId: x.internId || `Application ${x.id}`, photoUrl: null, idDocumentUrl: null, resumeUrl: null, resumeAvailable: Boolean(x.resumeAvailable || x.resumePath), profilePhotoAvailable: Boolean(x.profilePhotoAvailable || x.profilePhotoPath), idDocumentAvailable: Boolean(x.idDocumentAvailable || x.idDocumentPath), proofType: x.idType, proofNumber: x.identityNumber }));
     const volunteers = data.volunteers.map(x => ({ ...x, kind: 'volunteer', title: x.fullName, subtitle: x.email, detail: `Volunteer • ${x.volunteerType || 'General Volunteer'} • ${x.position || 'General Volunteer'} • ${x.phone || '—'}`, date: x.submittedAt || x.createdAt, applicationId: x.volunteerId || `Record ${x.id}`, certificateId: x.certId, idActive: x.idActive, idValidFrom: x.idValidFrom, idValidTill: x.idValidTill, photoUrl: fileUrl(x.profilePhotoPath), idDocumentUrl: fileUrl(x.idDocumentUrl || x.idDocumentPath), proofType: x.idType, proofNumber: x.identityNumber }));
     const members = data.members.map(x => {
       const accountOnly = isAccountOnlyMember(x);

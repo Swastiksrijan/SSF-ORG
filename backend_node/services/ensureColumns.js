@@ -23,6 +23,16 @@ const COLUMNS = [
   // application is accepted, and the acknowledgement is kept as evidence.
   { table: 'InternshipApplications', column: 'policyAcknowledgedAt', type: 'TIMESTAMP WITH TIME ZONE' },
   { table: 'InternshipApplications', column: 'policyVersion', type: 'VARCHAR(255)' },
+  // The programme covers internship, volunteering, fellowship and research, so the
+  // application records which track, which department, where the person will work
+  // and how much time they have.
+  { table: 'InternshipApplications', column: 'programmeType', type: 'VARCHAR(255)' },
+  { table: 'InternshipApplications', column: 'mode', type: 'VARCHAR(255)' },
+  { table: 'InternshipApplications', column: 'state', type: 'VARCHAR(255)' },
+  { table: 'InternshipApplications', column: 'district', type: 'VARCHAR(255)' },
+  { table: 'InternshipApplications', column: 'availability', type: 'VARCHAR(255)' },
+  { table: 'InternshipApplications', column: 'skills', type: 'TEXT' },
+  { table: 'InternshipApplications', column: 'portfolioUrl', type: 'VARCHAR(255)' },
   // Donors can attach a PAN / identity document and a profile photo.
   { table: 'Donors', column: 'idDocumentPath', type: 'VARCHAR(255)' },
   { table: 'Donors', column: 'profilePhotoPath', type: 'VARCHAR(255)' },

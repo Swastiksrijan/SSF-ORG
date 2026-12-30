@@ -8,7 +8,17 @@ const InternshipApplication = sequelize.define('InternshipApplication', {
     phone: { type: DataTypes.STRING, allowNull: false },
     college: { type: DataTypes.STRING, allowNull: false },
     course: { type: DataTypes.STRING, allowNull: false },
+    // `internshipType` holds the department code (rural_dev, women_child, ...).
     internshipType: { type: DataTypes.STRING, allowNull: false },
+    // internship | volunteering | fellowship | research
+    programmeType: { type: DataTypes.STRING, allowNull: true },
+    // online | local | rewa | hybrid
+    mode: { type: DataTypes.STRING, allowNull: true },
+    state: { type: DataTypes.STRING, allowNull: true },
+    district: { type: DataTypes.STRING, allowNull: true },
+    availability: { type: DataTypes.STRING, allowNull: true },
+    skills: { type: DataTypes.TEXT, allowNull: true },
+    portfolioUrl: { type: DataTypes.STRING, allowNull: true },
     duration: { type: DataTypes.STRING, allowNull: false },
     startDate: { type: DataTypes.DATEONLY, allowNull: true },
     resumePath: { type: DataTypes.STRING, allowNull: false },

@@ -74,7 +74,7 @@ const pages = {
   '/Signup': ['Create an SSF Account | Swastik Srijan Foundation', 'Create your SSF account to apply for membership, volunteer work or internship and to track your application status.', '/images/uploads/members-group.jpg'],
   '/JoinUs': ['Join SSF | Create Your Swastik Srijan Foundation Account', 'Create your account as a Member, Volunteer, Leadership member, Intern, Donor or Partner of Swastik Srijan Foundation and get your digital ID card and certificates.', '/images/join-ssf-share.png'],
   '/Volunteer': ['Volunteer With Us | Swastik Srijan Foundation', 'Become a volunteer and contribute your time and skills to create meaningful social change.', '/images/og-volunteer-2026-12.jpg'],
-  '/Internship': ['Internship Programs | Swastik Srijan Foundation', 'Gain hands-on experience while contributing to meaningful social impact work.', '/images/ssf-youth-career.png'],
+  '/Internship': ['Internship, Volunteering & Fellowship | Swastik Srijan Foundation', 'अखिल भारतीय इंटर्नशिप, स्वयंसेवा, फेलोशिप एवं शोध अवसर — 14 विभाग, 15 दिन से 6 माह, Online · Local fieldwork · Rewa · Hybrid. Free to apply.', '/images/share/internship.jpg'],
   '/NGO-in-Rewa': ['NGO in Rewa, Madhya Pradesh | Swastik Srijan Foundation', 'NGO in Rewa, Madhya Pradesh: registered society since 2013 (Reg. No. 05/22/03/11448/13). Education, health, skills, women and child development, environment.', '/images/real/foundation_banner.jpg'],
   '/NGO-in-Madhya-Pradesh': ['NGO in Madhya Pradesh | Swastik Srijan Foundation', 'NGO working across Madhya Pradesh: Rewa, Satna, Sidhi, Singrauli, Maihar and Mauganj. Registered society with NGO Darpan and CSR-1 records; final 12AB status and CSR eligibility require verification. How a district project starts.', '/images/real/foundation_banner.jpg'],
   '/Donate-NGO-Madhya-Pradesh': ['Donate to an NGO in Madhya Pradesh | Swastik Srijan Foundation', 'Support a registered NGO in Madhya Pradesh (Reg. No. 05/22/03/11448/13). NGO Darpan and CSR-1 records are on file; confirm current tax approval status before claiming any deduction.', '/images/uploads/donate-hero.jpg'],
@@ -319,6 +319,12 @@ for (const card of campaignPhotoCards) {
     out: path.join(distDir, `images/share/campaign-${card.slug}.jpg`),
   });
 }
+
+const internshipShareImage = '/images/share/internship.jpg';
+await buildPhotoCard({
+  photo: path.join(root, 'public', 'images/real/education_girls.jpg'),
+  out: path.join(distDir, internshipShareImage.slice(1)),
+});
 
 const memberShareImage = '/images/share/members-group.jpg';
 await buildPhotoCard({
