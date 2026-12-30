@@ -56,7 +56,7 @@ body{font-family:D,L,sans-serif;color:#1c2b36;font-size:10pt;line-height:1.4;-we
 .title{margin-top:9px;font-size:12.4pt;font-weight:700;color:#12345A}
 .sub{font-size:8.6pt;color:#5a6a75;margin-top:2px}
 .tips{display:flex;gap:6px;margin-top:7px}
-.tip{flex:1;background:#f2f6f4;border:1px solid #d3e0d9;border-radius:5px;padding:5px 7px;font-size:8pt;color:#24463a;line-height:1.35}
+.tip{flex:1;background:#f2f6f4;border:1px solid #d3e0d9;border-radius:5px;padding:4px 7px;font-size:7.7pt;color:#24463a;line-height:1.32}
 .tip b{color:#176447}
 
 h2{margin:7px 0 4px;font-size:9.6pt;color:#12345A;text-transform:uppercase;letter-spacing:.5px;border-bottom:1.4px solid #176447;padding-bottom:2px;page-break-after:avoid}
@@ -77,14 +77,14 @@ th{background:#eef2f0;color:#12345A;font-weight:700}
 .ruled{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .ruled span{border-bottom:1px dotted #7d8c96;height:1px;display:block}
 
-.note{background:#fdf7e8;border:1px solid #e8d9a8;border-radius:5px;padding:6px 8px;font-size:8.1pt;line-height:1.4;color:#4a4230}
+.note{background:#fdf7e8;border:1px solid #e8d9a8;border-radius:5px;padding:5px 8px;font-size:7.9pt;line-height:1.36;color:#4a4230}
 .decl{background:#f4f7f5;border:1px solid #cfdcd5;border-radius:5px;padding:5px 8px;font-size:8.1pt;line-height:1.38;margin-top:4px}
 .decl b{color:#12345A}
-.office{border:1.2px solid #12345A;border-radius:5px;padding:5px 8px 7px;margin-top:7px}
+.office{border:1.2px solid #12345A;border-radius:5px;padding:4px 8px 6px;margin-top:5px}
 .office h3{font-size:8.6pt;color:#12345A;margin-bottom:2px;letter-spacing:.4px}
 
 .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d6dee2;padding-top:3px;font-size:7.4pt;color:#8b9ba8;margin-top:auto}
-.sign{display:grid;grid-template-columns:repeat(12,1fr);column-gap:14px;margin-top:8px}
+.sign{display:grid;grid-template-columns:repeat(12,1fr);column-gap:14px;margin-top:6px}
 </style></head><body>
 
 <div class="sheet">
@@ -104,7 +104,7 @@ th{background:#eef2f0;color:#12345A;font-weight:700}
   <div class="tips">
     <div class="tip"><b>कोई शुल्क नहीं।</b> आवेदन, चयन, प्रशिक्षण या प्रमाण-पत्र के किसी भी चरण पर पैसे नहीं लगते।</div>
     <div class="tip"><b>सब जगह से आवेदन।</b> भारत के किसी भी राज्य/जिले से; कार्य Office, Online, Field या Hybrid हो सकता है।</div>
-    <div class="tip"><b>पहचान-पत्र न भेजें।</b> आधार, PAN या मतदाता पहचान-पत्र की कॉपी इस फॉर्म के साथ न लगाएँ — चयन के बाद ही।</div>
+    <div class="tip"><b>पहचान-पत्र न भेजें।</b> आधार/PAN सहित किसी पहचान-पत्र की कॉपी इस फॉर्म के साथ न लगाएँ — सत्यापन चयन के बाद।</div>
   </div>
 
   <h2>1. व्यक्तिगत जानकारी · Personal details</h2>
@@ -176,10 +176,10 @@ th{background:#eef2f0;color:#12345A;font-weight:700}
   <div>${cb('Resume / CV')}${cb('कॉलेज अनुशंसा / NOC (यदि आवश्यक हो)')}${cb('कार्य के नमूने / पोर्टफोलियो')}${cb('कोई नहीं (स्वयंसेवा के लिए)')}</div>
 
   <h2>8. पहचान एवं पृष्ठभूमि — केवल चयन के बाद · Identity (after selection only)</h2>
-  <div class="small">इस फॉर्म के साथ कोई पहचान-पत्र न भेजें। चयन के बाद जॉइनिंग के समय संस्था केवल सत्यापन के लिए देखकर विवरण दर्ज करेगी; कॉपी संस्था अपने पास नहीं रखती।</div>
-  <div style="margin-top:2px">${cb('मतदाता पहचान-पत्र')}${cb('ड्राइविंग लाइसेंस')}${cb('पासपोर्ट')}${cb('अन्य (चयन के समय बताएँ)')}</div>
+  <div class="small">इस फॉर्म के साथ कोई पहचान-पत्र न भेजें। चयन के बाद जॉइनिंग के समय संस्था केवल देखकर सत्यापन करती है — मतदाता पहचान-पत्र, ड्राइविंग लाइसेंस, पासपोर्ट या आधार (इनमें से कोई एक)। किसी की कॉपी नहीं रखी जाती; आधार दिखाने पर केवल अंतिम 4 अंक दर्ज होते हैं।</div>
+  <div style="margin-top:2px">${cb('मतदाता पहचान-पत्र')}${cb('ड्राइविंग लाइसेंस')}${cb('पासपोर्ट')}${cb('आधार (केवल अंतिम 4 अंक)')}${cb('अन्य (चयन के समय बताएँ)')}</div>
   <div class="grid" style="margin-top:2px">
-    ${field('पहचान-पत्र का अंतिम 4 अंक (चयन के बाद)', 5)}${field('जॉइनिंग तिथि (कार्यालय हेतु)', 4)}${field('मार्गदर्शक / Supervisor', 3)}
+    ${field('पहचान-पत्र / आधार के अंतिम 4 अंक (चयन के बाद)', 5)}${field('जॉइनिंग तिथि (कार्यालय हेतु)', 4)}${field('मार्गदर्शक / Supervisor', 3)}
   </div>
 
   <h2>9. अभिभावक / संरक्षक सहमति — केवल 18 वर्ष से कम आयु होने पर · Guardian consent</h2>
