@@ -12,13 +12,15 @@ const storage = uploadStorage('internships', { private: true });
 
 // The initial application accepts only the required CV and an optional profile
 // photo. Government identity documents are not collected through this public form.
-const RESUME_TYPES = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];
+// Many applicants only have a phone: a clear photograph of the CV is accepted,
+// not just a PDF, otherwise the form is impossible to complete for them.
+const RESUME_TYPES = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ...IMAGE_TYPES];
 const upload = multer({
     storage,
     limits: { fileSize: 5 * 1024 * 1024 },
     fileFilter: (_req, file, cb) => {
-        if (file.fieldname === 'resume') return RESUME_TYPES.includes(file.mimetype) ? cb(null, true) : cb(new Error('Resume must be PDF, DOC or DOCX.'));
+        if (file.fieldname === 'resume') return RESUME_TYPES.includes(file.mimetype) ? cb(null, true) : cb(new Error('Resume must be a PDF, DOC, DOCX or a photo (JPG/PNG).'));
         if (file.fieldname === 'profile_photo') return IMAGE_TYPES.includes(file.mimetype) ? cb(null, true) : cb(new Error('Profile photo must be JPG, PNG or WebP.'));
         return cb(new Error('Unexpected upload field.'));
     }
@@ -27,7 +29,7 @@ const upload = multer({
 const removeFile = (file) => dropStored(file);
 const privateFilePath = (file) => (file ? storedUrl(file, 'internships') : null);
 
-const notifyAdmin = async (application) => { const recipients=(process.env.ADMIN_EMAILS||process.env.ADMIN_EMAIL||'swastiksrijanfoundation@gmail.com').split(',').map(v=>v.trim()).filter(Boolean).join(','); try { await sendMail({from:'"SSF Internship"',to:recipients,subject:`New Internship Application ${application.applicationNo || ''}: ${application.fullName}`,text:`New internship application received.\n\nApplication No: ${application.applicationNo || '-'}\nName: ${application.fullName}\nEmail: ${application.email}\nPhone: ${application.phone}\nCollege: ${application.college}\nCourse: ${application.course}\nProgramme: ${application.programmeType || 'internship'}\nDepartment: ${application.internshipType}\nMode: ${application.mode || 'not specified'}\nPlace: ${[application.district, application.state].filter(Boolean).join(', ') || 'not specified'}\nAvailability: ${application.availability || 'not specified'}\nDuration: ${application.duration}\nStart Date: ${application.startDate||'Not specified'}\nResume: ${application.resumePath}\nIdentity proof: ${application.idDocumentPath||'Not provided'}\nPolicy accepted: ${application.policyAcknowledgedAt ? 'yes' : 'no'} (${application.policyVersion||'unspecified version'}) - free and unpaid internship, expenses borne by the intern`}); } catch(error){console.error('⚠️ Internship notification failed:',error.message);} };
+const notifyAdmin = async (application) => { const recipients=(process.env.ADMIN_EMAILS||process.env.ADMIN_EMAIL||'info@swastiksrijan.org,swastiksrijanfoundation@gmail.com').split(',').map(v=>v.trim()).filter(Boolean).join(','); try { await sendMail({from:'"SSF Internship"',to:recipients,subject:`New Internship Application ${application.applicationNo || ''}: ${application.fullName}`,text:`New internship application received.\n\nApplication No: ${application.applicationNo || '-'}\nName: ${application.fullName}\nEmail: ${application.email}\nPhone: ${application.phone}\nCollege: ${application.college}\nCourse: ${application.course}\nProgramme: ${application.programmeType || 'internship'}\nDepartment: ${application.internshipType}\nMode: ${application.mode || 'not specified'}\nPlace: ${[application.district, application.state].filter(Boolean).join(', ') || 'not specified'}\nAvailability: ${application.availability || 'not specified'}\nDuration: ${application.duration}\nStart Date: ${application.startDate||'Not specified'}\nResume: ${application.resumePath}\nIdentity proof: ${application.idDocumentPath||'Not provided'}\nPolicy accepted: ${application.policyAcknowledgedAt ? 'yes' : 'no'} (${application.policyVersion||'unspecified version'}) - free and unpaid internship, expenses borne by the intern`}); } catch(error){console.error('⚠️ Internship notification failed:',error.message);} };
 
 // The applicant needs the reference number as proof even if they close the tab,
 // so the acknowledgement mail repeats what the success screen shows.
@@ -53,7 +55,9 @@ const notifyApplicant = async (application) => {
 2. चयन होने पर जॉइनिंग लेटर एवं मार्गदर्शक का विवरण इसी ईमेल पर भेजा जाएगा।
 3. चयन के बाद जॉइनिंग के समय पहचान-पत्र (मतदाता पहचान-पत्र / DL / पासपोर्ट / आधार) केवल दिखाना होगा; कॉपी न भेजें।
 
-कृपया ध्यान दें: संस्था किसी भी चरण पर कोई शुल्क नहीं लेती। यदि कोई पैसे माँगे तो तुरंत swastiksrijanfoundation@gmail.com पर सूचित करें।
+आपकी अपनी प्रति: आवेदन जमा करने के बाद वेबसाइट ने आपको आवेदन की PDF दिखाई थी। वह PDF सुरक्षित रखें और नीचे दिए ईमेल पर भेज दें, ताकि दोनों जगह रिकॉर्ड रहे।
+
+कृपया ध्यान दें: संस्था किसी भी चरण पर कोई शुल्क नहीं लेती। यदि कोई पैसे माँगे तो तुरंत info@swastiksrijan.org पर सूचित करें।
 
 स्वास्तिक सृजन फाउंडेशन समिति
 swastiksrijan.org/Internship`,

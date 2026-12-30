@@ -193,8 +193,26 @@ async function ensureEnumValues() {
   return added;
 }
 
+// Columns that used to be mandatory but are now optional for some applicants.
+// sequelize.sync() never relaxes an existing NOT NULL, so a volunteer without a
+// CV would fail at insert time on a database created before this change.
+const NULLABLE_COLUMNS = [
+  { table: 'InternshipApplications', column: 'resumePath' },
+];
+
+async function ensureNullableColumns() {
+  for (const { table, column } of NULLABLE_COLUMNS) {
+    try {
+      await sequelize.query(`ALTER TABLE "${table}" ALTER COLUMN "${column}" DROP NOT NULL`);
+    } catch (error) {
+      console.warn(`⚠️ ensureNullableColumns skipped ${table}.${column}: ${error.message}`);
+    }
+  }
+}
+
 async function ensureColumns() {
   await ensureEnumValues();
+  await ensureNullableColumns();
   const added = [];
   for (const { table, column, type } of COLUMNS) {
     try {

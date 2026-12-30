@@ -24,7 +24,8 @@ const InternshipApplication = sequelize.define('InternshipApplication', {
     portfolioUrl: { type: DataTypes.STRING, allowNull: true },
     duration: { type: DataTypes.STRING, allowNull: false },
     startDate: { type: DataTypes.DATEONLY, allowNull: true },
-    resumePath: { type: DataTypes.STRING, allowNull: false },
+    // A volunteer may apply without a CV, so the column has to accept NULL.
+    resumePath: { type: DataTypes.STRING, allowNull: true },
     profilePhotoPath: { type: DataTypes.STRING, allowNull: true },
     idDocumentPath: { type: DataTypes.STRING, allowNull: true },
     idType: { type: DataTypes.STRING, allowNull: true },
