@@ -28,6 +28,40 @@ const removeFile = (file) => dropStored(file);
 const privateFilePath = (file) => (file ? storedUrl(file, 'internships') : null);
 
 const notifyAdmin = async (application) => { const recipients=(process.env.ADMIN_EMAILS||process.env.ADMIN_EMAIL||'swastiksrijanfoundation@gmail.com').split(',').map(v=>v.trim()).filter(Boolean).join(','); try { await sendMail({from:'"SSF Internship"',to:recipients,subject:`New Internship Application ${application.applicationNo || ''}: ${application.fullName}`,text:`New internship application received.\n\nApplication No: ${application.applicationNo || '-'}\nName: ${application.fullName}\nEmail: ${application.email}\nPhone: ${application.phone}\nCollege: ${application.college}\nCourse: ${application.course}\nProgramme: ${application.programmeType || 'internship'}\nDepartment: ${application.internshipType}\nMode: ${application.mode || 'not specified'}\nPlace: ${[application.district, application.state].filter(Boolean).join(', ') || 'not specified'}\nAvailability: ${application.availability || 'not specified'}\nDuration: ${application.duration}\nStart Date: ${application.startDate||'Not specified'}\nResume: ${application.resumePath}\nIdentity proof: ${application.idDocumentPath||'Not provided'}\nPolicy accepted: ${application.policyAcknowledgedAt ? 'yes' : 'no'} (${application.policyVersion||'unspecified version'}) - free and unpaid internship, expenses borne by the intern`}); } catch(error){console.error('⚠️ Internship notification failed:',error.message);} };
+
+// The applicant needs the reference number as proof even if they close the tab,
+// so the acknowledgement mail repeats what the success screen shows.
+const notifyApplicant = async (application) => {
+    if (!application?.email) return;
+    try {
+        await sendMail({
+            from: '"SSF Internship"',
+            to: application.email,
+            subject: `आवेदन प्राप्त हुआ — ${application.applicationNo || 'SSF Internship'}`,
+            text: `नमस्ते ${application.fullName || ''},
+
+आपका आवेदन संस्था को प्राप्त हो गया है।
+
+आवेदन क्रमांक: ${application.applicationNo || '-'}
+कार्यक्रम: ${application.programmeType || 'internship'}
+विभाग: ${application.internshipType || '-'}
+माध्यम: ${application.mode || '-'}
+अवधि: ${application.duration || '-'}
+
+आगे क्या होगा:
+1. संस्था आपकी प्रविष्टि की समीक्षा करेगी (सामान्यतः 7-10 कार्य दिवस)।
+2. चयन होने पर जॉइनिंग लेटर एवं मार्गदर्शक का विवरण इसी ईमेल पर भेजा जाएगा।
+3. चयन के बाद जॉइनिंग के समय पहचान-पत्र (मतदाता पहचान-पत्र / DL / पासपोर्ट / आधार) केवल दिखाना होगा; कॉपी न भेजें।
+
+कृपया ध्यान दें: संस्था किसी भी चरण पर कोई शुल्क नहीं लेती। यदि कोई पैसे माँगे तो तुरंत swastiksrijanfoundation@gmail.com पर सूचित करें।
+
+स्वास्तिक सृजन फाउंडेशन समिति
+swastiksrijan.org/Internship`,
+        });
+    } catch (error) {
+        console.error('⚠️ Internship acknowledgement failed:', error.message);
+    }
+};
 const requireAdminAuth=(req,res,next)=>{const authHeader=req.headers.authorization||'';const token=authHeader.startsWith('Bearer ')?authHeader.slice(7).trim():'';const expected=process.env.ADMIN_PORTAL_TOKEN||'ssf-admin-portal-token';if(!token||token!==expected)return res.status(401).json({message:'Unauthorized admin access'});next();};
 const nextNumber=async()=> (await InternshipApplication.count({where:{internId:{[Op.ne]:null}}}))+1;
 // Reference number issued at submission, e.g. SSF/APP/26/0007. The count-based
@@ -69,6 +103,7 @@ router.post('/internship', (req, res) => {
             const applicationNo = await nextApplicationNo();
             const application = await InternshipApplication.create({ ...clean, applicationNo, resumePath: privateFilePath(resume), profilePhotoPath: privateFilePath(profilePhoto), policyAcknowledgedAt: new Date(), policyVersion: String((req.body || {}).policy_version || '').trim().slice(0, 80) || null, idType: String(id_type || '').trim() || null, identityNumber: String(identity_number || '').trim() || null, status: 'pending' });
             await notifyAdmin(application);
+            await notifyApplicant(application);
             return res.status(201).json({ status: 'success', message: 'Application submitted successfully.', data: { id: application.id, applicationNo: application.applicationNo } });
         } catch (error) {
             cleanup();
