@@ -125,8 +125,8 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
         <Field label="Department / कार्य-विभाग" required><Select value={form.internshipType} onChange={e => update("internshipType", e.target.value)}><option value="">Select department</option>{departments.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</Select></Field>
       </div>
       <div className="ssf-form-grid ssf-form-grid-2">
-        <Field label="College / Institution" required={form.programmeType === "internship" || form.programmeType === "fellowship"}><Input value={form.college} onChange={e => update("college", e.target.value)} placeholder="College / university / institution (if applicable)" /></Field>
-        <Field label="Course / Qualification" required={form.programmeType === "internship" || form.programmeType === "fellowship"}><Input value={form.course} onChange={e => update("course", e.target.value)} placeholder="e.g. BCA, MBA, B.Tech" /></Field>
+        <Field label="College / Institution (internship & fellowship)" required={form.programmeType === "internship" || form.programmeType === "fellowship"}><Input value={form.college} onChange={e => update("college", e.target.value)} placeholder="College / university / institution (if applicable)" /></Field>
+        <Field label="Course / Qualification (internship & fellowship)" required={form.programmeType === "internship" || form.programmeType === "fellowship"}><Input value={form.course} onChange={e => update("course", e.target.value)} placeholder="e.g. BCA, MBA, B.Tech" /></Field>
       </div>
       <div className="ssf-form-grid ssf-form-grid-2">
         <Field label="State / राज्य" required><Input value={form.state} onChange={e => update("state", e.target.value)} placeholder="e.g. Madhya Pradesh" autoComplete="address-level1" /></Field>
