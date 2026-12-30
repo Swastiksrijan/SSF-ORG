@@ -473,7 +473,13 @@ async function syncNotifications() {
         await models.ImsNotification.create(row);
         created[src.key] = (created[src.key] || 0) + 1;
       } catch (e) {
-        if (!/unique|duplicate/i.test(e.message || '')) {
+        // Postgres reports a duplicate eventKey as a UniqueConstraintError whose
+        // message is the bare string "Validation error", so the message text
+        // cannot be used to tell the dedupe gate apart from a real failure.
+        const duplicate = e?.name === 'SequelizeUniqueConstraintError'
+          || (e?.errors || []).some((x) => /unique/i.test(String(x?.type || x?.validatorKey || '')))
+          || e?.parent?.code === '23505';
+        if (!duplicate) {
           console.error(`Notification insert failed (${row.eventKey}):`, e.message);
         }
       }

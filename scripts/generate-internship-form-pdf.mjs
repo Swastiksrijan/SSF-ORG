@@ -216,7 +216,7 @@ th{background:#eef2f0;color:#12345A;font-weight:700}
 
   <div class="small" style="margin-top:7px"><b style="color:#12345A">आवेदक जाँच-सूची · checklist:</b> नाम और संपर्क सही लिखा है · कार्यक्रम एवं विभाग चुना है · माध्यम चुना है · अवधि लिखी है · घोषणा पर हस्ताक्षर हैं · CV/पोर्टफोलियो लगाया है (यदि लागू हो) · पहचान-पत्र की कॉपी नहीं लगाई है।</div>
 
-  <div class="foot"><span>ईमेल: swastiksrijanfoundation@gmail.com · WhatsApp: +91 97183 46691</span><span>स्वास्तिक सृजन फाउंडेशन समिति · पृष्ठ 2 / 2</span></div>
+  <div class="foot"><span>स्वास्तिक सृजन फाउंडेशन समिति · वार्ड नं. 1, दादर, पोस्ट ऑफिस राहत, जिला रीवा, मध्य प्रदेश – 486446 · info@swastiksrijan.org · WhatsApp: +91 97183 46691</span><span>swastiksrijan.org/Internship · पृष्ठ 2 / 2</span></div>
 </div>
 
 </body></html>`;

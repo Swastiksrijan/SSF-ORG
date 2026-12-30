@@ -502,7 +502,7 @@ async function runSeeds() {
             console.log(`✅ Official workbook: ${wb.created} finance transaction(s), ${wb.auditYearsCreated} audited year(s)`);
         }
     } catch (e) {
-        console.error('⚠️ Official workbook seed skipped:', e.message);
+        console.error('⚠️ Official workbook seed skipped:', e.parent?.detail || e.errors?.[0]?.message || e.message);
     }
     // Multicultural festival & observance calendar. Seeds only MISSING keys, so
     // an admin's edits, approvals or exclusions are never overwritten.
