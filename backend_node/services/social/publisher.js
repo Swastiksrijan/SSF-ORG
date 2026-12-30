@@ -17,6 +17,7 @@ const POWER_AUTOMATE = Number(process.env.SOCIAL_AUTO == null ? 1 : process.env.
 const DEFAULT_TZ = process.env.SOCIAL_TZ || 'Asia/Kolkata';
 const { planCampaignPost } = require('./campaigns');
 const { planMembersPost } = require('./members');
+const { planPageSharePost } = require('./pageShare');
 
 async function getConfig(key, fallback = null) {
   const row = await SocialConfig.findOne({ where: { key } });
@@ -454,6 +455,7 @@ async function runPendingInner({ force = false, date = new Date(), source = 'int
     await planAwarenessSeries(date);
     await planCampaignPost(date);
     if ((await getConfig('members_enabled', true)) !== false) await planMembersPost(date);
+    if ((await getConfig('page_share_enabled', true)) !== false) await planPageSharePost(date);
     const autoApprove = await getConfig('auto_approve', POWER_AUTOMATE);
     const { y, m, d } = localParts(date, tz);
     const postDate = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -477,6 +479,10 @@ async function runPendingInner({ force = false, date = new Date(), source = 'int
         due = force || (autoApprove && hhmm >= '12:30');
       } else if (p.kind === 'members') {
         due = force || (autoApprove && hhmm >= mTime);
+      } else if (p.kind === 'page') {
+        const rawP = String(await getConfig('pageShareTime', '11:00'));
+        const pTime = /^([01]?\d|2[0-3]):[0-5]\d$/.test(rawP) ? rawP : '11:00';
+        due = force || (autoApprove && hhmm >= pTime);
       } else if (p.kind === 'course') {
         const idx = Math.max(0, COURSES.findIndex((c) => c.key === p.data?.courseKey));
         const at = String(cTimes[idx] || '23:59');
@@ -549,5 +555,6 @@ module.exports = {
   DEFAULT_TZ, SocialEvent, SocialRunLog, dailyTime, recentTopicKeys, RECENT_TOPIC_DAYS,
   planCourseSeries, courseTimes, COURSES, COURSE_TIMES, SocialCourseProgress, repairCourseSeries,
   planAwarenessSeries, seriesTimes, seriesEnabled, SERIES, DEFAULT_SERIES_TIMES, SocialSeriesProgress,
+  planPageSharePost, zonedToUtc,
   DEFAULT_SERIES_ENABLED, slotList, seriesSlotsPerDay,
 };

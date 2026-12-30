@@ -697,6 +697,10 @@ export default function ImsSocial() {
             <Toggle on={!!data?.dailyAwareness} onChange={(v) => run(() => ims.socialSaveConfig({ dailyAwareness: v }), v ? (lang === 'hi' ? 'जोड़ा' : 'Added') : (lang === 'hi' ? 'हटाया' : 'Off'))} label={data?.dailyAwareness ? 'ON' : 'OFF'} />
           </span>
           <span className="inline-flex items-center gap-2">
+            {lang === 'hi' ? 'रोज़ एक पेज शेयर' : 'Daily page share'}:{' '}
+            <Toggle on={data?.pageShareEnabled !== false} onChange={(v) => run(() => ims.socialSaveConfig({ pageShareEnabled: v }), v ? (lang === 'hi' ? 'चालू' : 'On') : (lang === 'hi' ? 'बंद' : 'Off'))} label={data?.pageShareEnabled !== false ? 'ON' : 'OFF'} />
+          </span>
+          <span className="inline-flex items-center gap-2">
             {lang === 'hi' ? 'सामान्य दिनों में भी पोस्ट' : 'Post on ordinary days too'}:{' '}
             <Toggle on={!!data?.dailyLibraryPost} onChange={(v) => run(() => ims.socialSaveConfig({ dailyLibraryPost: v }), v ? (lang === 'hi' ? 'चालू' : 'On') : (lang === 'hi' ? 'बंद' : 'Off'))} label={data?.dailyLibraryPost ? 'ON' : 'OFF'} />
           </span>

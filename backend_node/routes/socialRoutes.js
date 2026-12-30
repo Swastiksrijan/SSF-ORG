@@ -249,6 +249,8 @@ router.get('/social/config', requireAuth, wrap(async (_req, r) => r.json({
   autoApprove: await getConfig('auto_approve', true),
   dailyAwareness: (await getConfig('daily_awareness', true)) !== false,
   dailyLibraryPost: (await getConfig('daily_library_post', false)) === true,
+  pageShareEnabled: (await getConfig('page_share_enabled', true)) !== false,
+  pageShareTime: await getConfig('pageShareTime', '11:00'),
   courseTimes: await getConfig('courseTimes', COURSE_TIMES),
   seriesTimes: await seriesTimes(),
   seriesEnabled: await seriesEnabled(),
@@ -257,12 +259,14 @@ router.get('/social/config', requireAuth, wrap(async (_req, r) => r.json({
 })));
 
 router.post('/social/config', requireAuth, wrap(async (req, r) => {
-  const { dailyTime, times, autoApprove, timezone: tz, dailyAwareness, dailyLibraryPost, courseTimes, seriesTimes: stimes, seriesEnabled: senabled, membersTime, membersEnabled } = req.body || {};
+  const { dailyTime, times, autoApprove, timezone: tz, dailyAwareness, dailyLibraryPost, pageShareEnabled, pageShareTime, courseTimes, seriesTimes: stimes, seriesEnabled: senabled, membersTime, membersEnabled } = req.body || {};
   if (dailyTime) await setConfig('dailyTime', String(dailyTime));
   if (times) await setConfig('times', times);
   if (typeof autoApprove === 'boolean') await setConfig('auto_approve', autoApprove);
   if (typeof dailyAwareness === 'boolean') await setConfig('daily_awareness', dailyAwareness);
   if (typeof dailyLibraryPost === 'boolean') await setConfig('daily_library_post', dailyLibraryPost);
+  if (typeof pageShareEnabled === 'boolean') await setConfig('page_share_enabled', pageShareEnabled);
+  if (typeof pageShareTime === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(pageShareTime)) await setConfig('pageShareTime', pageShareTime);
   if (Array.isArray(courseTimes)) {
     const clean = courseTimes.map((t) => String(t)).filter((t) => /^\d{1,2}:\d{2}$/.test(t));
     await setConfig('courseTimes', clean);
@@ -293,7 +297,7 @@ router.post('/social/config', requireAuth, wrap(async (req, r) => {
     try { new Intl.DateTimeFormat('en-GB', { timeZone: String(tz) }).format(new Date()); } catch { return r.status(400).json({ ok: false, message: 'Invalid IANA timezone.' }); }
     await setConfig('timezone', String(tz));
   }
-  r.json({ ok: true, dailyTime: (await getConfig('dailyTime', null)) || '08:00', autoApprove: await getConfig('auto_approve'), dailyAwareness: (await getConfig('daily_awareness', true)) !== false, dailyLibraryPost: (await getConfig('daily_library_post', false)) === true, timezone: await getConfig('timezone', DEFAULT_TZ), courseTimes: await getConfig('courseTimes', COURSE_TIMES), seriesTimes: await seriesTimes(), seriesEnabled: await seriesEnabled(), membersTime: await getConfig('membersTime', '10:00'), membersEnabled: (await getConfig('members_enabled', true)) !== false });
+  r.json({ ok: true, dailyTime: (await getConfig('dailyTime', null)) || '08:00', autoApprove: await getConfig('auto_approve'), dailyAwareness: (await getConfig('daily_awareness', true)) !== false, dailyLibraryPost: (await getConfig('daily_library_post', false)) === true, pageShareEnabled: (await getConfig('page_share_enabled', true)) !== false, pageShareTime: await getConfig('pageShareTime', '11:00'), timezone: await getConfig('timezone', DEFAULT_TZ), courseTimes: await getConfig('courseTimes', COURSE_TIMES), seriesTimes: await seriesTimes(), seriesEnabled: await seriesEnabled(), membersTime: await getConfig('membersTime', '10:00'), membersEnabled: (await getConfig('members_enabled', true)) !== false });
 }));
 
 // Daily awareness series: what each stream is, how far it has run, and its time.

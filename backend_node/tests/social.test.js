@@ -160,6 +160,35 @@ async function main() {
   ok('next day creates a fresh post', made3.length === 1, `got=${made3.length}`);
   ok('next day topic differs from previous day', made3[0].topicKey !== draftRow.topicKey, `${made3[0].topicKey} vs ${draftRow.topicKey}`);
 
+  console.log('\nDaily page share (one real page a day, no repeats until the list ends):');
+  {
+    const { planPageSharePost, PAGES } = require('../services/social/pageShare');
+    await SocialPost.destroy({ where: { kind: 'page' } });
+    await publisher.setConfig('page_share_cursor', -1);
+    const day1 = new Date(2026, 8, 1);
+    const first = await planPageSharePost(day1);
+    ok('one page post is planned for the day', first.length === 1, `got=${first.length}`);
+    ok('page post carries a .org link in both languages', (first[0].bodyEn.match(/https:\/\/swastiksrijan\.org\//g) || []).length === 1 && (first[0].bodyHi.match(/https:\/\/swastiksrijan\.org\//g) || []).length === 1, first[0].bodyEn.split('\n').pop());
+    ok('the linked path is the page this post is about', first[0].bodyEn.includes(first[0].data.pagePath), first[0].data.pagePath);
+    ok('page post has bilingual copy', !!first[0].titleHi && !!first[0].bodyHi);
+    ok('page post keeps the poster image as JPEG', /\.jpg$/i.test(first[0].imageUrl || ''), String(first[0].imageUrl));
+    const again = await planPageSharePost(day1);
+    ok('a second run on the same day adds nothing', again.length === 0, `got=${again.length}`);
+    const day2 = await planPageSharePost(new Date(2026, 8, 2));
+    ok('the next day moves to a different page', day2[0].topicKey !== first[0].topicKey, `${day2[0].topicKey} vs ${first[0].topicKey}`);
+    // A full cycle must visit every page exactly once.
+    const seen = new Set([first[0].topicKey, day2[0].topicKey]);
+    for (let i = 3; i <= PAGES.length; i += 1) {
+      const made = await planPageSharePost(new Date(2026, 8, i));
+      seen.add(made[0].topicKey);
+    }
+    ok('a full cycle covers every page without repeating', seen.size === PAGES.length, `got=${seen.size} of ${PAGES.length}`);
+    const wrap = await planPageSharePost(new Date(2026, 8, PAGES.length + 1));
+    ok('the cycle restarts from the first page', wrap[0].topicKey === first[0].topicKey, `${wrap[0].topicKey} vs ${first[0].topicKey}`);
+    ok('every page path starts with a slash', PAGES.every((p) => p.path.startsWith('/')));
+    await SocialPost.destroy({ where: { kind: 'page' } });
+  }
+
   console.log('\nDaily course series (5 chapters/day, in order):');
   const { SocialCourseProgress } = require('../models/social');
   await SocialCourseProgress.destroy({ where: {} });
