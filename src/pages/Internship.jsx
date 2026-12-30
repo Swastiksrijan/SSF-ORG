@@ -114,6 +114,41 @@ const DOCUMENTS = [
   { label: "पहचान-पत्र (केवल चयन के बाद)", note: "जॉइनिंग के समय सत्यापन के लिए दिखाना — इनमें से कोई एक: मतदाता पहचान-पत्र, ड्राइविंग लाइसेंस, पासपोर्ट या आधार। कॉपी नहीं ली जाती; आधार हो तो केवल अंतिम 4 अंक दर्ज होते हैं" },
 ];
 
+const KIT = [
+  {
+    hi: "इंटर्न पहचान-पत्र",
+    en: "Digital Internship ID Card",
+    when: "चयन के बाद",
+    icon: FaUserGraduate,
+    file: "/forms/SSF-Internship-ID-Card.pdf",
+    text: "फोटो, नाम, इंटर्न आईडी (SSF/INT/…), कार्यक्रम, माध्यम और वैधता अवधि। कार्ड पर स्पष्ट लिखा रहता है कि व्यक्ति प्रशिक्षु है — कर्मचारी या अधिकृत प्रतिनिधि नहीं।",
+  },
+  {
+    hi: "चयन पत्र",
+    en: "Selection / Appointment Letter",
+    when: "कार्य शुरू होने से पहले",
+    icon: FaBriefcase,
+    file: "/forms/SSF-Internship-Selection-Letter.pdf",
+    text: "विभाग, माध्यम, अवधि, मार्गदर्शक, साप्ताहिक समय और शर्तें — सब लिखित। यही पत्र कॉलेज/विश्वविद्यालय को दिखाया जा सकता है।",
+  },
+  {
+    hi: "कार्य आवंटन",
+    en: "Work Assignment",
+    when: "जॉइनिंग के साथ",
+    icon: FaClipboardList,
+    file: "/forms/SSF-Internship-Work-Assignment.pdf",
+    text: "कौन-सा काम, किस परिणाम के साथ, किस समय-सीमा में — तालिका में स्पष्ट। साथ में रिपोर्टिंग, समीक्षा तिथियाँ और दोनों पक्षों की स्वीकृति।",
+  },
+  {
+    hi: "पूर्णता प्रमाण-पत्र",
+    en: "Completion Certificate",
+    when: "सफल समापन पर",
+    icon: FaCertificate,
+    file: "/forms/SSF-Internship-Completion-Certificate.pdf",
+    text: "अवधि पूरी होने, रिपोर्ट जमा होने और संतोषजनक मूल्यांकन के बाद — इंटर्न आईडी और प्रमाण-पत्र क्रमांक सहित।",
+  },
+];
+
 const FAQS = [
   { q: "क्या internship के लिए कोई शुल्क लगता है?", a: "नहीं। स्वास्तिक सृजन फाउंडेशन पूर्णतः निःशुल्क Internship देता है — आवेदन, चयन, प्रशिक्षण, पहचान-पत्र या प्रमाण-पत्र किसी भी चरण पर कोई शुल्क, दान, security deposit या caution money नहीं ली जाती।" },
   { q: "क्या stipend या वेतन मिलता है?", a: "नहीं, Internship अवैतनिक है। कोई stipend, वेतन, मानदेय या भत्ता देय नहीं है। यात्रा, भोजन, आवास, इंटरनेट और अन्य खर्च Intern स्वयं वहन करता है।" },
@@ -130,6 +165,9 @@ const FAQS = [
   { q: "क्या मुझे संस्था के कार्यालय आना होगा?", a: "नहीं। संस्था का कार्यक्षेत्र सम्पूर्ण भारत है और अधिकांश कार्य आपके अपने स्थान से हो सकता है। फील्डवर्क आपके जिले में संस्था की सहमति से; कार्यालय या परियोजना स्थल पर काम केवल आवश्यकता और आपसी सहमति पर। कोई यात्रा अनिवार्य नहीं।" },
   { q: "क्या साल में कभी भी आवेदन किया जा सकता है?", a: "हाँ, आवेदन लगातार स्वीकार किए जाते हैं। चयन उपलब्ध विभाग, कार्य और मार्गदर्शक की उपलब्धता पर निर्भर करता है।" },
   { q: "कौन-कौन से प्रमाण-पत्र मिल सकते हैं?", a: "पूर्णता और संतोषजनक मूल्यांकन पर Completion Certificate; बीच में छोड़ने पर आवश्यकता अनुसार Participation/Duration Confirmation; अच्छे प्रदर्शन पर Recommendation Letter विचाराधीन। कोई भी प्रमाण-पत्र नौकरी या वेतन की गारंटी नहीं है।" },
+  { q: "चयन के बाद मुझे कौन-कौन से दस्तावेज़ मिलेंगे?", a: "चार दस्तावेज़: (1) इंटर्न पहचान-पत्र (Digital Internship ID Card) — चयन के बाद, इंटर्न आईडी के साथ; (2) चयन पत्र (Selection Letter) — कार्य शुरू होने से पहले; (3) कार्य आवंटन (Work Assignment) — जॉइनिंग के साथ, जिसमें काम, परिणाम, समय-सीमा और मार्गदर्शक लिखे होते हैं; (4) पूर्णता प्रमाण-पत्र (Completion Certificate) — सफल समापन पर। सभी दस्तावेज़ों के नमूने पेज पर 'जॉइनिंग किट' में देखे जा सकते हैं।" },
+  { q: "इंटर्न पहचान-पत्र का क्रमांक कैसे बनता है, और उसका अभिलेख कहाँ रहता है?", a: "इंटर्न आईडी SSF/INT/वर्ष/क्रम के रूप में जारी होती है (जैसे SSF/INT/2027/001)। आवेदन, फोटो, चयन, कार्य आवंटन और प्रमाण-पत्र — सब उसी एक इंटर्न रिकॉर्ड में संस्था के डिजिटल कार्यालय (IMS) में जुड़े रहते हैं, और इंटर्न अपना कार्ड/पत्र अपने पोर्टल से डाउनलोड कर सकता है।" },
+  { q: "क्या इंटर्न आईडी कार्ड से कर्मचारी जैसा अधिकार मिलता है?", a: "नहीं। यह केवल पहचान के लिए है — नौकरी, वेतन, संस्था की ओर से हस्ताक्षर या प्रतिनिधित्व का अधिकार नहीं देता, और कार्यकाल समाप्त होते ही स्वतः अमान्य हो जाता है। कार्ड पर यह बात स्पष्ट लिखी होती है ताकि किसी को भ्रम न हो।" },
   { q: "कोई पैसे मांगे तो क्या करें?", a: "SSF किसी व्यक्तिगत बैंक खाते, UPI, QR कोड या Paytm/PhonePe/Google Pay पर शुल्क या दान नहीं मांगता। ऐसी मांग अनधिकृत है — swastiksrijanfoundation@gmail.com पर सूचित करें और साइबर क्राइम हेल्पलाइन 1930 या स्थानीय पुलिस में शिकायत करें।" },
 ];
 
@@ -139,6 +177,7 @@ const NAV = [
   { id: "departments", label: "विभाग" },
   { id: "duration", label: "अवधि व माध्यम" },
   { id: "process", label: "प्रक्रिया" },
+  { id: "kit", label: "जॉइनिंग किट" },
   { id: "eligibility", label: "पात्रता" },
   { id: "policy", label: "नीति" },
   { id: "faq", label: "सामान्य प्रश्न" },
@@ -447,6 +486,64 @@ export default function Internship() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="kit" className="scroll-mt-32 border-t border-zinc-200 bg-[#FAF9F5] px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead
+            eyebrow="Joining kit · जॉइनिंग किट"
+            title="चयन के बाद हर इंटर्न को चार दस्तावेज़"
+            lede="पहचान, जिम्मेदारी और प्रमाण — तीनों लिखित। हर दस्तावेज़ का एक क्रमांक होता है और उसका अभिलेख संस्था के डिजिटल कार्यालय (IMS) में इंटर्न आईडी से जुड़ा रहता है।"
+          />
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {KIT.map((k, i) => {
+              const Icon = k.icon;
+              return (
+                <article key={k.en} className="flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#12345A]/8 text-[#12345A]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="text-[11px] font-black text-zinc-300">{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3 className="mt-3 text-[17px] font-black leading-snug text-[#12345A]">{k.hi}</h3>
+                  <p className="text-[10px] font-black tracking-[.14em] text-zinc-400 uppercase">{k.en}</p>
+                  <p className="mt-1 text-[12px] font-bold text-[#176447]">{k.when}</p>
+                  <p className="mt-2 flex-1 text-[14px] leading-relaxed text-zinc-600">{k.text}</p>
+                  <a
+                    href={k.file}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex items-center gap-2 self-start rounded-lg border border-[#12345A]/20 bg-white px-3.5 py-2 text-[13px] font-black text-[#12345A] hover:border-[#12345A] hover:bg-[#12345A] hover:text-white"
+                  >
+                    नमूना देखें / डाउनलोड <FaArrowRight className="h-3 w-3" />
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 grid gap-4 rounded-2xl border border-[#176447]/25 bg-white p-5 md:grid-cols-3">
+            <div>
+              <p className="text-[11px] font-black tracking-[.18em] text-[#176447] uppercase">क्रमांक व्यवस्था</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-zinc-700">
+                आवेदन <strong className="text-[#12345A]">SSF/APP/YY/NNNN</strong> · इंटर्न आईडी <strong className="text-[#12345A]">SSF/INT/YY/NNN</strong> · सत्यापन <strong className="text-[#12345A]">SSF/VER/YY/NNNN</strong> · प्रमाण-पत्र <strong className="text-[#12345A]">…/CC</strong>
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-black tracking-[.18em] text-[#176447] uppercase">डिजिटल अभिलेख</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-zinc-700">
+                आवेदन, फोटो, चयन, कार्य आवंटन और प्रमाण-पत्र — सब एक ही इंटर्न रिकॉर्ड में। इंटर्न अपना कार्ड और पत्र अपने पोर्टल (<strong className="text-[#12345A]">/UserPortal</strong>) से डाउनलोड कर सकता है।
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-black tracking-[.18em] text-[#176447] uppercase">सुरक्षा</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-zinc-700">
+                कार्ड पर स्पष्ट है कि व्यक्ति <strong className="text-[#12345A]">प्रशिक्षु (Intern)</strong> है — कर्मचारी या संस्था का अधिकृत प्रतिनिधि नहीं। कार्यकाल समाप्त होते ही कार्ड स्वतः अमान्य हो जाता है।
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
