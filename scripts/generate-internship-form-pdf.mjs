@@ -49,6 +49,9 @@ body{font-family:D,L,sans-serif;color:#1c2b36;font-size:10pt;line-height:1.4;-we
 .logo{width:56px;height:56px;object-fit:contain}
 .org-name{font-size:15pt;font-weight:700;color:#12345A;letter-spacing:.2px}
 .org-line{font-size:8.6pt;color:#4a5a66;margin-top:1px}
+.org-addr{font-size:7.8pt;color:#12345A;margin-top:2px;line-height:1.3}
+.org-addr b{letter-spacing:.2px}
+.org-addr-en{font-size:7.4pt;color:#4a5a66;line-height:1.25}
 .photo{width:74px;height:92px;margin-left:auto;border:1px dashed #8b9ba8;border-radius:3px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:7.4pt;color:#8b9ba8;line-height:1.3}
 .head-compact{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cfd8dd;padding-bottom:4px}
 .head-compact b{color:#12345A;font-size:10.5pt}
@@ -94,6 +97,8 @@ th{background:#eef2f0;color:#12345A;font-weight:700}
       <div class="org-name">स्वास्तिक सृजन फाउंडेशन समिति</div>
       <div class="org-line">Swastik Srijan Foundation Samiti · पंजीकरण क्रमांक 05/22/03/11448/13 · स्थापना 2013 · कार्यक्षेत्र: सम्पूर्ण भारत</div>
       <div class="org-line">swastiksrijan.org · info@swastiksrijan.org · +91 97183 46691</div>
+      <div class="org-addr"><b>पंजीकृत कार्यालय / Registered Office:</b> वार्ड नं. 1, दादर, पोस्ट ऑफिस राहत, जिला रीवा, मध्य प्रदेश – 486446, भारत</div>
+      <div class="org-addr-en">Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh – 486446, India</div>
     </div>
     <div class="photo">फोटो चिपकाएँ<br>(वैकल्पिक)</div>
   </div>
