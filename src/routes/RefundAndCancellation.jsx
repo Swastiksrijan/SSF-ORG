@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import RefundAndCancellation from "../pages/RefundAndCancellation";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// One refund policy lives on the site. This older URL forwards to it.
 export const Route = createFileRoute("/RefundAndCancellation")({
-  component: RefundAndCancellation,
+  beforeLoad: () => {
+    throw redirect({ to: "/DonationRefundPolicy", replace: true });
+  },
 });
