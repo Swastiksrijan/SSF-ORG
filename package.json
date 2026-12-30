@@ -15,7 +15,8 @@
     "tsr": "tsr",
     "gallery": "node scripts/build-gallery.mjs",
     "members": "node scripts/build-members.mjs",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

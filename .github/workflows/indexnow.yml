@@ -1,0 +1,35 @@
+name: IndexNow Ping
+
+# Google reads sitemap.xml on its own schedule; Bing and Yandex accept a push.
+# Runs after the Vercel deploy of the same commit so the key file is already live.
+on:
+  workflow_run:
+    workflows: ["Deploy to Vercel"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Wait for the key file to be live
+        run: |
+          KEY=$(basename "$(ls public/*.txt | grep -E '[a-f0-9]{32}\.txt' | head -1)" .txt)
+          for i in $(seq 1 20); do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" "https://swastiksrijan.org/$KEY.txt")
+            echo "attempt $i -> $CODE"
+            [ "$CODE" = "200" ] && break
+            sleep 15
+          done
+      - name: Ping IndexNow
+        run: node scripts/indexnow.mjs
