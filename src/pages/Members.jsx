@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaCrown, FaUserShield, FaUserTie, FaAward, FaHandHoldingHeart, FaArrowRight, FaCheckCircle, FaTimes } from "react-icons/fa";
-import CertificateGenerator from "../components/CertificateGenerator";
+import DocumentVerifier from "../components/DocumentVerifier";
 import MemberForm from "../components/MemberForm";
 import MemberActionResponse from "../components/MemberActionResponse";
 import JoinRolesSection from "../components/JoinRolesSection";
@@ -159,7 +159,7 @@ const Members = () => {
         <div className="p-2"><MemberForm key={selectedMemberType} initialMemberType={selectedMemberType} /></div>
       </motion.div></div>}</AnimatePresence>
 
-      <section className="py-24 bg-zinc-50 px-4 border-t border-zinc-100"><CertificateGenerator role="Member" /></section>
+      <section className="py-24 bg-zinc-50 px-4 border-t border-zinc-100"><DocumentVerifier context="member" /></section>
     </div>
   );
 };

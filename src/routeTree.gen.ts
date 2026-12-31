@@ -82,7 +82,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ImsIndexRouteImport } from './routes/ims/index'
 import { Route as LearningHubIndexRouteImport } from './routes/LearningHub/index'
 import { Route as VerifyCodeRouteImport } from './routes/verify.$code'
-import { Route as VerifyCertIdRouteImport } from './routes/verify.$certId'
 import { Route as ImsVolunteerNetworkRouteImport } from './routes/ims/volunteer-network'
 import { Route as ImsVerificationSlipsRouteImport } from './routes/ims/verification-slips'
 import { Route as ImsUsersRouteImport } from './routes/ims/users'
@@ -520,11 +519,6 @@ const LearningHubIndexRoute = LearningHubIndexRouteImport.update({
 const VerifyCodeRoute = VerifyCodeRouteImport.update({
   id: '/verify/$code',
   path: '/verify/$code',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VerifyCertIdRoute = VerifyCertIdRouteImport.update({
-  id: '/verify/$certId',
-  path: '/verify/$certId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImsVolunteerNetworkRoute = ImsVolunteerNetworkRouteImport.update({
@@ -1028,7 +1022,6 @@ export interface FileRoutesByFullPath {
   '/ims/users': typeof ImsUsersRoute
   '/ims/verification-slips': typeof ImsVerificationSlipsRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
-  '/verify/$certId': typeof VerifyCertIdRoute
   '/verify/$code': typeof VerifyCodeRoute
   '/LearningHub/': typeof LearningHubIndexRoute
   '/ims': typeof ImsIndexRoute
@@ -1175,7 +1168,6 @@ export interface FileRoutesByTo {
   '/ims/users': typeof ImsUsersRoute
   '/ims/verification-slips': typeof ImsVerificationSlipsRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
-  '/verify/$certId': typeof VerifyCertIdRoute
   '/verify/$code': typeof VerifyCodeRoute
   '/LearningHub': typeof LearningHubIndexRoute
   '/ims': typeof ImsIndexRoute
@@ -1324,7 +1316,6 @@ export interface FileRoutesById {
   '/ims/users': typeof ImsUsersRoute
   '/ims/verification-slips': typeof ImsVerificationSlipsRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
-  '/verify/$certId': typeof VerifyCertIdRoute
   '/verify/$code': typeof VerifyCodeRoute
   '/LearningHub/': typeof LearningHubIndexRoute
   '/ims/': typeof ImsIndexRoute
@@ -1474,7 +1465,6 @@ export interface FileRouteTypes {
     | '/ims/users'
     | '/ims/verification-slips'
     | '/ims/volunteer-network'
-    | '/verify/$certId'
     | '/verify/$code'
     | '/LearningHub/'
     | '/ims'
@@ -1621,7 +1611,6 @@ export interface FileRouteTypes {
     | '/ims/users'
     | '/ims/verification-slips'
     | '/ims/volunteer-network'
-    | '/verify/$certId'
     | '/verify/$code'
     | '/LearningHub'
     | '/ims'
@@ -1769,7 +1758,6 @@ export interface FileRouteTypes {
     | '/ims/users'
     | '/ims/verification-slips'
     | '/ims/volunteer-network'
-    | '/verify/$certId'
     | '/verify/$code'
     | '/LearningHub/'
     | '/ims/'
@@ -1914,7 +1902,6 @@ export interface RootRouteChildren {
   ImsUsersRoute: typeof ImsUsersRoute
   ImsVerificationSlipsRoute: typeof ImsVerificationSlipsRoute
   ImsVolunteerNetworkRoute: typeof ImsVolunteerNetworkRoute
-  VerifyCertIdRoute: typeof VerifyCertIdRoute
   VerifyCodeRoute: typeof VerifyCodeRoute
   ImsIndexRoute: typeof ImsIndexRoute
   ImsFinanceCostCentresRoute: typeof ImsFinanceCostCentresRoute
@@ -2439,13 +2426,6 @@ declare module '@tanstack/react-router' {
       path: '/verify/$code'
       fullPath: '/verify/$code'
       preLoaderRoute: typeof VerifyCodeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/verify/$certId': {
-      id: '/verify/$certId'
-      path: '/verify/$certId'
-      fullPath: '/verify/$certId'
-      preLoaderRoute: typeof VerifyCertIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ims/volunteer-network': {
@@ -3114,7 +3094,6 @@ const rootRouteChildren: RootRouteChildren = {
   ImsUsersRoute: ImsUsersRoute,
   ImsVerificationSlipsRoute: ImsVerificationSlipsRoute,
   ImsVolunteerNetworkRoute: ImsVolunteerNetworkRoute,
-  VerifyCertIdRoute: VerifyCertIdRoute,
   VerifyCodeRoute: VerifyCodeRoute,
   ImsIndexRoute: ImsIndexRoute,
   ImsFinanceCostCentresRoute: ImsFinanceCostCentresRoute,

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaMapMarkerAlt, FaProjectDiagram, FaUserTie, FaLaptop, FaArrowRight, FaHandsHelping, FaWhatsapp, FaTimes } from "react-icons/fa";
-import CertificateGenerator from "../components/CertificateGenerator";
+import DocumentVerifier from "../components/DocumentVerifier";
 import VolunteerForm from "../components/VolunteerForm";
 import { CONTACT_INFO } from "../config/contact";
 import PageHero from "../components/PageHero";
@@ -212,7 +212,7 @@ export default function Volunteer() {
 
       {/* ================= CERTIFICATE GENERATOR ================= */}
       <section className="py-24 bg-zinc-50 px-4 border-t border-zinc-100">
-        <CertificateGenerator role="Volunteer" />
+        <DocumentVerifier context="volunteer" />
       </section>
     </div>
   );

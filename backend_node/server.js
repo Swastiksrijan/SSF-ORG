@@ -81,6 +81,13 @@ app.use(
     ['/api/forgot-password', '/api/reset-password'],
     createLimiter({ windowMs: 60 * 60 * 1000, max: 6, name: 'reset', message: 'Too many reset requests. Please try again after an hour.' }),
 );
+// Document IDs are short enough to be typed, so the public verification route is
+// the one place someone could walk the numbering to collect names. A real reader
+// checks one or two documents; a script trying the sequence is stopped here.
+app.use(
+    '/api/verify',
+    createLimiter({ windowMs: 10 * 60 * 1000, max: 40, name: 'verify', message: 'Too many verification attempts. Please try again in a few minutes.' }),
+);
 // Larger limit so generated documents (e.g. the Organisation Profile PDF saved as
 // a data URL) can be created through the IMS. The previous 100kb default rejected
 // them with a 413 before the request ever reached a route.
