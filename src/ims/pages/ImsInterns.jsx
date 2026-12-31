@@ -240,16 +240,23 @@ export default function ImsInterns() {
                 </div>
 
                 <div className="space-y-2 rounded-xl border border-zinc-200 p-3">
-                  <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">{L(['Google Meet / video call', 'Google Meet / वीडियो कॉल'])}</p>
+                  <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">{L(['Video call — Google Meet', 'वीडियो कॉल — Google Meet'])}</p>
                   <div className="rounded-lg bg-white px-2 py-1.5 text-[11px] font-semibold text-zinc-600">
                     <p className="font-black text-[#12345A]">{open.applicationNo} · {open.fullName}</p>
                     <p>{open.email} · {open.phone}</p>
                     <p>{open.internshipType || '—'} · {open.duration || '—'} · {open.mode || '—'}</p>
                   </div>
+                  <p className="text-[10px] font-semibold leading-relaxed text-zinc-500">
+                    {L(['Google Meet link: open', 'Google Meet लिंक के लिए:'])}{' '}
+                    <a href="https://meet.google.com/new" target="_blank" rel="noreferrer" className="font-black text-[#176447] underline">meet.google.com/new</a>
+                    {L([' in your Google account, copy the link and paste it below. Leave it empty and the panel makes a Jitsi room instead — it opens in any browser without an account.', ' अपने Google खाते में खोलें, लिंक कॉपी करके नीचे चिपकाएँ। खाली छोड़ेंगे तो पैनल जित्सी (Jitsi) कमरा बनाएगा — वह बिना किसी खाते के ब्राउज़र में खुल जाता है।'])}
+                  </p>
                   <div className="flex flex-wrap gap-2">
                     <input value={form.when} onChange={(event) => setForm((state) => ({ ...state, when: event.target.value }))} placeholder={L(['e.g. 5 Jan, 4:00 pm', 'जैसे 5 जन, शाम 4:00'])} className="min-w-[140px] flex-1 rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]" />
-                    <input value={form.meeting} onChange={(event) => setForm((state) => ({ ...state, meeting: event.target.value }))} placeholder={L(['Paste a Google Meet link (optional)', 'Google Meet लिंक चिपकाएँ (वैकल्पिक)'])} className="min-w-[180px] flex-1 rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]" />
-                    <Button variant="ghost" icon="Video" onClick={() => act(L(['Meeting link', 'मीटिंग लिंक']), () => ims.internMeeting(open.id, { when: form.when, link: form.meeting }))} disabled={busy}>{L(['Create & send', 'बनाएँ और भेजें'])}</Button>
+                    <input value={form.meeting} onChange={(event) => setForm((state) => ({ ...state, meeting: event.target.value }))} placeholder={L(['Paste the Google Meet link here', 'Google Meet लिंक यहाँ चिपकाएँ'])} className="min-w-[180px] flex-1 rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]" />
+                    <Button variant="ghost" icon="Video" onClick={() => act(L(['Meeting link', 'मीटिंग लिंक']), () => ims.internMeeting(open.id, { when: form.when, link: form.meeting }))} disabled={busy || (!form.meeting.trim() && Boolean(open.meetingLink))}>
+                      {form.meeting.trim() ? L(['Save & send this link', 'यह लिंक भेजें']) : open.meetingLink ? L(['Link already sent', 'लिंक भेजा जा चुका']) : L(['Make a Jitsi room', 'जित्सी कमरा बनाएँ'])}
+                    </Button>
                   </div>
                   {open.meetingLink && <a href={open.meetingLink} target="_blank" rel="noreferrer" className="block truncate text-[11px] font-bold text-[#176447]">{open.meetingLink}</a>}
                   <div className="mt-2 grid gap-2 rounded-lg bg-[#F7F9FC] p-2 sm:grid-cols-[130px_70px_1fr_auto]">
