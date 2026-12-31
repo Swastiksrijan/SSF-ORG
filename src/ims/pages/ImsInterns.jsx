@@ -45,7 +45,7 @@ export default function ImsInterns() {
   const [openId, setOpenId] = useState('');
   const [verifyFor, setVerifyFor] = useState(null);
   const [work, setWork] = useState(null);
-  const [form, setForm] = useState({ supervisor: '', validFrom: '', validTill: '', rating: '', note: '', when: '', meeting: '', outcome: 'selected', feedbackRating: '', feedbackNote: '' });
+  const [form, setForm] = useState({ supervisor: '', validFrom: '', validTill: '', rating: '', note: '', when: '', meeting: '', outcome: 'selected', feedbackRating: '', feedbackNote: '', closeNote: '' });
 
   const load = useCallback(() => {
     setBusy(true);
@@ -305,6 +305,40 @@ export default function ImsInterns() {
                     {open.completionCertId ? L(['Certificate issued', 'प्रमाण-पत्र जारी']) : L(['Issue completion certificate', 'पूर्णता प्रमाण-पत्र जारी करें'])}
                   </Button>
                 </div>
+
+                {open.status === 'rejected' ? (
+                  <div className="space-y-2 rounded-xl border border-rose-200 bg-rose-50/60 p-3">
+                    <p className="text-[10px] font-black uppercase tracking-wider text-rose-700">{L(['Record closed', 'रिकॉर्ड बंद'])}</p>
+                    <p className="text-[11px] font-semibold text-rose-800">{open.decisionNote || '—'}{open.closedAt ? ` · ${day(open.closedAt)}` : ''}</p>
+                    <div className="flex flex-wrap gap-2">
+                      <Button variant="ghost" icon="RotateCcw" disabled={busy} onClick={() => act(L(['Reopen', 'फिर खोलें']), () => ims.internReopen(open.id))}>{L(['Reopen', 'फिर खोलें'])}</Button>
+                      <Button
+                        variant="danger"
+                        icon="Trash2"
+                        disabled={busy}
+                        onClick={() => {
+                          if (!window.confirm(L(['Delete this record for good? The number is freed.', 'यह रिकॉर्ड हमेशा के लिए हटाएँ? नंबर खाली हो जाएगा।']))) return;
+                          act(L(['Deleted', 'हटाया']), async () => { const result = await ims.internDelete(open.id); setOpenId(null); return result; });
+                        }}
+                      >
+                        {L(['Delete record', 'रिकॉर्ड हटाएँ'])}
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-2 rounded-xl border border-zinc-200 p-3">
+                    <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">{L(['Close the record', 'रिकॉर्ड बंद करें'])}</p>
+                    <div className="flex gap-2">
+                      <input value={form.closeNote} onChange={(event) => setForm((state) => ({ ...state, closeNote: event.target.value }))} placeholder={L(['Reason — stays in the register', 'कारण — रजिस्टर में रहेगा'])} className="min-w-0 flex-1 rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]" />
+                      <Button variant="ghost" icon="Archive" disabled={busy || Boolean(open.completionCertId)} onClick={() => act(L(['Record closed', 'रिकॉर्ड बंद']), () => ims.internClose(open.id, { note: form.closeNote }))}>{L(['Close', 'बंद करें'])}</Button>
+                    </div>
+                    <p className="text-[10px] font-semibold text-zinc-400">
+                      {open.completionCertId
+                        ? L(['A certified record stays open in the register.', 'प्रमाण-पत्र जारी होने पर रिकॉर्ड बंद नहीं होता।'])
+                        : L(['Use this for a rejected, withdrawn or test entry.', 'अस्वीकृत, वापस लिए या टेस्ट रिकॉर्ड के लिए।'])}
+                    </p>
+                  </div>
+                )}
 
                 <div className="space-y-2 rounded-xl border border-zinc-200 p-3">
                   <div className="flex items-center justify-between">

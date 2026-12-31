@@ -324,6 +324,66 @@ router.post('/admin/internships/:id/assess', requireAdminAuth, async (req, res) 
     }
 });
 
+// ---- office: close a record ---------------------------------------------
+// The last column of the board. A record that will not be issued anything more is
+// closed with a reason: it leaves the working board, keeps its number, and stays
+// in the register. A certificate already issued is proof of work done, so such a
+// record is never closed.
+router.post('/admin/internships/:id/close', requireAdminAuth, async (req, res) => {
+    try {
+        const application = await InternshipApplication.findByPk(req.params.id);
+        if (!application) return res.status(404).json({ message: 'Internship application not found.' });
+        const note = str(req.body?.note, 600);
+        if (!note) return res.status(400).json({ message: 'Write the reason for closing this record.' });
+        if (application.completionCertId) return res.status(409).json({ message: 'A completion certificate is already issued, so this record stays open in the register.' });
+        if (String(application.status) === 'rejected') return res.status(409).json({ message: 'This record is already closed.' });
+        await application.update({ status: 'rejected', decisionNote: note, closedAt: new Date() });
+        return res.json({ status: 'success', message: 'Record closed.', data: await application.reload() });
+    } catch (error) {
+        console.error('❌ Internship close error:', error);
+        if (databaseUnavailableResponse(res, error)) return;
+        return res.status(500).json({ message: 'Unable to close this record.' });
+    }
+});
+
+router.post('/admin/internships/:id/reopen', requireAdminAuth, async (req, res) => {
+    try {
+        const application = await InternshipApplication.findByPk(req.params.id);
+        if (!application) return res.status(404).json({ message: 'Internship application not found.' });
+        if (String(application.status) !== 'rejected') return res.status(409).json({ message: 'Only a closed record can be reopened.' });
+        await application.update({
+            status: application.verifiedAt ? 'reviewed' : 'pending',
+            decisionNote: null,
+            closedAt: null,
+        });
+        return res.json({ status: 'success', message: 'Record reopened.', data: await application.reload() });
+    } catch (error) {
+        console.error('❌ Internship reopen error:', error);
+        if (databaseUnavailableResponse(res, error)) return;
+        return res.status(500).json({ message: 'Unable to reopen this record.' });
+    }
+});
+
+// Deleting is limited to closed records, so a live application in the register
+// can never disappear by a mis-click. Test entries can be closed and removed.
+router.delete('/admin/internships/:id', requireAdminAuth, async (req, res) => {
+    try {
+        const application = await InternshipApplication.findByPk(req.params.id);
+        if (!application) return res.status(404).json({ message: 'Internship application not found.' });
+        if (String(application.status) !== 'rejected') {
+            return res.status(409).json({ message: 'Close the record before deleting it.' });
+        }
+        await InternshipAttendance.destroy({ where: { applicationId: application.id } });
+        await InternshipDailyReport.destroy({ where: { applicationId: application.id } });
+        await application.destroy();
+        return res.json({ status: 'success', message: 'Record deleted.' });
+    } catch (error) {
+        console.error('❌ Internship delete error:', error);
+        if (databaseUnavailableResponse(res, error)) return;
+        return res.status(500).json({ message: 'Unable to delete this record.' });
+    }
+});
+
 // ---- office: attendance and reports -------------------------------------
 router.post('/admin/internships/:id/attendance', requireAdminAuth, async (req, res) => {
     try {

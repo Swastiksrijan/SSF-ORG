@@ -74,6 +74,9 @@ const InternshipApplication = sequelize.define('InternshipApplication', {
     supervisor: { type: DataTypes.STRING, allowNull: true },
     selectedAt: { type: DataTypes.DATE, allowNull: true },
     completedAt: { type: DataTypes.DATE, allowNull: true },
+    // A closed record leaves the working board but stays in the register with its reason.
+    decisionNote: { type: DataTypes.TEXT, allowNull: true },
+    closedAt: { type: DataTypes.DATE, allowNull: true },
     // One serial per applicant, reserved at verification, so the selection letter
     // and the later intern ID carry the same number: SSF-ILTR-2026-0007 -> SSF-INT-2026-0007.
     serialNo: { type: DataTypes.STRING(8), allowNull: true },

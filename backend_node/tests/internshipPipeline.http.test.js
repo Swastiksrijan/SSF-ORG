@@ -65,6 +65,7 @@ async function main() {
   const json = { 'Content-Type': 'application/json' };
   const post = (p, body, headers = admin) => fetch(base + p, { method: 'POST', headers, body: JSON.stringify(body) });
   const get = (p, headers = admin) => fetch(base + p, { headers });
+  const del = (p, headers = admin) => fetch(base + p, { method: 'DELETE', headers });
 
   const row = await InternshipApplication.create({
     applicationNo: 'SSF/APP/26/0001', fullName: 'Aarav Sharma', email: 'aarav@example.com', phone: '9876543210',
@@ -180,6 +181,34 @@ async function main() {
   ok('the slip verifies the record', Boolean(afterSlip.verifiedAt), JSON.stringify(afterSlip.verifiedAt));
   ok('the serial is reserved with the slip', afterSlip.serialNo === '0002', afterSlip.serialNo);
   ok('the applicant gets a page token from the slip', /^[a-f0-9]{48}$/.test(afterSlip.portalToken || ''), String(afterSlip.portalToken || '').slice(0, 8));
+
+  console.log('\nThe last column closes a record without losing it:');
+  const third = await InternshipApplication.create({
+    applicationNo: 'SSF/APP/26/0099', fullName: 'Test Entry', email: 'test@example.com', phone: '9000000099',
+    college: 'Rewa College', course: 'B.Com',
+    internshipType: 'rural_dev', programmeType: 'internship', mode: 'online', duration: '30 days', status: 'pending',
+  });
+  ok('a live record cannot be deleted', (await del(`/api/admin/internships/${third.id}`)).status === 409);
+  ok('closing needs a token', (await post(`/api/admin/internships/${third.id}/close`, { note: 'x' }, json)).status === 401);
+  ok('closing without a reason is refused', (await post(`/api/admin/internships/${third.id}/close`, {})).status === 400);
+  await post(`/api/admin/internships/${third.id}/verify`, { verifiedBy: 'Office' });
+
+  const closed = await post(`/api/admin/internships/${third.id}/close`, { note: 'Test entry, remove from the board.' });
+  const closedBody = await closed.json();
+  ok('the record is closed with its reason', closed.status === 200 && closedBody.data.status === 'rejected' && /Test entry/.test(closedBody.data.decisionNote), `HTTP ${closed.status}`);
+  ok('the closing day is recorded', Boolean(closedBody.data.closedAt));
+  ok('the number stays on the closed record', closedBody.data.serialNo === '0003', closedBody.data.serialNo);
+  ok('a closed record cannot be verified again', (await post(`/api/admin/internships/${third.id}/verify`, {})).status === 409);
+  ok('a closed record cannot receive documents', (await post(`/api/admin/internships/${third.id}/issue`, { document: 'letter' })).status === 409);
+
+  const reopened = await post(`/api/admin/internships/${third.id}/reopen`, {});
+  const reopenedBody = await reopened.json();
+  ok('a closed record can be reopened at the stage it reached', reopened.status === 200 && reopenedBody.data.status === 'reviewed' && !reopenedBody.data.closedAt, `HTTP ${reopened.status} ${reopenedBody.data?.status}`);
+
+  await post(`/api/admin/internships/${third.id}/close`, { note: 'Test entry, remove from the board.' });
+  ok('a closed record can be deleted', (await del(`/api/admin/internships/${third.id}`)).status === 200);
+  const remaining = await (await get('/api/admin/internships')).json();
+  ok('the deleted record left the register', !remaining.some((row) => row.id === third.id));
 
   server.close();
   await sequelize.close();

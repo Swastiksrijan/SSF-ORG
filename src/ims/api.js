@@ -324,6 +324,15 @@ export const ims = {
   internAssess: (id, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/assess`, {
     method: 'POST', headers: headers(), body: JSON.stringify(payload),
   }).then(handle),
+  internClose: (id, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/close`, {
+    method: 'POST', headers: headers(), body: JSON.stringify(payload),
+  }).then(handle),
+  internReopen: (id) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/reopen`, {
+    method: 'POST', headers: headers(), body: JSON.stringify({}),
+  }).then(handle),
+  internDelete: (id) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}`, {
+    method: 'DELETE', headers: headers(),
+  }).then(handle),
   internWork: (id) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/work`, { headers: headers() }).then(handle),
   internAttendance: (id, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/attendance`, {
     method: 'POST', headers: headers(), body: JSON.stringify(payload),

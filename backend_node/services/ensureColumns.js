@@ -64,6 +64,8 @@ const COLUMNS = [
   { table: 'InternshipApplications', column: 'letterIssuedAt', type: 'TIMESTAMP WITH TIME ZONE' },
   { table: 'InternshipApplications', column: 'assignmentIssuedAt', type: 'TIMESTAMP WITH TIME ZONE' },
   { table: 'InternshipApplications', column: 'certIssuedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'InternshipApplications', column: 'decisionNote', type: 'TEXT' },
+  { table: 'InternshipApplications', column: 'closedAt', type: 'TIMESTAMP WITH TIME ZONE' },
   { table: 'InternshipApplications', column: 'validFrom', type: 'DATE' },
   { table: 'InternshipApplications', column: 'validTill', type: 'DATE' },
   { table: 'InternshipApplications', column: 'supervisor', type: 'VARCHAR(255)' },
