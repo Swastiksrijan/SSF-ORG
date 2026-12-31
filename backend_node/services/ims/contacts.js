@@ -278,6 +278,9 @@ async function syncPeopleFromRegisters() {
   const index = await buildIndex();
 
   const ensure = async (p, roleCode, refType, refId) => {
+    // A row with no email and no mobile can never be contacted or matched, so
+    // turning it into a person only pads the directory with dead entries.
+    if (!looksLikeEmail(p.email) && !clean(p.mobile)) { out.skipped += 1; return null; }
     let person = await findPerson(p, index);
     if (person) {
       out.personsFilled += await fillBlanks(person, p);
@@ -318,6 +321,7 @@ async function syncPeopleFromRegisters() {
     const p = personFrom({ id: row.id, data: row.data, __source: 'members' });
     if (!p) { out.skipped++; continue; }
     const person = await ensure(p, 'member', 'members', row.id);
+    if (!person) continue;
     const rec = await models.ImsMembership.findByPk(row.id);
     if (rec && !rec.personId) { await rec.update({ personId: person.id }); out.membersLinked++; }
   }
@@ -338,6 +342,7 @@ async function syncPeopleFromRegisters() {
       && clean(row.data.status || '').toLowerCase() !== 'inactive';
     // Only a current member gets a role; a history row is just history.
     const person = await ensure(p, isCurrent ? 'committee' : null, 'committeeMembers', row.id);
+    if (!person) continue;
     const rec = await models.ImsCommitteeMember.findByPk(row.id);
     if (rec) {
       const patch = {};
