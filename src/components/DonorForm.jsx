@@ -28,13 +28,13 @@ const prefill = (() => {
 })();
 
 const initialForm = {
-    fullName: '', email: '', countryCode: '+91', phone: '', city: '', state: '', country: 'India',
+    countryCode: '+91', city: '', state: '', country: 'India',
     donationPurpose: prefill.donationPurpose, amount: prefill.amount, pan: '', address: '', paymentMode: 'online',
     receiptPreference: 'email', notes: ''
 };
 
 export default function DonorForm() {
-    const [form, setForm] = useState(initialForm);
+    const [form, setForm] = useState(() => ({ ...accountContact(), ...initialForm }));
     const [idDocument, setIdDocument] = useState(null);
     const [busy, setBusy] = useState(false);
     const [result, setResult] = useState(null);

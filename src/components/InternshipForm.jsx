@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaArrowRight, FaPlus, FaTrash } from "react-icons/fa";
 import { ENDPOINTS } from "../config/api";
+import { accountContact } from "../utils/accountPrefill";
 import { Alert, Field, FileField, FormHead, FormNote, Input, Select, SubmitButton, Textarea } from "./forms/FormUI";
 import InternshipApplicationReceipt from "./InternshipApplicationReceipt";
 
@@ -84,6 +85,7 @@ function Section({ n, hi, en }) {
 export default function InternshipForm({ onClose, defaultRole = "", defaultProgramme = "" }) {
   const [form, setForm] = useState(() => ({
     ...INITIAL,
+    ...accountContact(),
     internshipType: defaultRole,
     programmeType: defaultProgramme || INITIAL.programmeType,
   }));

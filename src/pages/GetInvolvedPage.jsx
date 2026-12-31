@@ -7,6 +7,8 @@ import heroPhoto2 from "../assets/footer-gallery-2.webp";
 import heroPhoto3 from "../assets/footer-gallery-3.webp";
 import MemberForm from "../components/MemberForm";
 import GetInvolvedInterestForm from "../components/GetInvolvedInterestForm";
+import InternshipForm from "../components/InternshipForm";
+import DonorForm from "../components/DonorForm";
 import { CONTACT_INFO } from "../config/contact";
 
 export default function GetInvolvedPage() {
@@ -15,22 +17,32 @@ export default function GetInvolvedPage() {
     const roles = [
         { id: "volunteer", title: "Volunteer for India", titleHi: "भारत के लिए स्वयंसेवक", desc: "Join our on-ground force. Give your time and skills to build a better nation.", icon: <FaHandsHelping className="text-[#12345A]" />, color: "border-[#EAF0F6] bg-[#EAF0F6]", btnText: "Apply as Volunteer", photo: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80", photoAlt: "Volunteers working together in a community" },
         { id: "member", title: "Become a Member", titleHi: "सदस्य बनें", desc: "Support our charitable work and community initiatives.", icon: <FaAward className="text-[#12345A]" />, color: "border-[#EAF0F6] bg-[#EAF0F6]", btnText: "Apply for Membership", photo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80", photoAlt: "Community members gathered together" },
-        { id: "internship", title: "Join as an Intern", titleHi: "इंटर्न के रूप में जुड़ें", desc: "Gain practical experience while contributing your skills to meaningful social-impact work.", icon: <FaUsers className="text-[#176447]" />, color: "border-[#EAF0F6] bg-[#EAF0F6]", btnText: "Apply for Internship", photo: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80", photoAlt: "Young professionals collaborating at work", link: "/Internship" },
+        { id: "internship", title: "Join as an Intern", titleHi: "इंटर्न के रूप में जुड़ें", desc: "Gain practical experience while contributing your skills to meaningful social-impact work.", icon: <FaUsers className="text-[#176447]" />, color: "border-[#EAF0F6] bg-[#EAF0F6]", btnText: "Apply for Internship", photo: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80", photoAlt: "Young professionals collaborating at work" },
         { id: "movement", title: "Join the Nation-Building Movement", titleHi: "राष्ट्र निर्माण आंदोलन", desc: "Connect with us on digital platforms. Stay updated and spread the word.", icon: <FaBullhorn className="text-[#176447]" />, color: "border-[#EAF0F6] bg-[#EAF0F6]", btnText: "Join the Movement", photo: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80", photoAlt: "People participating in a community gathering" },
-        { id: "donor", title: "Become a Donor", titleHi: "दाता बनें", desc: "Support education, health, livelihood and community initiatives through your contribution.", icon: <FaHeart className="text-[#12345A]" />, color: "border-[#EAF0F6] bg-[#EAF0F6]", btnText: "Donate / Become a Donor", photo: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=80", photoAlt: "Hands supporting a charitable donation", link: "/Donate" },
+        { id: "donor", title: "Become a Donor", titleHi: "दाता बनें", desc: "Support education, health, livelihood and community initiatives through your contribution.", icon: <FaHeart className="text-[#12345A]" />, color: "border-[#EAF0F6] bg-[#EAF0F6]", btnText: "Donate / Become a Donor", photo: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=80", photoAlt: "Hands supporting a charitable donation" },
         { id: "partner", title: "Partner with the Mission", titleHi: "मिशन के साथ भागीदार", desc: "CSR, Institutional alliances, and collaborations for sustainable impact.", icon: <FaHandshake className="text-[#12345A]" />, color: "border-[#EAF0F6] bg-[#EAF0F6]", btnText: "Start a Partnership", photo: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80", photoAlt: "Institutional partners working together" }
+    ];
+    const shortcuts = [
+        { id: "volunteer", label: "स्वयंसेवक", icon: FaHandsHelping },
+        { id: "member", label: "सदस्यता", icon: FaAward },
+        { id: "internship", label: "इंटर्नशिप", icon: FaUsers },
+        { id: "donor", label: "दान / दाता", icon: FaHeart },
+        { id: "partner", label: "साझेदारी / CSR", icon: FaHandshake },
+        { id: "movement", label: "आंदोलन से जुड़ें", icon: FaBullhorn },
     ];
     const openForm = (id) => { setActiveForm(id); document.body.style.overflow = "hidden"; };
     const closeForm = () => { setActiveForm(null); document.body.style.overflow = ""; };
     useEffect(() => {
-        const openRequestedForm = form => { if (["member", "volunteer", "movement", "partner"].includes(form)) openForm(form); };
+        const openRequestedForm = form => { if (["member", "volunteer", "internship", "donor", "movement", "partner"].includes(form)) openForm(form); };
         const hash = window.location.hash.replace("#", "");
-        if (["member", "volunteer", "movement", "partner"].includes(hash)) openRequestedForm(hash);
+        if (["member", "volunteer", "internship", "donor", "movement", "partner"].includes(hash)) openRequestedForm(hash);
         const storedForm = sessionStorage.getItem("ssf_getinvolved_form");
         if (storedForm) { sessionStorage.removeItem("ssf_getinvolved_form"); openRequestedForm(storedForm); }
         const handleFormRequest = event => openRequestedForm(event.detail);
         window.addEventListener("ssf-getinvolved-form", handleFormRequest);
-        return () => { window.removeEventListener("ssf-getinvolved-form", handleFormRequest); document.body.style.overflow = ""; };
+        const onKey = event => { if (event.key === "Escape") closeForm(); };
+        window.addEventListener("keydown", onKey);
+        return () => { window.removeEventListener("ssf-getinvolved-form", handleFormRequest); window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
     }, []);
     return <div className="w-full bg-white font-sans text-[#12345A] overflow-hidden">
         <section className="relative isolate min-h-[420px] h-[58vh] max-h-[680px] md:min-h-[560px] overflow-hidden bg-[#092541] px-3 py-3 sm:px-5 sm:py-5 ssf-hero-top">
@@ -59,6 +71,16 @@ export default function GetInvolvedPage() {
                     <p className="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-white sm:text-lg md:text-xl">Join our mission to transform lives and build a better Bharat.</p>
                     <p className="mx-auto mt-3 max-w-2xl text-base font-bold leading-relaxed text-white/95 sm:text-lg">राष्ट्र निर्माण के इस पावन लक्ष्य में अपना योगदान दें।</p>
                 </div>
+            </div>
+        </section>
+        <section aria-label="All forms" className="border-y border-[#EAF0F6] bg-[#F7FAFC] px-4 py-5 sm:px-6">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <span className="w-full text-center text-[11px] font-black uppercase tracking-[0.18em] text-[#176447] sm:w-auto sm:text-left">सभी फॉर्म एक जगह</span>
+                {shortcuts.map(item => (
+                    <button key={item.id} type="button" onClick={() => openForm(item.id)} className="inline-flex items-center gap-2 rounded-full border border-[#12345A]/15 bg-white px-4 py-2 text-sm font-bold text-[#12345A] shadow-sm transition hover:border-[#176447] hover:text-[#176447]">
+                        <item.icon /> {item.label}
+                    </button>
+                ))}
             </div>
         </section>
         <section className="py-24 px-6"><div className="max-w-7xl mx-auto"><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -99,7 +121,18 @@ export default function GetInvolvedPage() {
             </div>
         </section>
         <section className="py-24 bg-[#EAF0F6] border-y border-[#EAF0F6] px-6"><div className="max-w-4xl mx-auto text-center"><motion.div initial="hidden" whileInView="visible" viewport={{once:true}} variants={fadeInUp} className="bg-white p-10 md:p-16 rounded-[4rem] shadow-xl border border-[#EAF0F6]"><div className="inline-block px-6 py-2 bg-[#EAF0F6] rounded-full text-[#26343D] font-bold uppercase tracking-widest text-xs mb-8">🔒 CLARITY NOTE</div><h2 className="text-3xl font-bold text-[#12345A] mb-8">Every role is unique</h2><div className="grid md:grid-cols-3 gap-6"><div className="p-6 bg-[#EAF0F6] rounded-2xl border border-[#EAF0F6]"><p className="font-bold text-[#12345A]">Volunteer</p><p className="text-[#26343D] text-sm mt-1">Gives Time & Skills</p></div><div className="p-6 bg-[#EAF0F6] rounded-2xl border border-[#EAF0F6]"><p className="font-bold text-[#12345A]">Member</p><p className="text-[#26343D] text-sm mt-1">Supports the mission</p></div><div className="p-6 bg-[#EAF0F6] rounded-2xl border border-[#EAF0F6]"><p className="font-bold text-[#176447]">Supporter</p><p className="text-[#26343D] text-sm mt-1">Gives Resources</p></div></div><p className="mt-10 text-xl font-hindi text-[#26343D]">हर role अलग है • कोई overlap नहीं • User खुद decide करता है।</p></motion.div></div></section>
+        <section className="px-4 py-14 sm:px-6"><div className="mx-auto max-w-4xl rounded-[2rem] border-2 border-[#EAF0F6] bg-white p-6 text-center shadow-lg sm:p-10">
+            <h2 className="text-2xl font-black text-[#12345A] md:text-3xl">आप किस रूप में जुड़ना चाहते हैं?</h2>
+            <p className="mt-2 text-sm font-semibold text-[#26343D] sm:text-base">नीचे से चुनिए — फॉर्म यहीं खुलेगा, कहीं और नहीं जाना पड़ेगा।</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-2 sm:gap-3">
+                {shortcuts.map(item => (
+                    <button key={item.id} type="button" onClick={() => openForm(item.id)} className="inline-flex items-center gap-2 rounded-xl border border-[#12345A]/15 bg-[#F7FAFC] px-4 py-2.5 text-sm font-bold text-[#12345A] transition hover:border-[#176447] hover:bg-white hover:text-[#176447]">
+                        <item.icon /> {item.label}
+                    </button>
+                ))}
+            </div>
+        </div></section>
         <section className="py-24 px-6"><div className="max-w-5xl mx-auto text-center"><motion.div initial="hidden" whileInView="visible" viewport={{once:true}} variants={fadeInUp} className="bg-gradient-to-br from-[#176447] to-[#176447] p-10 md:p-20 rounded-[4rem] text-white shadow-2xl relative overflow-hidden"><div className="absolute top-0 right-0 p-10 opacity-10"><FaWhatsapp size={200}/></div><div className="relative z-10 space-y-8"><h2 className="text-4xl md:text-6xl font-black">Join our <br/> WhatsApp Community</h2><h3 className="text-2xl font-hindi text-[#EAF0F6]">जुड़ाव और संवाद</h3><p className="text-xl md:text-2xl text-[#EAF0F6] max-w-2xl mx-auto">Get real-time updates, event invitations, impact stories, and volunteer calls directly on your phone.</p><a href={CONTACT_INFO.social.whatsappGroup} target="_blank" rel="noreferrer" className="inline-block pt-6"><span className="inline-block bg-white text-[#176447] px-14 py-6 rounded-3xl font-black text-xl hover:scale-105 transition-all shadow-xl">👉 Join WhatsApp Community</span></a></div></motion.div></div></section>
-        {activeForm&&<div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm p-4 md:p-8 flex items-center justify-center" role="dialog" aria-modal="true"><div className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-white rounded-[2rem] md:rounded-[3rem] shadow-2xl"><button type="button" onClick={closeForm} aria-label="Close form" className="sticky top-4 float-right mr-4 z-20 w-11 h-11 rounded-full bg-white/95 border border-[#EAF0F6] text-[#26343D] flex items-center justify-center shadow-lg hover:text-[#12345A] hover:scale-105 transition-all"><FaTimes/></button><div className="clear-both">{activeForm==="volunteer"&&<VolunteerForm/>}{activeForm==="member"&&<MemberForm/>}{(activeForm==="movement"||activeForm==="partner")&&<GetInvolvedInterestForm type={activeForm} onClose={closeForm}/>}</div></div></div>}
+        {activeForm&&<div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm p-4 md:p-8 flex items-center justify-center" role="dialog" aria-modal="true"><div className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-white rounded-[2rem] md:rounded-[3rem] shadow-2xl"><button type="button" onClick={closeForm} aria-label="Close form" className="sticky top-4 float-right mr-4 z-20 w-11 h-11 rounded-full bg-white/95 border border-[#EAF0F6] text-[#26343D] flex items-center justify-center shadow-lg hover:text-[#12345A] hover:scale-105 transition-all"><FaTimes/></button><div className="clear-both">{activeForm==="volunteer"&&<VolunteerForm/>}{activeForm==="member"&&<MemberForm/>}{activeForm==="internship"&&<InternshipForm onClose={closeForm}/>}{activeForm==="donor"&&<DonorForm/>}{(activeForm==="movement"||activeForm==="partner")&&<GetInvolvedInterestForm type={activeForm} onClose={closeForm}/>}</div></div></div>}
     </div>;
 }

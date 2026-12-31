@@ -7,6 +7,7 @@ import {
 } from "react-icons/fa";
 import InternshipForm from "../components/InternshipForm";
 import OptimizedImage from "../components/OptimizedImage";
+import FormsHubLinks from "../components/FormsHubLinks";
 
 const PROGRAMMES = [
   { code: "internship", hi: "इंटर्नशिप", en: "Internship", when: "15 दिन – 6 माह", text: "विद्यार्थियों के लिए निर्देशित शैक्षणिक-व्यावहारिक अनुभव, मार्गदर्शक के साथ।", out: "Completion Certificate" },
@@ -381,6 +382,8 @@ export default function Internship() {
           ))}
         </div>
       </nav>
+
+      <FormsHubLinks current="internship" />
 
       <section id="overview" className="scroll-mt-32 px-5 py-14 sm:px-8">
         <div className="mx-auto max-w-7xl">
@@ -990,6 +993,7 @@ export default function Internship() {
           </div>
         )}
       </AnimatePresence>
+      <FormsHubLinks current="internship" />
     </div>
   );
 }

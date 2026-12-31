@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaMapMarkerAlt, FaProjectDiagram, FaUserTie, FaLaptop, FaArrowRight, FaHandsHelping, FaWhatsapp, FaTimes } from "react-icons/fa";
 import DocumentVerifier from "../components/DocumentVerifier";
+import FormsHubLinks from "../components/FormsHubLinks";
 import VolunteerForm from "../components/VolunteerForm";
 import { CONTACT_INFO } from "../config/contact";
 import PageHero from "../components/PageHero";
@@ -73,7 +74,8 @@ export default function Volunteer() {
       />
 
       {/* ================= VOLUNTEER CATEGORIES ================= */}
-      <section className="py-24 px-6 bg-zinc-50 border-y border-zinc-100">
+            <FormsHubLinks current="volunteer" />
+<section className="py-24 px-6 bg-zinc-50 border-y border-zinc-100">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 space-y-4">
             <h2 className="text-3xl md:text-5xl font-bold text-[#12345A]">Volunteer के प्रकार</h2>
@@ -211,7 +213,8 @@ export default function Volunteer() {
       </AnimatePresence>
 
       {/* ================= CERTIFICATE GENERATOR ================= */}
-      <section className="py-24 bg-zinc-50 px-4 border-t border-zinc-100">
+            <FormsHubLinks current="volunteer" />
+<section className="py-24 bg-zinc-50 px-4 border-t border-zinc-100">
         <DocumentVerifier context="volunteer" />
       </section>
     </div>

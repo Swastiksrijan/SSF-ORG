@@ -4,11 +4,11 @@
 // kept at login is attached to every request, so the backend can prove the
 // caller owns the account it is being asked about.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import jsPDF from "jspdf";
 import {
   FaArrowRight, FaBell, FaCamera, FaCheckCircle, FaClipboardList, FaCog, FaDownload,
-  FaExclamationCircle, FaFileAlt, FaHandsHelping, FaIdCard, FaKey, FaRupeeSign,
+  FaExclamationCircle, FaFileAlt, FaHandshake, FaHandsHelping, FaIdCard, FaKey, FaRupeeSign,
   FaSignOutAlt, FaUserCircle, FaUserEdit, FaVideo, FaWallet,
 } from "react-icons/fa";
 import { API_BASE_URL, ENDPOINTS } from "../config/api";
@@ -945,6 +945,15 @@ function SettingsTab({ user, onLogout }) {
 // Everything the person has with SSF, stream by stream, on one board. The server
 // matches the records by email, so a form submitted before the account existed
 // appears here the moment the account is created — nothing is copied.
+const FORM_HASH = { internship: "internship", volunteer: "volunteer", membership: "member", donor: "donor", interest: "partner" };
+const STREAM_FORMS = [
+  { id: "internship", label: "इंटर्नशिप फॉर्म", icon: FaClipboardList },
+  { id: "volunteer", label: "स्वयंसेवक फॉर्म", icon: FaHandsHelping },
+  { id: "member", label: "सदस्यता फॉर्म", icon: FaIdCard },
+  { id: "donor", label: "दान फॉर्म", icon: FaRupeeSign },
+  { id: "partner", label: "साझेदारी / CSR", icon: FaHandshake },
+];
+
 function RecordsBoard({ user, volunteers, donors, internships, interests, onTab }) {
   const byNewest = (rows) => [...rows].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
   const newest = (rows) => byNewest(rows)[0] || null;
@@ -1009,6 +1018,13 @@ function RecordsBoard({ user, volunteers, donors, internships, interests, onTab 
     return (
       <SectionCard eyebrow="Your records" title="Start with any one way to work with SSF">
         <p className="text-sm text-zinc-500">Volunteering, membership, internship, donation or a CSR partnership — whichever you choose appears here and stays linked to this account.</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {STREAM_FORMS.map((item) => (
+            <Link key={item.id} to="/GetInvolved" hash={item.id} className="inline-flex items-center gap-2 rounded-xl border border-[#12345A]/20 bg-white px-4 py-2.5 text-sm font-bold text-[#12345A] hover:border-[#176447] hover:text-[#176447]">
+              <item.icon /> {item.label}
+            </Link>
+          ))}
+        </div>
         <button type="button" onClick={() => onTab("applications")} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#12345A] text-white px-5 py-3 font-bold">Choose a form <FaArrowRight /></button>
       </SectionCard>
     );
@@ -1040,6 +1056,7 @@ function RecordsBoard({ user, volunteers, donors, internships, interests, onTab 
             <div className="mt-2"><StatusChip status={latest.status || "active"} /></div>
             <div className="mt-3 flex flex-wrap gap-2 pt-3 border-t border-zinc-100">
               {open && <a href={open.href} className="rounded-lg bg-[#12345A] px-3 py-1.5 text-xs font-bold text-white">{open.label}</a>}
+              {FORM_HASH[key] && <Link to="/GetInvolved" hash={FORM_HASH[key]} className="rounded-lg bg-[#176447] px-3 py-1.5 text-xs font-bold text-white">नया फॉर्म भरें</Link>}
               <button type="button" onClick={() => onTab("documents")} className="rounded-lg bg-[#EAF0F6] px-3 py-1.5 text-xs font-bold text-[#12345A]">Documents</button>
               {key === "membership" && <button type="button" onClick={() => onTab("payments")} className="rounded-lg bg-[#EAF0F6] px-3 py-1.5 text-xs font-bold text-[#12345A]">Payments</button>}
             </div>

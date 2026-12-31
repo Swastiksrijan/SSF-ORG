@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import { ENDPOINTS } from "../config/api";
+import { accountContact } from "../utils/accountPrefill";
 import { Alert, Field, FileField, FormNote, Input, Select, SubmitButton, SuccessPanel, Textarea } from "./forms/FormUI";
 
 const ID_PROOF_TYPES = ["Aadhaar Card", "PAN Card", "Voter ID", "Driving Licence", "Passport", "College / Student ID", "Other Government ID"];
@@ -13,7 +14,10 @@ const initialForm = {
 };
 
 export default function VolunteerForm() {
-  const [form, setForm] = useState(initialForm);
+  const [form, setForm] = useState(() => {
+    const me = accountContact();
+    return { ...initialForm, name: me.fullName, email: me.email, phone: me.phone };
+  });
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
   const [reference, setReference] = useState("");

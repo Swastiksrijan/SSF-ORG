@@ -96,7 +96,7 @@ const Header = () => {
     { name: "Sustainable Development", path: "/SustainableDevelopment" },
     { name: "Funding & Partnerships", path: "/FundingPartnerships", subItems: [{ name: "Funding & CSR Overview", path: "/FundingPartnerships" }, { name: "Campaign work areas", path: "/Campaign#work-areas" }, { name: "Become a Donor / Donor Registration", path: "/Donor" }, { name: "CSR & Corporate Partnership", path: "/CSRPartnership" }, { name: "Donor & CSR Outreach Desk", path: "/PartnerOutreach" }, { name: "Donate Now", path: "/Donate" }, { name: "Impact & Transparency Reports", path: "/DevelopmentImpact" }] },
     { name: "Impact", path: "/Impact" },
-    { name: "Join Us", path: "/Members", subItems: [{ name: "Membership / सदस्य बनें", path: "/Members" }, { name: "Volunteer / स्वयंसेवक", path: "/Volunteer" }, { name: "Internship", path: "/Internship" }, { name: "Join & Participate / जुड़ें", path: "/GetInvolved" }, { name: "Leadership & Coordination Roles", path: "/Members#roles" }] },
+    { name: "Join Us", path: "/Members", subItems: [{ name: "Membership / सदस्य बनें", path: "/Members" }, { name: "Volunteer / स्वयंसेवक", path: "/Volunteer" }, { name: "Internship", path: "/Internship" }, { name: "All forms / सभी फॉर्म", path: "/GetInvolved" }, { name: "Leadership & Coordination Roles", path: "/Members#roles" }] },
     { name: "Complaints", path: "/ComplaintGrievance" },
     { name: "Gallery", path: "/Media" }
   ];

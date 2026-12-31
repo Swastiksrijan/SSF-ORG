@@ -1,4 +1,5 @@
 import { FaHandHoldingHeart, FaCheckCircle, FaShieldAlt, FaGraduationCap, FaHeartbeat, FaBriefcase, FaRunning, FaTree, FaClipboardCheck, FaChevronDown } from "react-icons/fa";
+import FormsHubLinks from "../components/FormsHubLinks";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import qrCode from "../assets/paytm-upi-scanner.webp";
@@ -61,7 +62,8 @@ export default function DonatePage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20 px-4 bg-white">
+            <FormsHubLinks current="donor" tone="light" />
+<section className="py-14 md:py-20 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div>
@@ -219,6 +221,7 @@ export default function DonatePage() {
           </div>
         </div>
       </section>
+      <FormsHubLinks current="donor" tone="light" />
     </div>
   );
 }

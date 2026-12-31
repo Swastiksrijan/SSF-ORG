@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { API_BASE_URL } from "../config/api";
+import { accountContact } from "../utils/accountPrefill";
 
 const CATEGORIES = [
   { id: "patron", title: "Patron Member", hindi: "संरक्षक सदस्य", amount: "₹10,000 या अधिक", amountEn: "₹10,000 or more", note: "एकमुश्त या एक वर्ष के भीतर अधिकतम 12 किस्तों में", noteEn: "One-time or up to 12 instalments within one year" },
@@ -18,7 +19,10 @@ const initial = {
 
 export default function MemberForm({ initialMemberType = "general" }) {
   const initialType = ["patron", "life", "general"].includes(initialMemberType) ? initialMemberType : "general";
-  const [form, setForm] = useState({ ...initial, memberType: initialType });
+  const [form, setForm] = useState(() => {
+    const me = accountContact();
+    return { ...initial, memberType: initialType, fullName: me.fullName, email: me.email, phone: me.phone };
+  });
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
   const [applicationId, setApplicationId] = useState("");
