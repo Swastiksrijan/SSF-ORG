@@ -19,10 +19,8 @@
     "image25.jpg": "gallery_018",
     "image26.jpg": "gallery_019",
     "image27.jpg": "gallery_020",
-    "image28.jpg": "gallery_021",
     "image29.jpg": "gallery_022",
     "image3.jpg": "gallery_023",
-    "image30.jpg": "gallery_024",
     "image31.jpg": "gallery_025",
     "image33.jpg": "gallery_026",
     "image34.jpg": "gallery_027",
@@ -31,7 +29,6 @@
     "image37.jpg": "gallery_030",
     "image38.jpg": "gallery_031",
     "image39.jpg": "gallery_032",
-    "image4.jpg": "gallery_033",
     "image40.jpg": "gallery_034",
     "image42.jpg": "gallery_035",
     "image43.jpg": "gallery_036",
@@ -58,7 +55,10 @@
     "ssf-brand-poster-2026.jpg": "gallery_056",
     "ssf-learning-hub-distribution-2026.jpg": "gallery_057",
     "ssf-nutrition-relief-collage-2026.jpg": "gallery_058",
-    "ssf-sapling-plantation-drive-2026.jpg": "gallery_059"
+    "ssf-sapling-plantation-drive-2026.jpg": "gallery_059",
+    "image32.jpg": "gallery_060",
+    "image41.jpg": "gallery_061",
+    "image50.jpg": "gallery_062"
   },
   "hashes": {
     "children-learning-pledge.png": "84d884d8db70b272caf6cfb08fb96fa94da883ca939cb39c92cc324ee42fcb2f",
@@ -81,10 +81,8 @@
     "image25.jpg": "ce6c8b6c66e961c9e976d4756627e5b3e52361eb677b637b61be29b750bdd5bd",
     "image26.jpg": "51089d1f9cde0bc40d94c182a21d972fb32e932d9ba729a6ab36ff7278743271",
     "image27.jpg": "526b327a39a65997cf94c997b60eb08e9a399135d3322e4a68c3c4e7ca639923",
-    "image28.jpg": "9d2d9b2f9343d27dd21dda33923574758643c653f6d266996851da6dde9bdf1a",
     "image29.jpg": "bffbb7dbf639b6398d39cd39fdb93db9b9bc9adce3fcd3f8d3f972f9d2f962f9",
     "image3.jpg": "905a4a1b485126d17641325936213823386179815b2dd34cf980a736a6875a83",
-    "image30.jpg": "cb9989d9819009f20c7301b171a965c944c86990a9b0a9a02b082b08fd38db98",
     "image31.jpg": "96d7d6d291d611b212d272d477143331d136d534ee94f1d729d632b01cbc329e",
     "image33.jpg": "652a65226926192429de620e972eaaa6a0c6b4669a1e9b3c2931313b336b31c3",
     "image34.jpg": "95c805980f184b894f8d4b844a936cb34ce518f55ae592e406c409e41b63936b",
@@ -93,7 +91,6 @@
     "image37.jpg": "8cb68cbc9cfc8cfaacf894faf4e279eca1e4a1ba8c8acccabdcaad70c88cb186",
     "image38.jpg": "2c66296408e109b20b728366436602661a723b94199459985b5853605b507960",
     "image39.jpg": "00dc1a9d199c291c199e1d9e217807a936a9348c2cae69ac49ac6b2425272763",
-    "image4.jpg": "973a4e3a48b380f504bc696ee8f994add0ebd4f861ec02ec98f83493651b5ba6",
     "image40.jpg": "c99349973d9c233d3665722e611f0d1f192f9c21cd063a36bc34d8e6d97493de",
     "image42.jpg": "c9e4d922a301630be4d964d84a1acede924626662666b22b9ab29a9285bce790",
     "image43.jpg": "87c899f9dd839c83cd8bf7cbb66ef64ded5afc6ab434a564a566e566e1e6f966",
@@ -119,6 +116,9 @@
     "ssf-brand-poster-2026.jpg": "993f995c99728c2a642a65ba2b2a4a264a665e6c1c919e0b7d5b7e4bb20f3307",
     "ssf-learning-hub-distribution-2026.jpg": "3acc3a2c326432c4a486e594f394f2d6d2c3dacbdacbda43d342c032e628fa66",
     "ssf-nutrition-relief-collage-2026.jpg": "9a189a58b958b569ec71d325d32af32cd33459883993ce94da88598c258ca1c7",
-    "ssf-sapling-plantation-drive-2026.jpg": "3c5a38d54e93c6d1ce73de3dce2d4e9e26982699b6deb6c6f2c6e6ccc2c949cb"
+    "ssf-sapling-plantation-drive-2026.jpg": "3c5a38d54e93c6d1ce73de3dce2d4e9e26982699b6deb6c6f2c6e6ccc2c949cb",
+    "image32.jpg": "9d2d9b2f9343d27dd21dda33923574758643c653f6d266996851da6dde9bdf1a",
+    "image41.jpg": "cb9989d9819009f20c7301b171a965c944c86990a9b0a9a02b082b08fd38db98",
+    "image50.jpg": "973a4e3a48b380f504bc696ee8f994add0ebd4f861ec02ec98f83493651b5ba6"
   }
 }

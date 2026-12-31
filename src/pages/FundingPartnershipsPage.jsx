@@ -1,3 +1,4 @@
+import { artUrl } from "../utils/artwork";
 import { Link } from "@tanstack/react-router";
 import qrCode from "../assets/barcode.webp";
 import { motion } from "framer-motion";
@@ -47,7 +48,7 @@ export default function FundingPartnershipsPage() {
       <div className=" relative mx-auto max-w-7xl px-5 pb-20 md:px-8 md:pb-28">
         <p className="mb-4 text-xs font-bold uppercase tracking-[.28em] text-[#ffb347]">Swastik Srijan Foundation Samiti · Funding & Partnerships</p>
         <div className="max-w-4xl">
-          <h1 className="font-serif text-4xl font-bold leading-tight md:text-6xl ssf-hero-title">Funding, CSR, Partnerships &amp; Social Enterprise</h1>{symbolicImage("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85","Funding and partnership collaboration","mt-7 h-52 w-full max-w-3xl rounded-2xl object-cover")}
+          <h1 className="font-serif text-4xl font-bold leading-tight md:text-6xl ssf-hero-title">Funding, CSR, Partnerships &amp; Social Enterprise</h1>{symbolicImage(artUrl("donation"),"Funding and partnership collaboration","mt-7 h-52 w-full max-w-3xl rounded-2xl object-cover")}
           <p className="mt-4 text-xl font-semibold text-white/90">सहयोग, वित्तपोषण एवं साझेदारी</p>
           <p className="mt-6 max-w-3xl text-base leading-8 text-white/80 md:text-lg">We invite companies, banks, industries, philanthropists, institutions, government programmes and citizens to partner with Swastik Srijan Foundation Samiti. Our approach combines accountable charitable programmes with a carefully phased livelihood and social-enterprise vision—so the Foundation can build stronger, more reliable support for its mission over time.</p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -70,7 +71,7 @@ export default function FundingPartnershipsPage() {
           <h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">Build a stronger, more self-reliant Foundation</h2>
           <p className="mt-5 text-base leading-8 text-slate-600">Since 2013, Swastik Srijan Foundation Samiti has continued its journey with a grassroots focus. Our long-term aim is to strengthen social programmes while developing lawful, mission-aligned livelihood activities that can create local work and contribute to the Foundation’s charitable objectives. We do not want essential community work to depend on a single donor or funding source.</p>
         </div>
-        {symbolicImage("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80","Long-term planning","mt-8 h-48 w-full rounded-2xl object-cover")}<div className="mt-9 grid gap-4 md:grid-cols-4">
+        {symbolicImage(artUrl("donation"),"Long-term planning","mt-8 h-48 w-full rounded-2xl object-cover")}<div className="mt-9 grid gap-4 md:grid-cols-4">
           {[
             ["01","Support real social needs","Education, health, skills, women and youth development, environment and rural communities."],
             ["02","Validate one Rewa pilot","Study local demand, buyers, suppliers, costs, skills and permissions before selecting the first enterprise."],
@@ -106,7 +107,7 @@ export default function FundingPartnershipsPage() {
           <p className="mt-4 text-base leading-8 text-slate-700">किसी इकाई से प्राप्त आय में से सभी वास्तविक लागत, उचित वेतन, संचालन, रखरखाव, कर, आवश्यक आरक्षित राशि और वैधानिक दायित्व पूरे करने के बाद जो अधिशेष कानूनन उपलब्ध हो, उसका उपयोग संस्था के पंजीकृत सामाजिक एवं धर्मार्थ उद्देश्यों को मजबूत करने में किया जाएगा।</p>
         </div>
         <div className="rounded-3xl bg-[#002344] p-7 text-white md:p-9">
-          {symbolicImage("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80","Community principles","mb-4 h-40 rounded-xl")}<h3 className="text-xl font-extrabold">हम किन सिद्धांतों पर आगे बढ़ेंगे?</h3>
+          {symbolicImage(artUrl("legal"),"Community principles","mb-4 h-40 rounded-xl")}<h3 className="text-xl font-extrabold">हम किन सिद्धांतों पर आगे बढ़ेंगे?</h3>
           <ul className="mt-5 space-y-4 text-sm leading-7 text-white/85">
             <li><strong className="text-[#ffb347]">स्वतंत्रता:</strong> किसी एक दानदाता, CSR संस्था या सरकारी सहायता पर स्थायी निर्भरता कम करना।</li>
             <li><strong className="text-[#ffb347]">निष्पक्षता:</strong> अवसर, खरीद, साझेदारी और लाभार्थी चयन स्पष्ट मानदंडों, वास्तविक आवश्यकता और दस्तावेज़ी प्रक्रिया से करना—राजनीतिक या निजी पक्षपात से नहीं।</li>
@@ -120,7 +121,7 @@ export default function FundingPartnershipsPage() {
     </section>
 
     <section className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-18">
-      <div className="mx-auto max-w-4xl text-center">{symbolicImage("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80","Funding needs and project budgets","mb-6 h-48 rounded-2xl")}
+      <div className="mx-auto max-w-4xl text-center">{symbolicImage(artUrl("donation"),"Funding needs and project budgets","mb-6 h-48 rounded-2xl")}
         <p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">A clear reason to support</p>
         <h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">What is the funding needed for?</h2>
         <p className="mt-4 leading-8 text-slate-600">Funding is sought for defined charitable programmes, approved project costs, community assets and measurable outcomes—not as an unexplained general collection. Project-wise budgets and current funding gaps will be shared with prospective partners before a commitment is requested.</p>
@@ -168,7 +169,7 @@ export default function FundingPartnershipsPage() {
 
     <section id="funding-options" className="scroll-mt-24 bg-white py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="max-w-3xl"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80" alt="Potential partners working together, symbolic image" loading="lazy" className="mb-5 h-48 w-full rounded-2xl object-cover"/><p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">Who can partner?</p><h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">Different ways to support SSF</h2><p className="mt-4 leading-7 text-slate-600">Each partner can choose a suitable route. Grant, donation, in-kind contribution, purchase order and loan are different forms of support and will never be represented as interchangeable.</p></div>
+        <div className="max-w-3xl"><img src={artUrl("donation")} alt="Potential partners working together, symbolic image" loading="lazy" className="mb-5 h-48 w-full rounded-2xl object-cover"/><p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">Who can partner?</p><h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">Different ways to support SSF</h2><p className="mt-4 leading-7 text-slate-600">Each partner can choose a suitable route. Grant, donation, in-kind contribution, purchase order and loan are different forms of support and will never be represented as interchangeable.</p></div>
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {fundingRoutes.map(({icon:Icon,title,hindi,desc,asks,note},i)=><article key={title} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[#FBFCFE]"><div className="flex flex-1 flex-col p-6"><div className="flex items-start gap-4"><div className="rounded-xl bg-[#EAF2EE] p-3 text-[#2d6a4f]"><Icon size={24}/></div><div><h3 className="font-extrabold text-[#002344]">{title}</h3><p className="mt-1 text-sm font-semibold text-[#2d6a4f]">{hindi}</p></div></div><p className="mt-4 text-sm leading-7 text-slate-600">{desc}</p><p className="mt-4 text-xs font-black uppercase tracking-wider text-[#002344]">Possible collaboration</p><ul className="mt-2 flex-1 space-y-2">{asks.map(a=><li key={a} className="flex gap-2 text-sm leading-6 text-slate-600"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#fb8500]"/>{a}</li>)}</ul><p className="mt-5 border-t border-slate-200 pt-4 text-xs leading-6 text-slate-500">{note}</p></div></article>)}
         </div>
@@ -195,7 +196,7 @@ export default function FundingPartnershipsPage() {
 
     <section className="bg-[#EAF0F6] py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="max-w-3xl"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80" alt="Proposal documentation, symbolic image" loading="lazy" className="mb-5 h-48 w-full rounded-2xl object-cover"/><p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">Ready for due diligence</p><h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">What a serious funding proposal will include</h2><p className="mt-4 leading-7 text-slate-600">For each opportunity, SSF will prepare a donor-ready proposal rather than send the same generic appeal to every funder.</p></div>
+        <div className="max-w-3xl"><img src={artUrl("people")} alt="Proposal documentation, symbolic image" loading="lazy" className="mb-5 h-48 w-full rounded-2xl object-cover"/><p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">Ready for due diligence</p><h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">What a serious funding proposal will include</h2><p className="mt-4 leading-7 text-slate-600">For each opportunity, SSF will prepare a donor-ready proposal rather than send the same generic appeal to every funder.</p></div>
         <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {proposalPack.map((item,i)=><div key={item} className="flex gap-3 rounded-2xl bg-white p-5 shadow-sm"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAF2EE] text-sm font-black text-[#2d6a4f]">{String(i+1).padStart(2,"0")}</span><p className="text-sm leading-6 text-slate-700">{item}</p></div>)}
         </div>
@@ -207,7 +208,7 @@ export default function FundingPartnershipsPage() {
 
     <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
       <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
-        <div><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=80" alt="Financial accountability, symbolic image" loading="lazy" className="mb-5 h-48 w-full rounded-2xl object-cover"/><p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">Accountability framework</p><h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">Every rupee must have a purpose and a record</h2><p className="mt-4 leading-7 text-slate-600">Before accepting a restricted grant, SSF will review the donor agreement, permitted heads, reporting requirements and delivery capacity. Project-wise ledgers, bank trails, invoices, beneficiary records and utilisation reports will be maintained as applicable.</p></div>
+        <div><img src={artUrl("people")} alt="Financial accountability, symbolic image" loading="lazy" className="mb-5 h-48 w-full rounded-2xl object-cover"/><p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">Accountability framework</p><h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">Every rupee must have a purpose and a record</h2><p className="mt-4 leading-7 text-slate-600">Before accepting a restricted grant, SSF will review the donor agreement, permitted heads, reporting requirements and delivery capacity. Project-wise ledgers, bank trails, invoices, beneficiary records and utilisation reports will be maintained as applicable.</p></div>
         <div className="grid gap-4 sm:grid-cols-2">
           {[[ShieldCheck,"Purpose-specific use","Restricted funds will be used only for the approved purpose and budget."],[ClipboardList,"Documented spending","Invoices, vouchers, procurement records and supporting evidence."],[BadgeCheck,"Independent review","Audit, utilisation certificates and donor reporting where required."],[Handshake,"No false promises","No guaranteed grant, tax deduction, job, return or project outcome is advertised."]].map(([Icon,t,d])=><div key={t} className="rounded-2xl border border-slate-200 bg-white p-5"><Icon className="text-[#2d6a4f]" size={24}/><h3 className="mt-3 font-extrabold text-[#002344]">{t}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{d}</p></div>)}
         </div>
@@ -226,7 +227,7 @@ export default function FundingPartnershipsPage() {
 
     <section id="collaboration-platforms" className="bg-white px-5 py-14 md:px-8 md:py-16">
       <div className="mx-auto max-w-7xl">
-        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80" alt="Community connections, symbolic image" loading="lazy" className="mb-5 h-48 w-full rounded-2xl object-cover"/><p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">Community connections</p>
+        <img src={artUrl("partnership")} alt="Community connections, symbolic image" loading="lazy" className="mb-5 h-48 w-full rounded-2xl object-cover"/><p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">Community connections</p>
         <h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">Our Collaborations &amp; Community Support</h2>
         <p className="mt-4 max-w-3xl leading-7 text-slate-600">One place to find useful NGO connections and local community-health resources. These listings are for information and outreach; they do not claim a signed MoU, confirmed discount, or formal partnership.</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -241,7 +242,7 @@ export default function FundingPartnershipsPage() {
     </section>
 
     <section className="bg-[#002344] px-5 py-16 text-center text-white md:px-8 md:py-20">
-      <div className="mx-auto max-w-3xl"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80" alt="Building a partnership together, symbolic image" loading="lazy" className="mb-6 h-48 w-full rounded-2xl object-cover"/><Handshake className="mx-auto text-[#ffb347]" size={38}/><h2 className="mt-5 font-serif text-3xl font-bold md:text-4xl">Let us build a project together</h2><p className="mt-5 leading-8 text-white/75">Companies, banks, institutions, government departments, philanthropists, industry leaders and citizens are welcome to discuss a defined project, partnership, equipment contribution or institutional requirement.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link to="/Contact" className="inline-flex items-center gap-2 rounded-full bg-[#fb8500] px-6 py-3 font-bold text-[#17212b]">Contact the Foundation <ArrowRight size={18}/></Link><Link to="/Donate" className="rounded-full border border-white/35 px-6 py-3 font-bold hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2d6a4f]">Donate online</Link></div><p className="mt-8 text-xs leading-6 text-white/50">This page explains potential funding and partnership routes. It is not a public offer, sanction letter, guarantee of eligibility or assurance that any grant or finance has been approved. All proposals remain subject to due diligence, approvals and applicable law.</p></div>
+      <div className="mx-auto max-w-3xl"><img src={artUrl("partnership")} alt="Building a partnership together, symbolic image" loading="lazy" className="mb-6 h-48 w-full rounded-2xl object-cover"/><Handshake className="mx-auto text-[#ffb347]" size={38}/><h2 className="mt-5 font-serif text-3xl font-bold md:text-4xl">Let us build a project together</h2><p className="mt-5 leading-8 text-white/75">Companies, banks, institutions, government departments, philanthropists, industry leaders and citizens are welcome to discuss a defined project, partnership, equipment contribution or institutional requirement.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link to="/Contact" className="inline-flex items-center gap-2 rounded-full bg-[#fb8500] px-6 py-3 font-bold text-[#17212b]">Contact the Foundation <ArrowRight size={18}/></Link><Link to="/Donate" className="rounded-full border border-white/35 px-6 py-3 font-bold hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2d6a4f]">Donate online</Link></div><p className="mt-8 text-xs leading-6 text-white/50">This page explains potential funding and partnership routes. It is not a public offer, sanction letter, guarantee of eligibility or assurance that any grant or finance has been approved. All proposals remain subject to due diligence, approvals and applicable law.</p></div>
     </section>
 
 

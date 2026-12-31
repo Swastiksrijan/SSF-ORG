@@ -27,7 +27,7 @@ const GALLERY = [
   PHOTO('/images/real/computer-donation-final.webp', 'Digital & Computer Education', 'डिजिटल एवं कंप्यूटर शिक्षा'),
   PHOTO('/images/real/women_empowerment_tailoring.webp', 'Women Empowerment & Skill Training', 'महिला सशक्तिकरण एवं कौशल प्रशिक्षण'),
   PHOTO('/images/real/tree_plantation.webp', 'Environment & Tree Plantation', 'पर्यावरण एवं वृक्षारोपण'),
-  PHOTO('/images/real/cow-rescue.webp', 'Animal & Bird Welfare', 'पशु एवं पक्षी कल्याण'),
+  PHOTO('/images/cow-rescue-mission.webp', 'Animal & Bird Welfare', 'पशु एवं पक्षी कल्याण'),
   PHOTO('/images/real/scholarship_distribution.jpg', 'Scholarship Distribution', 'छात्रवृत्ति वितरण'),
   PHOTO('/images/real/cricket-child.webp', 'Sports & Youth Development', 'खेल एवं युवा विकास'),
   PHOTO('/images/real/village-community-center.webp', 'Village & Community Outreach', 'ग्रामीण एवं सामुदायिक पहुँच'),

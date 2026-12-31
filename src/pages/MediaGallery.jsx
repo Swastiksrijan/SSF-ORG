@@ -195,7 +195,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_7",
-    src: "/images/uploads/community-banner.jpg",
+    src: "/images/disaster-relief.jpg",
     category: "Events",
     year: "2024",
     alt: "Community Awareness Drive",
@@ -371,7 +371,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch2_03",
-    src: "/images/education-material-exchange.webp",
+    src: "/images/real/child-protection-support.webp",
     category: "Education",
     year: "2024",
     alt: "Children exchanging educational materials at SSF center",
@@ -475,7 +475,7 @@ const YEARS = ["All", "2014-2025"];
 // group below we keep the highest-quality copy and drop the rest. Nothing unique
 // is lost — every dropped file is a smaller/duplicate copy of the kept one.
 const DUPLICATE_SRCS = new Set([
-  "/images/uploads/community-banner.jpg",          // same file as disaster-relief.jpg
+  "/images/disaster-relief.jpg",          // same file as disaster-relief.jpg
   "/images/rural-children-raising-hands.jpg",      // 480x360, community-rally-children.jpg is 960x720
   "/gallery/image10.webp",                          // student-leadership-recitation.jpg is larger
   "/images/women-learning-session.png",            // 259x194, gallery/image37.jpg is 804x497

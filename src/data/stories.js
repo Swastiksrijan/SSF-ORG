@@ -151,7 +151,7 @@ Today, this initiative is not limited to just one child—it has become a suppor
         }
     },
     {
-        img: "/images/real/cow-rescue.webp",
+        img: "/images/cow-rescue-mission.webp",
         category: "ANIMAL WELFARE",
         title: {
             en: "Compassion Before Commitment",
@@ -263,7 +263,7 @@ This initiative shows that when circumstances close paths, intention and compass
         }
     },
     {
-        img: "/images/real/gorakhpur-woman-aid.webp",
+        img: "/images/direct-relief-women.webp",
         category: "HUMANITY",
         title: {
             en: "Helping a Stranger When No One Could Come Close",
@@ -467,7 +467,7 @@ People who could never even think that they would have a home in their name, tod
         }
     },
     {
-        img: "/images/real/computer-donation-original.webp",
+        img: "/images/real/news_media_1.webp",
         category: "EDUCATION",
         title: {
             en: "When Access to Technology Changed Outcomes",

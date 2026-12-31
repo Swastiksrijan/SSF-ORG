@@ -1,3 +1,4 @@
+import { artUrl } from "../utils/artwork";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaMapMarkerAlt, FaProjectDiagram, FaUserTie, FaLaptop, FaArrowRight, FaHandsHelping, FaWhatsapp, FaTimes } from "react-icons/fa";
@@ -16,7 +17,7 @@ export default function Volunteer() {
       icon: <FaMapMarkerAlt />,
       title: "Field Volunteer",
       titleHi: "सेवा देने वाले - फील्ड",
-      image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+      image: artUrl("education"),
       color: "bg-orange-50 text-[#176447]",
       border: "border-orange-100",
       work: ["Education programs (शिक्षा कार्यक्रम)", "Health camps (स्वास्थ्य शिविर)", "Rural/Urban outreach", "Activities with children", "Sports, Environment, Awareness"],
@@ -27,7 +28,7 @@ export default function Volunteer() {
       icon: <FaProjectDiagram />,
       title: "Program Volunteer",
       titleHi: "प्रोजेक्ट वालंटियर",
-      image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+      image: artUrl("education"),
       color: "bg-blue-50 text-[#12345A]",
       border: "border-blue-100",
       work: ["Regular support in a project", "Women empowerment initiatives", "Livelihood / Skill training", "Sports & cultural activities"],
@@ -38,7 +39,7 @@ export default function Volunteer() {
       icon: <FaUserTie />,
       title: "Professional Volunteer",
       titleHi: "प्रोफेशनल वालंटियर",
-      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80",
+      image: artUrl("health"),
       color: "bg-emerald-50 text-emerald-600",
       border: "border-emerald-100",
       work: ["Teaching / Training", "Doctor / Nurse / Health advisor", "Legal / CA / Compliance support", "IT, Website, Design, Content"],
@@ -49,7 +50,7 @@ export default function Volunteer() {
       icon: <FaLaptop />,
       title: "Digital / Online Volunteer",
       titleHi: "डिजिटल वालंटियर",
-      image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+      image: artUrl("digital"),
       color: "bg-purple-50 text-purple-600",
       border: "border-purple-100",
       work: ["Social media management", "Content writing", "Poster / video creation", "Online awareness & campaigns"],
