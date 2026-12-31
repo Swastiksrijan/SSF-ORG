@@ -240,12 +240,12 @@ export default function AboutPage() {
               </h1>
             </div>
 
-            <div className="relative top-2 max-w-xl rounded-3xl border border-white/20 bg-[#071D34]/[0.26] p-3.5 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.5)] backdrop-blur-[5px] sm:p-4 lg:relative lg:top-14 lg:ml-auto lg:max-w-lg lg:p-5">
-              <p className="text-[13.5px] font-semibold leading-6 text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] lg:text-[15px] lg:leading-7">
+            <div className="relative top-2 max-w-xl rounded-3xl border border-white/25 bg-[linear-gradient(145deg,rgba(7,29,52,0.62)_0%,rgba(9,37,65,0.42)_45%,rgba(23,100,71,0.34)_100%)] p-3.5 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/10 backdrop-blur-[6px] sm:p-4 lg:relative lg:top-[8.5rem] lg:ml-auto lg:max-w-md lg:p-4">
+              <p className="text-[13.5px] font-semibold leading-6 text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] lg:text-[14px] lg:leading-6">
                 Empowering communities through education, health, awareness and sustainable development—with dignity, participation and care.
               </p>
               <div className="my-3 h-px w-12 bg-[#FFC56D]/80" />
-              <p lang="hi" className="text-[12.5px] font-medium leading-6 text-white/95 lg:text-sm lg:leading-7">
+              <p lang="hi" className="text-[12.5px] font-medium leading-6 text-white/95 lg:text-[13px] lg:leading-6">
                 शिक्षा, स्वास्थ्य, जागरूकता और सतत विकास के माध्यम से समुदायों के साथ मिलकर सकारात्मक बदलाव की दिशा में प्रयास।
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
