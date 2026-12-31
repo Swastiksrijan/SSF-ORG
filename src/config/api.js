@@ -30,6 +30,7 @@ export const ENDPOINTS = {
     ADMIN_EMAIL_RETRY: `${API_BASE_URL}/api/admin/email-retry`,
     ADMIN_REMINDERS_SYNC: `${API_BASE_URL}/api/admin/reminders-sync`,
     ADMIN_EXPORT_CSV: (type) => `${API_BASE_URL}/api/admin/overview.csv?type=${encodeURIComponent(type || 'members')}`,
+    ADMIN_BACKUP: `${API_BASE_URL}/api/admin/backup`,
     AWARENESS_QUIZ: (quizId = 'ssf-awareness-1') => `${API_BASE_URL}/api/quiz/${encodeURIComponent(quizId)}`,
     AWARENESS_QUIZ_SUBMIT: (quizId = 'ssf-awareness-1') => `${API_BASE_URL}/api/quiz/${encodeURIComponent(quizId)}/submit`,
     AWARENESS_QUIZ_CERTIFICATE: (id) => `${API_BASE_URL}/api/quiz/certificate/${encodeURIComponent(id)}`,

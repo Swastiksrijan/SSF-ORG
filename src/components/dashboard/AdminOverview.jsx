@@ -43,6 +43,22 @@ export function AdminOverview({ onOpenModule }) {
     } catch (e) { setError(e.message || "Unable to export that record set."); }
   };
 
+  const downloadBackup = async () => {
+    try {
+      const response = await fetch(ENDPOINTS.ADMIN_BACKUP, { headers: adminHeaders() });
+      if (!response.ok) throw new Error("Backup failed");
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `ssf-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (e) { setError(e.message || "Unable to download the backup."); }
+  };
+
   if (loading && !stats) return <InlineAlert tone="loading">Building the live dashboard…</InlineAlert>;
 
   const m = stats?.members || {};
@@ -59,6 +75,7 @@ export function AdminOverview({ onOpenModule }) {
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={load} className="inline-flex items-center gap-2 rounded-xl bg-white border border-[#D8E1EA] px-4 py-2.5 text-sm font-bold text-[#12345A]"><FaSyncAlt /> Refresh</button>
           <button type="button" onClick={() => exportCsv("members")} className="inline-flex items-center gap-2 rounded-xl bg-[#12345A] text-white px-4 py-2.5 text-sm font-bold"><FaDownload /> Export members</button>
+          <button type="button" onClick={downloadBackup} className="inline-flex items-center gap-2 rounded-xl bg-[#176447] text-white px-4 py-2.5 text-sm font-bold"><FaDownload /> पूरा बैकअप (JSON)</button>
         </div>
       </div>
 

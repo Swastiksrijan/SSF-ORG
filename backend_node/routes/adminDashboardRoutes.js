@@ -160,4 +160,35 @@ router.get('/admin/overview.csv', requireAdminAuth, async (req, res) => {
   }
 });
 
+// GET /api/admin/backup
+// One file that holds every applicant, member, volunteer, donor and message.
+// The office keeps it on their own disk so a redeploy or a database reset can
+// never erase the register; binary uploads are excluded and fetched separately.
+router.get('/admin/backup', requireAdminAuth, async (_req, res) => {
+  const tables = [
+    ['members', Member, ['passwordHash', 'profilePhotoData']],
+    ['volunteers', Volunteer, []],
+    ['donors', Donor, []],
+    ['internships', InternshipApplication, ['resumePath', 'profilePhotoPath', 'nocPath', 'idDocumentPath']],
+    ['interests', Interest, []],
+    ['contacts', ContactMessage, []],
+  ];
+  const dump = { generatedAt: new Date().toISOString(), counts: {}, tables: {} };
+  for (const [name, model, exclude] of tables) {
+    try {
+      const rows = await model.findAll({ order: [['createdAt', 'DESC']], ...(exclude.length ? { attributes: { exclude } } : {}) });
+      dump.tables[name] = rows.map((row) => row.toJSON());
+      dump.counts[name] = rows.length;
+    } catch (error) {
+      console.warn(`Backup skipped ${name}:`, error.message);
+      dump.tables[name] = [];
+      dump.counts[name] = 0;
+    }
+  }
+  const stamp = new Date().toISOString().slice(0, 10);
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="ssf-backup-${stamp}.json"`);
+  return res.send(JSON.stringify(dump, null, 2));
+});
+
 module.exports = router;
