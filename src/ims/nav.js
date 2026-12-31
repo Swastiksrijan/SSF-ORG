@@ -82,14 +82,14 @@ export const NAV = [
   {
     group: 'resources', items: [
       { key: 'resources_dashboard', icon: 'LayoutDashboard', path: '/ims/sections/resources' },
-      { key: 'donors', icon: 'Heart', resource: 'donors' },
+      { key: 'donors', icon: 'Heart', path: '/ims/donor-slips' },
       { key: 'donations', icon: 'Gift', resource: 'donations' },
       { key: 'grants', icon: 'BadgeDollarSign', resource: 'grants' },
       { key: 'procurement', icon: 'ShoppingCart', path: '/ims/procurement' },
       { key: 'assets', icon: 'Package', resource: 'assets' },
       { key: 'inventory', icon: 'Boxes', resource: 'inventory' },
       { key: 'employees', icon: 'BriefcaseBusiness', resource: 'employees' },
-      { key: 'volunteers', icon: 'HandHeart', resource: 'volunteers' },
+      { key: 'volunteers', icon: 'HandHeart', path: '/ims/volunteer-network' },
       { key: 'attendance', icon: 'CalendarCheck', resource: 'attendance' },
     ],
   },
