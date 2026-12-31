@@ -183,7 +183,7 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white font-sans text-[#26343D]">
       {/* Hero */}
-      <section className=" relative isolate min-h-[480px] overflow-hidden bg-[#071D34] text-white sm:min-h-[560px] lg:min-h-[640px] ssf-hero-top">
+      <section className=" relative isolate min-h-[480px] overflow-hidden bg-[#071D34] text-white sm:min-h-[560px] lg:min-h-[740px] ssf-hero-top">
         <div className="absolute inset-0" aria-hidden="true">
           <img
             src={aboutHeroPhoto}
@@ -209,7 +209,7 @@ export default function AboutPage() {
         <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-[#87CEEB]/12 blur-3xl" aria-hidden="true" />
         <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#87CEEB]/10 blur-3xl" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto flex min-h-[420px] max-w-7xl items-start px-5 pb-10 pt-4 sm:min-h-[500px] sm:px-8 sm:pb-12 lg:min-h-[580px] lg:items-center lg:px-12">
+        <div className="relative z-10 mx-auto flex min-h-[420px] max-w-7xl items-start px-5 pb-10 pt-4 sm:min-h-[500px] sm:px-8 sm:pb-12 lg:min-h-[660px] lg:items-center lg:px-12">
           <Motion.div
             initial="hidden"
             animate="visible"
@@ -240,7 +240,7 @@ export default function AboutPage() {
               </h1>
             </div>
 
-            <div className="relative top-2 max-w-xl rounded-3xl border border-white/25 bg-[linear-gradient(145deg,rgba(7,29,52,0.62)_0%,rgba(9,37,65,0.42)_45%,rgba(23,100,71,0.34)_100%)] p-3.5 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/10 backdrop-blur-[6px] sm:p-4 lg:relative lg:top-[8.5rem] lg:ml-auto lg:max-w-md lg:p-4">
+            <div className="relative top-2 max-w-xl rounded-3xl border border-white/25 bg-[linear-gradient(145deg,rgba(7,29,52,0.62)_0%,rgba(9,37,65,0.42)_45%,rgba(23,100,71,0.34)_100%)] p-3.5 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/10 backdrop-blur-[6px] sm:p-4 lg:relative lg:top-[11rem] lg:ml-auto lg:max-w-md lg:p-4">
               <p className="text-[13.5px] font-semibold leading-6 text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] lg:text-[14px] lg:leading-6">
                 Empowering communities through education, health, awareness and sustainable development—with dignity, participation and care.
               </p>
