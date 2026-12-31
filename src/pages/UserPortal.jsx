@@ -9,7 +9,7 @@ import jsPDF from "jspdf";
 import {
   FaArrowRight, FaBell, FaCamera, FaCheckCircle, FaClipboardList, FaCog, FaDownload,
   FaExclamationCircle, FaFileAlt, FaHandsHelping, FaIdCard, FaKey, FaRupeeSign,
-  FaSignOutAlt, FaUserCircle, FaUserEdit, FaWallet,
+  FaSignOutAlt, FaUserCircle, FaUserEdit, FaVideo, FaWallet,
 } from "react-icons/fa";
 import { API_BASE_URL, ENDPOINTS } from "../config/api";
 import { authHeaders, clearSession, readSession, writeSession, withToken } from "../utils/userSession";
@@ -538,6 +538,15 @@ export default function UserPortal() {
                 <StatCard tone="white" label="Documents" value={documents.length} hint="Ready to download" icon={FaFileAlt} />
                 <StatCard tone="white" label="Total contributed" value={formatINR(totalContributed)} hint={`${donors.length} donation record${donors.length === 1 ? "" : "s"}`} icon={FaRupeeSign} />
               </div>
+              <RecordsBoard
+                user={user}
+                volunteers={volunteers}
+                donors={donors}
+                internships={internships}
+                interests={interests}
+                onTab={goTab}
+              />
+
               <div className="grid lg:grid-cols-3 gap-5">
                 <SectionCard eyebrow="Progress" title="Membership journey" className="lg:col-span-2">
                   <Timeline items={timeline} />
@@ -769,7 +778,7 @@ function PaymentsTab({ user, donors }) {
   const planLabel = key ? statusLabel(key) : "Member";
   const feePeriod = key === "life" ? "one-time" : key === "patron" ? "per instalment" : (key === "general" && /Ordinary membership payment preference: monthly/i.test(user.message || "") ? "/month" : "/year");
   let membershipReceipts = [];
-  try { membershipReceipts = JSON.parse(user.receiptHistory || "[]"); } catch (_) { membershipReceipts = []; }
+  try { membershipReceipts = JSON.parse(user.receiptHistory || "[]"); } catch { membershipReceipts = []; }
   const paymentAuthorized = String(user.reviewNote || "").startsWith("SSF_COMMITTEE_PAYMENT_AUTHORIZED");
   const [paymentBusy, setPaymentBusy] = useState(false);
   const [paymentError, setPaymentError] = useState("");
@@ -892,5 +901,111 @@ function SettingsTab({ user, onLogout }) {
         <button type="button" onClick={onLogout} className="mt-6 inline-flex items-center gap-2 rounded-xl border border-red-200 text-red-600 px-5 py-3 font-bold"><FaSignOutAlt /> Logout of this device</button>
       </SectionCard>
     </>
+  );
+}
+
+// Everything the person has with SSF, stream by stream, on one board. The server
+// matches the records by email, so a form submitted before the account existed
+// appears here the moment the account is created — nothing is copied.
+function RecordsBoard({ user, volunteers, donors, internships, interests, onTab }) {
+  const byNewest = (rows) => [...rows].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+  const newest = (rows) => byNewest(rows)[0] || null;
+  const membership = hasMembership(user) || (user?.status === "approved" && !!user?.memberId);
+
+  const streams = [
+    internships.length > 0 && {
+      key: "internship",
+      title: "Internship",
+      icon: FaClipboardList,
+      rows: internships,
+      latest: newest(internships),
+      detail: (row) => [row.internshipType, row.internId || row.applicationNo].filter(Boolean).join(" · "),
+      open: newest(internships)?.portalUrl ? { href: newest(internships).portalUrl, label: "Open internship page" } : null,
+    },
+    volunteers.length > 0 && {
+      key: "volunteer",
+      title: "Volunteering",
+      icon: FaHandsHelping,
+      rows: volunteers,
+      latest: newest(volunteers),
+      detail: (row) => [row.volunteerType || "General", row.volunteerId].filter(Boolean).join(" · "),
+    },
+    membership && {
+      key: "membership",
+      title: "Membership",
+      icon: FaIdCard,
+      rows: [user],
+      latest: user,
+      detail: () => [user.memberCategory || statusLabel(user.memberType), user.memberId].filter(Boolean).join(" · "),
+    },
+    donors.length > 0 && {
+      key: "donor",
+      title: "Donations",
+      icon: FaRupeeSign,
+      rows: donors,
+      latest: newest(donors),
+      detail: (row) => [row.donorId, row.amount ? formatINR(row.amount) : null].filter(Boolean).join(" · "),
+    },
+    interests.length > 0 && {
+      key: "interest",
+      title: "CSR & partnership",
+      icon: FaHandsHelping,
+      rows: interests,
+      latest: newest(interests),
+      detail: (row) => row.category || statusLabel(row.interestType),
+    },
+  ].filter(Boolean);
+
+  const calls = [
+    ...internships.filter((row) => row.meetingLink).map((row) => ({ label: "Internship", link: row.meetingLink, at: row.meetingAt })),
+    ...volunteers.filter((row) => row.meetingLink).map((row) => ({ label: "Volunteering", link: row.meetingLink, at: row.meetingAt })),
+    ...donors.filter((row) => row.meetingLink).map((row) => ({ label: "Donation", link: row.meetingLink, at: row.meetingAt })),
+    ...interests.filter((row) => row.meetingLink).map((row) => ({ label: "CSR & partnership", link: row.meetingLink, at: row.meetingAt })),
+    user?.meetingLink && { label: "Membership", link: user.meetingLink, at: user.meetingAt },
+  ].filter(Boolean).sort((a, b) => new Date(a.at || 0) - new Date(b.at || 0));
+  const nextCall = calls[0] || null;
+
+  if (streams.length === 0) {
+    return (
+      <SectionCard eyebrow="Your records" title="Start with any one way to work with SSF">
+        <p className="text-sm text-zinc-500">Volunteering, membership, internship, donation or a CSR partnership — whichever you choose appears here and stays linked to this account.</p>
+        <button type="button" onClick={() => onTab("applications")} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#12345A] text-white px-5 py-3 font-bold">Choose a form <FaArrowRight /></button>
+      </SectionCard>
+    );
+  }
+
+  return (
+    <SectionCard eyebrow="Your records" title="Everything you have with SSF, in one place" subtitle="Each stream keeps its own record, status and documents — all linked to this account by your email.">
+      {nextCall && (
+        <div className="mb-5 rounded-2xl border border-[#176447] bg-[#F1F8F4] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <span className="h-10 w-10 shrink-0 rounded-xl bg-[#176447] text-white flex items-center justify-center"><FaVideo /></span>
+            <div>
+              <p className="font-black text-[#12345A]">Video call scheduled — {nextCall.label}</p>
+              <p className="text-sm text-zinc-600 mt-0.5">{nextCall.at ? dateTimeText(nextCall.at) : "Time to be confirmed"} · the office will join the same room</p>
+            </div>
+          </div>
+          <a href={nextCall.link} target="_blank" rel="noreferrer" className="shrink-0 rounded-xl bg-[#176447] px-5 py-2.5 text-sm font-bold text-white text-center">Join the call</a>
+        </div>
+      )}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {streams.map(({ key, title, icon: Icon, rows, latest, detail, open }) => (
+          <article key={key} className="rounded-2xl border border-[#D8E1EA] bg-white p-4 flex flex-col">
+            <div className="flex items-start justify-between gap-2">
+              <span className="h-10 w-10 rounded-xl bg-[#EAF0F6] text-[#176447] flex items-center justify-center"><Icon /></span>
+              <span className="text-[11px] font-black uppercase tracking-wider text-zinc-400">{rows.length} record{rows.length === 1 ? "" : "s"}</span>
+            </div>
+            <h3 className="font-black text-[#12345A] mt-3">{title}</h3>
+            <p className="text-sm text-zinc-500 mt-0.5 break-words">{detail(latest) || "—"}</p>
+            <div className="mt-2"><StatusChip status={latest.status || "active"} /></div>
+            <div className="mt-3 flex flex-wrap gap-2 pt-3 border-t border-zinc-100">
+              {open && <a href={open.href} className="rounded-lg bg-[#12345A] px-3 py-1.5 text-xs font-bold text-white">{open.label}</a>}
+              <button type="button" onClick={() => onTab("documents")} className="rounded-lg bg-[#EAF0F6] px-3 py-1.5 text-xs font-bold text-[#12345A]">Documents</button>
+              {key === "membership" && <button type="button" onClick={() => onTab("payments")} className="rounded-lg bg-[#EAF0F6] px-3 py-1.5 text-xs font-bold text-[#12345A]">Payments</button>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </SectionCard>
   );
 }

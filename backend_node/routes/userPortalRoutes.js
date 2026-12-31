@@ -68,6 +68,8 @@ router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async
             paymentReference: membershipAccount ? member.paymentReference : null,
             paymentAmount: membershipAccount ? member.paymentAmount : null,
             paymentPaidAt: membershipAccount ? member.paymentPaidAt : null,
+            meetingLink: member.meetingLink || null,
+            meetingAt: member.meetingAt || null,
             createdAt: member.createdAt
         };
 
@@ -79,10 +81,10 @@ router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async
         // Account/profile data must never disappear just because an optional
         // activity table/query is unavailable. Load each activity independently.
         const [volunteersResult, donorsResult, internshipsResult, interestsResult, roleDocsResult] = await Promise.allSettled([
-            Volunteer.findAll({ where: { email }, attributes: ['id','fullName','email','phone','volunteerType','position','status','isVerified','volunteerId','certId','approvedAt','reviewNote','idType','identityNumber','createdAt'], order: [['createdAt','DESC']] }),
-            Donor.findAll({ where: { email }, attributes: ['id','donorId','fullName','email','amount','donationPurpose','paymentMode','paymentStatus','status','createdAt'], order: [['createdAt','DESC']] }),
-            InternshipApplication.findAll({ where: { email }, attributes: ['id','fullName','email','college','course','internshipType','programmeType','mode','duration','startDate','status','internId','joiningLetterId','assignmentId','completionCertId','idCardIssuedAt','letterIssuedAt','assignmentIssuedAt','certIssuedAt','validFrom','validTill','supervisor','selectedAt','completedAt','createdAt'], order: [['createdAt','DESC']] }),
-            Interest.findAll({ where: { email }, attributes: ['id','interestType','fullName','email','phone','category','message','status','createdAt'], order: [['createdAt','DESC']] }),
+            Volunteer.findAll({ where: { email }, attributes: ['id','fullName','email','phone','volunteerType','position','status','isVerified','volunteerId','certId','approvedAt','reviewNote','idType','identityNumber','createdAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
+            Donor.findAll({ where: { email }, attributes: ['id','donorId','fullName','email','amount','donationPurpose','paymentMode','paymentStatus','status','createdAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
+            InternshipApplication.findAll({ where: { email }, attributes: ['id','fullName','email','college','course','internshipType','programmeType','mode','duration','startDate','status','internId','joiningLetterId','assignmentId','completionCertId','idCardIssuedAt','letterIssuedAt','assignmentIssuedAt','certIssuedAt','validFrom','validTill','supervisor','selectedAt','completedAt','createdAt','portalToken','serialNo','verifiedAt','letterAcceptedAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
+            Interest.findAll({ where: { email }, attributes: ['id','interestType','fullName','email','phone','category','message','status','createdAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
             // Role IDs, joining letters and appreciation certificates issued by
             // the office desk belong to the same person in their own account.
             RoleDocument.findAll({
@@ -113,6 +115,7 @@ router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async
             // issued it; a withdrawn document simply has no number.
             return {
                 ...i.toJSON(),
+                portalUrl: i.portalToken ? `/Internship/portal?t=${encodeURIComponent(i.portalToken)}` : null,
                 idCardUrl: selected && i.internId ? documentUrl('intern-id', i.internId, member.id, req.account.token) : null,
                 joiningLetterUrl: selected && i.joiningLetterId ? documentUrl('intern-letter', i.id, member.id, req.account.token) : null,
                 workAssignmentUrl: selected && i.assignmentId ? documentUrl('intern-assignment', i.id, member.id, req.account.token) : null,
