@@ -91,7 +91,8 @@ const InternshipApplication = sequelize.define('InternshipApplication', {
     // The office records the closing assessment before a certificate can be issued.
     evaluationRating: { type: DataTypes.INTEGER, allowNull: true },
     evaluationNote: { type: DataTypes.TEXT, allowNull: true },
-    meetingLink: { type: DataTypes.STRING(255), allowNull: true }
+    meetingLink: { type: DataTypes.STRING(255), allowNull: true },
+    meetingAt: { type: DataTypes.DATE, allowNull: true }
 }, { timestamps: true });
 
 module.exports = InternshipApplication;

@@ -42,6 +42,7 @@ const COLUMNS = [
   { table: 'InternshipApplications', column: 'evaluationRating', type: 'INTEGER' },
   { table: 'InternshipApplications', column: 'evaluationNote', type: 'TEXT' },
   { table: 'InternshipApplications', column: 'meetingLink', type: 'VARCHAR(255)' },
+  { table: 'InternshipApplications', column: 'meetingAt', type: 'TIMESTAMP WITH TIME ZONE' },
   { table: 'InternshipApplications', column: 'programmeType', type: 'VARCHAR(255)' },
   { table: 'InternshipApplications', column: 'mode', type: 'VARCHAR(255)' },
   { table: 'InternshipApplications', column: 'state', type: 'VARCHAR(255)' },

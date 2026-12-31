@@ -21,6 +21,20 @@ const backendUrl = (process.env.BACKEND_PUBLIC_URL || 'https://ssf-api-iyyj.onre
 const photoUrl = (accountId, token) => `${backendUrl}/api/member-profile/${encodeURIComponent(accountId)}/photo?token=${encodeURIComponent(token || '')}`;
 const documentUrl = (type, id, accountId, token) => `${backendUrl}/api/user-document/${type}/${encodeURIComponent(id)}?account=${encodeURIComponent(accountId)}&token=${encodeURIComponent(token || '')}`;
 
+const OPTIONAL_ACTIVITY_COLUMNS = ['meetingLink', 'meetingAt'];
+
+// A column that has not been migrated yet must never hide a person's record, so
+// a query that fails on the optional meeting columns is retried without them.
+const findAllWithFallback = async (model, options) => {
+    try { return await model.findAll(options); }
+    catch (error) {
+        const attributes = options.attributes.filter((name) => !OPTIONAL_ACTIVITY_COLUMNS.includes(name));
+        if (attributes.length === options.attributes.length) throw error;
+        console.error(`User portal ${model.name} query retried without optional columns:`, error.message);
+        return model.findAll({ ...options, attributes });
+    }
+};
+
 router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async (req, res) => {
     try {
         const member = await Member.findByPk(req.params.id, { attributes: { exclude: ['passwordHash'] } });
@@ -81,10 +95,10 @@ router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async
         // Account/profile data must never disappear just because an optional
         // activity table/query is unavailable. Load each activity independently.
         const [volunteersResult, donorsResult, internshipsResult, interestsResult, roleDocsResult] = await Promise.allSettled([
-            Volunteer.findAll({ where: { email }, attributes: ['id','fullName','email','phone','volunteerType','position','status','isVerified','volunteerId','certId','approvedAt','reviewNote','idType','identityNumber','createdAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
-            Donor.findAll({ where: { email }, attributes: ['id','donorId','fullName','email','amount','donationPurpose','paymentMode','paymentStatus','status','createdAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
-            InternshipApplication.findAll({ where: { email }, attributes: ['id','fullName','email','college','course','internshipType','programmeType','mode','duration','startDate','status','internId','joiningLetterId','assignmentId','completionCertId','idCardIssuedAt','letterIssuedAt','assignmentIssuedAt','certIssuedAt','validFrom','validTill','supervisor','selectedAt','completedAt','createdAt','portalToken','serialNo','verifiedAt','letterAcceptedAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
-            Interest.findAll({ where: { email }, attributes: ['id','interestType','fullName','email','phone','category','message','status','createdAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
+            findAllWithFallback(Volunteer, { where: { email }, attributes: ['id','fullName','email','phone','volunteerType','position','status','isVerified','volunteerId','certId','approvedAt','reviewNote','idType','identityNumber','createdAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
+            findAllWithFallback(Donor, { where: { email }, attributes: ['id','donorId','fullName','email','amount','donationPurpose','paymentMode','paymentStatus','status','createdAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
+            findAllWithFallback(InternshipApplication, { where: { email }, attributes: ['id','fullName','email','college','course','internshipType','programmeType','mode','duration','startDate','status','internId','joiningLetterId','assignmentId','completionCertId','idCardIssuedAt','letterIssuedAt','assignmentIssuedAt','certIssuedAt','validFrom','validTill','supervisor','selectedAt','completedAt','createdAt','portalToken','serialNo','verifiedAt','letterAcceptedAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
+            findAllWithFallback(Interest, { where: { email }, attributes: ['id','interestType','fullName','email','phone','category','message','status','createdAt','meetingLink','meetingAt'], order: [['createdAt','DESC']] }),
             // Role IDs, joining letters and appreciation certificates issued by
             // the office desk belong to the same person in their own account.
             RoleDocument.findAll({

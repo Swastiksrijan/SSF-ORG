@@ -244,7 +244,8 @@ router.post('/admin/internships/:id/meeting', requireAdminAuth, async (req, res)
         const slug = String(application.applicationNo || application.id).replace(/[^A-Za-z0-9]/g, '');
         const link = /^https?:\/\//i.test(supplied) ? supplied.slice(0, 255) : `https://meet.jit.si/SSF-Interview-${slug}-${crypto.randomBytes(3).toString('hex')}`;
         const when = str(req.body?.when, 120);
-        await application.update({ meetingLink: link });
+        const whenAt = when && !Number.isNaN(Date.parse(when)) ? new Date(when) : new Date();
+        await application.update({ meetingLink: link, meetingAt: whenAt });
         const text = `SSF internship meeting${when ? ` — ${when}` : ''}\n${application.fullName}\nJoin: ${link}`;
         let email = { sent: false, reason: 'not requested' };
         if (req.body?.sendEmail !== false && emailConfigured()) {
