@@ -386,10 +386,9 @@ export default function FounderPage() {
               <div className="rounded-2xl border border-[#E7EBEF] bg-[#FBFAF6] px-5 py-5">
                 <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#8A96A0]">Continue</p>
                 <div className="mt-3 space-y-2.5 text-[13px] font-semibold">
-                  {/* Static page outside the router, so a plain link, not <Link>. */}
-                  <a href="/founders-vision" className="flex items-center justify-between gap-3 text-[#12345A] hover:text-[#176447]">
+                  <Link to="/founders-vision" className="flex items-center justify-between gap-3 text-[#12345A] hover:text-[#176447]">
                     Founder&apos;s vision, in his words <FaArrowRight className="text-[10px]" aria-hidden="true" />
-                  </a>
+                  </Link>
                   <Link to="/About" hash="founder-message" className="flex items-center justify-between gap-3 text-[#12345A] hover:text-[#176447]">
                     A message from our Founder <FaArrowRight className="text-[10px]" aria-hidden="true" />
                   </Link>

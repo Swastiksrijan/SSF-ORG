@@ -85,7 +85,7 @@ const Header = () => {
 
   const navItems = [
     { name: "Home", path: "/" },
-    { name: "About Us", path: "/About", subItems: [{ name: "Mission & Vision", path: "/Mission" }, { name: "Our Objectives", path: "/Objectives" }, { name: "Meet Our Team", path: "/Team" }, { name: "Founder Profile", path: "/Founder" }, { name: "Transparency & Records", path: "/Transparency" }] },
+    { name: "About Us", path: "/About", subItems: [{ name: "Mission & Vision", path: "/Mission" }, { name: "Our Objectives", path: "/Objectives" }, { name: "Meet Our Team", path: "/Team" }, { name: "Founder Profile", path: "/Founder" }, { name: "Founder's Vision", path: "/founders-vision" }, { name: "Transparency & Records", path: "/Transparency" }] },
     { name: "Our Work", path: "/BharatVikasModel", subItems: [{ name: "Initiatives", path: "/OurInitiatives" }, { name: "Campaign", path: "/Campaign" }, { name: "Impact", path: "/Impact" }, { name: "Gallery", path: "/Media" }] }
   ];
 
