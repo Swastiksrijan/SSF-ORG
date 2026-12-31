@@ -240,16 +240,16 @@ export default function ImsInterns() {
                 </div>
 
                 <div className="space-y-2 rounded-xl border border-zinc-200 p-3">
-                  <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">{L(['Video call — Google Meet', 'वीडियो कॉल — Google Meet'])}</p>
+                  <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">{L(['Video call', 'वीडियो कॉल'])}</p>
                   <div className="rounded-lg bg-white px-2 py-1.5 text-[11px] font-semibold text-zinc-600">
                     <p className="font-black text-[#12345A]">{open.applicationNo} · {open.fullName}</p>
                     <p>{open.email} · {open.phone}</p>
                     <p>{open.internshipType || '—'} · {open.duration || '—'} · {open.mode || '—'}</p>
                   </div>
                   <p className="text-[10px] font-semibold leading-relaxed text-zinc-500">
-                    {L(['Google Meet link: open', 'Google Meet लिंक के लिए:'])}{' '}
+                    {L(['Leave the box empty and a Jitsi room is made at once — it opens in any phone or laptop without an account. To use Google Meet instead, open', 'बॉक्स खाली छोड़ेंगे तो तुरंत जित्सी कमरा बन जाएगा — किसी खाते की ज़रूरत नहीं, किसी भी फ़ोन/लैपटॉप पर खुलता है। Google Meet चाहिए तो'])}{' '}
                     <a href="https://meet.google.com/new" target="_blank" rel="noreferrer" className="font-black text-[#176447] underline">meet.google.com/new</a>
-                    {L([' in your Google account, copy the link and paste it below. Leave it empty and the panel makes a Jitsi room instead — it opens in any browser without an account.', ' अपने Google खाते में खोलें, लिंक कॉपी करके नीचे चिपकाएँ। खाली छोड़ेंगे तो पैनल जित्सी (Jitsi) कमरा बनाएगा — वह बिना किसी खाते के ब्राउज़र में खुल जाता है।'])}
+                    {L([', copy that link and paste it here.', ' खोलकर लिंक कॉपी कीजिए और यहाँ चिपका दीजिए।'])}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <input value={form.when} onChange={(event) => setForm((state) => ({ ...state, when: event.target.value }))} placeholder={L(['e.g. 5 Jan, 4:00 pm', 'जैसे 5 जन, शाम 4:00'])} className="min-w-[140px] flex-1 rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]" />
