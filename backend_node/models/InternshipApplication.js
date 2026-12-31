@@ -39,8 +39,8 @@ const InternshipApplication = sequelize.define('InternshipApplication', {
     guardianConsentName: { type: DataTypes.STRING, allowNull: true },
     guardianConsentRelation: { type: DataTypes.STRING, allowNull: true },
     guardianConsentPhone: { type: DataTypes.STRING, allowNull: true },
-    // Electronic signature: the applicant types their name, which the receipt
-    // and the office copy print as the signature line.
+    // The name the applicant will write on the printed copy. The typed name is not
+    // a signature: the signed print is sent to the office by email or WhatsApp.
     signedName: { type: DataTypes.STRING, allowNull: true },
     signedPlace: { type: DataTypes.STRING, allowNull: true },
     availability: { type: DataTypes.STRING, allowNull: true },

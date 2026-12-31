@@ -87,7 +87,7 @@ const FIELD_LABELS = {
   guardianConsentName: { en: 'Guardian consent — name', hi: 'अभिभावक सहमति — नाम' },
   guardianConsentRelation: { en: 'Guardian relation', hi: 'अभिभावक संबंध' },
   guardianConsentPhone: { en: 'Guardian mobile', hi: 'अभिभावक मोबाइल' },
-  signedName: { en: 'Signature (typed name)', hi: 'हस्ताक्षर (नाम)' },
+  signedName: { en: 'Applicant name (signs the print copy)', hi: 'आवेदक का नाम (प्रिंट प्रति पर हस्ताक्षर)' },
   signedPlace: { en: 'Place', hi: 'स्थान' },
   applicationNo: { en: 'Application no.', hi: 'आवेदन क्रमांक' },
   programmeType: { en: 'Programme', hi: 'कार्यक्रम' },

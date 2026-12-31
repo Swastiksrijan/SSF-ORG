@@ -123,7 +123,7 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
     if (minor && (!form.guardianConsentName.trim() || !form.guardianConsentPhone.trim())) {
       return setError("आपकी आयु 18 वर्ष से कम है — अभिभावक/संरक्षक का नाम और मोबाइल नंबर भरना ज़रूरी है।");
     }
-    if (form.signedName.trim().length < 3) return setError("हस्ताक्षर के रूप में अपना पूरा नाम लिखें (कम से कम 3 अक्षर)।");
+    if (form.signedName.trim().length < 3) return setError("अपना पूरा नाम लिखें (कम से कम 3 अक्षर)।");
     if (form.programmeType !== "volunteering" && !resume) return setError("Please upload your resume — a PDF, or a clear photo of it from your phone.");
     if (resume && resume.size > 5 * 1024 * 1024) return setError("Resume must be 5 MB or smaller.");
     if (profilePhoto && profilePhoto.size > 2 * 1024 * 1024) return setError("Profile photo must be 2 MB or smaller.");
@@ -295,9 +295,15 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
       )}
 
       <Section n="10" hi="घोषणा एवं हस्ताक्षर" en="Declaration & signature" />
-      <p className="mb-2 text-xs leading-relaxed text-zinc-600">मैं घोषणा करता/करती हूँ कि ऊपर दी गई जानकारी सत्य है और मैंने इंटर्नशिप नीति पढ़ी है। नीचे अपना नाम लिखना आपके हस्ताक्षर के बराबर है।</p>
+      <p className="mb-2 text-xs leading-relaxed text-zinc-600">मैं घोषणा करता/करती हूँ कि ऊपर दी गई जानकारी सत्य है और मैंने इंटर्नशिप नीति पढ़ी है।</p>
+      <ol className="mb-3 space-y-1.5 rounded-xl border border-[#DCE6F0] bg-[#F6FAFD] p-3 text-xs leading-relaxed text-[#12345A]">
+        <li><strong>1.</strong> यह फॉर्म ऑनलाइन जमा करें — आवेदन क्रमांक और आपका निजी लिंक तुरंत मिलेगा।</li>
+        <li><strong>2.</strong> फिर आवेदन की प्रति <strong>डाउनलोड करें → प्रिंट करें → नीचे हाथ से हस्ताक्षर करें</strong>{" "}(<a className="font-bold text-[#176447] underline" href="/forms/SSF-Internship-Application-Form.pdf" download>खाली फॉर्म PDF</a>, जमा करने के बाद आपकी भरी हुई प्रति भी मिलेगी)।</li>
+        <li><strong>3.</strong> हस्ताक्षर किया हुआ फॉर्म <strong>भेजें</strong> — ईमेल <a className="font-bold text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> या WhatsApp <a className="font-bold text-[#176447] underline" href="https://wa.me/919718346691" target="_blank" rel="noreferrer">+91 97183 46691</a> पर (फोटो/स्कैन भी चलेगा)।</li>
+      </ol>
+      <p className="mb-2 text-xs leading-relaxed text-zinc-600">नीचे अपना नाम और स्थान उसी तरह लिखें जैसे प्रिंट की गई प्रति पर हस्ताक्षर के साथ लिखेंगे — यह प्रिंट प्रति पर छप जाएगा।</p>
       <div className="ssf-form-grid ssf-form-grid-2">
-        <Field label="Signature — type your full name / हस्ताक्षर" required><Input value={form.signedName} onChange={e => update("signedName", e.target.value)} placeholder={form.fullName || "Your full name"} /></Field>
+        <Field label="Applicant name — as you will sign / आवेदक का नाम" required><Input value={form.signedName} onChange={e => update("signedName", e.target.value)} placeholder={form.fullName || "Your full name"} /></Field>
         <Field label="Place / स्थान"><Input value={form.signedPlace} onChange={e => update("signedPlace", e.target.value)} placeholder="City / village" /></Field>
       </div>
 

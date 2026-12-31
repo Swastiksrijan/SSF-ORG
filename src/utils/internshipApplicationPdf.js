@@ -185,8 +185,8 @@ function sheetHtml({ applicationNo, submittedAt, rows, data }) {
     ${note}
     <p class="declare">मैं घोषणा करता/करती हूँ कि ऊपर दी गई जानकारी सत्य है। मैं समझता/समझती हूँ कि यह इंटर्नशिप निःशुल्क एवं अवैतनिक है — यात्रा, भोजन, आवास आदि का व्यय स्वयं वहन करना होगा। किसी भी चरण पर कोई शुल्क नहीं लिया जाता।</p>
     <p class="declare-en">I confirm the information above is true. I understand this internship is free and unpaid and that I bear my own expenses. No fee is charged at any stage.</p>
-    <div class="sign"><div><strong class="signed">${esc(data.signedName || '')}</strong><span class="line"></span><span class="cap">आवेदक के हस्ताक्षर / Applicant's signature${data.signedPlace ? ` · स्थान / place: ${esc(data.signedPlace)}` : ''}</span></div></div>
-    <p class="foot">यह प्रति आवेदक के लिए है। इसे ${esc(ORG.contact.split(' · ')[0])} पर ईमेल भी भेजें। · Keep this copy — email it to info@swastiksrijan.org.</p>
+    <div class="sign"><div><span class="signspace"></span><span class="line"></span><span class="cap">हस्ताक्षर / Signature</span><strong class="signed">${esc(data.signedName || '')}</strong><span class="cap">नाम / Name${data.signedPlace ? ` · स्थान / place: ${esc(data.signedPlace)}` : ''}</span></div></div>
+    <p class="foot">इस प्रति को प्रिंट करें, नीचे हस्ताक्षर करें और स्कैन/फोटो info@swastiksrijan.org या WhatsApp +91 97183 46691 पर भेजें। · Print this copy, sign it, and send the scan or photo to info@swastiksrijan.org.</p>
   </div>`;
 }
 
@@ -234,7 +234,8 @@ const SHEET_CSS = `
   .declare-en{margin:3px 0 0;font-size:8.5px;line-height:1.45;color:#5B6B7A;}
   .sign{display:flex;justify-content:flex-end;margin-top:16px;}
   .sign>div{width:220px;text-align:center;}
-  .sign .signed{display:block;font-size:13px;color:#12345A;margin-bottom:8px;}
+  .signspace{display:block;height:46px;}
+  .sign .signed{display:block;font-size:13px;color:#12345A;margin-bottom:2px;}
   .line{display:block;border-top:1px solid #26343D;margin-bottom:5px;}
   .cap{font-size:9px;color:#5B6B7A;}
   .foot{margin:12px 0 0;padding-top:6px;border-top:1px solid #C7D2DE;font-size:8.5px;color:#5B6B7A;text-align:center;}
