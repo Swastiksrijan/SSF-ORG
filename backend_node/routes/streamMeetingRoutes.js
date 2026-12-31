@@ -10,6 +10,7 @@ const express = require('express');
 const crypto = require('crypto');
 const { getAdminToken } = require('../services/userAuth');
 const { sendMail, emailConfigured } = require('../services/mailer');
+const { meetConfigured, createMeetLink } = require('../services/googleMeet');
 const Volunteer = require('../models/Volunteer');
 const Member = require('../models/Member');
 const Donor = require('../models/Donor');
@@ -45,12 +46,31 @@ const whatsappUrl = (phone, text) => {
     return number ? `https://wa.me/${number}?text=${encodeURIComponent(text)}` : null;
 };
 
-const meetingLinkFor = (stream, record, supplied) => {
-    const given = String(supplied || '').trim();
-    if (given) return /^https?:\/\/\S+$/i.test(given) ? given.slice(0, 255) : null;
+const spec_title = (stream) => (stream === 'interest' ? 'CSR / partnership' : stream);
+
+const jitsiLinkFor = (stream, record) => {
     const name = slug(record.fullName);
     return `https://meet.jit.si/${STREAMS[stream].prefix}-${name}-${crypto.randomBytes(3).toString('hex')}`;
 };
+
+const meetingLinkFor = async (stream, record, supplied, when) => {
+    const given = String(supplied || '').trim();
+    if (given) return /^https?:\/\/\S+$/i.test(given) ? given.slice(0, 255) : null;
+    if (meetConfigured()) {
+        try {
+            const meet = await createMeetLink({
+                summary: `SSF ${spec_title(stream)} call — ${record.fullName}`,
+                description: `${STREAMS[stream].label} · ${record.fullName} · ${record.email || ''}`,
+                startAt: when || new Date(),
+            });
+            if (meet?.link) return meet.link;
+        } catch (error) {
+            console.error('⚠️ Google Meet link failed, using Jitsi:', error.message);
+        }
+    }
+    return jitsiLinkFor(stream, record);
+};
+
 
 const mailBody = (title, lines, link) => `<div style="font-family:Arial,Helvetica,sans-serif;max-width:620px;margin:auto;border:1px solid #e6ecf1;border-radius:16px;overflow:hidden">
 <div style="background:#002344;color:#fff;padding:22px 26px"><div style="font-size:11px;letter-spacing:2px;font-weight:800">SWASTIK SRIJAN FOUNDATION SAMITI</div><div style="font-size:21px;font-weight:900;margin-top:6px">${escapeHtml(title)}</div></div>
@@ -67,10 +87,10 @@ router.post('/admin/registers/:stream/:id/meeting', requireAdminAuth, async (req
     try {
         const record = await spec.model.findByPk(req.params.id);
         if (!record) return res.status(404).json({ message: `${spec.label} record not found.` });
-        const link = meetingLinkFor(stream, record, req.body?.link);
-        if (!link) return res.status(400).json({ message: 'Paste a full link starting with https://' });
         const when = /^\d{4}-\d{2}-\d{2}/.test(String(req.body?.when || '')) ? new Date(req.body.when) : null;
         if (when && Number.isNaN(when.getTime())) return res.status(400).json({ message: 'Enter a valid meeting date and time.' });
+        const link = await meetingLinkFor(stream, record, req.body?.link, when);
+        if (!link) return res.status(400).json({ message: 'Paste a full link starting with https://' });
         await record.update({ meetingLink: link, meetingAt: when || new Date() });
 
         const whenText = when ? when.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : 'to be confirmed';

@@ -6,6 +6,7 @@ const express = require('express');
 const crypto = require('crypto');
 const { fn, col } = require('sequelize');
 const { sendMail, emailConfigured } = require('../services/mailer');
+const { meetConfigured, createMeetLink } = require('../services/googleMeet');
 const { getAdminToken } = require('../services/userAuth');
 const { canonicalSiteUrl } = require('../services/siteUrl');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
@@ -279,9 +280,22 @@ router.post('/admin/internships/:id/meeting', requireAdminAuth, async (req, res)
         if (!application) return res.status(404).json({ message: 'Internship application not found.' });
         const supplied = String(req.body?.link || '').trim();
         const slug = String(application.applicationNo || application.id).replace(/[^A-Za-z0-9]/g, '');
-        const link = /^https?:\/\//i.test(supplied) ? supplied.slice(0, 255) : `https://meet.jit.si/SSF-Interview-${slug}-${crypto.randomBytes(3).toString('hex')}`;
         const when = str(req.body?.when, 120);
         const whenAt = when && !Number.isNaN(Date.parse(when)) ? new Date(when) : new Date();
+        let link = /^https?:\/\//i.test(supplied) ? supplied.slice(0, 255) : '';
+        if (!link && meetConfigured()) {
+            try {
+                const meet = await createMeetLink({
+                    summary: `SSF internship interview — ${application.fullName}${application.applicationNo ? ` (${application.applicationNo})` : ''}`,
+                    description: `Internship interview with ${application.fullName} · ${application.email || ''} · ${application.phone || ''}`,
+                    startAt: whenAt,
+                });
+                if (meet?.link) link = meet.link;
+            } catch (error) {
+                console.error('⚠️ Google Meet link failed, using Jitsi:', error.message);
+            }
+        }
+        if (!link) link = `https://meet.jit.si/SSF-Interview-${slug}-${crypto.randomBytes(3).toString('hex')}`;
         await application.update({ meetingLink: link, meetingAt: whenAt });
         const text = `SSF internship meeting${when ? ` — ${when}` : ''}\n${application.fullName}\nJoin: ${link}`;
         let email = { sent: false, reason: 'not requested' };
