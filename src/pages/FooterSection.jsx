@@ -59,7 +59,6 @@ export default function FooterSection() {
               <h2 className="mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">Recent Media</h2>
               <p className="mt-1 text-xs text-white/55">Glimpses of our community initiatives and activities</p>
             </div>
-            <Link to="/Media" className="inline-flex items-center gap-2 text-xs font-bold text-white/75 transition hover:text-[#ffc46b]">Explore media gallery <FaArrowRight /></Link>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             {recentMedia.map((item) => (
@@ -101,7 +100,6 @@ export default function FooterSection() {
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <Link to="/Donate" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#f59e0b] px-5 py-3 text-xs font-extrabold text-[#142333] shadow-lg shadow-black/15 transition hover:bg-[#ffc46b]">Support Our Work <FaArrowRight /></Link>
-            <Link to="/FundingPartnerships" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/25 px-5 py-3 text-xs font-bold text-white transition hover:border-[#ffc46b] hover:text-[#ffc46b]">CSR & Partnerships</Link>
           </div>
         </section>
 
@@ -119,7 +117,6 @@ export default function FooterSection() {
             <FooterLink to="/OurInitiatives">Initiatives</FooterLink>
             <FooterLink to="/Campaigns">Campaigns</FooterLink>
             <FooterLink to="/Impact">Impact &amp; Outcomes</FooterLink>
-            <FooterLink to="/Media">Gallery</FooterLink>
             <FooterLink to="/Blog">Blog &amp; Stories</FooterLink>
           </FooterColumn>
           <FooterColumn label="Help &amp; Learning">
@@ -129,7 +126,6 @@ export default function FooterSection() {
             <FooterLink to="/Contact">Contact &amp; Enquiry</FooterLink>
           </FooterColumn>
           <FooterColumn label="Support Us">
-            <FooterLink to="/Donate">Donate / Support</FooterLink>
             <FooterLink to="/Donor">Donor Registration</FooterLink>
             <FooterLink to="/FundingPartnerships">Funding &amp; CSR</FooterLink>
             <FooterLink to="/CSRPartnership">Corporate Partnership</FooterLink>
@@ -181,7 +177,6 @@ export default function FooterSection() {
             <Link to="/PrivacyPolicy" className="hover:text-[#ffc46b]">Privacy Policy</Link>
             <Link to="/CookiePolicy" className="hover:text-[#ffc46b]">Cookie Policy</Link>
             <Link to="/TermsAndConditions" className="hover:text-[#ffc46b]">Terms of Use</Link>
-            <Link to="/Contact" className="hover:text-[#ffc46b]">Contact</Link>
             <Link to="/NGO-in-Rewa" className="hover:text-[#ffc46b]">NGO in Rewa</Link>
             <Link to="/NGO-in-Madhya-Pradesh" className="hover:text-[#ffc46b]">NGO in Madhya Pradesh</Link>
             <Link to="/Donate-NGO-Madhya-Pradesh" className="hover:text-[#ffc46b]">Donate to an NGO in MP</Link>

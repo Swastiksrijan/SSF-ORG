@@ -85,8 +85,8 @@ const Header = () => {
 
   const navItems = [
     { name: "Home", path: "/" },
-    { name: "About Us", path: "/About", subItems: [{ name: "Mission & Vision", path: "/Mission" }, { name: "Our Objectives", path: "/Objectives" }, { name: "Meet Our Team", path: "/Team" }, { name: "Founder Profile", path: "/Founder" }, { name: "Bharat Vikas Model", path: "/BharatVikasModel" }, { name: "Transparency & Records", path: "/Transparency" }] },
-    { name: "Our Work", path: "/BharatVikasModel", subItems: [{ name: "Bharat Vikas Model", path: "/BharatVikasModel" }, { name: "Initiatives", path: "/OurInitiatives" }, { name: "Campaign", path: "/Campaign" }, { name: "Impact", path: "/Impact" }, { name: "Gallery", path: "/Media" }] }
+    { name: "About Us", path: "/About", subItems: [{ name: "Mission & Vision", path: "/Mission" }, { name: "Our Objectives", path: "/Objectives" }, { name: "Meet Our Team", path: "/Team" }, { name: "Founder Profile", path: "/Founder" }, { name: "Transparency & Records", path: "/Transparency" }] },
+    { name: "Our Work", path: "/BharatVikasModel", subItems: [{ name: "Initiatives", path: "/OurInitiatives" }, { name: "Campaign", path: "/Campaign" }, { name: "Impact", path: "/Impact" }, { name: "Gallery", path: "/Media" }] }
   ];
 
   const joinLinks = [
@@ -98,19 +98,13 @@ const Header = () => {
 
   const moreLinks = [
     { to: "/FundingPartnerships", label: "Funding & CSR" },
-    { to: "/Impact", label: "Impact & Transparency" },
-    { to: "/Media", label: "Gallery" },
     { to: "/Blog", label: "Blog & Stories" },
     { to: "/ComplaintGrievance", label: "Complaints & Grievance" },
     { to: "/HelpCentre", label: "Help Centre & Learning Hub" },
   ];
   const moreActive = moreLinks.some(link => isActive(link.to));
 
-  const getInvolvedItems = [
-    { name: "Volunteer / स्वयंसेवक", path: "/Volunteer" },
-    { name: "Membership / सदस्यता", path: "/Members" },
-    { name: "Internship / इंटर्नशिप", path: "/Internship" }
-  ];
+  const getInvolvedItems = joinLinks.map(link => ({ name: link.label, path: link.to }));
 
   const account = user && (
     <div className="absolute right-0 top-12 w-64 bg-white text-[#12345A] rounded-2xl shadow-2xl border border-[#EAF0F6] p-2 z-[80]">
@@ -185,6 +179,8 @@ const Header = () => {
       {user && <><Link to="/UserPortal" onClick={closeMenu} className="block w-full mb-3 py-3.5 rounded-2xl bg-[#12345A] text-white text-center font-extrabold tracking-wide">My SSF Dashboard</Link><button type="button" onClick={() => { closeMenu(); logout(); }} className="block w-full mb-5 py-3.5 rounded-2xl border border-[#F6CEC0] text-[#A73800] font-extrabold tracking-wide">Logout</button></>}
       {navItems.map(item => item.subItems ? <div key={item.name} className="border-b"><div className="flex items-center">{item.static ? <a href={item.path} onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">{item.name}</a> : <Link to={item.path} onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">{item.name}</Link>}<button type="button" aria-label={`Toggle ${item.name} submenu`} aria-expanded={mobileSubMenu === item.name} onClick={() => toggleMobileSubMenu(item.name)} className="p-4 text-[#12345A]"><IoIosArrowDown className={`transition-transform duration-200 ${mobileSubMenu === item.name ? "rotate-180" : ""}`} /></button></div>{mobileSubMenu === item.name && <div className="pl-4 pb-2 border-l-2 border-[#F7A814]/30">{item.subItems.map(sub => sub.static ? <a key={sub.name} href={sub.path} onClick={closeMenu} className="block py-3 text-[#26343D]">{sub.name}</a> : <Link key={sub.name} to={sub.path} onClick={closeMenu} className="block py-3 text-[#26343D]">{sub.name}</Link>)}</div>}</div> : item.static ? <a key={item.name} href={item.path} onClick={closeMenu} className="block py-4 border-b text-lg font-bold text-[#12345A]">{item.name}</a> : <Link key={item.name} to={item.path} onClick={closeMenu} className="block py-4 border-b text-lg font-bold text-[#12345A]">{item.name}</Link>)}
       <div className="border-b"><div className="flex items-center"><Link to="/GetInvolved" onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">Join &amp; Participate</Link><button type="button" aria-label="Toggle Get Involved submenu" aria-expanded={mobileSubMenu === "Get Involved"} onClick={() => toggleMobileSubMenu("Get Involved")} className="p-4 text-[#12345A]"><IoIosArrowDown className={`transition-transform duration-200 ${mobileSubMenu === "Get Involved" ? "rotate-180" : ""}`} /></button></div>{mobileSubMenu === "Get Involved" && <div className="pl-4 pb-2 border-l-2 border-[#F7A814]/30">{getInvolvedItems.map(item => <Link key={item.name} to={item.path} onClick={closeMenu} className="block py-3 text-[#26343D]">{item.name}</Link>)}</div>}</div>
+      <div className="border-b"><div className="flex items-center"><span className="flex-1 py-4 text-lg font-bold text-[#12345A]">More</span></div><div className="pl-4 pb-2 border-l-2 border-[#F7A814]/30">{moreLinks.map(link => <Link key={link.to} to={link.to} onClick={closeMenu} className="block py-3 text-[#26343D]">{link.label}</Link>)}</div></div>
+      <Link to="/Donate" onClick={closeMenu} className="mt-3 block rounded-2xl bg-[#F7A814] py-3.5 text-center font-extrabold text-[#12345A]">Donate / दान करें</Link>
       <Link to="/Contact" onClick={closeMenu} className="block py-4 border-b text-lg font-bold text-[#12345A]">Contact</Link>
     </nav></div>}
     <AuthModal open={authOpen} initialMode={authMode} onClose={() => setAuthOpen(false)} onAuthSuccess={setUser} />
