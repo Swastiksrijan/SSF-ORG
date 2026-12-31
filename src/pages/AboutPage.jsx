@@ -209,13 +209,13 @@ export default function AboutPage() {
         <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-[#87CEEB]/12 blur-3xl" aria-hidden="true" />
         <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#87CEEB]/10 blur-3xl" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto flex min-h-[440px] max-w-7xl items-center px-5 py-10 sm:min-h-[520px] sm:px-8 sm:py-12 lg:min-h-[600px] lg:px-12">
+        <div className="relative z-10 mx-auto flex min-h-[420px] max-w-7xl items-start px-5 pb-10 pt-4 sm:min-h-[500px] sm:px-8 sm:pb-12 lg:min-h-[580px] lg:items-center lg:px-12">
           <Motion.div
             initial="hidden"
             animate="visible"
             variants={fadeUp}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="grid w-full items-center gap-9 lg:grid-cols-[1.14fr_0.86fr] lg:gap-12 xl:gap-16"
+            className="grid w-full items-start gap-9 lg:grid-cols-[1.14fr_0.86fr] lg:items-center lg:gap-12 xl:gap-16"
           >
             <div className="max-w-3xl">
               <div className="relative -top-5 inline-flex max-w-full flex-col items-center rounded-2xl border border-[#FFD88A]/60 bg-gradient-to-r from-[#092541]/90 via-[#12345A]/85 to-[#176447]/80 px-3 py-1.5 text-center shadow-[0_10px_35px_-12px_rgba(247,168,20,0.65)] backdrop-blur-md sm:rounded-full sm:px-5 sm:py-2 lg:-top-12 lg:px-6 lg:py-2.5">

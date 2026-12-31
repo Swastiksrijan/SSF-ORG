@@ -134,7 +134,7 @@ export default function ImpactPage() {
                 <div className="absolute inset-0 bg-[#071D34]/60" />
                 <div className="absolute inset-0 bg-gradient-to-b from-[#071D34]/35 via-[#071D34]/50 to-[#071D34]/95" />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#071D34]/45 via-transparent to-[#071D34]/35" />
-                <div className="relative z-10 flex min-h-[420px] items-center justify-center px-4 py-10 sm:min-h-[500px] sm:px-6 sm:py-12 lg:min-h-[580px] lg:px-8">
+                <div className="relative z-10 flex min-h-[340px] items-start justify-center px-4 pb-10 pt-6 sm:min-h-[440px] sm:px-6 sm:pb-12 lg:min-h-[520px] lg:items-center lg:px-8">
                     <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="max-w-4xl text-center">
                         <div className="mx-auto rounded-3xl border border-white/20 bg-[#071D34]/55 px-5 py-7 shadow-2xl backdrop-blur-md sm:px-10 sm:py-9">
                             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#F7A814] sm:text-sm">Swastik Srijan Foundation · Since 2013</p>
