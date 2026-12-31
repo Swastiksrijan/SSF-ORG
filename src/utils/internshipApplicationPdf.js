@@ -186,7 +186,7 @@ function sheetHtml({ applicationNo, submittedAt, rows, data }) {
     <p class="declare">मैं घोषणा करता/करती हूँ कि ऊपर दी गई जानकारी सत्य है। मैं समझता/समझती हूँ कि यह इंटर्नशिप निःशुल्क एवं अवैतनिक है — यात्रा, भोजन, आवास आदि का व्यय स्वयं वहन करना होगा। किसी भी चरण पर कोई शुल्क नहीं लिया जाता।</p>
     <p class="declare-en">I confirm the information above is true. I understand this internship is free and unpaid and that I bear my own expenses. No fee is charged at any stage.</p>
     <div class="sign"><div><span class="signspace"></span><span class="line"></span><span class="cap">हस्ताक्षर / Signature</span><strong class="signed">${esc(data.signedName || '')}</strong><span class="cap">नाम / Name${data.signedPlace ? ` · स्थान / place: ${esc(data.signedPlace)}` : ''}</span></div></div>
-    <p class="foot">इस प्रति को प्रिंट करें, नीचे हस्ताक्षर करें और स्कैन/फोटो info@swastiksrijan.org या WhatsApp +91 97183 46691 पर भेजें। · Print this copy, sign it, and send the scan or photo to info@swastiksrijan.org.</p>
+    <p class="foot">यह प्रति प्रिंट करें, नीचे हाथ से हस्ताक्षर करें और स्कैन/फोटो ईमेल पर info@swastiksrijan.org भेजें। ऑनलाइन लिखा नाम हस्ताक्षर नहीं माना जाता। · Print this copy, sign it by hand and email the scan to info@swastiksrijan.org.</p>
   </div>`;
 }
 

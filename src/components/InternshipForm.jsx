@@ -296,10 +296,13 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
 
       <Section n="10" hi="घोषणा एवं हस्ताक्षर" en="Declaration & signature" />
       <p className="mb-2 text-xs leading-relaxed text-zinc-600">मैं घोषणा करता/करती हूँ कि ऊपर दी गई जानकारी सत्य है और मैंने इंटर्नशिप नीति पढ़ी है।</p>
+      <p className="mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold leading-relaxed text-amber-900">
+        ऑनलाइन नाम लिखना हस्ताक्षर नहीं माना जाता। हस्ताक्षर सिर्फ़ प्रिंट की गई प्रति पर ही मान्य है।
+      </p>
       <ol className="mb-3 space-y-1.5 rounded-xl border border-[#DCE6F0] bg-[#F6FAFD] p-3 text-xs leading-relaxed text-[#12345A]">
         <li><strong>1.</strong> यह फॉर्म ऑनलाइन जमा करें — आवेदन क्रमांक और आपका निजी लिंक तुरंत मिलेगा।</li>
-        <li><strong>2.</strong> फिर आवेदन की प्रति <strong>डाउनलोड करें → प्रिंट करें → नीचे हाथ से हस्ताक्षर करें</strong>{" "}(<a className="font-bold text-[#176447] underline" href="/forms/SSF-Internship-Application-Form.pdf" download>खाली फॉर्म PDF</a>, जमा करने के बाद आपकी भरी हुई प्रति भी मिलेगी)।</li>
-        <li><strong>3.</strong> हस्ताक्षर किया हुआ फॉर्म <strong>भेजें</strong> — ईमेल <a className="font-bold text-[#176447] underline" href="mailto:info@swastiksrijan.org">info@swastiksrijan.org</a> या WhatsApp <a className="font-bold text-[#176447] underline" href="https://wa.me/919718346691" target="_blank" rel="noreferrer">+91 97183 46691</a> पर (फोटो/स्कैन भी चलेगा)।</li>
+        <li><strong>2.</strong> आवेदन की प्रति <strong>डाउनलोड करें → प्रिंट करें → नीचे हाथ से हस्ताक्षर करें</strong>{" "}(<a className="font-bold text-[#176447] underline" href="/forms/SSF-Internship-Application-Form.pdf" download>खाली फॉर्म PDF</a>, जमा करने के बाद आपकी भरी हुई प्रति भी मिलेगी)।</li>
+        <li><strong>3.</strong> हस्ताक्षर किया हुआ फॉर्म <strong>ईमेल पर भेजें</strong> — <a className="font-bold text-[#176447] underline" href="mailto:info@swastiksrijan.org?subject=Internship%20application%20-%20signed%20copy">info@swastiksrijan.org</a>{" "}(फोटो या स्कैन भी चलेगा, बस नाम और आवेदन क्रमांक साफ़ दिखे)। ईमेल न हो तो WhatsApp <a className="font-bold text-[#176447] underline" href="https://wa.me/919718346691" target="_blank" rel="noreferrer">+91 97183 46691</a> पर भेजें।</li>
       </ol>
       <p className="mb-2 text-xs leading-relaxed text-zinc-600">नीचे अपना नाम और स्थान उसी तरह लिखें जैसे प्रिंट की गई प्रति पर हस्ताक्षर के साथ लिखेंगे — यह प्रिंट प्रति पर छप जाएगा।</p>
       <div className="ssf-form-grid ssf-form-grid-2">
