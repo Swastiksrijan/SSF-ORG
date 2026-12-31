@@ -24,7 +24,9 @@ const sequelize = require('../config/database');
 const InternshipApplication = require('../models/InternshipApplication');
 const InternshipAttendance = require('../models/InternshipAttendance');
 const InternshipDailyReport = require('../models/InternshipDailyReport');
+const InternshipVerification = require('../models/InternshipVerification');
 const { router: pipeline } = require('../routes/internshipPipelineRoutes');
+const internshipRoutes = require('../routes/internshipRoutes');
 const documentRoutes = require('../routes/userDocumentRoutes');
 
 let passed = 0; let failed = 0;
@@ -51,10 +53,12 @@ async function main() {
   await InternshipApplication.sync();
   await InternshipAttendance.sync();
   await InternshipDailyReport.sync();
+  await InternshipVerification.sync();
   const app = express();
   app.use(express.json());
   app.use('/api', pipeline);
   app.use('/api', documentRoutes);
+  app.use('/api', internshipRoutes);
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
   const admin = { Authorization: 'Bearer test-token', 'Content-Type': 'application/json' };
@@ -152,6 +156,29 @@ async function main() {
   ok('the intern ID verifies', idVerify.valid === true && idVerify.name === 'Aarav Sharma', JSON.stringify(idVerify).slice(0, 120));
   const certVerify = await (await fetch(`${base}/api/verify/SSF-ICERT-2026-0001`)).json();
   ok('the certificate verifies', certVerify.valid === true && certVerify.type === 'Internship Completion Certificate', JSON.stringify(certVerify).slice(0, 140));
+
+  console.log('\nThe paper slip is the verification, so saving it moves the record on:');
+  const second = await InternshipApplication.create({
+    applicationNo: 'SSF/APP/26/0002', fullName: 'Ira Verma', email: 'ira@example.com', phone: '9812345670',
+    college: 'Rewa College', course: 'B.A.', internshipType: 'women_child', programmeType: 'internship',
+    mode: 'online', duration: '1 month', status: 'pending',
+  });
+  const partial = await post(`/api/admin/internships/${second.id}/verification`, { applicantName: 'Ira Verma', status: 'incomplete' });
+  ok('an incomplete slip is accepted', partial.status === 201, `HTTP ${partial.status}`);
+  const partialApp = await (await get('/api/admin/internships')).json();
+  const stillPending = partialApp.find((r) => r.id === second.id);
+  ok('an incomplete slip does not verify the record', !stillPending.verifiedAt && !stillPending.serialNo, JSON.stringify({ verified: stillPending.verifiedAt, serial: stillPending.serialNo }));
+
+  const slip = await post(`/api/admin/internships/${second.id}/verification`, {
+    applicantName: 'Ira Verma', status: 'complete', medium: 'online', platform: 'Google Meet',
+    verifiedTime: '4:00 pm', idType: 'aadhaar', idLast4: '4321', verifierName: 'Office Desk', consentAccepted: true,
+  });
+  const slipBody = await slip.json();
+  ok('the completed slip is saved', [200, 201].includes(slip.status) && /^SSF\/VER\//.test(slipBody.data?.verificationNo || ''), `HTTP ${slip.status} ${slipBody.data?.verificationNo || ''}`);
+  const afterSlip = (await (await get('/api/admin/internships')).json()).find((r) => r.id === second.id);
+  ok('the slip verifies the record', Boolean(afterSlip.verifiedAt), JSON.stringify(afterSlip.verifiedAt));
+  ok('the serial is reserved with the slip', afterSlip.serialNo === '0002', afterSlip.serialNo);
+  ok('the applicant gets a page token from the slip', /^[a-f0-9]{48}$/.test(afterSlip.portalToken || ''), String(afterSlip.portalToken || '').slice(0, 8));
 
   server.close();
   await sequelize.close();

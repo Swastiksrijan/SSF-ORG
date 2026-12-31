@@ -4,6 +4,7 @@ import ImsLayout from '../ImsLayout';
 import { Badge, Button, Card, Empty, SectionHero } from '../ui';
 import { useLabel } from '../LangContext';
 import { ims } from '../api';
+import InternVerificationModal from '../InternVerificationModal';
 
 // The stage is read from the record's own dates on the server, so the board and
 // the intern's page can never disagree about where a case stands.
@@ -42,6 +43,7 @@ export default function ImsInterns() {
   const [query, setQuery] = useState('');
   const [stage, setStage] = useState('');
   const [openId, setOpenId] = useState('');
+  const [verifyFor, setVerifyFor] = useState(null);
   const [work, setWork] = useState(null);
   const [form, setForm] = useState({ supervisor: '', validFrom: '', validTill: '', rating: '', note: '', when: '', meeting: '', outcome: 'selected', feedbackRating: '', feedbackNote: '' });
 
@@ -202,8 +204,8 @@ export default function ImsInterns() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  <button type="button" disabled={busy || Boolean(open.verifiedAt)} onClick={() => act(L(['Verify', 'सत्यापित करें']), () => ims.internVerify(open.id, { verifiedBy: localStorage.getItem('ssf_admin_user') || 'SSF Office' }))} className="rounded-lg bg-[#12345A] px-3 py-2 text-[11px] font-black text-white disabled:opacity-40">
-                    <Icons.ShieldCheck className="mr-1 inline h-3.5 w-3.5" />{open.verifiedAt ? L(['Verified', 'सत्यापित']) : L(['Verify identity', 'पहचान सत्यापित करें'])}
+                  <button type="button" disabled={busy} onClick={() => setVerifyFor(open)} className={`rounded-lg px-3 py-2 text-[11px] font-black text-white ${open.verifiedAt ? 'bg-[#176447]' : 'bg-[#12345A]'}`}>
+                    <Icons.ShieldCheck className="mr-1 inline h-3.5 w-3.5" />{open.verifiedAt ? L(['Verification slip', 'सत्यापन पर्ची']) : L(['Verify on a call', 'कॉल पर सत्यापित करें'])}
                   </button>
                   <button type="button" disabled={busy || Boolean(open.joiningLetterId)} onClick={() => act(L(['Selection letter', 'चयन पत्र']), () => ims.internIssue(open.id, { document: 'letter', supervisor: form.supervisor }))} className="rounded-lg bg-[#176447] px-3 py-2 text-[11px] font-black text-white disabled:opacity-40">
                     <Icons.FileSignature className="mr-1 inline h-3.5 w-3.5" />{open.joiningLetterId ? L(['Letter issued', 'पत्र जारी']) : L(['Issue letter', 'पत्र जारी करें'])}
@@ -232,9 +234,15 @@ export default function ImsInterns() {
                 </div>
 
                 <div className="space-y-2 rounded-xl border border-zinc-200 p-3">
-                  <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">{L(['Video call (interview)', 'वीडियो कॉल (साक्षात्कार)'])}</p>
+                  <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">{L(['Google Meet / video call', 'Google Meet / वीडियो कॉल'])}</p>
+                  <div className="rounded-lg bg-white px-2 py-1.5 text-[11px] font-semibold text-zinc-600">
+                    <p className="font-black text-[#12345A]">{open.applicationNo} · {open.fullName}</p>
+                    <p>{open.email} · {open.phone}</p>
+                    <p>{open.internshipType || '—'} · {open.duration || '—'} · {open.mode || '—'}</p>
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     <input value={form.when} onChange={(event) => setForm((state) => ({ ...state, when: event.target.value }))} placeholder={L(['e.g. 5 Jan, 4:00 pm', 'जैसे 5 जन, शाम 4:00'])} className="min-w-[140px] flex-1 rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]" />
+                    <input value={form.meeting} onChange={(event) => setForm((state) => ({ ...state, meeting: event.target.value }))} placeholder={L(['Paste a Google Meet link (optional)', 'Google Meet लिंक चिपकाएँ (वैकल्पिक)'])} className="min-w-[180px] flex-1 rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]" />
                     <Button variant="ghost" icon="Video" onClick={() => act(L(['Meeting link', 'मीटिंग लिंक']), () => ims.internMeeting(open.id, { when: form.when, link: form.meeting }))} disabled={busy}>{L(['Create & send', 'बनाएँ और भेजें'])}</Button>
                   </div>
                   {open.meetingLink && <a href={open.meetingLink} target="_blank" rel="noreferrer" className="block truncate text-[11px] font-bold text-[#176447]">{open.meetingLink}</a>}
@@ -327,6 +335,17 @@ export default function ImsInterns() {
           </Card>
         </div>
       </div>
+      {verifyFor && (
+        <InternVerificationModal
+          record={verifyFor}
+          onClose={() => setVerifyFor(null)}
+          onSaved={(res) => {
+            setNotice(res?.message || L(['Verification saved.', 'सत्यापन सुरक्षित हुआ।']));
+            load();
+            if (openId) loadWork(openId);
+          }}
+        />
+      )}
     </ImsLayout>
   );
 }

@@ -8,7 +8,7 @@ const InternshipApplication = require('../models/InternshipApplication');
 const InternshipVerification = require('../models/InternshipVerification');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
 const { canonicalSiteUrl } = require('../services/siteUrl');
-const { Op } = require('sequelize');
+const { Op, fn, col } = require('sequelize');
 const router = express.Router();
 const { uploadStorage, fileUrl: storedUrl, removeFile: dropStored, keyOf, getFile } = require('../services/storage');
 const storage = uploadStorage('internships', { private: true });
@@ -302,6 +302,20 @@ const nextVerificationNo = async () => {
     return `${prefix}${String(count + 1).padStart(4, '0')}`;
 };
 
+// A completed slip IS the verification: saving it reserves the serial and opens
+// the applicant's page, exactly as the plain verify button does.
+const verifyFromSlip = async (application, payload, actor) => {
+    if (payload.status !== 'complete' || application.verifiedAt) return null;
+    const updates = { verifiedAt: new Date(), verifiedBy: payload.verifierName || payload.recordedBy || actor || 'SSF Office' };
+    if (!application.serialNo) {
+        const row = await InternshipApplication.findOne({ attributes: [[fn('MAX', col('serialNo')), 'max']], raw: true });
+        updates.serialNo = String((Number(row?.max) || 0) + 1).padStart(4, '0');
+    }
+    if (!application.portalToken) updates.portalToken = crypto.randomBytes(24).toString('hex');
+    await application.update(updates);
+    return updates;
+};
+
 router.get('/admin/verifications', requireAdminAuth, async (_req, res) => {
     try {
         const rows = await InternshipVerification.findAll({ order: [['createdAt', 'DESC']], limit: 300 });
@@ -338,10 +352,12 @@ router.post('/admin/internships/:id/verification', requireAdminAuth, async (req,
         };
         if (existing) {
             await existing.update({ ...data, verificationNo: existing.verificationNo || await nextVerificationNo() });
-            return res.json({ status: 'success', message: 'Verification slip updated.', data: existing });
+            const verified = await verifyFromSlip(application, data, req.adminUser);
+            return res.json({ status: 'success', message: verified ? 'Verification slip updated and the record verified.' : 'Verification slip updated.', data: existing, verified });
         }
         const created = await InternshipVerification.create({ ...data, verificationNo: await nextVerificationNo() });
-        return res.status(201).json({ status: 'success', message: 'Verification slip issued.', data: created });
+        const verified = await verifyFromSlip(application, data, req.adminUser);
+        return res.status(201).json({ status: 'success', message: verified ? 'Verification slip issued and the record verified.' : 'Verification slip issued.', data: created, verified });
     } catch (error) {
         console.error('❌ Verification save error:', error);
         if (databaseUnavailableResponse(res, error)) return;
