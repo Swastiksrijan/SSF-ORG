@@ -92,7 +92,14 @@ const InternshipApplication = sequelize.define('InternshipApplication', {
     evaluationRating: { type: DataTypes.INTEGER, allowNull: true },
     evaluationNote: { type: DataTypes.TEXT, allowNull: true },
     meetingLink: { type: DataTypes.STRING(255), allowNull: true },
-    meetingAt: { type: DataTypes.DATE, allowNull: true }
+    meetingAt: { type: DataTypes.DATE, allowNull: true },
+    // What came out of the video call: the office records the outcome and a short
+    // note so the applicant sees the same feedback on their own page.
+    meetingOutcome: { type: DataTypes.STRING(60), allowNull: true },
+    meetingFeedbackRating: { type: DataTypes.INTEGER, allowNull: true },
+    meetingFeedbackNote: { type: DataTypes.TEXT, allowNull: true },
+    meetingFeedbackBy: { type: DataTypes.STRING(120), allowNull: true },
+    meetingFeedbackAt: { type: DataTypes.DATE, allowNull: true }
 }, { timestamps: true });
 
 module.exports = InternshipApplication;

@@ -43,7 +43,7 @@ export default function ImsInterns() {
   const [stage, setStage] = useState('');
   const [openId, setOpenId] = useState('');
   const [work, setWork] = useState(null);
-  const [form, setForm] = useState({ supervisor: '', validFrom: '', validTill: '', rating: '', note: '', when: '', meeting: '' });
+  const [form, setForm] = useState({ supervisor: '', validFrom: '', validTill: '', rating: '', note: '', when: '', meeting: '', outcome: 'selected', feedbackRating: '', feedbackNote: '' });
 
   const load = useCallback(() => {
     setBusy(true);
@@ -67,7 +67,7 @@ export default function ImsInterns() {
 
   useEffect(() => {
     if (!open) return;
-    setForm({ supervisor: open.supervisor || '', validFrom: day(open.validFrom) || day(open.startDate), validTill: day(open.validTill), rating: open.evaluationRating || '', note: open.evaluationNote || '', when: '', meeting: open.meetingLink || '' });
+    setForm({ supervisor: open.supervisor || '', validFrom: day(open.validFrom) || day(open.startDate), validTill: day(open.validTill), rating: open.evaluationRating || '', note: open.evaluationNote || '', when: '', meeting: open.meetingLink || '', outcome: open.meetingOutcome || 'selected', feedbackRating: open.meetingFeedbackRating || '', feedbackNote: open.meetingFeedbackNote || '' });
   }, [open]);
 
   const act = async (label, run) => {
@@ -238,6 +238,22 @@ export default function ImsInterns() {
                     <Button variant="ghost" icon="Video" onClick={() => act(L(['Meeting link', 'मीटिंग लिंक']), () => ims.internMeeting(open.id, { when: form.when, link: form.meeting }))} disabled={busy}>{L(['Create & send', 'बनाएँ और भेजें'])}</Button>
                   </div>
                   {open.meetingLink && <a href={open.meetingLink} target="_blank" rel="noreferrer" className="block truncate text-[11px] font-bold text-[#176447]">{open.meetingLink}</a>}
+                  <div className="mt-2 grid gap-2 rounded-lg bg-[#F7F9FC] p-2 sm:grid-cols-[130px_70px_1fr_auto]">
+                    <select value={form.outcome} onChange={(event) => setForm((state) => ({ ...state, outcome: event.target.value }))} className="rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]">
+                      <option value="selected">{L(['Selected', 'चयनित'])}</option>
+                      <option value="on-hold">{L(['On hold', 'विचाराधीन'])}</option>
+                      <option value="reschedule">{L(['Reschedule', 'फिर से बात'])}</option>
+                      <option value="not-selected">{L(['Not selected', 'चयनित नहीं'])}</option>
+                    </select>
+                    <input value={form.feedbackRating} onChange={(event) => setForm((state) => ({ ...state, feedbackRating: event.target.value }))} placeholder="1-5" className="rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]" />
+                    <input value={form.feedbackNote} onChange={(event) => setForm((state) => ({ ...state, feedbackNote: event.target.value }))} placeholder={L(['What came out of the call', 'बातचीत का नतीजा'])} className="min-w-0 rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]" />
+                    <Button variant="ghost" icon="MessageSquare" disabled={busy} onClick={() => act(L(['Meeting feedback', 'मीटिंग फीडबैक']), () => ims.internFeedback(open.id, { outcome: form.outcome, rating: form.feedbackRating, note: form.feedbackNote }))}>{L(['Save', 'सहेजें'])}</Button>
+                  </div>
+                  {open.meetingFeedbackAt && (
+                    <p className="text-[11px] font-semibold text-zinc-600">
+                      {L(['Last note', 'पिछला नतीजा'])}: {open.meetingOutcome} · {open.meetingFeedbackRating ? `${open.meetingFeedbackRating}/5 · ` : ''}{open.meetingFeedbackNote || '—'}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap gap-2">

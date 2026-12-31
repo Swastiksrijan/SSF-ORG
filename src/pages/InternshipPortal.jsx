@@ -34,6 +34,13 @@ const call = async (path, body) => {
   return data;
 };
 
+const OUTCOME_LABEL = {
+  selected: 'चयनित · Selected',
+  'on-hold': 'विचाराधीन · On hold',
+  reschedule: 'फिर से बात · Reschedule',
+  'not-selected': 'चयनित नहीं · Not selected',
+};
+
 export default function InternshipPortal() {
   const { t = '' } = useSearch({ strict: false });
   const [data, setData] = useState(null);
@@ -249,6 +256,17 @@ export default function InternshipPortal() {
                   <a href={data.meetingLink} target="_blank" rel="noreferrer" className="mt-2 flex items-center gap-2 rounded-xl border border-[#176447]/30 bg-[#F4FAF6] px-3 py-2 text-[11px] font-black text-[#176447]">
                     <Video className="h-3.5 w-3.5" /> ऑनलाइन बैठक में जुड़ें
                   </a>
+                )}
+                {data.meetingFeedback && (
+                  <div className="mt-2 rounded-xl border border-slate-200 bg-[#F7F9FC] px-3 py-2">
+                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">बैठक का नतीजा · Meeting note</p>
+                    <p className="text-[11px] font-black text-[#12345A]">
+                      {OUTCOME_LABEL[data.meetingFeedback.outcome] || data.meetingFeedback.outcome}
+                      {data.meetingFeedback.rating ? ` · ${data.meetingFeedback.rating}/5` : ''}
+                      {data.meetingFeedback.at ? ` · ${day(data.meetingFeedback.at)}` : ''}
+                    </p>
+                    {data.meetingFeedback.note && <p className="text-[11px] font-semibold text-slate-600">{data.meetingFeedback.note}</p>}
+                  </div>
                 )}
               </section>
 

@@ -72,6 +72,7 @@ async function main() {
   console.log('\nOnly the office can move a record:');
   ok('without a token the pipeline is closed', (await post(`/api/admin/internships/${id}/verify`, {}, json)).status === 401);
   ok('a letter cannot come before verification', (await post(`/api/admin/internships/${id}/issue`, { document: 'letter' })).status === 409);
+  ok('a meeting note cannot come before verification', (await post(`/api/admin/internships/${id}/feedback`, { outcome: 'selected' })).status === 409);
 
   console.log('\nVerification reserves the serial and opens the intern page:');
   const verified = await post(`/api/admin/internships/${id}/verify`, { verifiedBy: 'Office' });
@@ -80,6 +81,14 @@ async function main() {
   ok('serial 0001 is reserved', verifiedBody.data.serialNo === '0001', verifiedBody.data.serialNo);
   ok('the applicant gets a page token', /^[a-f0-9]{48}$/.test(verifiedBody.data.portalToken || ''), String(verifiedBody.data.portalToken || '').slice(0, 10));
   const token = verifiedBody.data.portalToken;
+
+  console.log('\nThe office records what came out of the video call:');
+  const feedback = await post(`/api/admin/internships/${id}/feedback`, { outcome: 'on-hold', rating: 9, note: 'Documents pending; call again next week.' });
+  const feedbackBody = await feedback.json();
+  ok('the meeting note is saved', feedback.status === 200 && feedbackBody.data.meetingOutcome === 'on-hold', `HTTP ${feedback.status}`);
+  ok('the rating stays inside 1-5', feedbackBody.data.meetingFeedbackRating === 5, String(feedbackBody.data.meetingFeedbackRating));
+  const feedbackPortal = await (await get(`/api/internship/portal?t=${token}`, {})).json();
+  ok('the applicant sees the same note', feedbackPortal.data.meetingFeedback?.outcome === 'on-hold' && /Documents pending/.test(feedbackPortal.data.meetingFeedback?.note || ''), JSON.stringify(feedbackPortal.data.meetingFeedback));
 
   console.log('\nThe selection letter is issued, then acknowledged by the intern:');
   const letter = await post(`/api/admin/internships/${id}/issue`, { document: 'letter', supervisor: 'Dr. Meera' });

@@ -236,6 +236,43 @@ router.post('/admin/internships/:id/notify', requireAdminAuth, async (req, res) 
 // ---- office: online meeting ---------------------------------------------
 // The room is created on the free public Jitsi service, so no calendar account
 // or API key is needed; a Google Meet link can still be pasted instead.
+// The video call is where the office actually meets the applicant, so its outcome
+// is recorded once and shown to the applicant on their own page.
+router.post('/admin/internships/:id/feedback', requireAdminAuth, async (req, res) => {
+    try {
+        const application = await InternshipApplication.findByPk(req.params.id);
+        if (!application) return res.status(404).json({ message: 'Internship application not found.' });
+        if (!application.verifiedAt && !application.meetingLink) return res.status(409).json({ message: 'Record the verification or the meeting first, then save what came out of it.' });
+        const outcome = ['selected', 'on-hold', 'not-selected', 'reschedule'].includes(String(req.body?.outcome)) ? String(req.body.outcome) : 'selected';
+        const rating = req.body?.rating != null && req.body.rating !== '' ? Math.max(1, Math.min(5, Number(req.body.rating))) : null;
+        await application.update({
+            meetingOutcome: outcome,
+            meetingFeedbackRating: Number.isFinite(rating) ? rating : null,
+            meetingFeedbackNote: str(req.body?.note, 1200),
+            meetingFeedbackBy: str(req.body?.by, 120) || 'SSF Office',
+            meetingFeedbackAt: new Date(),
+        });
+        const text = `SSF internship — meeting note\n${application.applicationNo || ''} · ${application.fullName}\nOutcome: ${outcome}${str(req.body?.note, 1200) ? `\n${str(req.body?.note, 1200)}` : ''}`;
+        let email = { sent: false, reason: 'not requested' };
+        if (req.body?.sendEmail !== false && emailConfigured()) {
+            try {
+                await sendMail({
+                    from: '"SSF Internship"',
+                    to: application.email,
+                    subject: `Meeting note — ${application.applicationNo || 'SSF Internship'}`,
+                    text,
+                    html: mailShell('Meeting note', [`नमस्ते ${escapeHtml(application.fullName)},`, `Your online meeting with the Foundation is complete.`, `Outcome: <strong>${escapeHtml(outcome)}</strong>`, str(req.body?.note, 1200) ? escapeHtml(str(req.body?.note, 1200)) : '', 'You can see this on your own page at any time.'], 'Open my page', portalUrl(application)),
+                });
+                email = { sent: true };
+            } catch (error) { email = { sent: false, reason: error.message }; }
+        }
+        return res.json({ status: 'success', message: 'Meeting feedback saved.', data: await application.reload(), email, whatsappUrl: whatsappUrl(application.phone, text) });
+    } catch (error) {
+        console.error('❌ Internship feedback error:', error);
+        return res.status(500).json({ message: 'Unable to save the meeting feedback.' });
+    }
+});
+
 router.post('/admin/internships/:id/meeting', requireAdminAuth, async (req, res) => {
     try {
         const application = await InternshipApplication.findByPk(req.params.id);
@@ -351,6 +388,14 @@ const publicShape = (application, summary, attendance, reports) => ({
     stage: summary.stage,
     serialNo: application.serialNo,
     meetingLink: application.meetingLink,
+    meetingAt: application.meetingAt,
+    meetingFeedback: application.meetingFeedbackAt ? {
+        outcome: application.meetingOutcome,
+        rating: application.meetingFeedbackRating,
+        note: application.meetingFeedbackNote,
+        by: application.meetingFeedbackBy,
+        at: application.meetingFeedbackAt,
+    } : null,
     documents: {
         letter: application.joiningLetterId ? { number: application.joiningLetterId, issuedAt: application.letterIssuedAt, acceptedAt: application.letterAcceptedAt, acceptedName: application.letterAcceptedName, declinedAt: application.letterDeclinedAt } : null,
         assignment: application.assignmentId ? { number: application.assignmentId, issuedAt: application.assignmentIssuedAt } : null,
