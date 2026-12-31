@@ -143,7 +143,7 @@ async function main() {
   const html = await doc.text();
   ok('the ID card renders for the token holder', doc.status === 200 && /Intern ID/.test(html), `HTTP ${doc.status}`);
   ok('the card prints the no-authority line', /does not confer employment/.test(html));
-  ok('the card carries the Secretary signature and seal', /Amit Kumar Pandey/.test(html) && /signature-secretary\.png/.test(html) && /seal-sanstha\.png/.test(html) && /सचिव/.test(html));
+  ok('the card carries the Secretary signature and seal', /Amit Kumar Pandey/.test(html) && /signature-secretary\.png/.test(html) && /seal-stamp\.png/.test(html) && /सचिव/.test(html));
   ok('a wrong token gets nothing', (await fetch(`${base}/api/user-document/intern-id/SSF-INT-2026-0001?t=${'f'.repeat(48)}`)).status === 403);
   ok('the token opens nothing outside the internship documents', (await fetch(`${base}/api/user-document/membership-certificate/SSF-MCERT-2026-0001?t=${token}`)).status >= 400);
 
