@@ -910,7 +910,9 @@ function SettingsTab({ user, onLogout }) {
 function RecordsBoard({ user, volunteers, donors, internships, interests, onTab }) {
   const byNewest = (rows) => [...rows].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
   const newest = (rows) => byNewest(rows)[0] || null;
-  const membership = hasMembership(user) || (user?.status === "approved" && !!user?.memberId);
+  // A plain website signup is an account, not a membership: the card appears only
+  // once a membership application exists (the server then sends a category).
+  const membership = Boolean(user?.memberId || user?.memberCategory);
 
   const streams = [
     internships.length > 0 && {
