@@ -8,7 +8,7 @@ export default function PartnerWithUs() {
         <main className="w-full bg-white min-h-screen font-inria">
 
             {/* ================= HERO SECTION (Premium Heritage Blue) ================= */}
-            <section className="bg-[#12345A] text-white pt-48 pb-32 relative overflow-hidden px-6">
+            <section className="bg-[#12345A] text-white pt-48 pb-32 relative overflow-hidden px-6 ssf-hero-top">
                 <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:40px_40px]"></div>
                 <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#176447] opacity-[0.05] rounded-full blur-[100px]"></div>
 
@@ -22,7 +22,7 @@ export default function PartnerWithUs() {
                         <span className="text-[#176447] font-bold uppercase tracking-[0.3em] text-xs">
                             Strategic Collaboration • रणनीतिक सहयोग
                         </span>
-                        <h1 className="text-5xl md:text-8xl font-serif font-bold leading-tight">
+                        <h1 className="text-5xl md:text-8xl font-serif font-bold leading-tight ssf-hero-title">
                             Partner <span className="text-[#176447]">With Us</span>
                         </h1>
                         <h2 className="text-xl md:text-2xl text-zinc-400 italic">

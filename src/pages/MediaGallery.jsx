@@ -584,7 +584,7 @@ export default function MediaGallery() {
     <div className="w-full bg-zinc-50 font-inria min-h-screen">
 
       {/* ================= HERO SECTION ================= */}
-      <section className="bg-zinc-900 text-white pt-40 pb-24 px-4 relative overflow-hidden">
+      <section className="bg-zinc-900 text-white pt-40 pb-24 px-4 relative overflow-hidden ssf-hero-top">
         {/* Background Decorative Elements */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#12345A] opacity-5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-600 opacity-5 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"></div>
@@ -593,7 +593,7 @@ export default function MediaGallery() {
           <div className="inline-block bg-[#12345A]/20 text-[#12345A] px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-6">
             <FaCamera className="inline-block mr-2" /> Our Visual Journey
           </div>
-          <h1 className="text-5xl md:text-7xl font-black mb-8 leading-tight">
+          <h1 className="text-5xl md:text-7xl font-black mb-8 leading-tight ssf-hero-title">
             Media <span className="text-white">Gallery</span>
           </h1>
           <p className="text-zinc-300 text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed font-light">

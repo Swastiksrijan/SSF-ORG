@@ -38,7 +38,7 @@ const items = [
 export default function CookiePolicy() {
     return (
         <div className="min-h-screen bg-[#EAF0F6] text-[#12345A] font-sans">
-            <section className="relative overflow-hidden bg-[#12345A] pt-36 pb-20 px-5 sm:px-8">
+            <section className="relative overflow-hidden bg-[#12345A] pt-36 pb-20 px-5 sm:px-8 ssf-hero-top">
                 <div className="absolute inset-0 opacity-[0.08] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:28px_28px]" />
                 <div className="absolute -top-24 -right-20 w-72 h-72 rounded-full border border-[#176447]/30" />
                 <div className="absolute -bottom-36 -left-20 w-80 h-80 rounded-full border border-white/10" />
@@ -49,7 +49,7 @@ export default function CookiePolicy() {
                                 <div className="inline-flex items-center gap-2 rounded-full border border-[#176447]/40 bg-[#176447]/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#176447]">
                                     <FaCookieBite /> Website Policy
                                 </div>
-                                <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+                                <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight ssf-hero-title">
                                     Cookie <span className="text-[#176447]">Policy</span>
                                 </h1>
                                 <p className="mt-4 text-lg sm:text-xl text-zinc-200 leading-relaxed">

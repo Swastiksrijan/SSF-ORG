@@ -140,10 +140,10 @@ function BharatVikasModelPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#06182c]/95 via-[#09233c]/85 to-[#09233c]/55" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(247,168,20,.18),transparent_30%),radial-gradient(circle_at_85%_75%,rgba(18,160,180,.18),transparent_34%)]" />
         <div className="absolute inset-0 opacity-[.12]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px)", backgroundSize: "42px 42px" }} />
-        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-36">
+        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-36 ssf-hero-top">
           <div className="max-w-4xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#FFD27A]/40 bg-white/10 px-4 py-2 text-[10px] font-extrabold tracking-[.08em] text-[#FFD27A]">स्वास्तिक सृजन फाउंडेशन समिति की दीर्घकालिक राष्ट्रीय परिकल्पना</span>
-            <h1 className="mt-7 text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">भारत विकास <span className="text-[#F7A814]">मॉडल</span></h1>
+            <h1 className="mt-7 text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl ssf-hero-title">भारत विकास <span className="text-[#F7A814]">मॉडल</span></h1>
             <p className="mt-5 max-w-3xl text-xl font-semibold leading-relaxed text-white sm:text-2xl">शिक्षा से आत्मनिर्भरता तक — समग्र विकास की एक नई परिकल्पना</p>
             <p className="mt-4 max-w-3xl text-sm font-semibold leading-7 text-[#FFD27A] sm:text-base">ज्ञान • विज्ञान • कौशल • स्वास्थ्य • अनुसंधान • नवाचार • रोजगार • सामाजिक विकास</p>
             <p className="mt-5 max-w-3xl text-base leading-8 text-white/80 sm:text-lg">एक ऐसा प्रस्तावित एकीकृत विकास तंत्र, जहाँ शिक्षा जीवन से जुड़े, कौशल नए अवसरों में बदले, अनुसंधान नवाचार को दिशा दे और विकास का लाभ समाज के हर वर्ग तक पहुँचे।</p>

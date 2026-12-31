@@ -20,10 +20,10 @@ export default function OrganizationPage() {
     <main className="overflow-hidden bg-[#F5F8FA] text-[#263746]">
       <section className="relative isolate bg-[#082B49] text-white">
         <div className="absolute inset-0 -z-10" style={{backgroundImage:"radial-gradient(ellipse at 12% 20%, rgba(247,168,20,.23), transparent 35%), radial-gradient(ellipse at 90% 85%, rgba(45,138,104,.32), transparent 38%)"}} />
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-32 sm:px-8 md:grid-cols-[1.3fr_.7fr] md:items-center md:pb-28 md:pt-40">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-32 sm:px-8 md:grid-cols-[1.3fr_.7fr] md:items-center md:pb-28 md:pt-40 ssf-hero-top">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-[#F7C45B]"><span className="h-2 w-2 rounded-full bg-[#F7A814]"/> About the Foundation</span>
-            <h1 className="mt-6 text-4xl font-black leading-[1.12] md:text-6xl">Our Organization<span className="mt-3 block text-2xl font-bold text-white/85 md:text-4xl">हमारा संगठन</span></h1>
+            <h1 className="mt-6 text-4xl font-black leading-[1.12] md:text-6xl ssf-hero-title">Our Organization<span className="mt-3 block text-2xl font-bold text-white/85 md:text-4xl">हमारा संगठन</span></h1>
             <p className="mt-7 max-w-3xl text-base leading-8 text-white/85 md:text-lg">Swastik Srijan Foundation Samiti एक सामाजिक संस्था है, जो शिक्षा, जागरूकता, सामुदायिक विकास और सतत आजीविका से जुड़े सकारात्मक प्रयासों को प्रोत्साहित करने के लिए प्रतिबद्ध है।</p>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-white/65 md:text-base">स्थानीय जरूरतों को समझकर, लोगों की भागीदारी और सहयोग से व्यावहारिक एवं जिम्मेदार पहल विकसित करना हमारा दृष्टिकोण है।</p>
             <div className="mt-8 flex flex-wrap gap-3">

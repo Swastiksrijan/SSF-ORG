@@ -183,7 +183,7 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white font-sans text-[#26343D]">
       {/* Hero */}
-      <section className=" relative isolate min-h-[620px] overflow-hidden bg-[#071D34] text-white sm:min-h-[660px] lg:min-h-[740px]">
+      <section className=" relative isolate min-h-[480px] overflow-hidden bg-[#071D34] text-white sm:min-h-[560px] lg:min-h-[640px] ssf-hero-top">
         <div className="absolute inset-0" aria-hidden="true">
           <img
             src={aboutHeroPhoto}
@@ -209,7 +209,7 @@ export default function AboutPage() {
         <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-[#87CEEB]/12 blur-3xl" aria-hidden="true" />
         <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#87CEEB]/10 blur-3xl" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto flex min-h-[620px] max-w-7xl items-center px-5 py-16 sm:min-h-[660px] sm:px-8 sm:py-20 lg:min-h-[740px] lg:px-12">
+        <div className="relative z-10 mx-auto flex min-h-[440px] max-w-7xl items-center px-5 py-10 sm:min-h-[520px] sm:px-8 sm:py-12 lg:min-h-[600px] lg:px-12">
           <Motion.div
             initial="hidden"
             animate="visible"
@@ -233,7 +233,7 @@ export default function AboutPage() {
               <p className="mt-7 text-[11px] font-extrabold uppercase tracking-[0.22em] text-white/70">
                 About us · हमारे बारे में
               </p>
-              <h1 className="mt-3 text-[2.6rem] font-black leading-[1.02] tracking-[-0.045em] text-white [text-shadow:0_3px_28px_rgba(0,0,0,0.48)] sm:text-6xl md:text-7xl lg:text-[4.35rem] xl:text-[5rem]">
+              <h1 className="mt-3 text-[2.6rem] font-black leading-[1.02] tracking-[-0.045em] text-white [text-shadow:0_3px_28px_rgba(0,0,0,0.48)] sm:text-6xl md:text-7xl lg:text-[4.35rem] xl:text-[5rem] ssf-hero-title">
                 A purpose rooted in{" "}
                 <span className="text-[#FFC56D]">humanity.</span>
                 <span className="mt-3 block text-white/95">A future shaped together.</span>

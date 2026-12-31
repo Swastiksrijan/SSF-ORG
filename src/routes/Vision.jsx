@@ -10,13 +10,24 @@ export function VisionPage() {
   return (
     <div className="w-full bg-white overflow-hidden">
       {/* ================= HERO SECTION ================= */}
-      <section className="relative w-full bg-[#EAF0F6] pt-24 pb-12 flex justify-center min-h-[40vh]">
-        <div className="container mx-auto px-4 flex justify-center">
-          <img
-            src="/images/uploads/mission_vision.webp"
-            alt="Our Vision"
-            className="w-full h-auto max-h-[70vh] object-contain rounded-2xl shadow-xl border border-[#EAF0F6]"
-          />
+      <section className="ssf-hero-top relative isolate overflow-hidden bg-[#0B2740] text-white">
+        <img
+          src="/images/uploads/mission_vision.webp"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[#081F35]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#081F35]/85 via-[#0B2740]/60 to-[#081F35]/95" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#F7A814]/45 to-transparent" />
+        <div className="relative mx-auto max-w-4xl px-5 pb-14 text-center sm:px-8 sm:pb-16">
+          <div className="mb-4 flex items-center justify-center gap-3">
+            <span className="h-px w-8 bg-[#F7A814]/70" />
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#F7A814] md:text-[11px]">Swastik Srijan Foundation</p>
+            <span className="h-px w-8 bg-[#F7A814]/70" />
+          </div>
+          <h1 className="ssf-hero-title text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]">Our Vision</h1>
+          <p className="ssf-hero-sub mx-auto mt-4 font-hindi text-[#DCE7F1]/90">हमारी दृष्टि — समावेशी विकास, नैतिक कार्य और मानव गरिमा</p>
         </div>
       </section>
 
@@ -24,10 +35,10 @@ export function VisionPage() {
       <section className="py-24 bg-white">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
-            <h1 className="mb-10 text-center font-serif text-3xl font-bold text-[#12345A] sm:text-4xl lg:text-5xl">
+            <h2 className="mb-10 text-center font-serif text-3xl font-bold text-[#12345A] sm:text-4xl lg:text-5xl">
               Our Vision
               <span className="mt-2 block text-xl font-semibold text-[#176447] sm:text-2xl">हमारी दृष्टि</span>
-            </h1>
+            </h2>
             {/* Main Vision Statement */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}

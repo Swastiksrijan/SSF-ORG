@@ -10,12 +10,12 @@ const HumanityAndTruth = () => {
   return (
     <div className="w-full bg-[radial-gradient(circle_at_top,_#ffffff_0%,_#f7f5ef_45%,_#f3f0e7_100%)] text-[#26343D] font-mukta selection:bg-[#176447]/20">
       {/* 1. HERO SECTION */}
-      <section className="pt-32 pb-20 px-6 text-center relative overflow-hidden">
+      <section className="pt-32 pb-20 px-6 text-center relative overflow-hidden ssf-hero-top">
         <div className="max-w-4xl mx-auto bg-white/80 backdrop-blur-sm border border-[#EAF0F6] shadow-[0_20px_60px_-30px_rgba(18,52,90,0.55)] rounded-3xl px-6 md:px-12 py-10 relative z-10">
           <p className="text-[#12345A] font-hindi text-lg mb-4 tracking-wide">
             मानवता और सत्य | Humanity & Truth
           </p>
-          <h1 className="text-2xl md:text-6xl font-hindi font-bold text-[#12345A] mb-6 leading-tight break-words">
+          <h1 className="text-2xl md:text-6xl font-hindi font-bold text-[#12345A] mb-6 leading-tight break-words ssf-hero-title">
             मानवता और सत्य : जैसा संसार वास्तव में है
           </h1>
           <p className="text-xl md:text-2xl font-merriweather italic text-[#12345A] opacity-80">

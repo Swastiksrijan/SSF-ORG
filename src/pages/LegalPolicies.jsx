@@ -8,19 +8,24 @@ export default function LegalPolicies() {
 
     return (
         <div className="w-full bg-zinc-50 font-inria">
-            <div className="max-w-4xl mx-auto pt-32 pb-20 px-4 space-y-12">
-
-                {/* ================= HEADER ================= */}
-                <div className="text-center space-y-3">
-                    <h1 className="text-4xl font-black text-zinc-900">
-                        Legal Policies
-                    </h1>
-                    <p className="text-zinc-600">
-                        Our commitment to transparency, data protection, and legal compliance
+            <section className="ssf-hero-top relative isolate overflow-hidden bg-[#0B2740] text-white">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(247,168,20,.18),transparent_38%),radial-gradient(circle_at_82%_78%,rgba(23,100,71,.28),transparent_42%)]" />
+                <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#F7A814]/45 to-transparent" />
+                <div className="relative mx-auto max-w-4xl px-5 pb-14 text-center sm:px-8 sm:pb-16">
+                    <div className="mb-4 flex items-center justify-center gap-3">
+                        <span className="h-px w-8 bg-[#F7A814]/70" />
+                        <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#F7A814] md:text-[11px]">Swastik Srijan Foundation</p>
+                        <span className="h-px w-8 bg-[#F7A814]/70" />
+                    </div>
+                    <h1 className="ssf-hero-title text-white">Legal Policies</h1>
+                    <p className="ssf-hero-sub mx-auto mt-4 text-[#DCE7F1]/90">
+                        Our commitment to transparency, data protection and legal compliance
                     </p>
+                    <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">Reviewed: 24 November 2026</p>
                 </div>
+            </section>
 
-                <p className="text-center text-xs font-semibold text-zinc-500">Reviewed: 24 November 2026</p>
+            <div className="mx-auto max-w-4xl space-y-12 px-4 py-14 sm:py-16">
 
                 {/* ================= CONTENT ================= */}
                 <div className="bg-white rounded-xl shadow-sm p-6 md:p-10 space-y-10">

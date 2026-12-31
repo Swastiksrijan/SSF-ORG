@@ -10,7 +10,7 @@ export default function MissionPage() {
   return (
     <div className="w-full bg-white overflow-hidden">
       {/* ================= HERO SECTION ================= */}
-      <section className="relative min-h-[48vh] md:min-h-[62vh] w-full overflow-hidden bg-[#12345A] text-white">
+      <section className="relative min-h-[380px] md:min-h-[520px] w-full overflow-hidden bg-[#12345A] text-white ssf-hero-top">
         <img
           src={pageHeader}
           alt="Community education and participation"
@@ -18,12 +18,12 @@ export default function MissionPage() {
         />
         <div className="absolute inset-0 bg-[#12345A]/55"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#12345A]/25 via-[#12345A]/50 to-[#12345A]/90"></div>
-        <div className="relative z-10 flex min-h-[48vh] md:min-h-[62vh] items-center justify-center px-5 py-20 text-center">
+        <div className="relative z-10 flex min-h-[340px] md:min-h-[460px] items-center justify-center px-5 py-12 text-center">
           <div className="max-w-5xl">
             <p className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.22em] text-[#F7A814]">
               Swastik Srijan Foundation / स्थापना
             </p>
-            <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight tracking-tight text-white">
+            <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight tracking-tight text-white ssf-hero-title">
               Mission & Vision
             </h1>
             <p className="mx-auto mt-4 max-w-3xl text-lg md:text-2xl text-[#EAF0F6] leading-relaxed">

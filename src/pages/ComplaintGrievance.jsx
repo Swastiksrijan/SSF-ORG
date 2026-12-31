@@ -49,10 +49,10 @@ export default function ComplaintGrievance() {
   };
 
   return <main className="min-h-screen bg-[#F5F7FA] pb-16 pt-32 text-[#12345A]">
-    <section className="bg-[#12345A] text-white">
+    <section className="bg-[#12345A] text-white ssf-hero-top">
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#F7A814]">Swastik Srijan Foundation Samiti</p>
-        <h1 className="mt-3 text-3xl font-black sm:text-5xl">Complaint & Grievance Redressal</h1>
+        <h1 className="mt-3 text-3xl font-black sm:text-5xl ssf-hero-title">Complaint & Grievance Redressal</h1>
         <p className="mt-3 max-w-3xl text-lg text-white/85">शिकायत एवं शिकायत निवारण केंद्र</p>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-white/75">Submit a concern relating to the Foundation, its services, programmes, representatives or donation process. You will receive a reference number to track the response.</p>
       </div>

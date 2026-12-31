@@ -36,7 +36,7 @@ export default function SSFNationalAcademy() {
     return (
         <section className="bg-white font-inria min-h-screen">
             {/* ================= HERO WITH PROGRESS BADGE ================= */}
-            <div className="bg-gradient-to-br from-[#12345A] via-[#12345A] to-[#12345A] text-white pt-48 pb-24 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#12345A] via-[#12345A] to-[#12345A] text-white pt-48 pb-24 relative overflow-hidden ssf-hero-top">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:40px_40px] opacity-[0.03]"></div>
 
                 {/* Animated floating elements */}
@@ -70,7 +70,7 @@ export default function SSFNationalAcademy() {
                         animate={{ opacity: 1, y: 0 }}
                     >
                         <p className="text-[#176447] font-bold text-xs uppercase tracking-[0.2em] mb-4">Education & Values | शिक्षा और संस्कार</p>
-                        <h1 className="text-5xl md:text-7xl font-serif font-bold mb-4">
+                        <h1 className="text-5xl md:text-7xl font-serif font-bold mb-4 ssf-hero-title">
                             The SSF <span className="text-[#176447]">National Academy</span> <br />
                             <span className="text-3xl md:text-5xl font-sans font-normal opacity-80 decoration-[#176447]/30">एसएसएफ नेशनल एकेडमी</span>
                         </h1>

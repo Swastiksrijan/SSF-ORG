@@ -71,7 +71,7 @@ const shareObjective = async (objective) => {
 function ObjectivesPage() {
   return (
     <div className="w-full overflow-hidden bg-white">
-      <section className="relative min-h-[58vh] md:min-h-[72vh] w-full overflow-hidden bg-[#12345A] text-white">
+      <section className="relative min-h-[380px] md:min-h-[520px] w-full overflow-hidden bg-[#12345A] text-white ssf-hero-top">
         <div className="absolute inset-0 grid grid-cols-2 md:grid-cols-4 gap-1.5 md:gap-2">
           <motion.img initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} src="/images/real/green-warriors-students.webp" alt="Students participating in an environmental community activity" className="h-full w-full object-cover" />
           <motion.img initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.08 }} src="/images/real/health-center-visit.webp" alt="Community health outreach" className="h-full w-full object-cover" />
@@ -80,12 +80,12 @@ function ObjectivesPage() {
         </div>
         <div className="absolute inset-0 bg-[#12345A]/58"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#12345A]/25 via-[#12345A]/55 to-[#12345A]/90"></div>
-        <div className="relative z-10 flex min-h-[58vh] md:min-h-[72vh] items-center justify-center px-5 py-24 text-center">
+        <div className="relative z-10 flex min-h-[340px] md:min-h-[460px] items-center justify-center px-5 py-12 text-center">
           <div className="max-w-5xl">
             <p className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.22em] text-[#F7A814]">
               Swastik Srijan Foundation / हमारे उद्देश्य
             </p>
-            <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight tracking-tight text-white">
+            <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight tracking-tight text-white ssf-hero-title">
               Our Objectives | हमारे उद्देश्य
             </h1>
             <p className="mx-auto mt-4 max-w-3xl text-lg md:text-2xl text-[#EAF0F6] leading-relaxed">

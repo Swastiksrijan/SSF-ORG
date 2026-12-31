@@ -122,7 +122,7 @@ export default function ImpactPage() {
     return (
         <div className="w-full bg-white font-sans text-[#12345A] overflow-hidden">
             {/* ================= HERO ================= */}
-            <section className=" relative isolate min-h-[620px] overflow-hidden bg-[#12345A] text-white sm:min-h-[680px] lg:min-h-[740px]">
+            <section className=" relative isolate min-h-[460px] overflow-hidden bg-[#12345A] text-white sm:min-h-[560px] lg:min-h-[640px] ssf-hero-top">
                 <div className="absolute inset-0" aria-hidden="true">
                     <img
                         src={impactHeroPhoto}
@@ -134,11 +134,11 @@ export default function ImpactPage() {
                 <div className="absolute inset-0 bg-[#071D34]/60" />
                 <div className="absolute inset-0 bg-gradient-to-b from-[#071D34]/35 via-[#071D34]/50 to-[#071D34]/95" />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#071D34]/45 via-transparent to-[#071D34]/35" />
-                <div className="relative z-10 flex min-h-[620px] items-center justify-center px-4 py-28 sm:min-h-[680px] sm:px-6 lg:min-h-[740px] lg:px-8">
+                <div className="relative z-10 flex min-h-[420px] items-center justify-center px-4 py-10 sm:min-h-[500px] sm:px-6 sm:py-12 lg:min-h-[580px] lg:px-8">
                     <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="max-w-4xl text-center">
                         <div className="mx-auto rounded-3xl border border-white/20 bg-[#071D34]/55 px-5 py-7 shadow-2xl backdrop-blur-md sm:px-10 sm:py-9">
                             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#F7A814] sm:text-sm">Swastik Srijan Foundation · Since 2013</p>
-                            <h1 className="mt-3 font-serif text-5xl font-bold leading-tight sm:text-6xl md:text-7xl">Our <span className="text-[#F7A814]">Impact</span></h1>
+                            <h1 className="mt-3 font-serif text-5xl font-bold leading-tight sm:text-6xl md:text-7xl ssf-hero-title">Our <span className="text-[#F7A814]">Impact</span></h1>
                             <p className="mt-2 text-lg font-bold text-white sm:text-xl md:text-2xl">हमारा प्रभाव</p>
                             <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-[#FAF9F5] sm:text-base md:text-lg">
                                 Real progress grows when people come together through learning, wellbeing, skills and community action.

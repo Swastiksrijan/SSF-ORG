@@ -213,7 +213,7 @@ export default function FounderPage() {
           <div className="absolute bottom-0 right-0 h-px w-[48%] bg-gradient-to-l from-[#D99A34]/80 to-transparent" />
         </div>
 
-        <div className="container mx-auto max-w-7xl pt-10 md:pt-12">
+        <div className="container mx-auto max-w-7xl pt-10 md:pt-12 ssf-hero-top">
           <div className="flex flex-wrap items-center gap-3">
             <span className="h-px w-10 bg-[#D99A34]" />
             <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#F0B85A]">Founder Profile · Rewa, Madhya Pradesh</p>
@@ -242,7 +242,7 @@ export default function FounderPage() {
 
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F0B85A]">Founder Profile</p>
-              <h1 className="mt-4 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl ssf-hero-title">
                 Ramesh Pandey
               </h1>
               <p className="font-hindi mt-2 text-xl font-semibold text-white/90">रमेश पाण्डेय</p>

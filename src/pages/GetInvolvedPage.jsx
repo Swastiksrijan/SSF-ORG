@@ -33,7 +33,7 @@ export default function GetInvolvedPage() {
         return () => { window.removeEventListener("ssf-getinvolved-form", handleFormRequest); document.body.style.overflow = ""; };
     }, []);
     return <div className="w-full bg-white font-sans text-[#12345A] overflow-hidden">
-        <section className="relative isolate min-h-[420px] h-[58vh] max-h-[680px] md:min-h-[560px] overflow-hidden bg-[#092541] px-3 py-3 sm:px-5 sm:py-5">
+        <section className="relative isolate min-h-[420px] h-[58vh] max-h-[680px] md:min-h-[560px] overflow-hidden bg-[#092541] px-3 py-3 sm:px-5 sm:py-5 ssf-hero-top">
             <div className="absolute inset-3 sm:inset-5 grid grid-cols-2 grid-rows-2 gap-2 sm:gap-3 md:grid-cols-4 md:grid-rows-2 rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden">
                 <div className="col-span-2 row-span-2 md:col-span-2">
                     <img src={heroPhoto1} alt="Girls learning together in a community study group" className="h-full w-full object-cover" />
@@ -55,7 +55,7 @@ export default function GetInvolvedPage() {
             <div className="relative z-10 flex h-full min-h-[390px] items-center justify-center px-4 text-center sm:min-h-[520px]">
                 <div className="max-w-4xl rounded-[1.5rem] border border-white/25 bg-[#092541]/55 px-5 py-8 shadow-2xl backdrop-blur-md sm:rounded-[2rem] sm:px-10 sm:py-10 md:px-14">
                     <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-[#F7A814] sm:text-sm">सेवा • सहभागिता • सृजन</p>
-                    <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl md:text-7xl">Get Involved</h1>
+                    <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl md:text-7xl ssf-hero-title">Get Involved</h1>
                     <p className="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-white sm:text-lg md:text-xl">Join our mission to transform lives and build a better Bharat.</p>
                     <p className="mx-auto mt-3 max-w-2xl text-base font-bold leading-relaxed text-white/95 sm:text-lg">राष्ट्र निर्माण के इस पावन लक्ष्य में अपना योगदान दें।</p>
                 </div>

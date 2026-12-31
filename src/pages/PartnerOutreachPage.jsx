@@ -43,9 +43,9 @@ export default function PartnerOutreachPage() {
   const remove=(id)=>{if(window.confirm("Remove this company from this browser's outreach register?"))setLeads(old=>old.filter(x=>x.id!==id));};
   const importFile=async(e)=>{const file=e.target.files?.[0];if(!file)return;const text=await file.text();const imported=parseCsv(text);if(imported.length)setLeads(old=>[...old,...imported.map(x=>({...emptyLead,...x,id:"lead-"+Date.now()+"-"+Math.random().toString(36).slice(2)}))]);e.target.value="";};
   return <main className="min-h-screen bg-[#F7F9FC] text-[#26343D]">
-    <section className="bg-[#002344] px-5 pb-14 pt-36 text-white md:px-8 md:pb-16 md:pt-44"><div className="mx-auto max-w-7xl">
+    <section className="bg-[#002344] px-5 pb-14 pt-36 text-white md:px-8 md:pb-16 md:pt-44 ssf-hero-top"><div className="mx-auto max-w-7xl">
       <p className="text-xs font-black uppercase tracking-[.25em] text-[#ffb347]">SSF · CSR & Company Outreach Desk</p>
-      <h1 className="mt-4 max-w-4xl font-serif text-4xl font-bold leading-tight md:text-6xl">Find the right partner. Build the relationship. Track every follow-up.</h1>
+      <h1 className="mt-4 max-w-4xl font-serif text-4xl font-bold leading-tight md:text-6xl ssf-hero-title">Find the right partner. Build the relationship. Track every follow-up.</h1>
       <p className="mt-5 max-w-3xl text-base leading-8 text-white/80 md:text-lg">A working register for CSR companies, corporate foundations, institutions, donors and in-kind partners. Record the contact, match the project, send a tailored proposal and follow up responsibly.</p>
       <div className="mt-7 flex flex-wrap gap-3"><Link to="/CSRPartnership" className="rounded-full bg-[#fb8500] px-6 py-3 font-bold text-[#17212b]">View CSR proposal framework</Link><Link to="/FundingPartnerships" className="rounded-full border border-white/30 px-6 py-3 font-bold text-white">Funding & partnership routes</Link></div>
     </div></section>

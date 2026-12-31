@@ -42,7 +42,7 @@ function SectionTitle({ eyebrow, children, accent = false }) {
 export default function PremiumJoinPage() {
   return (
     <main className="min-h-screen bg-white text-[#26343D] overflow-hidden">
-      <section className=" relative min-h-[760px] md:min-h-[820px] flex items-center px-5 py-24 overflow-hidden">
+      <section className=" relative min-h-[760px] md:min-h-[820px] flex items-center px-5 py-24 overflow-hidden ssf-hero-top">
         <img src={pageHeader} alt="People coming together for community service with Swastik Srijan Foundation" className="absolute inset-0 w-full h-full object-cover object-center" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,52,90,.92)_0%,rgba(18,52,90,.78)_42%,rgba(18,52,90,.38)_72%,rgba(18,52,90,.62)_100%)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/35 pointer-events-none" />
@@ -51,7 +51,7 @@ export default function PremiumJoinPage() {
             <div className="inline-flex items-center gap-2 rounded-full bg-white/95 border border-white/60 px-5 py-2.5 shadow-lg text-[#12345A] font-bold mb-7">
               <span className="w-2.5 h-2.5 rounded-full bg-[#176447]" /> SWASTIK SRIJAN FOUNDATION
             </div>
-            <h1 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-[-0.045em] leading-[.95] text-[#12345A]">
+            <h1 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-[-0.045em] leading-[.95] text-[#12345A] ssf-hero-title">
               कुछ लोग बदलाव की प्रतीक्षा करते हैं।
               <span className="block text-[#176447] mt-4 drop-shadow-[0_4px_18px_rgba(0,0,0,.35)]">कुछ लोग बदलाव का हिस्सा बनते हैं।</span>
             </h1>

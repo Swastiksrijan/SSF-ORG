@@ -52,11 +52,11 @@ export default function CSRPartnershipPage() {
   return <main className="min-h-screen bg-[#F7F9FC] text-[#26343D]">
     <section className="relative overflow-hidden bg-[#002344] text-white">
       <div className="absolute inset-0 opacity-20" style={{backgroundImage:"radial-gradient(circle at 12% 20%, #2d6a4f 0, transparent 34%), radial-gradient(circle at 88% 82%, #fb8500 0, transparent 30%)"}} />
-      <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-44">
+      <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-44 ssf-hero-top">
         <p className="text-xs font-black uppercase tracking-[.25em] text-[#ffb347]">Swastik Srijan Foundation Samiti · CSR & Institutional Partnerships</p>
         <div className="mt-5 grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
           <div>
-            <h1 className="max-w-4xl font-serif text-4xl font-bold leading-tight md:text-6xl">CSR partnerships built on clear projects, evidence and accountability.</h1>
+            <h1 className="max-w-4xl font-serif text-4xl font-bold leading-tight md:text-6xl ssf-hero-title">CSR partnerships built on clear projects, evidence and accountability.</h1>
             <p className="mt-5 text-xl font-semibold text-white/90">कंपनियों के साथ मिलकर, मापने योग्य सामाजिक कार्य</p>
             <p className="mt-5 max-w-3xl text-base leading-8 text-white/80 md:text-lg">We invite CSR teams, corporate foundations, public-sector enterprises and institutional partners across India to explore projects aligned with their CSR priorities and our registered charitable objects. Our work is not restricted to one theme or one state: project proposals may be developed for suitable locations anywhere in India, subject to need assessment, resources, local permissions, due diligence and applicable law.</p>
             <div className="mt-8 flex flex-wrap gap-3">

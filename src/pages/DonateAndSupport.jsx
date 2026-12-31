@@ -43,7 +43,7 @@ export default function DonateAndSupport() {
     <div className="w-full font-inria bg-zinc-50">
 
       {/* ================= HERO ================= */}
-      <section className="bg-zinc-900 text-white min-h-[60vh] flex items-center justify-center relative overflow-hidden px-4 pt-20">
+      <section className="bg-zinc-900 text-white min-h-[60vh] flex items-center justify-center relative overflow-hidden px-4 pt-20 ssf-hero-top">
         <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10 space-y-8">
@@ -55,7 +55,7 @@ export default function DonateAndSupport() {
             <div className="inline-block mb-4 px-4 py-1 rounded-full bg-white/10 border border-white/20 text-white font-bold text-sm tracking-widest uppercase">
               Join the Movement • आंदोलन में शामिल हों
             </div>
-            <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
+            <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6 ssf-hero-title">
               Your Support Can <br /><span className="text-white">Move Good Work Forward</span>
             </h1>
             <h2 className="text-3xl font-hindi text-[#176447] mb-6">छोटा सहयोग भी बदलाव की शुरुआत बन सकता है</h2>

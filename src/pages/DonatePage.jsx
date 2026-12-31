@@ -35,13 +35,13 @@ export default function DonatePage() {
 
   return (
     <div className="w-full font-sans bg-[#EAF0F6] text-[#12345A]">
-      <section className=" relative pb-8 md:pb-12 bg-[#12345A] overflow-hidden">
+      <section className=" relative pb-8 md:pb-12 bg-[#12345A] overflow-hidden ssf-hero-top">
         <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 80% 20%, rgba(247,168,20,0.28), transparent 35%)" }} />
         <div className="relative max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-[1.05fr_.95fr] gap-8 items-center">
             <div className="text-white py-6 md:py-10">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold mb-5"><FaHandHoldingHeart className="text-[#F7A814]" /> Support Swastik Srijan Foundation Samiti</span>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight tracking-tight">Your Support.<br /><span className="text-[#F7A814]">Support Our Mission.</span></h1>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight tracking-tight ssf-hero-title">Your Support.<br /><span className="text-[#F7A814]">Support Our Mission.</span></h1>
               <p className="mt-5 text-lg md:text-xl text-[#EAF0F6] max-w-xl font-hindi leading-relaxed">आपका दान सिर्फ पैसा नहीं, आशा बनता है। शिक्षा, स्वास्थ्य, कौशल, युवा और पर्यावरण से जुड़े प्रयासों में सहयोग करें।</p>
               <div className="mt-7 flex flex-col sm:flex-row gap-3">
                 <a href={RAZORPAY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center items-center gap-2 bg-[#176447] hover:bg-[#125238] text-white font-bold px-7 py-4 rounded-2xl shadow-xl transition-all hover:-translate-y-0.5">👉 Donate Now / Support SSF</a>

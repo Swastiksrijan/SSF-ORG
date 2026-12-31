@@ -43,7 +43,7 @@ export default function BannerHero({
         initial="hidden"
         animate="visible"
         variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
-        className="relative mx-auto max-w-5xl px-6 pb-10 pt-12 text-center md:pt-16"
+        className="ssf-hero-top relative mx-auto max-w-5xl px-5 pb-10 text-center sm:px-6"
       >
         {eyebrow && (
           <motion.p variants={fadeInUp} className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.3em] text-[#F7A814] md:text-xs">
@@ -52,12 +52,12 @@ export default function BannerHero({
         )}
         <motion.h1
           variants={fadeInUp}
-          className={`${DEVANAGARI.test(title) ? "font-hindi" : "font-serif"} text-3xl font-black leading-tight tracking-tight md:text-5xl`}
+          className={`ssf-hero-title ${DEVANAGARI.test(title) ? "font-hindi" : ""}`}
         >
           {title}
         </motion.h1>
         {subtitle && (
-          <motion.p variants={fadeInUp} className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[#EAF0F6] md:text-lg">
+          <motion.p variants={fadeInUp} className="ssf-hero-sub mx-auto mt-4 text-[#EAF0F6]">
             {subtitle}
           </motion.p>
         )}

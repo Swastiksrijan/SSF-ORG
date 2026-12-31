@@ -27,7 +27,7 @@ export default function JoinFormPage() {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-emerald-100 shadow-sm text-[#176447] text-xs md:text-sm font-black tracking-[.14em] uppercase">
             <FaCheckCircle /> Swastik Srijan Foundation
           </div>
-          <h1 className="mt-5 text-4xl md:text-6xl font-black tracking-tight text-[#12345A]">
+          <h1 className="mt-5 text-4xl md:text-6xl font-black tracking-tight text-[#12345A] ssf-hero-title">
             स्वास्तिक सृजन फाउंडेशन समिति से जुड़िए
           </h1>
           <p className="mt-4 text-base md:text-xl leading-relaxed text-slate-600">

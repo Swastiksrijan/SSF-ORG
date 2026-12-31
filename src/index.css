@@ -551,6 +551,37 @@ a { text-underline-offset: .18em; }
 @media (min-width:1280px) { :root { --ssf-header-h: 130px; } }
 /* The header is fixed; every public page is pushed below its measured height. */
 .ssf-page-offset { padding-top: var(--ssf-header-h); }
+
+/* ---- HERO SYSTEM ---------------------------------------------------------
+   Every public page opens with a hero. The root wrapper already clears the
+   fixed header, so `ssf-hero-top` only adds the breathing room above the
+   eyebrow, and `ssf-hero-title` fixes the headline scale. Both are applied as
+   extra classes, and their element+class specificity beats the per-page
+   Tailwind sizes, so pages keep their own colours and imagery while sharing one
+   rhythm. Change the scale here, not in the pages. */
+section.ssf-hero-top,
+div.ssf-hero-top,
+header.ssf-hero-top {
+  padding-top: clamp(1.5rem, 3.2vw, 3rem);
+}
+main h1.ssf-hero-title,
+h1.ssf-hero-title {
+  font-family: "Playfair Display", "Noto Serif Devanagari", serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  /* Devanagari matras need more leading than Latin caps, so this sits above
+     the 1.02–1.08 the pages used to set by hand. */
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: 0;
+}
+h1.ssf-hero-title.font-hindi { line-height: 1.32; }
+.ssf-hero-sub {
+  font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+  line-height: 1.7;
+  max-width: 46rem;
+}
 /* Deep links (#campaign-area, /SustainableDevelopment#livelihood-options …) scroll
    the target to the very top, where the fixed header would cover it. */
 [id] { scroll-margin-top: calc(var(--ssf-header-h) + 12px); }

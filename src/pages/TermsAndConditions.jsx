@@ -144,7 +144,7 @@ export default function TermsAndConditions() {
   return (
     <div className="w-full bg-zinc-50 font-inria">
       {/* ================= CODED HERO ================= */}
-      <section className="relative overflow-hidden bg-[#12345A] px-4 py-8 sm:px-6 sm:py-10 md:py-14">
+      <section className="relative overflow-hidden bg-[#12345A] px-4 py-8 sm:px-6 sm:py-10 md:py-14 ssf-hero-top">
         <div className="absolute inset-0 opacity-20 bg-[linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] bg-[size:38px_38px]" />
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#176447]/30" />
         <div className="absolute -left-24 bottom-[-180px] h-96 w-96 rounded-full border border-white/10" />
@@ -158,7 +158,7 @@ export default function TermsAndConditions() {
                   <FaFileContract /> Website Terms
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-black/10 p-5 sm:p-7">
-                  <h1 className="text-3xl font-black leading-tight text-white sm:text-4xl md:text-5xl">
+                  <h1 className="text-3xl font-black leading-tight text-white sm:text-4xl md:text-5xl ssf-hero-title">
                     Terms <span className="text-[#176447]">&</span> Conditions
                   </h1>
                   <p className="mt-4 text-base font-medium leading-relaxed text-zinc-200 sm:text-lg">

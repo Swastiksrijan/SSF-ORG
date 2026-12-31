@@ -60,7 +60,7 @@ export default function JoinUsPage() {
 
   return (
     <main className="min-h-screen bg-[#EAF0F6] text-[#26343D]">
-      <section className="relative min-h-[68vh] lg:min-h-[72vh] w-full overflow-hidden bg-[#12345A] text-white">
+      <section className="relative min-h-[400px] lg:min-h-[540px] w-full overflow-hidden bg-[#12345A] text-white ssf-hero-top">
         <div className="absolute inset-0 p-2 sm:p-3 lg:p-4">
           <div className="grid h-full grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-2 lg:gap-3">
             {[footerImg1, footerImg2, footerImg3, footerImg4].map((img, index) => (
@@ -72,11 +72,11 @@ export default function JoinUsPage() {
         </div>
         <div className="absolute inset-0 bg-[#12345A]/62"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#12345A]/35 via-[#12345A]/55 to-[#12345A]/90"></div>
-        <div className="relative z-10 flex min-h-[68vh] lg:min-h-[72vh] items-center justify-center px-5 py-24 lg:px-8">
+        <div className="relative z-10 flex min-h-[360px] lg:min-h-[480px] items-center justify-center px-5 py-14 lg:px-8">
           <div className="max-w-6xl w-full text-center">
             <div className="mx-auto inline-block rounded-2xl border border-white/15 bg-[#12345A]/55 px-6 py-5 sm:px-12 sm:py-6 backdrop-blur-sm shadow-2xl">
               <p className="mt-4 md:mt-6 text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.22em] text-[#176447]">Swastik Srijan Foundation / स्थापना • Join the Movement / जुड़िए</p>
-              <h1 className="mt-8 md:mt-10 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-white">कुछ लोग बदलाव की प्रतीक्षा करते हैं।<span className="block mt-2 text-[#176447]">Some wait for change. कुछ बदलाव का हिस्सा बनते हैं।</span></h1>
+              <h1 className="mt-8 md:mt-10 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-white ssf-hero-title">कुछ लोग बदलाव की प्रतीक्षा करते हैं।<span className="block mt-2 text-[#176447]">Some wait for change. कुछ बदलाव का हिस्सा बनते हैं।</span></h1>
               <p className="mx-auto mt-4 max-w-5xl text-base md:text-lg text-[#EAF0F6] leading-relaxed">Find your place in Swastik Srijan Foundation / स्थापना. / Swastik Srijan Foundation / स्थापना में आपके लिए कौन-सी भूमिका है?</p>
               <button onClick={() => document.getElementById("find-place")?.scrollIntoView({ behavior: "smooth" })} className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#176447] px-7 py-3.5 text-white font-black shadow-xl shadow-black/20 hover:bg-[#176447] hover:-translate-y-1 transition">FIND YOUR PLACE / अपनी भूमिका चुनें <FaArrowRight /></button>
             </div>

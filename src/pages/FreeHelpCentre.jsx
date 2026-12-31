@@ -40,12 +40,12 @@ function Hero({ onExplore, onRequest }) {
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#176447]/20 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#176447]/10 blur-3xl" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-14 pt-28 sm:px-6 md:pb-20 md:pt-40 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-14 pt-28 sm:px-6 md:pb-20 md:pt-40 lg:grid-cols-[1.05fr_0.95fr] lg:items-center ssf-hero-top">
         <div>
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-[#176447]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> SSF Digital Assistance
           </p>
-          <h1 className="font-serif text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="font-serif text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl ssf-hero-title">
             Free Digital Help Centre
           </h1>
           <p className="mt-3 font-hindi text-2xl font-bold text-[#F7A814] sm:text-3xl" lang="hi">

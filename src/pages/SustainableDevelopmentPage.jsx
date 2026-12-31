@@ -5,12 +5,12 @@ import DevelopmentImpactPage from "./DevelopmentImpactPage";
 
 export default function SustainableDevelopmentPage() {
   return <>
-    <section className="relative overflow-hidden bg-[#002344] text-white">
+    <section className="relative overflow-hidden bg-[#002344] text-white ssf-hero-top">
       <div className="absolute inset-0 opacity-25" style={{backgroundImage:"radial-gradient(circle at 12% 20%, #2d6a4f 0, transparent 32%), radial-gradient(circle at 88% 75%, #fb8500 0, transparent 30%)"}} />
       <div className=" relative mx-auto max-w-7xl px-5 pb-16 md:px-8 md:pb-28">
         <p className="mb-4 text-xs font-bold uppercase tracking-[.28em] text-[#ffb347]">Swastik Srijan Foundation Samiti · Since 2013</p>
         <div className="max-w-4xl">
-          <h1 className="font-serif text-4xl font-bold leading-tight md:text-6xl">Sustainable Development</h1>
+          <h1 className="font-serif text-4xl font-bold leading-tight md:text-6xl ssf-hero-title">Sustainable Development</h1>
           <p className="mt-4 text-xl font-semibold text-white/90">स्थायी सामाजिक विकास और संस्था की आत्मनिर्भरता</p>
           <p className="mt-6 max-w-3xl text-base leading-8 text-white/80 md:text-lg">Our aim is to build a Foundation that can sustain meaningful community work over the long term—through responsible partnerships, transparent support and carefully tested social-enterprise opportunities.</p>
           <p className="mt-3 max-w-3xl text-base leading-8 text-white/80">हमारा लक्ष्य है कि सामाजिक कार्य केवल अस्थायी सहायता पर निर्भर न रहें। संस्था समुदाय की जरूरतों के अनुसार काम करे, भरोसेमंद साझेदारियाँ बनाए और व्यवहार्यता जाँचकर अपने वैध आय-सृजन के अवसर विकसित करे।</p>

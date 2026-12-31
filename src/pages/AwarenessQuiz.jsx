@@ -129,7 +129,7 @@ export default function AwarenessQuiz() {
         </div>
       </div>
 
-      <section className="bg-gradient-to-br from-[#0B355B] via-[#123F68] to-[#176447] px-4 py-8 text-white md:py-12">
+      <section className="bg-gradient-to-br from-[#0B355B] via-[#123F68] to-[#176447] px-4 py-8 text-white md:py-12 ssf-hero-top">
         <div className="mx-auto max-w-6xl">
           <div className="mb-5 flex items-center gap-2 text-xs font-semibold text-white/70">
             <Link to="/" className="hover:text-white">Home</Link><FaChevronRight className="text-[9px]" /><span>Learning Centre</span><FaChevronRight className="text-[9px]" /><span className="text-white">Learning & Awareness</span>
@@ -137,7 +137,7 @@ export default function AwarenessQuiz() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-3xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold tracking-wider text-emerald-100"><FaGraduationCap /> SSF KNOWLEDGE & LEARNING CENTRE</div>
-              <h1 className="text-3xl font-black leading-tight md:text-5xl">Learning & Awareness Centre <span className="block text-2xl font-semibold text-emerald-100 md:text-3xl">शिक्षा एवं जागरूकता केंद्र</span></h1>
+              <h1 className="text-3xl font-black leading-tight md:text-5xl ssf-hero-title">Learning & Awareness Centre <span className="block text-2xl font-semibold text-emerald-100 md:text-3xl">शिक्षा एवं जागरूकता केंद्र</span></h1>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-blue-50/85 md:text-base">Explore learning resources, take available assessments and build knowledge for an aware and empowered society.</p>
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">

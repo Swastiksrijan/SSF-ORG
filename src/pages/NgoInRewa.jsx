@@ -31,7 +31,7 @@ export default function NgoInRewa() {
 
   return (
     <div className="w-full overflow-hidden bg-white font-inria text-[#12345A]">
-      <section className="relative flex items-center overflow-hidden bg-[#12345A] py-16 text-white lg:py-24">
+      <section className="relative flex items-center overflow-hidden bg-[#12345A] py-16 text-white lg:py-24 ssf-hero-top">
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px)", backgroundSize: "44px 44px" }} />
         <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#176447]/25 blur-3xl" />
         <div className="container relative z-10 mx-auto max-w-6xl px-6">
@@ -39,7 +39,7 @@ export default function NgoInRewa() {
             <div className="inline-flex items-center gap-2 rounded-full border border-[#176447]/35 bg-[#176447]/15 px-4 py-2 text-[10px] font-black uppercase tracking-[.18em] text-orange-200">
               <FaMapMarkerAlt /> Registered NGO · Rewa, Madhya Pradesh
             </div>
-            <h1 className="mt-6 max-w-3xl font-serif text-4xl font-bold leading-tight lg:text-6xl">
+            <h1 className="mt-6 max-w-3xl font-serif text-4xl font-bold leading-tight lg:text-6xl ssf-hero-title">
               NGO in Rewa, Madhya Pradesh
             </h1>
             <p className="font-hindi mt-4 max-w-2xl text-lg text-orange-200">

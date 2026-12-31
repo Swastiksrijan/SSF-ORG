@@ -9,7 +9,7 @@ function InstitutionalDNA() {
   return (
     <main className="min-h-screen bg-white">
       {/* ================= HERO SECTION (LIGHT THEME) ================= */}
-      <section className="pt-48 pb-32 px-6 relative overflow-hidden bg-white">
+      <section className="pt-48 pb-32 px-6 relative overflow-hidden bg-white ssf-hero-top">
         {/* Animated Background Orbs */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
           <motion.div
@@ -42,7 +42,7 @@ function InstitutionalDNA() {
             <span className="text-[#176447] font-bold uppercase tracking-[0.3em] text-xs px-4 py-2 bg-[#176447]/10 rounded-full inline-block">
               Foundational Identity
             </span>
-            <h1 className="text-5xl md:text-8xl font-serif font-bold text-[#12345A] leading-[1.1]">
+            <h1 className="text-5xl md:text-8xl font-serif font-bold text-[#12345A] leading-[1.1] ssf-hero-title">
               Institutional <br /> <span className="text-[#176447]">DNA</span>
             </h1>
             <p className="text-zinc-500 mt-12 text-2xl md:text-3xl font-medium leading-relaxed max-w-3xl mx-auto font-serif italic">

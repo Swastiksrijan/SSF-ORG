@@ -333,13 +333,13 @@ export default function Team() {
       <section className=" relative isolate overflow-hidden bg-[#002344] px-5 pb-24 text-white md:pb-28">
         <div className="absolute inset-0 -z-10" style={{ backgroundImage: GRAIN }} aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-px" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }} aria-hidden="true" />
-        <div className="mx-auto max-w-4xl pt-10 text-center md:pt-14">
+        <div className="mx-auto max-w-4xl pt-10 text-center md:pt-14 ssf-hero-top">
           <p className="flex items-center justify-center gap-4 text-[11px] font-black uppercase tracking-[.3em]" style={{ color: GOLD }}>
             <span className="hidden h-px w-10 sm:block" style={{ backgroundColor: GOLD }} aria-hidden="true" />
             Swastik Srijan Foundation
             <span className="hidden h-px w-10 sm:block" style={{ backgroundColor: GOLD }} aria-hidden="true" />
           </p>
-          <h1 className="font-serif mt-4 text-4xl font-bold leading-tight md:text-6xl">Our Team</h1>
+          <h1 className="font-serif mt-4 text-4xl font-bold leading-tight md:text-6xl ssf-hero-title">Our Team</h1>
           <Ornament className="mt-5" />
           <p className="mt-5 text-lg font-semibold md:text-xl" style={{ color: GOLD }}>Governance, Leadership &amp; Collective Responsibility</p>
           <p className="font-hindi mt-1 text-base font-semibold text-[#E6EDF3]">हमारी टीम – नेतृत्व, सुशासन एवं सामूहिक उत्तरदायित्व</p>

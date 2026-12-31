@@ -2758,7 +2758,7 @@ function LearningSubject({ subject, onBack }) {
     });
   };
 
-  return <div className="min-h-screen bg-[#EAF0F6] pt-4 text-zinc-900 font-inria md:pt-6">
+  return <div className="min-h-screen bg-[#EAF0F6] pt-4 text-zinc-900 font-inria md:pt-6 ssf-hero-top">
     <section className={"relative overflow-hidden bg-gradient-to-r "+subject.color+" text-white"}>
       <img src={subject.photo || subject.image} alt={subject.title} className="absolute inset-0 h-full w-full object-cover opacity-30"/>
       <div className="absolute inset-0 bg-[#12345A]/75"/>
@@ -2767,7 +2767,7 @@ function LearningSubject({ subject, onBack }) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-4xl">
             <div className="text-xs font-black uppercase tracking-widest text-white/70">SSF Learning Hub • Course {subject.number}</div>
-            <h1 className="mt-3 text-4xl font-black leading-tight md:text-6xl">{subject.en}</h1>
+            <h1 className="mt-3 text-4xl font-black leading-tight md:text-6xl ssf-hero-title">{subject.en}</h1>
             <h2 className="mt-2 text-2xl font-bold text-white/90">{subject.hi}</h2>
             <p className="mt-5 text-lg leading-8 text-white/85">{subject.intro}</p>
           </div>

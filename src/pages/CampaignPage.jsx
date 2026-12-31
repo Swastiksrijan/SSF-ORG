@@ -247,7 +247,7 @@ export default function CampaignPage() {
 
   return (
     <div className="bg-white font-inria">
-      <section className=" relative flex min-h-[72vh] items-center justify-center overflow-hidden bg-[#071B32] px-5 py-16 text-white md:min-h-[76vh]">
+      <section className=" relative flex min-h-[380px] items-center justify-center overflow-hidden bg-[#071B32] px-5 pb-14 pt-10 text-white md:min-h-[520px] ssf-hero-top">
         <div className="absolute inset-0 z-0">
           <img
             src="/images/real/ssf-classroom-2026-12.jpg"
@@ -273,7 +273,7 @@ export default function CampaignPage() {
             National Initiatives
           </p>
 
-          <h1 className="mt-6 font-serif text-4xl font-bold leading-[1.15] drop-shadow-lg md:text-6xl lg:text-[4.2rem]">
+          <h1 className="mt-6 font-serif text-4xl font-bold leading-[1.15] drop-shadow-lg md:text-6xl lg:text-[4.2rem] ssf-hero-title">
             बदलाव की पहल,
             <br />
             विकसित भारत की ओर।

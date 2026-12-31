@@ -36,7 +36,7 @@ export default function DonationRefundPolicy() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Premium coded hero — no news-cutting image; donation/refund context is clearer and more professional. */}
-      <section className="px-4 pt-6 sm:px-6 lg:px-8">
+      <section className="px-4 pt-6 sm:px-6 lg:px-8 ssf-hero-top">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-orange-400/40 bg-slate-950 p-2 shadow-2xl">
           <div className="relative overflow-hidden rounded-[1.65rem] border border-white/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
             <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-orange-500/15 blur-3xl" />
@@ -49,7 +49,7 @@ export default function DonationRefundPolicy() {
                   <FaShieldAlt /> Secure Giving & Financial Clarity
                 </div>
                 <div className="mb-4 h-1.5 w-16 rounded-full bg-orange-400" />
-                <h1 className="text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
+                <h1 className="text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl ssf-hero-title">
                   Donation <span className="text-orange-400">&</span> Refund Policy
                 </h1>
                 <p className="mt-4 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg">

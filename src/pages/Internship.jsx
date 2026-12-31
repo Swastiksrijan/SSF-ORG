@@ -270,7 +270,7 @@ export default function Internship() {
     <div className="w-full overflow-hidden bg-[#FAF9F5] font-sans text-zinc-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className=" relative isolate overflow-hidden bg-[#0E2C4C] px-5 pt-10 pb-14 text-white sm:px-8 sm:pb-16">
+      <section className=" relative isolate overflow-hidden bg-[#0E2C4C] px-5 pt-10 pb-14 text-white sm:px-8 sm:pb-16 ssf-hero-top">
         <div aria-hidden="true" className="absolute inset-0 -z-10">
           <OptimizedImage
             src="/images/real/education_girls.webp"
@@ -293,7 +293,7 @@ export default function Internship() {
                 Internship · Volunteering · Fellowship · Research
               </p>
             </div>
-            <h1 className="font-display text-4xl leading-[1.08] font-black sm:text-5xl xl:text-6xl">
+            <h1 className="font-display text-4xl leading-[1.08] font-black sm:text-5xl xl:text-6xl ssf-hero-title">
               Learn. Lead. <span className="text-[#F7C66B]">Serve.</span>
             </h1>
             <p className="font-display text-lg font-black text-[#F7D9A0] sm:text-xl">सीखें · नेतृत्व करें · सेवा करें</p>

@@ -18,7 +18,7 @@ export default function MemorandumAndRules() {
         <header className="rounded-[2rem] bg-[#082B49] px-6 py-12 text-center text-white shadow-xl md:px-12 md:py-16">
           <p className="text-xs font-black uppercase tracking-[.22em] text-[#F7C45B]">Public Institutional Overview</p>
           <p className="mt-2 text-[11px] font-semibold tracking-wide text-white/60">Page reviewed: 24 November 2026</p>
-          <h1 className="mt-4 text-3xl font-black md:text-5xl">Institutional Framework</h1>
+          <h1 className="mt-4 text-3xl font-black md:text-5xl ssf-hero-title">Institutional Framework</h1>
           <p className="mt-3 text-xl font-semibold text-white/85">संस्थागत परिचय एवं उद्देश्य</p>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/75 md:text-base">
             संस्था की पहचान, सार्वजनिक उद्देश्य और कार्य-दृष्टिकोण का संक्षिप्त परिचय।

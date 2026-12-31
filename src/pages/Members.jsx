@@ -47,7 +47,7 @@ const Members = () => {
 
   if (directApplication) return (
     <main className=" min-h-screen bg-slate-50 px-4 pb-12 sm:px-6">
-      <div className="mx-auto max-w-4xl pt-6">
+      <div className="mx-auto max-w-4xl pt-6 ssf-hero-top">
         <a href="/Members" className="mb-5 inline-flex items-center gap-2 text-sm font-bold text-[#12345A] hover:text-[#176447]">← सदस्यता जानकारी पर वापस जाएँ / Back to membership information</a>
         <MemberForm key={selectedMemberType} initialMemberType={selectedMemberType} />
       </div>
@@ -56,9 +56,9 @@ const Members = () => {
 
   return (
     <div className="w-full bg-white font-sans text-zinc-900 overflow-hidden">
-      <section className=" relative h-[80vh] flex items-center justify-center bg-[#12345A] overflow-hidden">
-        <div className="absolute inset-0"><img src="/images/uploads/members-group.webp" alt="Swastik Srijan Members Group" className="w-full h-full object-cover opacity-60" /><div className="absolute inset-0 bg-gradient-to-t from-[#12345A] via-[#12345A]/40 to-black/20"></div></div>
-        <div className="relative z-10 text-center px-6 max-w-5xl space-y-8"><motion.div initial="hidden" animate="visible" variants={fadeInUp} className="space-y-6"><div className="inline-block px-4 py-1.5 rounded-full bg-[#176447] text-white font-bold tracking-widest uppercase text-sm shadow-xl">Become a Member • सदस्य बनें</div><h1 className="text-4xl sm:text-6xl md:text-7xl font-sans font-bold text-white leading-tight drop-shadow-lg">The Backbone of <br /><span className="text-[#176447]">Our Foundation.</span></h1><p className="text-xl md:text-2xl text-zinc-100 font-medium leading-relaxed max-w-3xl mx-auto drop-shadow-md">"सदस्य वह है जो सेवा और सहयोग से संस्था के उद्देश्यों को आगे बढ़ाता है।"<br /><span className="text-lg opacity-80 font-normal">Join our charitable mission and help strengthen community initiatives.</span></p></motion.div></div>
+      <section className=" relative min-h-[420px] md:h-[70vh] flex items-center justify-center bg-[#12345A] overflow-hidden">
+        <div className="absolute inset-0"><img src="/images/uploads/members-group.webp" alt="Swastik Srijan Members Group" className="h-full w-full object-cover opacity-45" /><div className="absolute inset-0 bg-gradient-to-t from-[#0E2B47] via-[#12345A]/75 to-[#12345A]/55"></div></div>
+        <div className="relative z-10 text-center px-6 max-w-5xl space-y-8"><motion.div initial="hidden" animate="visible" variants={fadeInUp} className="space-y-6"><div className="inline-block px-4 py-1.5 rounded-full bg-[#176447] text-white font-bold tracking-widest uppercase text-sm shadow-xl">Become a Member • सदस्य बनें</div><h1 className="text-4xl sm:text-6xl md:text-7xl font-sans font-bold text-white leading-tight drop-shadow-lg ssf-hero-title">The Backbone of <br /><span className="text-[#F7B84A]">Our Foundation.</span></h1><p className="text-xl md:text-2xl text-zinc-100 font-medium leading-relaxed max-w-3xl mx-auto drop-shadow-md">"सदस्य वह है जो सेवा और सहयोग से संस्था के उद्देश्यों को आगे बढ़ाता है।"<br /><span className="text-lg opacity-80 font-normal">Join our charitable mission and help strengthen community initiatives.</span></p></motion.div></div>
       </section>
 
       {/* Join & Contribute — gradient dashboard hugging the hero */}
