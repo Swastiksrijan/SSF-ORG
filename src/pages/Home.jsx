@@ -401,10 +401,10 @@ export default function Home() {
             initial={{ opacity: 0, x: 20 }} 
             animate={{ opacity: 1, x: 0 }} 
             transition={{ duration: 0.65, delay: 0.2 }} 
-            className="relative hidden min-h-[520px] flex-col items-end justify-end lg:flex lg:self-stretch"
+            className="relative hidden flex-col items-end justify-end pb-8 lg:flex lg:self-stretch"
           >
             {/* Badge + mission card stay together at the bottom */}
-            <div className="flex w-full flex-col items-end gap-3 lg:translate-y-[1in] lg:translate-x-[min(1.25in,max(40px,calc(50vw_-_600px)))]">
+            <div className="flex w-full flex-col items-end gap-3">
             <div className="mt-0 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-white/[0.08] px-4 py-2 text-[13px] font-bold uppercase tracking-wider text-amber-300 shadow-xl backdrop-blur-md">
               <FaShieldAlt className="text-amber-400" /> Statutory Transparency
             </div>

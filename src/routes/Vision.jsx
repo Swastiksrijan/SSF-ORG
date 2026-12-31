@@ -35,16 +35,12 @@ export function VisionPage() {
       <section className="py-24 bg-white">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
-            <h2 className="mb-10 text-center font-serif text-3xl font-bold text-[#12345A] sm:text-4xl lg:text-5xl">
-              Our Vision
-              <span className="mt-2 block text-xl font-semibold text-[#176447] sm:text-2xl">हमारी दृष्टि</span>
-            </h2>
             {/* Main Vision Statement */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-br from-[#12345A] to-[#12345A] rounded-[3rem] p-12 lg:p-16 text-white shadow-2xl mb-16"
+              className="bg-[linear-gradient(135deg,#0B2740_0%,#12345A_45%,#174B3A_100%)] rounded-[3rem] p-12 lg:p-16 text-white shadow-2xl mb-16"
             >
               <h2 className="text-3xl lg:text-4xl font-serif font-bold mb-8 text-center text-[#F7A814]">
                 A Commitment to Inclusive Growth
