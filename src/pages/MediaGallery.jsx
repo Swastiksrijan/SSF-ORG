@@ -514,8 +514,11 @@ const EXCLUDED_SRCS = new Set([
 // lightbox. Thumbnails live in a `thumbs/` folder beside their source.
 const thumbFor = (src) => src.replace(/^(.*\/)([^/]+)$/, "$1thumbs/$2");
 
+// Each photo carries a stable number so the team can refer to one photo by
+// number ("remove 12 and 34") instead of by file name.
 const ALL_GALLERY = [...GALLERY_UPLOADS, ...ALL_IMAGES]
-  .filter((img) => !DUPLICATE_SRCS.has(img.src) && !EXCLUDED_SRCS.has(img.src));
+  .filter((img) => !DUPLICATE_SRCS.has(img.src) && !EXCLUDED_SRCS.has(img.src))
+  .map((img, index) => ({ ...img, no: index + 1 }));
 
 export default function MediaGallery() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -687,6 +690,7 @@ export default function MediaGallery() {
                   </div>
                 </div>
 
+                <span className="absolute top-2 left-2 z-10 rounded-md bg-black/60 px-2 py-0.5 text-[11px] font-black text-white backdrop-blur-sm">{img.no}</span>
                 <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
                   <FaEye />
                 </div>
