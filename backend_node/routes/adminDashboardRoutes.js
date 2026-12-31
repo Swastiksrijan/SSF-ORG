@@ -15,6 +15,8 @@ const InternshipApplication = require('../models/InternshipApplication');
 const Interest = require('../models/Interest');
 const ContactMessage = require('../models/ContactMessage');
 const AuditLog = require('../models/AuditLog');
+const RegisterSnapshot = require('../models/RegisterSnapshot');
+const { buildDump, runBackup } = require('../services/registerBackup');
 const { getAdminToken } = require('../services/userAuth');
 
 const requireAdminAuth = (req, res, next) => {
@@ -165,30 +167,38 @@ router.get('/admin/overview.csv', requireAdminAuth, async (req, res) => {
 // The office keeps it on their own disk so a redeploy or a database reset can
 // never erase the register; binary uploads are excluded and fetched separately.
 router.get('/admin/backup', requireAdminAuth, async (_req, res) => {
-  const tables = [
-    ['members', Member, ['passwordHash', 'profilePhotoData']],
-    ['volunteers', Volunteer, []],
-    ['donors', Donor, []],
-    ['internships', InternshipApplication, ['resumePath', 'profilePhotoPath', 'nocPath', 'idDocumentPath']],
-    ['interests', Interest, []],
-    ['contacts', ContactMessage, []],
-  ];
-  const dump = { generatedAt: new Date().toISOString(), counts: {}, tables: {} };
-  for (const [name, model, exclude] of tables) {
-    try {
-      const rows = await model.findAll({ order: [['createdAt', 'DESC']], ...(exclude.length ? { attributes: { exclude } } : {}) });
-      dump.tables[name] = rows.map((row) => row.toJSON());
-      dump.counts[name] = rows.length;
-    } catch (error) {
-      console.warn(`Backup skipped ${name}:`, error.message);
-      dump.tables[name] = [];
-      dump.counts[name] = 0;
-    }
+  try {
+    const dump = await buildDump();
+    const stamp = new Date().toISOString().slice(0, 10);
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="ssf-backup-${stamp}.json"`);
+    return res.send(JSON.stringify(dump, null, 2));
+  } catch (error) {
+    console.error('Backup export error:', error);
+    return res.status(500).json({ message: 'Unable to build the backup.' });
   }
-  const stamp = new Date().toISOString().slice(0, 10);
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Content-Disposition', `attachment; filename="ssf-backup-${stamp}.json"`);
-  return res.send(JSON.stringify(dump, null, 2));
+});
+
+// GET /api/admin/backup/snapshots — what automatic copies exist, newest first.
+router.get('/admin/backup/snapshots', requireAdminAuth, async (_req, res) => {
+  try {
+    const rows = await RegisterSnapshot.findAll({ order: [['generatedAt', 'DESC']], limit: 30, attributes: ['id', 'generatedAt', 'counts', 'reason'] });
+    return res.json(rows.map((r) => ({ id: r.id, generatedAt: r.generatedAt, counts: r.counts, reason: r.reason })));
+  } catch (error) {
+    console.error('Snapshot list error:', error);
+    return res.status(500).json({ message: 'Unable to list the saved copies.' });
+  }
+});
+
+// POST /api/admin/backup/run — take a copy now (button on the admin overview).
+router.post('/admin/backup/run', requireAdminAuth, async (_req, res) => {
+  try {
+    const result = await runBackup('manual');
+    return res.json({ status: 'success', message: `Copy saved (${result.counts.internships || 0} applications).`, data: result });
+  } catch (error) {
+    console.error('Backup run error:', error);
+    return res.status(500).json({ message: 'Unable to save a copy.' });
+  }
 });
 
 module.exports = router;

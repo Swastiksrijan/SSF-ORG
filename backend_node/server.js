@@ -270,6 +270,7 @@ require('./models/InternshipVerification');
 require('./models/InternshipAttendance');
 require('./models/InternshipDailyReport');
 require('./models/MemberAction');
+require('./models/RegisterSnapshot'); // daily copies of the register
 
 // Watchdog (registered BEFORE the routes so it runs on every request): any
 // request that reaches the app proves Render is awake, so kick the publisher
@@ -765,4 +766,24 @@ setTimeout(donationReconcileTick, 60 * 1000).unref?.();
 
 const socialTimer = setInterval(socialTick, 5 * 60 * 1000);
 if (socialTimer.unref) socialTimer.unref();
+
+// A copy of the whole register every few hours: one row inside the database and
+// one email to the office, so neither a wrong delete nor a database reset can
+// take an application away for good.
+let registerBackupRunning = false;
+async function registerBackupTick() {
+    if (registerBackupRunning) return;
+    registerBackupRunning = true;
+    try {
+        const result = await require('./services/registerBackup').runBackupIfDue(20);
+        if (!result.skipped) console.log(`🗄️ Register copy saved (${JSON.stringify(result.counts)}), email: ${result.email?.sent ? 'sent' : result.email?.reason}`);
+    } catch (error) {
+        console.error('⚠️ Register backup failed:', error.message);
+    } finally {
+        registerBackupRunning = false;
+    }
+}
+const registerBackupTimer = setInterval(registerBackupTick, 6 * 60 * 60 * 1000);
+if (registerBackupTimer.unref) registerBackupTimer.unref();
+setTimeout(registerBackupTick, 120 * 1000).unref?.();
 
