@@ -170,7 +170,13 @@ export default function ImsInterns() {
                         </span>
                         <span className="shrink-0 text-right">
                           <Badge status={current.badge} label={L([current.en, current.hi])} />
-                          <span className="mt-1 block text-[10px] font-bold text-zinc-400">{row.internId || ''}</span>
+                          <span className={`mt-1 block text-[10px] font-bold ${row.completionCertId ? 'text-[#176447]' : row.status === 'rejected' ? 'text-rose-600' : 'text-zinc-400'}`}>
+                            {row.completionCertId
+                              ? `${row.completionCertId}${row.completedAt ? ` · ${day(row.completedAt)}` : ''}`
+                              : row.status === 'rejected'
+                                ? L(['Closed', 'बंद'])
+                                : row.internId || ''}
+                          </span>
                         </span>
                       </button>
                     </li>
@@ -301,6 +307,11 @@ export default function ImsInterns() {
                     <input value={form.note} onChange={(event) => setForm((state) => ({ ...state, note: event.target.value }))} placeholder={L(['Remark', 'टिप्पणी'])} className="min-w-0 flex-1 rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-bold text-[#12345A]" />
                     <Button variant="ghost" icon="Star" disabled={busy} onClick={() => act(L(['Assessment', 'मूल्यांकन']), () => ims.internAssess(open.id, { rating: Number(form.rating), note: form.note }))}>{L(['Save', 'सहेजें'])}</Button>
                   </div>
+                  {(open.evaluationRating || open.completedAt) && (
+                    <p className="text-[11px] font-semibold text-zinc-600">
+                      {L(['Recorded', 'दर्ज'])}: {open.evaluationRating ? `${open.evaluationRating}/5` : '—'} · {day(open.completedAt) || '—'} · {open.evaluationNote || '—'}
+                    </p>
+                  )}
                   <Button variant="hero" icon="Award" className="w-full" disabled={busy || Boolean(open.completionCertId)} onClick={() => act(L(['Certificate', 'प्रमाण-पत्र']), () => ims.internIssue(open.id, { document: 'certificate' }))}>
                     {open.completionCertId ? L(['Certificate issued', 'प्रमाण-पत्र जारी']) : L(['Issue completion certificate', 'पूर्णता प्रमाण-पत्र जारी करें'])}
                   </Button>
