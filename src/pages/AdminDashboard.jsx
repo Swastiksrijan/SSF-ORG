@@ -118,6 +118,112 @@ function AdminQuickAccess() {
   );
 }
 
+// The internship file is the one public form that keeps moving after it is
+// submitted, so the admin console shows the live stage of every applicant
+// instead of a link to a register the office has to search.
+const INTERN_STAGES = [
+  { id: "applied", en: "Applied", hi: "आवेदन" },
+  { id: "verified", en: "Verified", hi: "सत्यापित" },
+  { id: "letter-sent", en: "Letter sent", hi: "पत्र भेजा" },
+  { id: "accepted", en: "Accepted", hi: "स्वीकृत" },
+  { id: "assigned", en: "Work assigned", hi: "कार्य आवंटित" },
+  { id: "working", en: "Working", hi: "कार्यरत" },
+  { id: "completed", en: "Assessed", hi: "मूल्यांकित" },
+  { id: "certified", en: "Certified", hi: "प्रमाणित" },
+  { id: "rejected", en: "Rejected", hi: "अस्वीकृत" },
+];
+
+const internStage = (row) => {
+  if (String(row.status) === "rejected") return "rejected";
+  if (row.completionCertId) return "certified";
+  if (row.completedAt) return "completed";
+  if (row.idCardIssuedAt) return "working";
+  if (row.assignmentId) return "assigned";
+  if (row.letterAcceptedAt) return "accepted";
+  if (row.joiningLetterId) return "letter-sent";
+  if (row.verifiedAt || String(row.status) === "reviewed") return "verified";
+  return "applied";
+};
+
+function AdminInternshipBoard() {
+  const [rows, setRows] = useState(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const token = localStorage.getItem(TOKEN_KEY) || "";
+    fetch(`${API_BASE_URL}/api/admin/internships`, { headers: { Authorization: `Bearer ${token}` } })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("Unable to load internship applications."))))
+      .then((data) => setRows(Array.isArray(data) ? data : []))
+      .catch((err) => setError(err.message));
+  }, []);
+
+  const counts = (rows || []).reduce((map, row) => { const key = internStage(row); map[key] = (map[key] || 0) + 1; return map; }, {});
+  const recent = (rows || []).slice(0, 8);
+
+  return (
+    <div className="mb-5 rounded-3xl border border-[#D8E1EA] bg-white shadow-sm overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#12345A] px-4 py-3 text-white sm:px-5">
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#F7A814]">Programmes · Internships</p>
+          <h2 className="text-base font-black">इंटर्नशिप आवेदन — live स्थिति</h2>
+        </div>
+        <a href="/ims/interns" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-[11px] font-black text-white hover:bg-white/20">
+          पूरा पैनल खोलें · सत्यापन, पत्र, आईडी <FaExternalLinkAlt className="text-[9px]" />
+        </a>
+      </div>
+
+      {error ? (
+        <p className="px-4 py-4 text-sm font-bold text-red-600">{error}</p>
+      ) : !rows ? (
+        <p className="px-4 py-4 text-sm font-semibold text-zinc-400">आवेदन लोड हो रहे हैं…</p>
+      ) : (
+        <>
+          <div className="grid grid-cols-3 gap-2 px-4 pt-4 sm:grid-cols-5 lg:grid-cols-9">
+            {INTERN_STAGES.map((stage) => (
+              <div key={stage.id} className="rounded-xl bg-[#EAF0F6] px-2.5 py-2">
+                <p className="text-[9px] font-black uppercase tracking-wider text-zinc-500">{stage.en}</p>
+                <p className="text-base font-black text-[#12345A]">{counts[stage.id] || 0}</p>
+                <p className="text-[10px] font-semibold text-zinc-500">{stage.hi}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 overflow-x-auto px-4 pb-4">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <thead>
+                <tr className="text-[10px] font-black uppercase tracking-wider text-zinc-400">
+                  <th className="py-1.5">आवेदक</th>
+                  <th className="py-1.5">क्रमांक</th>
+                  <th className="py-1.5">विभाग</th>
+                  <th className="py-1.5">चरण</th>
+                  <th className="py-1.5">इंटर्न आईडी</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recent.length === 0 && (
+                  <tr><td colSpan={5} className="py-4 text-sm font-semibold text-zinc-400">अभी कोई आवेदन नहीं आया।</td></tr>
+                )}
+                {recent.map((row) => {
+                  const stage = INTERN_STAGES.find((item) => item.id === internStage(row)) || INTERN_STAGES[0];
+                  return (
+                    <tr key={row.id} className="border-t border-[#EAF0F6]">
+                      <td className="py-2 font-black text-[#12345A]">{row.fullName}</td>
+                      <td className="py-2 font-mono text-[11px] font-bold text-zinc-500">{row.applicationNo || "—"}</td>
+                      <td className="py-2 text-[11px] font-semibold text-zinc-600">{row.internshipType || "—"}</td>
+                      <td className="py-2"><span className="rounded-full bg-[#EAF0F6] px-2.5 py-1 text-[10px] font-black text-[#12345A]">{stage.hi}</span></td>
+                      <td className="py-2 font-mono text-[11px] font-bold text-[#176447]">{row.internId || "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function AdminDashboard() {
   const [active, setActive] = useState(() => {
     const stored = sessionStorage.getItem("ssf_admin_module");
@@ -228,6 +334,8 @@ export default function AdminDashboard() {
             </div>
 
             <AdminQuickAccess />
+
+            {active === "overview" && <AdminInternshipBoard />}
 
             {active === "overview" && <AdminAutomationHealth />}
 
