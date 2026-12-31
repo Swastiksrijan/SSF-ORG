@@ -297,15 +297,7 @@ const ALL_IMAGES = [
     alt: "Village Women Community Meeting",
     aspect: "horizontal"
   },
-  {
-    id: "real12",
-    src: "/images/real/nutrition_program.webp",
-    category: "Health",
-    year: "2024",
-    alt: "Swastik Poshan Sankalp Nutrition Program",
-    aspect: "horizontal"
-  },
-  {
+    {
     id: "real13",
     src: "/images/real/scholarship_distribution.jpg",
     category: "Education",

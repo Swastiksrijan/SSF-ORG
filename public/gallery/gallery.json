@@ -1,5 +1,5 @@
 {
-  "count": 59,
+  "count": 58,
   "items": [
     {
       "id": "gallery_001",
@@ -823,19 +823,6 @@
       "category": "Women Empowerment",
       "year": "2024",
       "alt": "SSF programme activity photo 58",
-      "aspect": "horizontal",
-      "keywords": []
-    },
-    {
-      "id": "gallery_062",
-      "src": "/gallery/image50.webp",
-      "thumb": "/gallery/thumbs/image50.webp",
-      "original": "image50.jpg",
-      "titleEn": "Programme Activity 59",
-      "titleHi": "कार्यक्रम गतिविधि 59",
-      "category": "Events",
-      "year": "2024",
-      "alt": "SSF programme activity photo 59",
       "aspect": "horizontal",
       "keywords": []
     }

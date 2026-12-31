@@ -582,7 +582,7 @@ h1.ssf-hero-title.font-hindi { line-height: 1.32; }
   line-height: 1.7;
   max-width: 46rem;
 }
-/* Deep links (#campaign-area, /SustainableDevelopment#livelihood-options …) scroll
+/* Deep links (#campaign-area, /BharatVikasModel#…) scroll
    the target to the very top, where the fixed header would cover it. */
 [id] { scroll-margin-top: calc(var(--ssf-header-h) + 12px); }
 
