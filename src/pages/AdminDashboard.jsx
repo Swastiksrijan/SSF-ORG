@@ -9,8 +9,9 @@ import { useEffect, useState } from "react";
 import {
   FaBars, FaCertificate, FaChartLine, FaClipboardList, FaCog, FaExternalLinkAlt,
   FaHistory, FaIdCard, FaSignOutAlt, FaUserShield, FaUsers, FaTimes, FaGavel,
-  FaHandsHelping, FaSyncAlt, FaUserGraduate,
+  FaHandsHelping, FaSyncAlt, FaUserGraduate, FaAddressBook,
 } from "react-icons/fa";
+import AdminApplicationDashboard from "../components/AdminApplicationDashboard";
 import AdminUserManagement from "../components/AdminUserManagement";
 import AdminAutomationHealth from "../components/dashboard/AdminAutomationHealth";
 import { AdminAuditLog } from "../components/dashboard/AdminOverview";
@@ -23,6 +24,7 @@ const TOKEN_KEY = "ssf_admin_token";
 
 const MODULES = [
   { id: "overview", label: "Dashboard", hint: "System health & automation", icon: FaChartLine, crumb: "Overview" },
+  { id: "registers", label: "Registers", hint: "Volunteers, members, donors, CSR", icon: FaAddressBook, crumb: "Registers" },
   { id: "users", label: "User Management", hint: "Accounts & access", icon: FaUserShield, crumb: "User Management" },
   { id: "automation", label: "Automation & Health", hint: "Email retry, reminders, audit", icon: FaSyncAlt, crumb: "Automation & Health" },
   { id: "audit", label: "Audit Log", hint: "Every admin change", icon: FaHistory, crumb: "Audit Log" },
@@ -338,6 +340,8 @@ export default function AdminDashboard() {
             {active === "overview" && <AdminInternshipBoard />}
 
             {active === "overview" && <AdminAutomationHealth />}
+
+            {active === "registers" && <AdminApplicationDashboard />}
 
             {active === "users" && (
               <SectionCard eyebrow="Accounts & access" title="User management" subtitle="Website accounts, roles and account-level administration.">

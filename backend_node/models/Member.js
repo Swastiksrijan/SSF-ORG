@@ -53,7 +53,10 @@ const Member = sequelize.define('Member', {
     // account is actually in use, instead of guessing from the signup date.
     lastLoginAt: { type: DataTypes.DATE, allowNull: true },
     loginCount: { type: DataTypes.INTEGER, defaultValue: 0 },
-    lastLoginIp: { type: DataTypes.STRING, allowNull: true }
+    lastLoginIp: { type: DataTypes.STRING, allowNull: true },
+    // The video call booked with this member, kept on the record itself.
+    meetingLink: { type: DataTypes.STRING(255), allowNull: true },
+    meetingAt: { type: DataTypes.DATE, allowNull: true }
 }, { timestamps: true });
 
 // A website signup creates only an SSF account. It is not a membership application.

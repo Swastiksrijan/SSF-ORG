@@ -23,7 +23,10 @@ const Volunteer = sequelize.define('Volunteer', {
     // Validity window printed on the card, plus a switch to deactivate it.
     idValidFrom: { type: DataTypes.DATEONLY, allowNull: true },
     idValidTill: { type: DataTypes.DATEONLY, allowNull: true },
-    idActive: { type: DataTypes.BOOLEAN, defaultValue: true }
+    idActive: { type: DataTypes.BOOLEAN, defaultValue: true },
+    // The video call booked with this person, kept on the record itself.
+    meetingLink: { type: DataTypes.STRING(255), allowNull: true },
+    meetingAt: { type: DataTypes.DATE, allowNull: true }
 }, { timestamps: true });
 
 module.exports = Volunteer;

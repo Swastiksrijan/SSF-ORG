@@ -237,6 +237,15 @@ const NULLABLE_COLUMNS = [
   { table: 'InternshipApplications', column: 'resumePath' },
 ];
 
+// Every public stream (volunteer, member, donor, CSR enquiry) can book a video
+// call with the person, and the room is kept on their own record so the register
+// shows the meeting instead of a link lost in an inbox.
+const MEETING_COLUMNS = ['Volunteers', 'Members', 'Donors', 'Interests'].flatMap((table) => ([
+  { table, column: 'meetingLink', type: 'VARCHAR(255)' },
+  { table, column: 'meetingAt', type: 'TIMESTAMP WITH TIME ZONE' },
+]));
+COLUMNS.push(...MEETING_COLUMNS);
+
 async function ensureNullableColumns() {
   for (const { table, column } of NULLABLE_COLUMNS) {
     try {

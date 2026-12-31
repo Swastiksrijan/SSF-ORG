@@ -236,6 +236,8 @@ const internshipRoutes = require('./routes/internshipRoutes');
 // is mounted before the legacy internship routes for the shared /issue path.
 const { router: internshipPipelineRoutes } = require('./routes/internshipPipelineRoutes');
 const donorRoutes = require('./routes/donorRoutes');
+// Video calls booked with volunteers, members, donors and CSR enquiries.
+const streamMeetingRoutes = require('./routes/streamMeetingRoutes');
 const roleDocumentRoutes = require('./routes/roleDocumentRoutes');
 const passwordResetRoutes = require('./routes/passwordResetRoutes');
 const imsRoutes = require('./routes/imsRoutes');
@@ -313,6 +315,7 @@ app.use('/api', complaintRoutes);
 app.use('/api', internshipPipelineRoutes);
 app.use('/api', internshipRoutes);
 app.use('/api', donorRoutes);
+app.use('/api', streamMeetingRoutes);
 // Account password recovery.
 app.use('/api', passwordResetRoutes);
 app.use('/api', imsRoutes);

@@ -29,7 +29,10 @@ const Donor = sequelize.define('Donor', {
     // Donor ID cards carry the same validity window / active switch.
     idValidFrom: { type: DataTypes.DATEONLY, allowNull: true },
     idValidTill: { type: DataTypes.DATEONLY, allowNull: true },
-    idActive: { type: DataTypes.BOOLEAN, defaultValue: true }
+    idActive: { type: DataTypes.BOOLEAN, defaultValue: true },
+    // The video call booked with this donor, kept on the record itself.
+    meetingLink: { type: DataTypes.STRING(255), allowNull: true },
+    meetingAt: { type: DataTypes.DATE, allowNull: true }
 }, { timestamps: true });
 
 module.exports = Donor;

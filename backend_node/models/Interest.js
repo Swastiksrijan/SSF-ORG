@@ -9,7 +9,11 @@ const Interest = sequelize.define('Interest', {
     phone: { type: DataTypes.STRING, allowNull: false },
     category: { type: DataTypes.STRING, allowNull: true },
     message: { type: DataTypes.TEXT, allowNull: false },
-    status: { type: DataTypes.ENUM('new', 'contacted', 'approved', 'rejected', 'closed'), defaultValue: 'new' }
+    status: { type: DataTypes.ENUM('new', 'contacted', 'approved', 'rejected', 'closed'), defaultValue: 'new' },
+    // A CSR / partnership enquiry is usually settled on a call, so the room
+    // belongs to the enquiry, not to somebody's calendar.
+    meetingLink: { type: DataTypes.STRING(255), allowNull: true },
+    meetingAt: { type: DataTypes.DATE, allowNull: true }
 }, { timestamps: true });
 
 module.exports = Interest;

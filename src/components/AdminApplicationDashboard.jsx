@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { FaBan, FaBriefcase, FaCertificate, FaEnvelope, FaEye, FaHandshake, FaHandsHelping, FaHeart, FaIdCard, FaPen, FaPowerOff, FaRedo, FaTrash, FaUsers } from 'react-icons/fa';
+import { FaBan, FaBriefcase, FaCertificate, FaEnvelope, FaEye, FaHandshake, FaHandsHelping, FaHeart, FaIdCard, FaPen, FaPowerOff, FaRedo, FaTrash, FaUsers, FaVideo } from 'react-icons/fa';
 import { API_BASE_URL, ENDPOINTS } from '../config/api';
 import InternshipDocumentIssuer from './InternshipDocumentIssuer';
 import { generateCertificate, generateIdentityCard } from '../utils/generateCertificate';
@@ -223,6 +223,7 @@ export default function AdminApplicationDashboard() {
   const [statusFilter, setStatusFilter] = useState('');
   const [page, setPage] = useState(1);
   const [detail, setDetail] = useState(null);
+  const [meetingTarget, setMeetingTarget] = useState(null);
   const pageSize = 20;
 
   const openInternshipFile = async (record, kind) => {
@@ -447,6 +448,41 @@ export default function AdminApplicationDashboard() {
     finally { setBusy(''); }
   };
 
+  // A row belongs to exactly one register, and that register owns its meeting.
+  const streamFor = (record) => {
+    const of = (stream, label) => ({ endpoint: `${API_BASE_URL}/api/admin/registers/${stream}/${record.id}/meeting`, label });
+    if (record.kind === 'internship') return { endpoint: `${API_BASE_URL}/api/admin/internships/${record.id}/meeting`, label: 'Internship' };
+    if (record.kind === 'volunteer') return of('volunteer', 'Volunteer');
+    if (record.kind === 'member') return of('member', 'Member');
+    if (record.kind === 'donor') return of('donor', 'Donor');
+    if (['interest', 'volunteer-interest', 'member-interest'].includes(record.kind)) return of('interest', 'CSR / Partnership');
+    return null;
+  };
+
+  const bookMeeting = async (record, { when, link, sendEmail }) => {
+    const stream = streamFor(record);
+    if (!stream) return;
+    setBusy(`${record.kind}-${record.id}`); setError('');
+    try {
+      const token = localStorage.getItem(TOKEN_KEY);
+      const body = { sendEmail: sendEmail !== false };
+      if (link) body.link = link;
+      if (when) body.when = when;
+      const response = await fetch(stream.endpoint, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.status === 401) { localStorage.removeItem(TOKEN_KEY); setAuthenticated(false); return; }
+      if (!response.ok) throw new Error(result.message || 'Unable to book the video call.');
+      setMeetingTarget(null);
+      await load();
+      if (result.whatsappUrl) window.open(result.whatsappUrl, '_blank', 'noopener');
+    } catch (e) { setError(e.message || 'Unable to book the video call.'); }
+    finally { setBusy(''); }
+  };
+
   if (!authenticated) return null;
 
   const counts = { contact: data.contacts.length, internship: data.internships.length, volunteer: data.volunteers.length + data.interests.filter(x => x.interestType === 'volunteer').length, member: data.members.length + data.interests.filter(x => x.interestType === 'member').length, donor: data.donors.length, interest: data.interests.filter(x => !['volunteer', 'member'].includes(x.interestType)).length };
@@ -482,12 +518,13 @@ export default function AdminApplicationDashboard() {
     {error && <div className="mx-6 md:mx-8 mt-5 p-4 rounded-xl bg-red-50 text-red-700 font-semibold text-sm">{error}</div>}
     <div className="p-6 md:p-8 pt-5 overflow-x-auto">{loading ? <div className="py-12 text-center text-zinc-400">Loading applications…</div> : pageRows.length === 0 ? <div className="py-12 text-center text-zinc-400">{filtered.length === 0 && (query || statusFilter) ? 'No record matches your search or filter.' : 'No submissions found.'}</div> : <table className="w-full text-left min-w-[1200px]"><thead><tr className="bg-zinc-50 text-zinc-400 font-bold text-xs uppercase tracking-widest"><th className="px-5 py-4">Applicant</th><th className="px-5 py-4">Type / Category</th><th className="px-5 py-4">Submitted</th><th className="px-5 py-4">Status / Action</th><th className="px-5 py-4">Message / Information</th></tr></thead><tbody className="divide-y divide-zinc-50 text-sm">{pageRows.map(record => { const canDelete = deleteEndpoints(record.kind === 'volunteer-interest' || record.kind === 'member-interest' ? 'interest' : record.kind, record.id); return <tr key={`${record.kind}-${record.id}`} className="align-top"><td className="px-5 py-5"><button type="button" onClick={() => setDetail(record)} className="font-bold text-[#12345A] text-left hover:text-[#176447] underline decoration-dotted">{record.title}</button><p className="text-xs text-zinc-500 mt-1">{record.subtitle}</p>{record.phone && <p className="text-xs text-zinc-500">{record.phone}</p>}<button type="button" onClick={() => setDetail(record)} className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#EAF0F6] text-[#12345A] px-2.5 py-1.5 text-[11px] font-black"><FaEye /> View details</button></td><td className="px-5 py-5"><p className="font-bold">{record.kind === 'donor' ? 'Donor' : record.kind === 'interest' || record.kind === 'volunteer-interest' || record.kind === 'member-interest' ? interestLabel(record.interestType) : record.kind}</p><p className="text-xs text-zinc-500 mt-1 max-w-[320px]">{record.detail}</p>{record.accountOnly && <span className="inline-flex mt-1 rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-amber-800">Account only — no role yet</span>}{record.applicationId && <p className="text-xs font-bold text-[#12345A] mt-2">{record.applicationId}</p>}{(() => { const badge = idStateBadge(record); return badge ? <span className={`inline-flex mt-1 rounded-md px-2 py-0.5 text-[10px] font-black uppercase tracking-wide ${badge.className}`}>{badge.text}</span> : null; })()}{record.idValidTill && <p className="text-[11px] text-zinc-500 mt-1">Valid till {String(record.idValidTill).slice(0, 10)}</p>}{record.proofType && <p className="text-xs text-zinc-500 mt-1">ID proof: <span className="font-semibold">{record.proofType}</span>{record.proofNumber ? ` • ${record.proofNumber}` : ''}</p>}{!record.proofType && record.proofNumber && <p className="text-xs text-zinc-500 mt-1">PAN: <span className="font-semibold">{record.proofNumber}</span></p>}<div className="flex flex-wrap items-center gap-3 mt-2">{record.photoUrl && <img src={record.photoUrl} alt={`${record.title || 'Applicant'} profile photo`} className="h-12 w-12 rounded-lg object-cover border border-zinc-200" />}{record.kind === 'internship' ? <>{record.profilePhotoAvailable && <button type="button" onClick={() => openInternshipFile(record, 'photo')} className="text-xs font-bold text-blue-700 inline-block">Open Profile Photo</button>}{record.idDocumentAvailable && <button type="button" onClick={() => openInternshipFile(record, 'id-document')} className="text-xs font-bold text-blue-700 inline-block">Open ID Document</button>}{record.resumeAvailable && <button type="button" onClick={() => openInternshipFile(record, 'resume')} className="text-xs font-bold text-blue-700 inline-block">Open Resume</button>}</> : <>{record.idDocumentUrl && <a href={record.idDocumentUrl} target="_blank" rel="noreferrer" className="text-xs font-bold text-blue-700 inline-block">Open ID Document</a>}{record.resumeUrl && <a href={record.resumeUrl} target="_blank" rel="noreferrer" className="text-xs font-bold text-blue-700 inline-block">Open Resume</a>}</>}</div></td><td className="px-5 py-5 whitespace-nowrap text-xs text-zinc-600">{dateText(record.date)}</td><td className="px-5 py-5"><div className="flex flex-col gap-2">{statusOptions(record) ? <select disabled={busy === `${record.kind}-${record.id}`} value={record.status || ''} onChange={e => updateStatus(record, e.target.value)} className="rounded-lg border border-zinc-200 px-2 py-2 text-xs font-bold">{statusOptions(record)}</select> : <span className="inline-flex w-fit rounded-lg bg-zinc-100 px-3 py-2 text-xs font-bold text-zinc-700">{record.status || 'Submitted'}</span>}{(EDIT_FIELDS[editKind(record.kind)]) && <button onClick={() => openEdit(record)} disabled={!!busy} className="inline-flex items-center justify-center gap-2 bg-zinc-100 hover:bg-zinc-200 px-3 py-2 rounded-xl font-bold text-xs"><FaPen />{busy === `${record.kind}-${record.id}` ? 'Working…' : 'Edit'}</button>}{needsId(record) && <button onClick={() => generateId(record)} disabled={!!busy} className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl font-bold text-xs"><FaIdCard />{busy === `${record.kind}-${record.id}` ? 'Working…' : 'Generate ID'}</button>}{hasId(record) ? <div className="flex flex-wrap gap-2 pt-1"><button onClick={() => downloadIdCard(record)} className="inline-flex items-center gap-1.5 bg-[#12345A] text-white px-3 py-2 rounded-xl font-bold text-xs"><FaIdCard /> ID Card</button><button onClick={() => downloadCertificate(record)} className="inline-flex items-center gap-1.5 bg-[#176447] text-white px-3 py-2 rounded-xl font-bold text-xs"><FaCertificate /> Certificate</button>{(record.kind === 'member' || record.kind === 'volunteer') && <button onClick={() => reissueIds(record)} className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 px-3 py-2 rounded-xl font-bold text-xs"><FaRedo /> Re-issue</button>}{(record.kind === 'member' || record.kind === 'volunteer') && <button onClick={() => revokeIds(record)} className="inline-flex items-center gap-1.5 bg-zinc-800 text-white px-3 py-2 rounded-xl font-bold text-xs"><FaBan /> Revoke</button>}<button onClick={() => toggleIdActive(record)} disabled={!!busy} className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs ${record.idActive === false ? 'bg-emerald-100 text-emerald-800' : 'bg-orange-100 text-orange-800'}`}><FaPowerOff />{record.idActive === false ? 'Activate ID' : 'Deactivate ID'}</button></div> : null}{canDelete && <button onClick={() => deleteRecord(record)} disabled={!!busy} className="inline-flex items-center justify-center gap-2 bg-red-600 text-white hover:bg-red-700 px-3 py-2 rounded-xl font-bold text-xs"><FaTrash />{busy === `${record.kind}-${record.id}` ? 'Working…' : 'Delete Permanently'}</button>}</div></td><td className="px-5 py-5 max-w-[380px] text-xs leading-5 text-zinc-600">{record.reviewNote && <span className="block mb-1 rounded-lg bg-amber-50 border border-amber-200 px-2 py-1 font-semibold text-amber-800">Correction asked: {record.reviewNote}</span>}{record.message || record.notes || '—'}</td></tr>; })}</tbody></table>}</div>
     {!loading && filtered.length > 0 && <div className="px-6 md:px-8 pb-6 flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-zinc-500">Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filtered.length)} of {filtered.length} record{filtered.length === 1 ? '' : 's'}</p><div className="flex gap-2"><button type="button" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)} className="rounded-xl bg-zinc-100 px-4 py-2 text-sm font-bold disabled:opacity-40">Previous</button><span className="px-3 py-2 text-sm font-bold text-zinc-500">Page {currentPage} of {pageCount}</span><button type="button" disabled={currentPage >= pageCount} onClick={() => setPage(currentPage + 1)} className="rounded-xl bg-zinc-100 px-4 py-2 text-sm font-bold disabled:opacity-40">Next</button></div></div>}
-    {detail && <RecordDrawer record={detail} onClose={() => setDetail(null)} onStatus={(status) => { updateStatus(detail, status); setDetail(null); }} onEdit={EDIT_FIELDS[editKind(detail.kind)] ? () => { const target = detail; setDetail(null); openEdit(target); } : null} onDelete={() => { setDetail(null); deleteRecord(detail); }} canDelete={!!deleteEndpoints(detail.kind === 'volunteer-interest' || detail.kind === 'member-interest' ? 'interest' : detail.kind, detail.id)} onIdCard={hasId(detail) ? () => downloadIdCard(detail) : null} onCertificate={hasId(detail) ? () => downloadCertificate(detail) : null} onReissue={['member', 'volunteer'].includes(detail.kind) && issuedId(detail) ? () => reissueIds(detail) : null} onRevoke={['member', 'volunteer'].includes(detail.kind) && issuedId(detail) ? () => revokeIds(detail) : null} onGenerateId={needsId(detail) ? () => { const target = detail; setDetail(null); generateId(target); } : null} onToggleActive={(hasId(detail)) ? () => { const target = detail; toggleIdActive(target); } : null} idActive={detail.idActive} onOpenInternshipFile={openInternshipFile} onDocumentsChanged={applyInternshipDocuments} />}
+    {detail && <RecordDrawer record={detail} onClose={() => setDetail(null)} onStatus={(status) => { updateStatus(detail, status); setDetail(null); }} onEdit={EDIT_FIELDS[editKind(detail.kind)] ? () => { const target = detail; setDetail(null); openEdit(target); } : null} onDelete={() => { setDetail(null); deleteRecord(detail); }} canDelete={!!deleteEndpoints(detail.kind === 'volunteer-interest' || detail.kind === 'member-interest' ? 'interest' : detail.kind, detail.id)} onIdCard={hasId(detail) ? () => downloadIdCard(detail) : null} onCertificate={hasId(detail) ? () => downloadCertificate(detail) : null} onReissue={['member', 'volunteer'].includes(detail.kind) && issuedId(detail) ? () => reissueIds(detail) : null} onRevoke={['member', 'volunteer'].includes(detail.kind) && issuedId(detail) ? () => revokeIds(detail) : null} onGenerateId={needsId(detail) ? () => { const target = detail; setDetail(null); generateId(target); } : null} onToggleActive={(hasId(detail)) ? () => { const target = detail; toggleIdActive(target); } : null} idActive={detail.idActive} onOpenInternshipFile={openInternshipFile} onDocumentsChanged={applyInternshipDocuments} onMeeting={streamFor(detail) ? () => { const target = detail; setDetail(null); setMeetingTarget(target); } : null} />}
     {editTarget && <EditModal record={editTarget} busy={busy === `${editTarget.kind}-${editTarget.id}`} onClose={() => setEditTarget(null)} onSave={saveEdit} />}
+    {meetingTarget && <MeetingModal record={meetingTarget} busy={busy === `${meetingTarget.kind}-${meetingTarget.id}`} onClose={() => setMeetingTarget(null)} onBook={(payload) => bookMeeting(meetingTarget, payload)} />}
   </section>;
 }
 
-function RecordDrawer({ record, onClose, onStatus, onEdit, onDelete, canDelete, onIdCard, onCertificate, onReissue, onRevoke, onGenerateId, onToggleActive, onOpenInternshipFile, onDocumentsChanged, idActive }) {
+function RecordDrawer({ record, onClose, onStatus, onEdit, onDelete, canDelete, onIdCard, onCertificate, onReissue, onRevoke, onGenerateId, onToggleActive, onOpenInternshipFile, onDocumentsChanged, onMeeting, idActive }) {
   const rows = [
     ['Type', record.kind === 'donor' ? 'Donor' : ['interest', 'volunteer-interest', 'member-interest'].includes(record.kind) ? interestLabel(record.interestType) : record.kind],
     ['Email', record.subtitle],
@@ -497,6 +534,7 @@ function RecordDrawer({ record, onClose, onStatus, onEdit, onDelete, canDelete, 
     ['ID proof', record.proofType ? `${record.proofType}${record.proofNumber ? ` • ${record.proofNumber}` : ''}` : record.proofNumber],
     ['Submitted', dateText(record.date)],
     ['Status', record.status],
+    ['Video call', record.meetingLink ? `${record.meetingLink}${record.meetingAt ? ` · ${dateText(record.meetingAt)}` : ''}` : null],
     ['Review note', record.reviewNote],
     ['Message', record.message || record.notes],
   ].filter(([, value]) => value);
@@ -548,6 +586,7 @@ function RecordDrawer({ record, onClose, onStatus, onEdit, onDelete, canDelete, 
               </select>
             </div>
             <div className="flex flex-wrap gap-2">
+              {onMeeting && <button type="button" onClick={onMeeting} className="inline-flex items-center gap-2 rounded-xl bg-[#176447] text-white px-4 py-2.5 text-sm font-bold"><FaVideo /> {record.meetingLink ? 'Re-book video call' : 'Book video call'}</button>}
               {onEdit && <button type="button" onClick={onEdit} className="inline-flex items-center gap-2 rounded-xl bg-zinc-100 px-4 py-2.5 text-sm font-bold"><FaPen /> Edit details</button>}
               {canDelete && <button type="button" onClick={onDelete} className="inline-flex items-center gap-2 rounded-xl bg-red-600 text-white px-4 py-2.5 text-sm font-bold"><FaTrash /> Delete permanently</button>}
             </div>
@@ -652,6 +691,56 @@ function EditModal({ record, busy, onClose, onSave }) {
         <div className="mt-6 flex justify-end gap-2">
           <button type="button" onClick={onClose} className="rounded-xl bg-zinc-100 px-5 py-2.5 text-sm font-bold">Cancel</button>
           <button type="submit" disabled={busy} className="rounded-xl bg-[#12345A] text-white px-5 py-2.5 text-sm font-bold disabled:opacity-50">{busy ? 'Saving…' : 'Save changes'}</button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+// Booking a call is a real form, not a chain of prompts. The office picks the
+// time, may paste a Google Meet link, and decides whether the person is told —
+// a free video room is created when no link is pasted.
+function MeetingModal({ record, busy, onClose, onBook }) {
+  const [when, setWhen] = useState(() => {
+    const soon = new Date(Date.now() + 30 * 60000);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${soon.getFullYear()}-${pad(soon.getMonth() + 1)}-${pad(soon.getDate())}T${pad(soon.getHours())}:${pad(soon.getMinutes())}`;
+  });
+  const [link, setLink] = useState(record.meetingLink || '');
+  const [sendEmail, setSendEmail] = useState(true);
+  const [localError, setLocalError] = useState('');
+
+  const submit = (event) => {
+    event.preventDefault();
+    if (link && !/^https?:\/\/\S+$/i.test(link.trim())) { setLocalError('Paste a full link starting with https://'); return; }
+    setLocalError('');
+    onBook({ when, link: link.trim(), sendEmail });
+  };
+
+  return (
+    <div className="fixed inset-0 z-[150] flex items-center justify-center p-4" role="dialog" aria-modal="true">
+      <button type="button" aria-label="Close meeting form" onClick={onClose} className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
+      <form onSubmit={submit} className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-6">
+        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#176447]">Video call</p>
+        <h3 className="text-xl font-black text-[#12345A] mt-0.5">{record.title || 'Record'}</h3>
+        <div className="mt-5 space-y-4">
+          <div>
+            <label htmlFor="meeting-when" className="text-xs font-black uppercase tracking-widest text-zinc-400">Date &amp; time</label>
+            <input id="meeting-when" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} required className="mt-1.5 w-full rounded-xl border border-zinc-200 px-4 py-2.5 text-sm font-semibold text-[#12345A]" />
+          </div>
+          <div>
+            <label htmlFor="meeting-link" className="text-xs font-black uppercase tracking-widest text-zinc-400">Google Meet link (optional)</label>
+            <input id="meeting-link" type="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="Leave blank to create a free video room" className="mt-1.5 w-full rounded-xl border border-zinc-200 px-4 py-2.5 text-sm" />
+          </div>
+          <label className="flex items-start gap-2.5 text-sm font-semibold text-zinc-600">
+            <input type="checkbox" checked={sendEmail} onChange={(e) => setSendEmail(e.target.checked)} className="mt-0.5" />
+            Email the link to {record.subtitle || 'this person'}
+          </label>
+        </div>
+        {localError && <p className="mt-4 rounded-xl bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700">{localError}</p>}
+        <div className="mt-6 flex justify-end gap-2">
+          <button type="button" onClick={onClose} className="rounded-xl bg-zinc-100 px-5 py-2.5 text-sm font-bold">Cancel</button>
+          <button type="submit" disabled={busy} className="rounded-xl bg-[#176447] text-white px-5 py-2.5 text-sm font-bold disabled:opacity-50">{busy ? 'Booking…' : 'Book and send'}</button>
         </div>
       </form>
     </div>
