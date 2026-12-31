@@ -49,6 +49,18 @@ const Header = () => {
     return () => window.removeEventListener("ssf-auth-changed", fn);
   }, []);
 
+  // A page that needs an account (the workspace) asks the header for the dialog
+  // instead of bouncing the visitor to the home page.
+  useEffect(() => {
+    const open = event => {
+      setAuthMode(event.detail === "signup" ? "signup" : "login");
+      setAuthOpen(true);
+      setAccountOpen(false);
+    };
+    window.addEventListener("ssf-open-auth", open);
+    return () => window.removeEventListener("ssf-open-auth", open);
+  }, []);
+
   const closeMenu = () => { setMenuOpen(false); setMobileSubMenu(null); };
   const toggleMobileSubMenu = n => setMobileSubMenu(mobileSubMenu === n ? null : n);
   const openAuth = mode => { setAuthMode(mode); setAuthOpen(true); setAccountOpen(false); };

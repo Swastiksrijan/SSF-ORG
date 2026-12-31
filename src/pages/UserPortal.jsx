@@ -141,6 +141,8 @@ export default function UserPortal() {
   const [photoMessage, setPhotoMessage] = useState("");
   const [headerHeight, setHeaderHeight] = useState(0);
   const fileRef = useRef(null);
+  // The token whose records are already on screen, so a session re-broadcast does not reload.
+  const loadedTokenRef = useRef(null);
 
   const logout = useCallback(() => { clearSession(); navigate({ to: "/" }); }, [navigate]);
 
@@ -186,8 +188,9 @@ export default function UserPortal() {
     let alive = true;
     (async () => {
       const saved = readSession();
-      if (!saved?.id) { navigate({ to: "/" }); return; }
+      if (!saved?.id) { setLoading(false); return; }
       if (!saved?.token) { clearSession(); setSessionExpired(true); setLoading(false); return; }
+      loadedTokenRef.current = saved.token;
       setUser(saved);
       try { await refresh(saved); }
       catch (e) { if (alive) setError(e.message || "Unable to load your portal."); }
@@ -195,6 +198,23 @@ export default function UserPortal() {
     })();
     return () => { alive = false; };
   }, [navigate, refresh]);
+
+  // Signing in through the header dialog fills this page in without a reload.
+  useEffect(() => {
+    const onAuth = (event) => {
+      const session = event.detail;
+      if (!session?.id || !session?.token) return;
+      if (session.token === loadedTokenRef.current) return;
+      loadedTokenRef.current = session.token;
+      setUser(session);
+      setLoading(true);
+      refresh(session)
+        .catch((e) => setError(e.message || "Unable to load your portal."))
+        .finally(() => setLoading(false));
+    };
+    window.addEventListener("ssf-auth-changed", onAuth);
+    return () => window.removeEventListener("ssf-auth-changed", onAuth);
+  }, [refresh]);
 
   useEffect(() => () => { if (photoPreview) URL.revokeObjectURL(photoPreview); }, [photoPreview]);
 
@@ -443,7 +463,25 @@ export default function UserPortal() {
     }
   };
 
-  if (!user) return null;
+  if (!user) {
+    const openAuth = (mode) => window.dispatchEvent(new CustomEvent("ssf-open-auth", { detail: mode }));
+    return (
+      <main className="min-h-screen bg-[#EAF0F6] pt-40 xl:pt-32 pb-16 px-4 sm:px-6">
+        <div className="max-w-xl mx-auto">
+          <SectionCard eyebrow="My SSF workspace" title="Log in to open your workspace">
+            <p className="text-sm text-[#26343D]">
+              Your internship, volunteering, membership and donations stay together here once you are signed in.
+              An internship applicant can also open the private link the office sends — that page needs no password.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <button type="button" onClick={() => openAuth("login")} className="inline-flex items-center gap-2 rounded-xl bg-[#12345A] px-5 py-3 font-bold text-white">Log in <FaArrowRight /></button>
+              <button type="button" onClick={() => openAuth("signup")} className="inline-flex items-center gap-2 rounded-xl border border-[#12345A]/25 bg-white px-5 py-3 font-bold text-[#12345A]">Create an account</button>
+            </div>
+          </SectionCard>
+        </div>
+      </main>
+    );
+  }
 
   if (loading) {
     return <main className="min-h-screen bg-[#EAF0F6] pt-40 xl:pt-32 pb-16 px-4 sm:px-6"><div className="max-w-6xl mx-auto"><InlineAlert tone="loading">Loading your SSF workspace…</InlineAlert></div></main>;
