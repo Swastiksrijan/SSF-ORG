@@ -27,14 +27,14 @@ const homeImage = '/images/og-home-2026-12b.jpg';
 
 const pages = {
   '/Stories': ['Voices of Transformation | SSF Stories', 'Accounts from students, women, farmers and volunteers who work with Swastik Srijan Foundation in Rewa and across Madhya Pradesh.', '/images/real/community-education-meeting.jpg'],
-  '/SocialEnterprises': ['Social Enterprises & Livelihoods | SSF', 'Long-term sustainability through social enterprise: livelihood models, skill-based work and community-owned activity supported by SSF.', '/images/real/women_empowerment_tailoring.jpg'],
+  '/SocialEnterprises': ['Bharat Vikas Model | Swastik Srijan Foundation', 'Social enterprise and livelihood work is presented inside the Bharat Vikas Model, the page this address now opens.', '/images/real/women_empowerment_tailoring.jpg', '/BharatVikasModel'],
   '/ComplaintGrievance': ['Complaint & Grievance Redressal | SSF', 'Raise a concern about SSF services, programmes, representatives or donations. Every complaint gets a reference number for tracking.', '/images/real/foundation_banner.jpg'],
   '/LegalPolicies': ['Legal Policies | SSF', 'Registration, statutory documents and the legal commitments of Swastik Srijan Foundation Samiti in one place.', '/images/real/foundation_banner.jpg'],
   '/MemorandumAndRules': ['Memorandum and Rules | SSF', 'The registered identity, objectives and rules of Swastik Srijan Foundation Samiti under the Madhya Pradesh Societies Registration Act, 1973.', '/images/real/foundation_banner.jpg'],
   '/FundingPartnerships': ['Funding, CSR and Partnerships | SSF', 'Partner with SSF through institutional introductions and exploratory collaboration. CSR-1 is on record; final 12AB status and CSR implementing-agency eligibility require verification.', '/images/real/foundation_banner.jpg'],
   '/DonateAndSupport': ['Support Our Mission | SSF', 'Every form of support counts: donation, CSR, machinery, equipment, raw material, space, vehicles, training or market access.', '/images/real/foundation_banner.jpg'],
   '/Join': ['Join Us | Swastik Srijan Foundation', 'Find your place in Swastik Srijan Foundation: volunteer, intern, member, CSR partner or supporter.', '/images/uploads/members-group.jpg', '/JoinUs'],
-  '/DevelopmentImpact': ['Impact, Transparency and Reports | SSF', 'Programme outcomes, audited accounts and published reports of Swastik Srijan Foundation.', '/images/real/foundation_banner.jpg'],
+  '/DevelopmentImpact': ['Bharat Vikas Model | Swastik Srijan Foundation', 'Programme outcomes, transparency and reports are presented inside the Bharat Vikas Model, the page this address now opens.', '/images/real/foundation_banner.jpg', '/BharatVikasModel'],
   '/PartnerOutreach': ['Donor and CSR Outreach Desk | SSF', 'Material for CSR teams, donors and institutions: what SSF does, what a project needs and how to start a discussion.', '/images/real/foundation_banner.jpg'],
   '/institutional-dna': ['Institutional DNA | SSF', 'The founding values of Swastik Srijan Foundation: identity, guidance, responsibility and service to society.', '/images/real/foundation_banner.jpg'],
   '/LearningCertificateVerify': ['Certificate Verification | SSF Learning Hub', 'Verify a certificate issued by the SSF Learning Hub using the certificate ID.', '/images/og-academy-2026-12.jpg'],
