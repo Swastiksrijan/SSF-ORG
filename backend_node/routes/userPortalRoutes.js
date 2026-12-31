@@ -13,7 +13,6 @@ const submissions = require('../services/ims/submissions');
 
 const identity = require('../services/identityService');
 const REAL_MEMBERSHIP_TYPES = identity.REAL_MEMBERSHIP_TYPES;
-const isAccountOnly = (member) => identity.isAccountOnly(member);
 const isRealMembership = (member) => identity.isRealMembership(member);
 const backendUrl = (process.env.BACKEND_PUBLIC_URL || 'https://ssf-api-iyyj.onrender.com').replace(/\/$/, '');
 // The document route now proves ownership with a signed token, so the links the
