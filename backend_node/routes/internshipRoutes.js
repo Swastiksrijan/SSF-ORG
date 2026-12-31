@@ -1,4 +1,5 @@
 const express = require('express');
+const crypto = require('crypto');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
@@ -6,6 +7,7 @@ const { sendMail } = require('../services/mailer');
 const InternshipApplication = require('../models/InternshipApplication');
 const InternshipVerification = require('../models/InternshipVerification');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
+const { canonicalSiteUrl } = require('../services/siteUrl');
 const { Op } = require('sequelize');
 const router = express.Router();
 const { uploadStorage, fileUrl: storedUrl, removeFile: dropStored, keyOf, getFile } = require('../services/storage');
@@ -52,8 +54,12 @@ const notifyApplicant = async (application) => {
 माध्यम: ${application.mode || '-'}
 अवधि: ${application.duration || '-'}
 
+आपका अपना पेज: ${canonicalSiteUrl(process.env.FRONTEND_URL)}/Internship/portal?t=${application.portalToken || ''}
+इस लिंक को सुरक्षित रखें। इसी पेज पर सत्यापन, चयन पत्र, कार्य आवंटन, इंटर्न पहचान-पत्र,
+दैनिक रिपोर्ट/उपस्थिति और अंत में प्रमाण-पत्र — सब कुछ दिखेगा। लिंक किसी और को न दें।
+
 आगे क्या होगा:
-1. संस्था आपकी प्रविष्टि की समीक्षा करेगी (सामान्यतः 7-10 कार्य दिवस)।
+1. संस्था आपकी प्रविष्टि की सत्यापन करेगी (सामान्यतः 7-10 कार्य दिवस)।
 2. चयन होने पर जॉइनिंग लेटर एवं मार्गदर्शक का विवरण इसी ईमेल पर भेजा जाएगा।
 3. चयन के बाद जॉइनिंग के समय पहचान-पत्र (मतदाता पहचान-पत्र / DL / पासपोर्ट / आधार) केवल दिखाना होगा; कॉपी न भेजें।
 
@@ -160,10 +166,11 @@ router.post('/internship', (req, res) => {
                 } catch { clean.educationHistory = null; }
             }
             const applicationNo = await nextApplicationNo();
-            const application = await InternshipApplication.create({ ...clean, applicationNo, resumePath: privateFilePath(resume), profilePhotoPath: privateFilePath(profilePhoto), nocPath: privateFilePath(noc), policyAcknowledgedAt: new Date(), policyVersion: String((req.body || {}).policy_version || '').trim().slice(0, 80) || null, idType: String(id_type || '').trim() || null, identityNumber: String(identity_number || '').trim() || null, status: 'pending' });
+            const portalToken = crypto.randomBytes(24).toString('hex');
+            const application = await InternshipApplication.create({ ...clean, applicationNo, portalToken, resumePath: privateFilePath(resume), profilePhotoPath: privateFilePath(profilePhoto), nocPath: privateFilePath(noc), policyAcknowledgedAt: new Date(), policyVersion: String((req.body || {}).policy_version || '').trim().slice(0, 80) || null, idType: String(id_type || '').trim() || null, identityNumber: String(identity_number || '').trim() || null, status: 'pending' });
             await notifyAdmin(application);
             await notifyApplicant(application);
-            return res.status(201).json({ status: 'success', message: 'Application submitted successfully.', data: { id: application.id, applicationNo: application.applicationNo } });
+            return res.status(201).json({ status: 'success', message: 'Application submitted successfully.', data: { id: application.id, applicationNo: application.applicationNo, portalUrl: `${canonicalSiteUrl(process.env.FRONTEND_URL)}/Internship/portal?t=${portalToken}` } });
         } catch (error) {
             cleanup();
             console.error('❌ Internship submission error:', error);
@@ -247,36 +254,6 @@ router.patch('/admin/internships/:id', requireAdminAuth, async (req, res) => {
         await application.update(updates);
         return res.json({ status: 'success', message: 'Internship application updated.', data: application });
     } catch (error) { console.error('❌ Internship update error:', error); return res.status(500).json({ message: 'Unable to update internship application.' }); }
-});
-
-// Issuing a document is the office's act: nothing reaches the intern's login
-// until one of these runs, and withdrawing it takes the document away again.
-router.post('/admin/internships/:id/issue', requireAdminAuth, async (req, res) => {
-    try {
-        const application = await InternshipApplication.findByPk(req.params.id);
-        if (!application) return res.status(404).json({ message: 'Internship application not found.' });
-        const key = String(req.body?.document || '');
-        const spec = DOCUMENTS[key];
-        if (!spec) return res.status(400).json({ message: 'Unknown document type.' });
-        if (['id', 'letter', 'assignment'].includes(key) && application.status === 'rejected') {
-            return res.status(409).json({ message: 'A rejected application cannot receive documents. Change the status first.' });
-        }
-        if (key === 'certificate' && !application.internId) {
-            return res.status(409).json({ message: 'Issue the intern ID card before the completion certificate.' });
-        }
-        if (application[spec.field]) return res.status(409).json({ message: `${spec.label} is already issued (${application[spec.field]}).` });
-
-        const now = new Date();
-        const updates = { [spec.field]: code(spec.prefix, await documentSerial(application), now), [spec.issuedAt]: now };
-        if (key === 'id') { updates.status = 'selected'; updates.selectedAt = application.selectedAt || now; }
-        if (key === 'letter') { updates.status = 'selected'; updates.selectedAt = application.selectedAt || now; }
-        if (key === 'certificate') { updates.status = 'completed'; updates.completedAt = now; }
-        if (req.body?.supervisor !== undefined) updates.supervisor = String(req.body.supervisor || '').trim() || null;
-        if (req.body?.validFrom) updates.validFrom = String(req.body.validFrom).slice(0, 10);
-        if (req.body?.validTill) updates.validTill = String(req.body.validTill).slice(0, 10);
-        await application.update(updates);
-        return res.json({ status: 'success', message: `${spec.label} issued.`, data: application });
-    } catch (error) { console.error('❌ Internship issue error:', error); return res.status(500).json({ message: 'Unable to issue the document.' }); }
 });
 
 // ---- Identity verification slip (office) ---------------------------------

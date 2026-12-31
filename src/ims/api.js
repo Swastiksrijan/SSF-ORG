@@ -302,6 +302,32 @@ export const ims = {
   saveInternshipVerification: (applicationId, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(applicationId)}/verification`, {
     method: 'POST', headers: headers(), body: JSON.stringify(payload),
   }).then(handle),
+
+  // ---- Internship pipeline (verify -> letter -> assign -> ID -> certificate) ----
+  base: API_BASE_URL,
+  interns: () => fetch(`${API_BASE_URL}/api/admin/internships`, { headers: headers() }).then(handle),
+  internVerify: (id, payload = {}) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/verify`, {
+    method: 'POST', headers: headers(), body: JSON.stringify(payload),
+  }).then(handle),
+  internIssue: (id, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/issue`, {
+    method: 'POST', headers: headers(), body: JSON.stringify(payload),
+  }).then(handle),
+  internNotify: (id, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/notify`, {
+    method: 'POST', headers: headers(), body: JSON.stringify(payload),
+  }).then(handle),
+  internMeeting: (id, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/meeting`, {
+    method: 'POST', headers: headers(), body: JSON.stringify(payload),
+  }).then(handle),
+  internAssess: (id, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/assess`, {
+    method: 'POST', headers: headers(), body: JSON.stringify(payload),
+  }).then(handle),
+  internWork: (id) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/work`, { headers: headers() }).then(handle),
+  internAttendance: (id, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/attendance`, {
+    method: 'POST', headers: headers(), body: JSON.stringify(payload),
+  }).then(handle),
+  internReviewReport: (id, reportId, payload) => fetch(`${API_BASE_URL}/api/admin/internships/${encodeURIComponent(id)}/reports/${encodeURIComponent(reportId)}`, {
+    method: 'POST', headers: headers(), body: JSON.stringify(payload),
+  }).then(handle),
 };
 
 // Public (no auth) social feed for the website News/Blog section.

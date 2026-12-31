@@ -114,6 +114,7 @@ import { Route as ImsLetterheadRouteImport } from './routes/ims/letterhead'
 import { Route as ImsLearningCertificatesRouteImport } from './routes/ims/learning-certificates'
 import { Route as ImsKnowledgeRouteImport } from './routes/ims/knowledge'
 import { Route as ImsJoinRequestsRouteImport } from './routes/ims/join-requests'
+import { Route as ImsInternsRouteImport } from './routes/ims/interns'
 import { Route as ImsIntegrityRouteImport } from './routes/ims/integrity'
 import { Route as ImsImpactRouteImport } from './routes/ims/impact'
 import { Route as ImsHistoryRouteImport } from './routes/ims/history'
@@ -143,6 +144,7 @@ import { Route as FinancialLiteracyRegisterRouteImport } from './routes/financia
 import { Route as LearningHubMyLearningRouteImport } from './routes/LearningHub/my-learning'
 import { Route as LearningHubKnowledgeWorldRouteImport } from './routes/LearningHub/knowledge-world'
 import { Route as LearningHubExploreRouteImport } from './routes/LearningHub/explore'
+import { Route as InternshipPortalRouteImport } from './routes/Internship_.portal'
 import { Route as BlogTopicRouteImport } from './routes/Blog/$topic'
 import { Route as ImsFinanceIndexRouteImport } from './routes/ims/finance/index'
 import { Route as ImsSectionsSectionRouteImport } from './routes/ims/sections/$section'
@@ -683,6 +685,11 @@ const ImsJoinRequestsRoute = ImsJoinRequestsRouteImport.update({
   path: '/ims/join-requests',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImsInternsRoute = ImsInternsRouteImport.update({
+  id: '/ims/interns',
+  path: '/ims/interns',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImsIntegrityRoute = ImsIntegrityRouteImport.update({
   id: '/ims/integrity',
   path: '/ims/integrity',
@@ -830,6 +837,11 @@ const LearningHubExploreRoute = LearningHubExploreRouteImport.update({
   path: '/explore',
   getParentRoute: () => LearningHubRoute,
 } as any)
+const InternshipPortalRoute = InternshipPortalRouteImport.update({
+  id: '/Internship_/portal',
+  path: '/Internship/portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogTopicRoute = BlogTopicRouteImport.update({
   id: '/$topic',
   path: '/$topic',
@@ -961,6 +973,7 @@ export interface FileRoutesByFullPath {
   '/institutional-dna': typeof InstitutionalDnaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/Blog/$topic': typeof BlogTopicRoute
+  '/Internship/portal': typeof InternshipPortalRoute
   '/LearningHub/explore': typeof LearningHubExploreRoute
   '/LearningHub/knowledge-world': typeof LearningHubKnowledgeWorldRoute
   '/LearningHub/my-learning': typeof LearningHubMyLearningRoute
@@ -990,6 +1003,7 @@ export interface FileRoutesByFullPath {
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
+  '/ims/interns': typeof ImsInternsRoute
   '/ims/join-requests': typeof ImsJoinRequestsRoute
   '/ims/knowledge': typeof ImsKnowledgeRoute
   '/ims/learning-certificates': typeof ImsLearningCertificatesRoute
@@ -1107,6 +1121,7 @@ export interface FileRoutesByTo {
   '/institutional-dna': typeof InstitutionalDnaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/Blog/$topic': typeof BlogTopicRoute
+  '/Internship/portal': typeof InternshipPortalRoute
   '/LearningHub/explore': typeof LearningHubExploreRoute
   '/LearningHub/knowledge-world': typeof LearningHubKnowledgeWorldRoute
   '/LearningHub/my-learning': typeof LearningHubMyLearningRoute
@@ -1136,6 +1151,7 @@ export interface FileRoutesByTo {
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
+  '/ims/interns': typeof ImsInternsRoute
   '/ims/join-requests': typeof ImsJoinRequestsRoute
   '/ims/knowledge': typeof ImsKnowledgeRoute
   '/ims/learning-certificates': typeof ImsLearningCertificatesRoute
@@ -1255,6 +1271,7 @@ export interface FileRoutesById {
   '/institutional-dna': typeof InstitutionalDnaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/Blog/$topic': typeof BlogTopicRoute
+  '/Internship_/portal': typeof InternshipPortalRoute
   '/LearningHub/explore': typeof LearningHubExploreRoute
   '/LearningHub/knowledge-world': typeof LearningHubKnowledgeWorldRoute
   '/LearningHub/my-learning': typeof LearningHubMyLearningRoute
@@ -1284,6 +1301,7 @@ export interface FileRoutesById {
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
+  '/ims/interns': typeof ImsInternsRoute
   '/ims/join-requests': typeof ImsJoinRequestsRoute
   '/ims/knowledge': typeof ImsKnowledgeRoute
   '/ims/learning-certificates': typeof ImsLearningCertificatesRoute
@@ -1404,6 +1422,7 @@ export interface FileRouteTypes {
     | '/institutional-dna'
     | '/reset-password'
     | '/Blog/$topic'
+    | '/Internship/portal'
     | '/LearningHub/explore'
     | '/LearningHub/knowledge-world'
     | '/LearningHub/my-learning'
@@ -1433,6 +1452,7 @@ export interface FileRouteTypes {
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
+    | '/ims/interns'
     | '/ims/join-requests'
     | '/ims/knowledge'
     | '/ims/learning-certificates'
@@ -1550,6 +1570,7 @@ export interface FileRouteTypes {
     | '/institutional-dna'
     | '/reset-password'
     | '/Blog/$topic'
+    | '/Internship/portal'
     | '/LearningHub/explore'
     | '/LearningHub/knowledge-world'
     | '/LearningHub/my-learning'
@@ -1579,6 +1600,7 @@ export interface FileRouteTypes {
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
+    | '/ims/interns'
     | '/ims/join-requests'
     | '/ims/knowledge'
     | '/ims/learning-certificates'
@@ -1697,6 +1719,7 @@ export interface FileRouteTypes {
     | '/institutional-dna'
     | '/reset-password'
     | '/Blog/$topic'
+    | '/Internship_/portal'
     | '/LearningHub/explore'
     | '/LearningHub/knowledge-world'
     | '/LearningHub/my-learning'
@@ -1726,6 +1749,7 @@ export interface FileRouteTypes {
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
+    | '/ims/interns'
     | '/ims/join-requests'
     | '/ims/knowledge'
     | '/ims/learning-certificates'
@@ -1844,6 +1868,7 @@ export interface RootRouteChildren {
   HomeRoute: typeof HomeRoute
   InstitutionalDnaRoute: typeof InstitutionalDnaRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  InternshipPortalRoute: typeof InternshipPortalRoute
   FinancialLiteracyRegisterRoute: typeof FinancialLiteracyRegisterRoute
   ImsActivitiesRoute: typeof ImsActivitiesRoute
   ImsAnnualReportsRoute: typeof ImsAnnualReportsRoute
@@ -1870,6 +1895,7 @@ export interface RootRouteChildren {
   ImsHistoryRoute: typeof ImsHistoryRoute
   ImsImpactRoute: typeof ImsImpactRoute
   ImsIntegrityRoute: typeof ImsIntegrityRoute
+  ImsInternsRoute: typeof ImsInternsRoute
   ImsJoinRequestsRoute: typeof ImsJoinRequestsRoute
   ImsKnowledgeRoute: typeof ImsKnowledgeRoute
   ImsLearningCertificatesRoute: typeof ImsLearningCertificatesRoute
@@ -2652,6 +2678,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsJoinRequestsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ims/interns': {
+      id: '/ims/interns'
+      path: '/ims/interns'
+      fullPath: '/ims/interns'
+      preLoaderRoute: typeof ImsInternsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ims/integrity': {
       id: '/ims/integrity'
       path: '/ims/integrity'
@@ -2855,6 +2888,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearningHubExploreRouteImport
       parentRoute: typeof LearningHubRoute
     }
+    '/Internship_/portal': {
+      id: '/Internship_/portal'
+      path: '/Internship/portal'
+      fullPath: '/Internship/portal'
+      preLoaderRoute: typeof InternshipPortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/Blog/$topic': {
       id: '/Blog/$topic'
       path: '/$topic'
@@ -3036,6 +3076,7 @@ const rootRouteChildren: RootRouteChildren = {
   HomeRoute: HomeRoute,
   InstitutionalDnaRoute: InstitutionalDnaRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  InternshipPortalRoute: InternshipPortalRoute,
   FinancialLiteracyRegisterRoute: FinancialLiteracyRegisterRoute,
   ImsActivitiesRoute: ImsActivitiesRoute,
   ImsAnnualReportsRoute: ImsAnnualReportsRoute,
@@ -3062,6 +3103,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImsHistoryRoute: ImsHistoryRoute,
   ImsImpactRoute: ImsImpactRoute,
   ImsIntegrityRoute: ImsIntegrityRoute,
+  ImsInternsRoute: ImsInternsRoute,
   ImsJoinRequestsRoute: ImsJoinRequestsRoute,
   ImsKnowledgeRoute: ImsKnowledgeRoute,
   ImsLearningCertificatesRoute: ImsLearningCertificatesRoute,

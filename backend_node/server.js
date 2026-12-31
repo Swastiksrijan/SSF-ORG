@@ -232,6 +232,9 @@ const complaintRoutes = require('./routes/complaintRoutes');
 require('./models/Complaint');
 require('./models/ResolvedGrievance'); // Permanent auto-populated resolved grievance register
 const internshipRoutes = require('./routes/internshipRoutes');
+// The pipeline owns verify / issue / acknowledge / attendance / certificate, so it
+// is mounted before the legacy internship routes for the shared /issue path.
+const { router: internshipPipelineRoutes } = require('./routes/internshipPipelineRoutes');
 const donorRoutes = require('./routes/donorRoutes');
 const roleDocumentRoutes = require('./routes/roleDocumentRoutes');
 const passwordResetRoutes = require('./routes/passwordResetRoutes');
@@ -261,6 +264,9 @@ require('./models/GovernanceVerification');
 require('./models/TrainingRegistration');
 // Identity verification slips issued at joining (office-filled, keyed to an application).
 require('./models/InternshipVerification');
+// Daily attendance and work reports of an intern (their own page + IMS review).
+require('./models/InternshipAttendance');
+require('./models/InternshipDailyReport');
 require('./models/MemberAction');
 
 // Watchdog (registered BEFORE the routes so it runs on every request): any
@@ -304,6 +310,7 @@ app.use('/api', userDocumentRoutes);
 app.use('/api', interestRoutes);
 app.use('/api', contactRoutes);
 app.use('/api', complaintRoutes);
+app.use('/api', internshipPipelineRoutes);
 app.use('/api', internshipRoutes);
 app.use('/api', donorRoutes);
 // Account password recovery.

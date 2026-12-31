@@ -148,6 +148,7 @@ export default function InternshipForm({ onClose, defaultRole = "", defaultProgr
       if (!response.ok) throw new Error(result.message || "Unable to submit right now. Please try again.");
       setReceipt({
         applicationNo: result?.data?.applicationNo || "",
+        portalUrl: result?.data?.portalUrl || "",
         submittedAt: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
         data: { ...form, educationHistory: JSON.stringify(filledQualifications) },
         resumeName: resume?.name || "",

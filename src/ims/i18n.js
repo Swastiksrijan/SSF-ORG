@@ -227,6 +227,8 @@ export const DICT = {
 
   learning_certificates: { en: 'Learning Certificates', hi: 'शिक्षण प्रमाणपत्र' },
   training_registrations: { en: 'Training Registrations', hi: 'प्रशिक्षण रजिस्ट्रेशन' },
+  interns: { en: 'Interns', hi: 'इंटर्न' },
+  interns_desc: { en: 'Application to certificate, one pipeline', hi: 'आवेदन से प्रमाण-पत्र तक, एक ही प्रक्रिया' },
   sahyog: { en: 'Sahyog', hi: 'सहयोग निधि' },
   petty_cash: { en: 'Petty Cash', hi: 'चिल्लर रोकड़' },
   transfer: { en: 'Transfer', hi: 'अंतरण' },

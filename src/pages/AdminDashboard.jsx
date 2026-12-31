@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import {
   FaBars, FaCertificate, FaChartLine, FaClipboardList, FaCog, FaExternalLinkAlt,
   FaHistory, FaIdCard, FaSignOutAlt, FaUserShield, FaUsers, FaTimes, FaGavel,
-  FaHandsHelping, FaSyncAlt,
+  FaHandsHelping, FaSyncAlt, FaUserGraduate,
 } from "react-icons/fa";
 import AdminUserManagement from "../components/AdminUserManagement";
 import AdminAutomationHealth from "../components/dashboard/AdminAutomationHealth";
@@ -37,6 +37,7 @@ const IMS_OPERATIONS = [
   { id: "volunteers", label: "Volunteers", hint: "Volunteer network", href: "/ims/r/volunteers", icon: FaHandsHelping },
   { id: "join", label: "Join Requests", hint: "Movement, CSR & interest forms", href: "/ims/join-requests", icon: FaClipboardList },
   { id: "submissions", label: "Submissions", hint: "All public forms", href: "/ims/submissions", icon: FaClipboardList },
+  { id: "interns", label: "Interns", hint: "Verify → letter → ID → certificate", href: "/ims/interns", icon: FaUserGraduate },
   { id: "notices", label: "Notices & Cases", hint: "Notice generator", href: "/ims/notice-generator", icon: FaGavel },
   { id: "role_ids", label: "Role IDs & Certificates", hint: "Issue, renew & verify IDs", href: "/ims/role-ids", icon: FaIdCard },
   { id: "certificates", label: "Learning Certificates", hint: "Course completions", href: "/ims/learning-certificates", icon: FaCertificate },

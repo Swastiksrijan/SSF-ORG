@@ -73,7 +73,25 @@ const InternshipApplication = sequelize.define('InternshipApplication', {
     validTill: { type: DataTypes.DATEONLY, allowNull: true },
     supervisor: { type: DataTypes.STRING, allowNull: true },
     selectedAt: { type: DataTypes.DATE, allowNull: true },
-    completedAt: { type: DataTypes.DATE, allowNull: true }
+    completedAt: { type: DataTypes.DATE, allowNull: true },
+    // One serial per applicant, reserved at verification, so the selection letter
+    // and the later intern ID carry the same number: SSF-ILTR-2026-0007 -> SSF-INT-2026-0007.
+    serialNo: { type: DataTypes.STRING(8), allowNull: true },
+    // The applicant's own page. The token is the only key it needs, so an intern
+    // never has to create a password to see the documents issued to them.
+    portalToken: { type: DataTypes.STRING(64), allowNull: true, unique: true },
+    verifiedAt: { type: DataTypes.DATE, allowNull: true },
+    verifiedBy: { type: DataTypes.STRING(120), allowNull: true },
+    // A written offer is not binding until the intern acknowledges it.
+    letterAcceptedAt: { type: DataTypes.DATE, allowNull: true },
+    letterAcceptedName: { type: DataTypes.STRING(120), allowNull: true },
+    letterDeclinedAt: { type: DataTypes.DATE, allowNull: true },
+    declineReason: { type: DataTypes.TEXT, allowNull: true },
+    workStartedAt: { type: DataTypes.DATE, allowNull: true },
+    // The office records the closing assessment before a certificate can be issued.
+    evaluationRating: { type: DataTypes.INTEGER, allowNull: true },
+    evaluationNote: { type: DataTypes.TEXT, allowNull: true },
+    meetingLink: { type: DataTypes.STRING(255), allowNull: true }
 }, { timestamps: true });
 
 module.exports = InternshipApplication;

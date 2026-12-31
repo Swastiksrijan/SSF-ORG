@@ -27,6 +27,21 @@ const COLUMNS = [
   // The programme covers internship, volunteering, fellowship and research, so the
   // application records which track, which department, where the person will work
   // and how much time they have.
+  // The internship pipeline keeps its own evidence: a serial reserved at
+  // verification, the applicant's token-only page, the acknowledgement of the
+  // written offer, the closing assessment and the video-call link.
+  { table: 'InternshipApplications', column: 'serialNo', type: 'VARCHAR(8)' },
+  { table: 'InternshipApplications', column: 'portalToken', type: 'VARCHAR(64)' },
+  { table: 'InternshipApplications', column: 'verifiedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'InternshipApplications', column: 'verifiedBy', type: 'VARCHAR(120)' },
+  { table: 'InternshipApplications', column: 'letterAcceptedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'InternshipApplications', column: 'letterAcceptedName', type: 'VARCHAR(120)' },
+  { table: 'InternshipApplications', column: 'letterDeclinedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'InternshipApplications', column: 'declineReason', type: 'TEXT' },
+  { table: 'InternshipApplications', column: 'workStartedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'InternshipApplications', column: 'evaluationRating', type: 'INTEGER' },
+  { table: 'InternshipApplications', column: 'evaluationNote', type: 'TEXT' },
+  { table: 'InternshipApplications', column: 'meetingLink', type: 'VARCHAR(255)' },
   { table: 'InternshipApplications', column: 'programmeType', type: 'VARCHAR(255)' },
   { table: 'InternshipApplications', column: 'mode', type: 'VARCHAR(255)' },
   { table: 'InternshipApplications', column: 'state', type: 'VARCHAR(255)' },

@@ -1,0 +1,153 @@
+// Integration test: the internship pipeline from application to certificate.
+// Real routes, real Sequelize models, in-memory Postgres (pg-mem). Nothing mocked.
+//
+//   node backend_node/tests/internshipPipeline.http.test.js
+process.env.NODE_ENV = 'test';
+process.env.ADMIN_PORTAL_TOKEN = 'test-token';
+
+const { newDb } = require('pg-mem');
+const mem = newDb();
+mem.public.interceptQueries((sql) => {
+  // sequelize wraps enum creation in a DO block that pg-mem cannot parse.
+  if (/CREATE TYPE/i.test(sql)) return [];
+  if (sql.includes('pg_enum') && /typname='enum_/.test(sql)) return [];
+  if (/DROP TYPE IF EXISTS "public"\."enum_/.test(sql)) return [];
+  return null;
+});
+const pgAdapter = mem.adapters.createPg();
+const realPgPath = require.resolve('pg');
+require(realPgPath);
+require.cache[realPgPath].exports = { ...require.cache[realPgPath].exports, Client: pgAdapter.Client, Pool: pgAdapter.Pool };
+
+const express = require('express');
+const sequelize = require('../config/database');
+const InternshipApplication = require('../models/InternshipApplication');
+const InternshipAttendance = require('../models/InternshipAttendance');
+const InternshipDailyReport = require('../models/InternshipDailyReport');
+const { router: pipeline } = require('../routes/internshipPipelineRoutes');
+const documentRoutes = require('../routes/userDocumentRoutes');
+
+let passed = 0; let failed = 0;
+const ok = (label, cond, detail) => {
+  if (cond) { passed++; console.log(`  ✓ ${label}`); }
+  else { failed++; console.log(`  ✗ ${label}${detail ? ` — ${detail}` : ''}`); }
+};
+
+// pg-mem has no ENUM type, and the models under test only ever store these
+// columns as text, so the columns are created as VARCHAR for the test database.
+const { DataTypes } = require('sequelize');
+function flattenEnums() {
+  Object.values(sequelize.models).forEach((model) => {
+    Object.values(model.rawAttributes).forEach((attribute) => {
+      if (attribute.type && attribute.type.key === 'ENUM') attribute.type = DataTypes.STRING(40);
+    });
+  });
+}
+
+async function main() {
+  flattenEnums();
+  // Only the three internship tables are needed; the other models in the route
+  // graph carry column types pg-mem cannot build and are never queried here.
+  await InternshipApplication.sync();
+  await InternshipAttendance.sync();
+  await InternshipDailyReport.sync();
+  const app = express();
+  app.use(express.json());
+  app.use('/api', pipeline);
+  app.use('/api', documentRoutes);
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const admin = { Authorization: 'Bearer test-token', 'Content-Type': 'application/json' };
+  const json = { 'Content-Type': 'application/json' };
+  const post = (p, body, headers = admin) => fetch(base + p, { method: 'POST', headers, body: JSON.stringify(body) });
+  const get = (p, headers = admin) => fetch(base + p, { headers });
+
+  const row = await InternshipApplication.create({
+    applicationNo: 'SSF/APP/26/0001', fullName: 'Aarav Sharma', email: 'aarav@example.com', phone: '9876543210',
+    college: 'Rewa College', course: 'B.Com', internshipType: 'rural_dev', programmeType: 'internship',
+    mode: 'online', duration: '2 months', status: 'pending',
+  });
+  const id = row.id;
+
+  console.log('\nOnly the office can move a record:');
+  ok('without a token the pipeline is closed', (await post(`/api/admin/internships/${id}/verify`, {}, json)).status === 401);
+  ok('a letter cannot come before verification', (await post(`/api/admin/internships/${id}/issue`, { document: 'letter' })).status === 409);
+
+  console.log('\nVerification reserves the serial and opens the intern page:');
+  const verified = await post(`/api/admin/internships/${id}/verify`, { verifiedBy: 'Office' });
+  const verifiedBody = await verified.json();
+  ok('the record is verified', verified.status === 200 && Boolean(verifiedBody.data.verifiedAt), `HTTP ${verified.status}`);
+  ok('serial 0001 is reserved', verifiedBody.data.serialNo === '0001', verifiedBody.data.serialNo);
+  ok('the applicant gets a page token', /^[a-f0-9]{48}$/.test(verifiedBody.data.portalToken || ''), String(verifiedBody.data.portalToken || '').slice(0, 10));
+  const token = verifiedBody.data.portalToken;
+
+  console.log('\nThe selection letter is issued, then acknowledged by the intern:');
+  const letter = await post(`/api/admin/internships/${id}/issue`, { document: 'letter', supervisor: 'Dr. Meera' });
+  const letterBody = await letter.json();
+  ok('the letter number shares the serial', letterBody.data.joiningLetterId === 'SSF-ILTR-2026-0001', letterBody.data.joiningLetterId);
+  ok('the letter is not accepted yet', !letterBody.data.letterAcceptedAt);
+
+  const portal = await (await get(`/api/internship/portal?t=${token}`, {})).json();
+  ok('the intern page opens with the token', portal.status === 'success' && portal.data.stage === 'letter-sent', JSON.stringify(portal).slice(0, 140));
+  ok('the letter is listed on the page', portal.data.documents.letter.number === 'SSF-ILTR-2026-0001');
+
+  ok('accepting without a name is refused', (await post('/api/internship/portal/letter', { t: token, consent: true }, json)).status === 400);
+  ok('accepting without consent is refused', (await post('/api/internship/portal/letter', { t: token, signedName: 'Aarav Sharma' }, json)).status === 400);
+  ok('the offer is accepted with a typed name', (await post('/api/internship/portal/letter', { t: token, signedName: 'Aarav Sharma', consent: true }, json)).status === 200);
+  const afterAccept = await (await get(`/api/internship/portal?t=${token}`, {})).json();
+  ok('the stage moves to accepted', afterAccept.data.stage === 'accepted', afterAccept.data.stage);
+  ok('the signature is kept', afterAccept.data.documents.letter.acceptedName === 'Aarav Sharma');
+  ok('a second acceptance is refused', (await post('/api/internship/portal/letter', { t: token, signedName: 'Aarav Sharma', consent: true }, json)).status === 409);
+
+  console.log('\nWork is assigned, then the ID card is issued for a fixed period:');
+  ok('the assignment is issued after acceptance', (await post(`/api/admin/internships/${id}/issue`, { document: 'assignment' })).status === 200);
+  ok('the ID card refuses to be issued without a closing date', (await post(`/api/admin/internships/${id}/issue`, { document: 'id', validFrom: '2026-01-01' })).status === 400);
+  ok('a closing date before the start is refused', (await post(`/api/admin/internships/${id}/issue`, { document: 'id', validFrom: '2026-03-01', validTill: '2026-01-01' })).status === 400);
+  const idCard = await post(`/api/admin/internships/${id}/issue`, { document: 'id', validFrom: '2026-01-01', validTill: '2026-03-01' });
+  const idBody = await idCard.json();
+  ok('the ID card is issued', idCard.status === 200 && idBody.data.internId === 'SSF-INT-2026-0001', JSON.stringify(idBody).slice(0, 160));
+  ok('the card carries the period the office entered', String(idBody.data.validFrom).slice(0, 10) === '2026-01-01' && String(idBody.data.validTill).slice(0, 10) === '2026-03-01', `${idBody.data.validFrom} - ${idBody.data.validTill}`);
+
+  console.log('\nAttendance and daily reports belong to the working period:');
+  ok('a future date cannot be marked', (await post('/api/internship/portal/attendance', { t: token, workDate: '2999-01-01' }, json)).status === 400);
+  ok('a date outside the card period is refused', (await post('/api/internship/portal/attendance', { t: token, workDate: '2026-09-01' }, json)).status === 400);
+  ok('a normal day is marked', [200, 201].includes((await post('/api/internship/portal/attendance', { t: token, workDate: '2026-01-05' }, json)).status));
+  ok('a short report is refused', (await post('/api/internship/portal/report', { t: token, workDone: 'nothing' }, json)).status === 400);
+  ok('a real report is accepted', (await post('/api/internship/portal/report', { t: token, workDone: 'Visited two villages and recorded 12 beneficiary forms.' }, json)).status === 200);
+
+  console.log('\nThe certificate waits for the closing assessment:');
+  ok('a certificate before the assessment is refused', (await post(`/api/admin/internships/${id}/issue`, { document: 'certificate' })).status === 409);
+  ok('a rating outside 1-5 is refused', (await post(`/api/admin/internships/${id}/assess`, { rating: 9 })).status === 400);
+  ok('the assessment is recorded', (await post(`/api/admin/internships/${id}/assess`, { rating: 5, note: 'Reliable and quick.' })).status === 200);
+  const cert = await post(`/api/admin/internships/${id}/issue`, { document: 'certificate' });
+  const certBody = await cert.json();
+  ok('the certificate is issued', cert.status === 200 && certBody.data.completionCertId === 'SSF-ICERT-2026-0001', JSON.stringify(certBody).slice(0, 160));
+  const finalPortal = await (await get(`/api/internship/portal?t=${token}`, {})).json();
+  ok('the page ends at certified', finalPortal.data.stage === 'certified', finalPortal.data.stage);
+
+  console.log('\nThe intern opens the documents from the same link:');
+  const doc = await fetch(`${base}/api/user-document/intern-id/SSF-INT-2026-0001?t=${token}`);
+  const html = await doc.text();
+  ok('the ID card renders for the token holder', doc.status === 200 && /Intern ID/.test(html), `HTTP ${doc.status}`);
+  ok('the card prints the no-authority line', /does not confer employment/.test(html));
+  ok('a wrong token gets nothing', (await fetch(`${base}/api/user-document/intern-id/SSF-INT-2026-0001?t=${'f'.repeat(48)}`)).status === 403);
+  ok('the token opens nothing outside the internship documents', (await fetch(`${base}/api/user-document/membership-certificate/SSF-MCERT-2026-0001?t=${token}`)).status >= 400);
+
+  console.log('\nThe office sees the work record:');
+  const work = await (await get(`/api/admin/internships/${id}/work`)).json();
+  ok('attendance is counted', work.data.summary.presentDays === 1, JSON.stringify(work.data.summary));
+  ok('reports are counted', work.data.summary.reportsSubmitted === 1);
+
+  console.log('\nVerification of the issued numbers:');
+  const idVerify = await (await fetch(`${base}/api/verify/SSF-INT-2026-0001`)).json();
+  ok('the intern ID verifies', idVerify.valid === true && idVerify.name === 'Aarav Sharma', JSON.stringify(idVerify).slice(0, 120));
+  const certVerify = await (await fetch(`${base}/api/verify/SSF-ICERT-2026-0001`)).json();
+  ok('the certificate verifies', certVerify.valid === true && certVerify.type === 'Internship Completion Certificate', JSON.stringify(certVerify).slice(0, 140));
+
+  server.close();
+  await sequelize.close();
+  console.log(`\n${passed} passed, ${failed} failed`);
+  process.exit(failed ? 1 : 0);
+}
+
+main().catch((error) => { console.error(error); process.exit(1); });

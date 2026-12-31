@@ -6,7 +6,7 @@ import {
 
 // Shown the moment an application is accepted: the applicant keeps the number,
 // sees exactly what was stored, and leaves with a copy on their own phone.
-export default function InternshipApplicationReceipt({ applicationNo, data, resumeName, photoName, nocName, submittedAt, onClose }) {
+export default function InternshipApplicationReceipt({ applicationNo, portalUrl, data, resumeName, photoName, nocName, submittedAt, onClose }) {
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
   const [copied, setCopied] = useState(false);
@@ -54,6 +54,21 @@ export default function InternshipApplicationReceipt({ applicationNo, data, resu
         <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-zinc-600">
           इस संख्या को संभाल कर रखें — चयन, पत्र और प्रमाण-पत्र इसी से जुड़े रहेंगे। पावती की एक प्रति आपके ईमेल पर भी भेजी गई है (न दिखे तो स्पैम/प्रोमोशन फ़ोल्डर देखें)।
         </p>
+
+        {portalUrl ? (
+          <div className="mx-auto mt-4 max-w-lg rounded-xl border border-[#176447]/30 bg-white p-3 text-left">
+            <p className="text-[11px] font-black uppercase tracking-widest text-[#176447]">आपका अपना पेज · Your own page</p>
+            <p className="mt-1 text-[11px] font-semibold leading-relaxed text-zinc-600">
+              इस लिंक में आपका सत्यापन, चयन पत्र, कार्य आवंटन, इंटर्न आईडी, दैनिक रिपोर्ट और प्रमाण-पत्र — सब दिखेगा। लिंक सुरक्षित रखें और किसी और को न दें।
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <a href={portalUrl} className="inline-flex items-center gap-1.5 rounded-lg bg-[#176447] px-3 py-2 text-[11px] font-black text-white">मेरा पेज खोलें</a>
+              <button type="button" onClick={() => { navigator.clipboard?.writeText(portalUrl); setCopied(true); setTimeout(() => setCopied(false), 2200); }} className="inline-flex items-center gap-1.5 rounded-lg bg-[#EAF0F6] px-3 py-2 text-[11px] font-black text-[#12345A]">
+                <FaCopy aria-hidden="true" /> {copied ? "कॉपी हुआ" : "लिंक कॉपी करें"}
+              </button>
+            </div>
+          </div>
+        ) : null}
 
         <div className="mt-5 flex flex-wrap justify-center gap-2.5">
           <button type="button" onClick={download} disabled={busy === "pdf"} className="inline-flex items-center gap-2 rounded-xl bg-[#12345A] px-5 py-3 text-sm font-bold text-white disabled:opacity-60">
