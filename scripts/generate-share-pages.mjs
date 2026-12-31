@@ -26,10 +26,8 @@ const NOINDEX_ROUTES = new Set([
 const homeImage = '/images/og-home-2026-12b.jpg';
 
 const pages = {
-  '/Organization': ['Our Organisation | Swastik Srijan Foundation', 'How Swastik Srijan Foundation Samiti is organised and the approach behind its education, health, livelihood and community work in Rewa.', '/images/real/foundation_banner.jpg'],
   '/Stories': ['Voices of Transformation | SSF Stories', 'Accounts from students, women, farmers and volunteers who work with Swastik Srijan Foundation in Rewa and across Madhya Pradesh.', '/images/real/community-education-meeting.jpg'],
   '/SocialEnterprises': ['Social Enterprises & Livelihoods | SSF', 'Long-term sustainability through social enterprise: livelihood models, skill-based work and community-owned activity supported by SSF.', '/images/real/women_empowerment_tailoring.jpg'],
-  '/SustainableDevelopment': ['Sustainable Development Programmes | SSF', 'Environment, rural development and long-term sustainability programmes run by Swastik Srijan Foundation since 2013.', '/images/real/foundation_banner.jpg'],
   '/ComplaintGrievance': ['Complaint & Grievance Redressal | SSF', 'Raise a concern about SSF services, programmes, representatives or donations. Every complaint gets a reference number for tracking.', '/images/real/foundation_banner.jpg'],
   '/LegalPolicies': ['Legal Policies | SSF', 'Registration, statutory documents and the legal commitments of Swastik Srijan Foundation Samiti in one place.', '/images/real/foundation_banner.jpg'],
   '/MemorandumAndRules': ['Memorandum and Rules | SSF', 'The registered identity, objectives and rules of Swastik Srijan Foundation Samiti under the Madhya Pradesh Societies Registration Act, 1973.', '/images/real/foundation_banner.jpg'],
@@ -38,7 +36,6 @@ const pages = {
   '/Join': ['Join Us | Swastik Srijan Foundation', 'Find your place in Swastik Srijan Foundation: volunteer, intern, member, CSR partner or supporter.', '/images/uploads/members-group.jpg', '/JoinUs'],
   '/DevelopmentImpact': ['Impact, Transparency and Reports | SSF', 'Programme outcomes, audited accounts and published reports of Swastik Srijan Foundation.', '/images/real/foundation_banner.jpg'],
   '/PartnerOutreach': ['Donor and CSR Outreach Desk | SSF', 'Material for CSR teams, donors and institutions: what SSF does, what a project needs and how to start a discussion.', '/images/real/foundation_banner.jpg'],
-  '/SSFNationalAcademy': ['SSF National Academy | Swastik Srijan Foundation', 'Training and learning programmes run by Swastik Srijan Foundation for youth, women and community groups.', '/images/og-academy-2026-12.jpg'],
   '/institutional-dna': ['Institutional DNA | SSF', 'The founding values of Swastik Srijan Foundation: identity, guidance, responsibility and service to society.', '/images/real/foundation_banner.jpg'],
   '/LearningCertificateVerify': ['Certificate Verification | SSF Learning Hub', 'Verify a certificate issued by the SSF Learning Hub using the certificate ID.', '/images/og-academy-2026-12.jpg'],
   '/MembershipHardcopy': ['Membership Application Form (Print) | SSF', 'Printable membership application form of Swastik Srijan Foundation Samiti, as per rules 5 to 9.', '/images/real/foundation_banner.jpg'],
@@ -135,9 +132,7 @@ const pages = {
   '/Campaigns/animal-protection': ['समुदाय एवं पर्यावरण | Swastik Srijan Foundation Samiti', 'SSF के वर्तमान घोषित सामाजिक विकास कार्यक्षेत्रों की जानकारी।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
   '/Campaigns/religious-cultural': ['समुदाय एवं सामाजिक विकास | Swastik Srijan Foundation Samiti', 'SSF के वर्तमान घोषित सामाजिक विकास कार्यक्षेत्रों की जानकारी।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
   '/BharatVikasModel': ['भारत विकास मॉडल | Swastik Srijan Foundation', 'A long-term vision for integrated education, skills, agriculture, research, health, technology and sustainable development, beginning with a Rewa-first approach.', 'https://swastiksrijan.org/images/og-home-2026-12b.jpg'],
-  '/UpcomingProjects': ['Upcoming Projects | Swastik Srijan Foundation', 'Discover planned initiatives across education, health, livelihoods and community development.', '/images/real/dreams-taking-flight.png'],
   '/LearningHub': ['Free Learning Resources and Courses | SSF Learning Hub', 'Free courses, lessons and resources from Swastik Srijan Foundation on education, digital skills, financial literacy and career guidance.', '/images/og-academy-2026-12.jpg'],
-  '/AwarenessQuiz': ['Awareness Quiz & Learning Certificate | Swastik Srijan Foundation', 'Take the free SSF awareness quiz on your rights, government schemes and health. Score 80% or more and download your certificate instantly.', '/images/real/awareness-poster-viewing.jpg'],
   '/HelpCentre': ['Free Help Centre for Forms, Documents and Applications | SSF', 'Free guidance with government forms, documents, applications, banking and digital tasks. Office in Rewa, help for anyone across India.', '/images/real/community-education-meeting.jpg'],
   '/SkillPrograms': ['Youth Skill Development and Employability | SSF Rewa', 'Skill development for youth and women in Rewa, Madhya Pradesh: employability training, resume building, mock interviews, industry guidance and job linkage.', '/images/real/women_empowerment_tailoring.jpg'],
   '/PrivacyPolicy': ['Privacy Policy | Swastik Srijan Foundation Samiti', 'Learn how Swastik Srijan Foundation collects, uses and protects personal information.', '/images/real/integrity-pledge.jpg'],

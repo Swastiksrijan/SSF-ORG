@@ -105,60 +105,41 @@ export default function FooterSection() {
           </div>
         </section>
 
-        <section aria-label="Website navigation" className="grid grid-cols-2 gap-x-5 gap-y-9 border-b border-white/10 py-10 sm:grid-cols-3 sm:gap-x-7 lg:grid-cols-4 lg:gap-x-6 xl:grid-cols-7 xl:gap-x-5">
+        <section aria-label="Website navigation" className="grid grid-cols-2 gap-x-5 gap-y-9 border-b border-white/10 py-10 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           <FooterColumn label="The Foundation">
             <FooterLink to="/About">About SSF</FooterLink>
-            <FooterLink to="/Mission">Mission & Vision</FooterLink>
+            <FooterLink to="/Mission">Mission &amp; Vision</FooterLink>
             <FooterLink to="/Objectives">Objectives</FooterLink>
             <FooterLink to="/Team">Our Team</FooterLink>
-            <FooterLink to="/Journey">Service Journey</FooterLink>
-            <FooterLink to="/Transparency">Transparency & Records</FooterLink>
-            <FooterLink to="/NGO-in-Rewa">NGO in Rewa</FooterLink>
-            <FooterLink to="/NGO-in-Madhya-Pradesh">NGO in Madhya Pradesh</FooterLink>
-            <FooterLink to="/Donate-NGO-Madhya-Pradesh">Donate · Madhya Pradesh</FooterLink>
-          </FooterColumn>
-          <FooterColumn label="Programs & Work">
-            <FooterLink to="/OurInitiatives">Initiatives</FooterLink>
-            <FooterLink to="/LearningHub">Learning Hub</FooterLink>
-            <FooterLink to="/HelpCentre">Digital Help Centre</FooterLink>
-            <FooterLink to="/Impact">Impact & Outcomes</FooterLink>
-            <FooterLink to="/Campaigns">Campaigns</FooterLink>
-            <FooterLink to="/Blog">Blog & Stories</FooterLink>
-            <FooterLink to="/UpcomingProjects">Future Projects</FooterLink>
-          </FooterColumn>
-          <FooterColumn label="Sustainable Development">
-            <FooterLink to="/SustainableDevelopment">Development Model</FooterLink>
-            <FooterLink to="/SocialEnterprises">Social Enterprises</FooterLink>
-            <FooterLink to="/DevelopmentImpact">Impact & Reports</FooterLink>
-            <FooterLink to="/UpcomingProjects">Future Livelihood Projects</FooterLink>
-          </FooterColumn>
-          <FooterColumn label="National Vision">
-            <FooterLink to="/BharatVikasModel">Bharat Vikas Model</FooterLink>
-            <FooterLink to="/founders-vision" hard>Founder’s Vision</FooterLink>
             <FooterLink to="/Founder">Founder Profile</FooterLink>
-            <FooterLink to="/Humanity&Truth">Humanity & Truth</FooterLink>
+            <FooterLink to="/Transparency">Transparency &amp; Records</FooterLink>
           </FooterColumn>
-          <FooterColumn label="Funding & Support">
-            <FooterLink to="/FundingPartnerships">Funding & CSR</FooterLink>
+          <FooterColumn label="Our Work">
+            <FooterLink to="/BharatVikasModel">Bharat Vikas Model</FooterLink>
+            <FooterLink to="/OurInitiatives">Initiatives</FooterLink>
+            <FooterLink to="/Campaigns">Campaigns</FooterLink>
+            <FooterLink to="/Impact">Impact &amp; Outcomes</FooterLink>
+            <FooterLink to="/Media">Gallery</FooterLink>
+            <FooterLink to="/Blog">Blog &amp; Stories</FooterLink>
+          </FooterColumn>
+          <FooterColumn label="Help &amp; Learning">
+            <FooterLink to="/HelpCentre">Help Centre &amp; Learning Hub</FooterLink>
+            <FooterLink to="/LearningCertificateVerify">Verify a Certificate</FooterLink>
+            <FooterLink to="/ComplaintGrievance">Grievance Redressal</FooterLink>
+            <FooterLink to="/Contact">Contact &amp; Enquiry</FooterLink>
+          </FooterColumn>
+          <FooterColumn label="Support Us">
+            <FooterLink to="/Donate">Donate / Support</FooterLink>
             <FooterLink to="/Donor">Donor Registration</FooterLink>
+            <FooterLink to="/FundingPartnerships">Funding &amp; CSR</FooterLink>
             <FooterLink to="/CSRPartnership">Corporate Partnership</FooterLink>
             <FooterLink to="/PartnerOutreach">Outreach Desk</FooterLink>
-            <FooterLink to="/Campaigns">Campaigns & Appeals</FooterLink>
-            <FooterLink to="/Donate">Donate / Support</FooterLink>
           </FooterColumn>
-          <FooterColumn label="Get Involved">
+          <FooterColumn label="Join Us">
+            <FooterLink to="/GetInvolved">Join &amp; Participate</FooterLink>
             <FooterLink to="/Volunteer">Volunteer</FooterLink>
             <FooterLink to="/Members">Membership</FooterLink>
             <FooterLink to="/Internship">Internship</FooterLink>
-            <FooterLink to="/GetInvolved">Join & Participate</FooterLink>
-          </FooterColumn>
-          <FooterColumn label="Help & Contact">
-            <FooterLink to="/Contact">Contact & Enquiry</FooterLink>
-            <FooterLink to="/ComplaintGrievance">Grievance Redressal</FooterLink>
-            <FooterLink to="/Media">Media Gallery</FooterLink>
-            <FooterLink to="/PrivacyPolicy">Privacy Policy</FooterLink>
-            <FooterLink to="/TermsAndConditions">Terms of Use</FooterLink>
-            <FooterLink to="/DonationRefundPolicy">Donation & Refund</FooterLink>
           </FooterColumn>
         </section>
 
@@ -200,7 +181,7 @@ export default function FooterSection() {
             <Link to="/PrivacyPolicy" className="hover:text-[#ffc46b]">Privacy Policy</Link>
             <Link to="/CookiePolicy" className="hover:text-[#ffc46b]">Cookie Policy</Link>
             <Link to="/TermsAndConditions" className="hover:text-[#ffc46b]">Terms of Use</Link>
-            <Link to="/Transparency" className="hover:text-[#ffc46b]">Transparency</Link>
+            <Link to="/Contact" className="hover:text-[#ffc46b]">Contact</Link>
             <Link to="/NGO-in-Rewa" className="hover:text-[#ffc46b]">NGO in Rewa</Link>
             <Link to="/NGO-in-Madhya-Pradesh" className="hover:text-[#ffc46b]">NGO in Madhya Pradesh</Link>
             <Link to="/Donate-NGO-Madhya-Pradesh" className="hover:text-[#ffc46b]">Donate to an NGO in MP</Link>

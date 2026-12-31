@@ -64,10 +64,6 @@ const Header = () => {
   const closeMenu = () => { setMenuOpen(false); setMobileSubMenu(null); };
   const toggleMobileSubMenu = n => setMobileSubMenu(mobileSubMenu === n ? null : n);
   const openAuth = mode => { setAuthMode(mode); setAuthOpen(true); setAccountOpen(false); };
-  const openGetInvolvedForm = form => {
-    sessionStorage.setItem("ssf_getinvolved_form", form);
-    window.dispatchEvent(new CustomEvent("ssf-getinvolved-form", { detail: form }));
-  };
   const logout = () => {
     clearSession();
     setUser(null);
@@ -89,42 +85,31 @@ const Header = () => {
 
   const navItems = [
     { name: "Home", path: "/" },
-    { name: "About Us", path: "/About", subItems: [{ name: "Our Organization", path: "/Organization" }, { name: "Mission & Vision", path: "/Mission" }, { name: "Our Objectives", path: "/Objectives" }, { name: "Meet Our Team", path: "/Team" }, { name: "Upcoming Projects", path: "/UpcomingProjects" }] },
-    { name: "Founder’s Vision", path: "/founders-vision", static: true, subItems: [{ name: "Founder Profile", path: "/Founder" }, { name: "Bharat Vikas Model", path: "/BharatVikasModel" }, { name: "Humanity & Truth", path: "/Humanity&Truth" }] },
-    { name: "Our Initiatives", path: "/OurInitiatives", subItems: [{ name: "Awareness Quiz & Certificate", path: "/AwarenessQuiz" }, { name: "SSF Digital HelpCentre", path: "/HelpCentre" }] },
-    { name: "Campaign", path: "/Campaign" },
-    { name: "Sustainable Development", path: "/SustainableDevelopment" },
-    { name: "Funding & Partnerships", path: "/FundingPartnerships", subItems: [{ name: "Funding & CSR Overview", path: "/FundingPartnerships" }, { name: "Campaign work areas", path: "/Campaign#work-areas" }, { name: "Become a Donor / Donor Registration", path: "/Donor" }, { name: "CSR & Corporate Partnership", path: "/CSRPartnership" }, { name: "Donor & CSR Outreach Desk", path: "/PartnerOutreach" }, { name: "Donate Now", path: "/Donate" }, { name: "Impact & Transparency Reports", path: "/DevelopmentImpact" }] },
-    { name: "Impact", path: "/Impact" },
-    { name: "Join Us", path: "/Members", subItems: [{ name: "Membership / सदस्य बनें", path: "/Members" }, { name: "Volunteer / स्वयंसेवक", path: "/Volunteer" }, { name: "Internship", path: "/Internship" }, { name: "All forms / सभी फॉर्म", path: "/GetInvolved" }, { name: "Leadership & Coordination Roles", path: "/Members#roles" }] },
-    { name: "Complaints", path: "/ComplaintGrievance" },
-    { name: "Gallery", path: "/Media" }
+    { name: "About Us", path: "/About", subItems: [{ name: "Mission & Vision", path: "/Mission" }, { name: "Our Objectives", path: "/Objectives" }, { name: "Meet Our Team", path: "/Team" }, { name: "Founder Profile", path: "/Founder" }, { name: "Bharat Vikas Model", path: "/BharatVikasModel" }, { name: "Transparency & Records", path: "/Transparency" }] },
+    { name: "Our Work", path: "/BharatVikasModel", subItems: [{ name: "Bharat Vikas Model", path: "/BharatVikasModel" }, { name: "Initiatives", path: "/OurInitiatives" }, { name: "Campaign", path: "/Campaign" }, { name: "Impact", path: "/Impact" }, { name: "Gallery", path: "/Media" }] }
   ];
 
   const joinLinks = [
     { to: "/Volunteer", label: "Volunteer / स्वयंसेवक" },
     { to: "/Members", label: "Membership / सदस्यता" },
     { to: "/Internship", label: "Internship / इंटर्नशिप" },
-    { to: "/GetInvolved", label: "Join & Participate / जुड़ें" },
   ];
   const joinActive = joinLinks.some(link => isActive(link.to));
 
   const moreLinks = [
-    { to: "/FundingPartnerships", label: "Funding & Partnerships" },
-    { to: "/Donor", label: "Become a Donor / Donor Registration" },
-    { to: "/CSRPartnership", label: "CSR & Corporate Partnership" },
-    { to: "/PartnerOutreach", label: "Donor & CSR Outreach Desk" },
-    { to: "/DevelopmentImpact", label: "Impact & Transparency Reports" },
-    { to: "/Impact", label: "Impact" },
-    { to: "/Internship", label: "Internship Programme / इंटर्नशिप" },
-    { to: "/ComplaintGrievance", label: "Complaints & Grievance" },
+    { to: "/FundingPartnerships", label: "Funding & CSR" },
+    { to: "/Impact", label: "Impact & Transparency" },
     { to: "/Media", label: "Gallery" },
+    { to: "/Blog", label: "Blog & Stories" },
+    { to: "/ComplaintGrievance", label: "Complaints & Grievance" },
+    { to: "/HelpCentre", label: "Help Centre & Learning Hub" },
   ];
   const moreActive = moreLinks.some(link => isActive(link.to));
 
   const getInvolvedItems = [
-    { name: "Nation-Building Movement", path: "/GetInvolved", form: "movement" },
-    { name: "Partnership", path: "/GetInvolved", form: "partner" }
+    { name: "Volunteer / स्वयंसेवक", path: "/Volunteer" },
+    { name: "Membership / सदस्यता", path: "/Members" },
+    { name: "Internship / इंटर्नशिप", path: "/Internship" }
   ];
 
   const account = user && (
@@ -164,7 +149,7 @@ const Header = () => {
             </div>
           ))}
           <div className="relative group">
-            <Link to="/Members" data-active={joinActive} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">Join Us <IoIosArrowDown className="text-[10px] shrink-0" /></Link>
+            <Link to="/GetInvolved" data-active={joinActive} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">Join &amp; Participate <IoIosArrowDown className="text-[10px] shrink-0" /></Link>
             <div className="absolute top-full left-0 w-72 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200"><div className="ssf-nav-dropdown rounded-2xl p-2">
               {joinLinks.map(link => <Link key={link.to} to={link.to} data-active={isActive(link.to)} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:text-[#12345A] hover:bg-[#EAF0F6] rounded-xl">{link.label}</Link>)}
             </div></div>
@@ -173,10 +158,9 @@ const Header = () => {
             <button type="button" aria-haspopup="true" data-active={moreActive} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">More <IoIosArrowDown className="text-[10px]" /></button>
             <div className="absolute top-full right-0 w-80 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200"><div className="ssf-nav-dropdown rounded-2xl p-2 max-h-[75vh] overflow-y-auto">
               {moreLinks.map(link => <Link key={link.to} to={link.to} data-active={isActive(link.to)} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">{link.label}</Link>)}
-              <div className="my-1 border-t border-[#EAF0F6]" />
-              {getInvolvedItems.map(item => <Link key={item.name} to={item.path} onClick={e => { if (item.form) e.preventDefault(); if (item.form) { openGetInvolvedForm(item.form); window.location.assign(item.path); } }} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:bg-[#EAF0F6] rounded-xl">{item.name}</Link>)}
             </div></div>
           </div>
+          <Link to="/Donate" data-active={isActive("/Donate")} className="ssf-nav-link flex items-center justify-center px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg bg-[#F7A814] text-[#12345A] font-black hover:bg-[#ffc46b]">Donate</Link>
           <Link to="/Contact" data-active={isActive("/Contact")} className="ssf-nav-link flex items-center justify-center px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">Contact</Link>
         </nav>
 
@@ -200,7 +184,7 @@ const Header = () => {
       <a href="https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view" target="_blank" rel="noopener noreferrer" onClick={closeMenu} aria-label="Open donation page" className="mb-5 flex items-center justify-center gap-2 w-full py-4 rounded-2xl ssf-nav-donate font-black tracking-wide"><FaHeart /> Donate Now</a>
       {user && <><Link to="/UserPortal" onClick={closeMenu} className="block w-full mb-3 py-3.5 rounded-2xl bg-[#12345A] text-white text-center font-extrabold tracking-wide">My SSF Dashboard</Link><button type="button" onClick={() => { closeMenu(); logout(); }} className="block w-full mb-5 py-3.5 rounded-2xl border border-[#F6CEC0] text-[#A73800] font-extrabold tracking-wide">Logout</button></>}
       {navItems.map(item => item.subItems ? <div key={item.name} className="border-b"><div className="flex items-center">{item.static ? <a href={item.path} onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">{item.name}</a> : <Link to={item.path} onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">{item.name}</Link>}<button type="button" aria-label={`Toggle ${item.name} submenu`} aria-expanded={mobileSubMenu === item.name} onClick={() => toggleMobileSubMenu(item.name)} className="p-4 text-[#12345A]"><IoIosArrowDown className={`transition-transform duration-200 ${mobileSubMenu === item.name ? "rotate-180" : ""}`} /></button></div>{mobileSubMenu === item.name && <div className="pl-4 pb-2 border-l-2 border-[#F7A814]/30">{item.subItems.map(sub => sub.static ? <a key={sub.name} href={sub.path} onClick={closeMenu} className="block py-3 text-[#26343D]">{sub.name}</a> : <Link key={sub.name} to={sub.path} onClick={closeMenu} className="block py-3 text-[#26343D]">{sub.name}</Link>)}</div>}</div> : item.static ? <a key={item.name} href={item.path} onClick={closeMenu} className="block py-4 border-b text-lg font-bold text-[#12345A]">{item.name}</a> : <Link key={item.name} to={item.path} onClick={closeMenu} className="block py-4 border-b text-lg font-bold text-[#12345A]">{item.name}</Link>)}
-      <div className="border-b"><div className="flex items-center"><Link to="/GetInvolved" onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">Get Involved</Link><button type="button" aria-label="Toggle Get Involved submenu" aria-expanded={mobileSubMenu === "Get Involved"} onClick={() => toggleMobileSubMenu("Get Involved")} className="p-4 text-[#12345A]"><IoIosArrowDown className={`transition-transform duration-200 ${mobileSubMenu === "Get Involved" ? "rotate-180" : ""}`} /></button></div>{mobileSubMenu === "Get Involved" && <div className="pl-4 pb-2 border-l-2 border-[#F7A814]/30">{getInvolvedItems.map(item => <Link key={item.name} to={item.path} onClick={() => { openGetInvolvedForm(item.form); closeMenu(); }} className="block py-3 text-[#26343D]">{item.name}</Link>)}</div>}</div>
+      <div className="border-b"><div className="flex items-center"><Link to="/GetInvolved" onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">Join &amp; Participate</Link><button type="button" aria-label="Toggle Get Involved submenu" aria-expanded={mobileSubMenu === "Get Involved"} onClick={() => toggleMobileSubMenu("Get Involved")} className="p-4 text-[#12345A]"><IoIosArrowDown className={`transition-transform duration-200 ${mobileSubMenu === "Get Involved" ? "rotate-180" : ""}`} /></button></div>{mobileSubMenu === "Get Involved" && <div className="pl-4 pb-2 border-l-2 border-[#F7A814]/30">{getInvolvedItems.map(item => <Link key={item.name} to={item.path} onClick={closeMenu} className="block py-3 text-[#26343D]">{item.name}</Link>)}</div>}</div>
       <Link to="/Contact" onClick={closeMenu} className="block py-4 border-b text-lg font-bold text-[#12345A]">Contact</Link>
     </nav></div>}
     <AuthModal open={authOpen} initialMode={authMode} onClose={() => setAuthOpen(false)} onAuthSuccess={setUser} />

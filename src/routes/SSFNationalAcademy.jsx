@@ -1,9 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import UpcomingProjects from "../pages/UpcomingProjects";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Keep the legacy National Academy URL aligned with the current, accurate
-// project-status page. The older page displayed an unsupported progress
-// percentage and unapproved funding targets.
 export const Route = createFileRoute("/SSFNationalAcademy")({
-    component: UpcomingProjects,
+  beforeLoad: () => {
+    throw redirect({ to: "/BharatVikasModel", replace: true });
+  },
 });

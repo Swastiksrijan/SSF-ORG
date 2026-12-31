@@ -1,9 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
-import UpcomingProjects from '../pages/UpcomingProjects'
-function UpcomingProjectsWithEvidence() {
-  return <UpcomingProjects />
-}
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/UpcomingProjects')({
-  component: UpcomingProjectsWithEvidence,
-})
+export const Route = createFileRoute("/UpcomingProjects")({
+  beforeLoad: () => {
+    throw redirect({ to: "/BharatVikasModel", replace: true });
+  },
+});

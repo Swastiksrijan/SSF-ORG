@@ -68,7 +68,8 @@ export default function GetInvolvedPage() {
             <div className="relative z-10 flex h-full min-h-[390px] items-center justify-center px-4 text-center sm:min-h-[520px]">
                 <div className="max-w-4xl rounded-[1.5rem] border border-white/25 bg-[#092541]/55 px-5 py-8 shadow-2xl backdrop-blur-md sm:rounded-[2rem] sm:px-10 sm:py-10 md:px-14">
                     <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-[#F7A814] sm:text-sm">सेवा • सहभागिता • सृजन</p>
-                    <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl md:text-7xl ssf-hero-title">Get Involved</h1>
+                    <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl md:text-7xl ssf-hero-title">Join &amp; Participate</h1>
+                    <p className="mt-2 font-hindi text-2xl font-bold text-[#F7A814] sm:text-3xl">जुड़ें</p>
                     <p className="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-white sm:text-lg md:text-xl">Join our mission to transform lives and build a better Bharat.</p>
                     <p className="mx-auto mt-3 max-w-2xl text-base font-bold leading-relaxed text-white/95 sm:text-lg">राष्ट्र निर्माण के इस पावन लक्ष्य में अपना योगदान दें।</p>
                 </div>

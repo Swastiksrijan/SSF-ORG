@@ -1,4 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import SustainableDevelopmentPage from "../pages/SustainableDevelopmentPage";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/SustainableDevelopment")({ component: SustainableDevelopmentPage });
+export const Route = createFileRoute("/SustainableDevelopment")({
+  beforeLoad: () => {
+    throw redirect({ to: "/BharatVikasModel", replace: true });
+  },
+});

@@ -1,4 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import AwarenessQuiz from "../pages/AwarenessQuiz";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/AwarenessQuiz")({ component: AwarenessQuiz });
+export const Route = createFileRoute("/AwarenessQuiz")({
+  beforeLoad: () => {
+    throw redirect({ to: "/OurInitiatives", replace: true });
+  },
+});

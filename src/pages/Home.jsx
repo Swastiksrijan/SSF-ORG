@@ -1384,7 +1384,7 @@ export default function Home() {
             </Link>
 
             <Link 
-              to="/UpcomingProjects" 
+              to="/BharatVikasModel" 
               className="group rounded-3xl border border-white/15 bg-white/[0.06] p-8 shadow-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-amber-400 hover:bg-white/[0.1]"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400/20 text-amber-300 text-2xl group-hover:scale-110 transition-transform">
