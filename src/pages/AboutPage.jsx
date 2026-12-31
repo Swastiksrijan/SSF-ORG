@@ -188,7 +188,7 @@ export default function AboutPage() {
           <img
             src={aboutHeroPhoto}
             alt=""
-            className="h-full w-full object-cover object-[46%_38%] [filter:brightness(1.06)_contrast(1.05)_saturate(1.05)]"
+            className="h-full w-full object-cover object-[48%_14%] [filter:brightness(1.08)_contrast(1.03)_saturate(1.04)]"
             loading="eager"
             fetchPriority="high"
           />
@@ -197,14 +197,14 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute inset-0 bg-[#F4F7F8]/[0.035]" aria-hidden="true" />
    
         <div
-          className="absolute inset-x-0 top-0 h-32 sm:h-44 lg:h-64"
+          className="absolute inset-x-0 top-0 h-16 sm:h-20 lg:h-24"
           style={{
             backgroundImage:
-              "linear-gradient(180deg, #071D34 0%, #071D34 60%, rgba(7,29,52,0.9) 72%, rgba(7,29,52,0.5) 85%, rgba(7,29,52,0) 100%)",
+              "linear-gradient(180deg, rgba(7,29,52,0.92) 0%, rgba(7,29,52,0.62) 45%, rgba(7,29,52,0.24) 75%, rgba(7,29,52,0) 100%)",
           }}
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,24,43,0.72)_0%,rgba(9,37,65,0.56)_32%,rgba(9,37,65,0.30)_58%,rgba(9,37,65,0.12)_78%,rgba(9,37,65,0.04)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,24,43,0.74)_0%,rgba(9,37,65,0.46)_34%,rgba(9,37,65,0.16)_60%,rgba(9,37,65,0.05)_80%,transparent_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(7,29,52,0.96)_0%,rgba(7,29,52,0.8)_10%,rgba(7,29,52,0.46)_26%,rgba(7,29,52,0.14)_44%,transparent_58%)]" />
         <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-[#87CEEB]/12 blur-3xl" aria-hidden="true" />
         <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#87CEEB]/10 blur-3xl" aria-hidden="true" />
