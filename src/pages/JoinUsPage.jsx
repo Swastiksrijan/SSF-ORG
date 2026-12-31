@@ -76,8 +76,8 @@ export default function JoinUsPage() {
           <div className="max-w-6xl w-full text-center">
             <div className="mx-auto inline-block rounded-2xl border border-white/15 bg-[#12345A]/55 px-6 py-5 sm:px-12 sm:py-6 backdrop-blur-sm shadow-2xl">
               <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-[#F7B84A] sm:text-sm">Swastik Srijan Foundation / स्थापना • Join the Movement / जुड़िए</p>
-              <h1 className="mt-4 text-white ssf-hero-title">कुछ लोग बदलाव की प्रतीक्षा करते हैं।<span className="block mt-2 text-[#176447]">Some wait for change. कुछ बदलाव का हिस्सा बनते हैं।</span></h1>
-              <p className="mx-auto mt-4 max-w-5xl text-base md:text-lg text-[#EAF0F6] leading-relaxed">Find your place in Swastik Srijan Foundation / स्थापना. / Swastik Srijan Foundation / स्थापना में आपके लिए कौन-सी भूमिका है?</p>
+              <h1 className="mt-4 text-white ssf-hero-title">कुछ लोग बदलाव की प्रतीक्षा करते हैं।<span className="mt-1 block text-[#F7B84A]">Some wait for change. कुछ बदलाव का हिस्सा बनते हैं।</span></h1>
+              <p className="mx-auto mt-4 max-w-5xl text-base md:text-lg text-[#EAF0F6] leading-relaxed">Find your place in Swastik Srijan Foundation — आपके लिए कौन-सी भूमिका है?</p>
               <button onClick={() => document.getElementById("find-place")?.scrollIntoView({ behavior: "smooth" })} className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#176447] px-7 py-3.5 text-white font-black shadow-xl shadow-black/20 hover:bg-[#176447] hover:-translate-y-1 transition">FIND YOUR PLACE / अपनी भूमिका चुनें <FaArrowRight /></button>
             </div>
           </div>
