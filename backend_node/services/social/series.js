@@ -22,9 +22,9 @@ const DEFAULT_SERIES_TIMES = {
   gk: '14:00',
   'english-word': '18:00',
   prerna: '20:00',
-  // The Join stream is the "ask": it goes out twice a day (morning + evening) so
-  // the invitation is seen by both audiences.
-  join: ['07:00', '19:00'],
+  // The Join stream is the only "ask". Once a morning is enough: repeating it
+  // evening after evening is what makes an account read as advertising.
+  join: '07:00',
   // One noon post: a verifiable fact about the Foundation, for the funder and
   // the officer reading the account, not for reach.
   vishwas: '12:30',

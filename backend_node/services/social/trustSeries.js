@@ -171,6 +171,32 @@ const items = [
     T('An organisation that hands over its papers quickly has usually nothing to hide in them.', 'जो संस्था अपने काग़ज़ जल्दी सौंप देती है, उनमें छिपाने को आमतौर पर कुछ नहीं होता।'),
     T('Do not ask for trust before you have shown the documents that deserve it.', 'जिन काग़ज़ात के योग्य आप भरोसा पाते हैं, उन्हें दिखाने से पहले भरोसा न माँगिए।'),
   ),
+  CH(
+    T('Where we work, and for whom', 'हम कहाँ काम करते हैं, और किसके लिए'),
+    T('A funder needs to know the ground before hearing the idea.', 'कोष को विचार सुनने से पहले ज़मीन देखनी होती है।'),
+    [
+      T('The memorandum lists nine areas: education and skills, health and nutrition, women and child welfare, rural livelihood, agriculture and animal welfare, environment, disability support, youth and community development, and social awareness.', 'नियमावली में नौ क्षेत्र दर्ज हैं: शिक्षा एवं कौशल, स्वास्थ्य एवं पोषण, महिला एवं बाल कल्याण, ग्रामीण आजीविका, कृषि एवं पशु कल्याण, पर्यावरण, दिव्यांगजन सहयोग, युवा एवं सामुदायिक विकास, तथा सामाजिक जागरूकता।'),
+      T('The people named in the memorandum are children, women, elderly persons, persons with disabilities, farmers, and rural or tribal families who are economically or geographically left out.', 'नियमावली में नामित लोग हैं: बच्चे, महिलाएँ, बुजुर्ग, दिव्यांगजन, किसान, तथा आर्थिक या भौगोलिक रूप से वंचित ग्रामीण एवं जनजातीय परिवार।'),
+      T('The registered office is in Rewa, Madhya Pradesh; the scope recorded in the memorandum is pan-India.', 'पंजीकृत कार्यालय रीवा, मध्य प्रदेश में है; नियमावली में दर्ज कार्यक्षेत्र सम्पूर्ण भारत है।'),
+    ],
+    T('A proposal that names its district, block and village is read differently from one that only says "rural India".', 'जो प्रस्ताव ज़िला, ब्लॉक और गाँव का नाम लिखता है, वह "ग्रामीण भारत" लिखने वाले प्रस्ताव से अलग पढ़ा जाता है।'),
+    T('Before funding any organisation, ask which of its listed objectives the project actually serves.', 'किसी भी संस्था को सहयोग देने से पहले पूछिए कि परियोजना उसके किन दर्ज उद्देश्यों की सेवा करती है।'),
+    T('A narrow, honest geography is stronger than a map coloured in everywhere.', 'सीमित पर सच्चा कार्यक्षेत्र, चारों तरफ़ रंगे नक्शे से अधिक मज़बूत है।'),
+    T('Do not claim a district where you have no worker and no record.', 'जहाँ कोई कार्यकर्ता और कोई अभिलेख नहीं, वहाँ के लिए दावा न कीजिए।'),
+  ),
+  CH(
+    T('How a volunteer or an intern actually joins', 'स्वयंसेवक या प्रशिक्षु असल में कैसे जुड़ता है'),
+    T('Not a phone call and a promise — a numbered record from application to certificate.', 'फोन और वादा नहीं — आवेदन से प्रमाण-पत्र तक क्रमांकित अभिलेख।'),
+    [
+      T('An application is filed online and given an application number the same day; nothing is kept only on someone\'s phone.', 'आवेदन ऑनलाइन भरा जाता है और उसी दिन आवेदन क्रमांक मिलता है; कुछ भी केवल किसी के फोन में नहीं रखा जाता।'),
+      T('The office verifies the identity, issues a selection letter, assigns the work, and only then issues a temporary identity card carrying its validity dates.', 'दफ़्तर पहचान सत्यापित करता है, चयन पत्र जारी करता है, कार्य आवंटित करता है, और उसके बाद ही अवधि लिखा अस्थायी पहचान पत्र देता है।'),
+      T('Attendance and daily work reports are recorded against that number, and the completion certificate at the end is tied to the same record.', 'उपस्थिति और दैनिक कार्य रिपोर्ट उसी क्रमांक पर दर्ज होती हैं, और अंत का प्रमाण-पत्र भी उसी अभिलेख से जुड़ा होता है।'),
+    ],
+    T('A funder who can trace one intern from application number to certificate can see that the programme is a system, not a season.', 'जो कोष एक प्रशिक्षु को आवेदन क्रमांक से प्रमाण-पत्र तक देख लेता है, वह समझ जाता है कि कार्यक्रम एक व्यवस्था है, कोई मौसम नहीं।'),
+    T('Before joining any organisation, ask for your application number and keep every paper it gives you.', 'किसी भी संस्था से जुड़ने से पहले अपना आवेदन क्रमांक माँगिए और उसके दिए हर काग़ज़ को संभालिए।'),
+    T('A dated identity card protects the person holding it as much as the organisation issuing it.', 'दिनांकित पहचान पत्र धारक की उतनी ही रक्षा करता है जितनी जारी करने वाली संस्था की।'),
+    T('Do not let anyone work in the Foundation\'s name without a record — goodwill is not a substitute for a register.', 'किसी को संस्था के नाम पर बिना अभिलेख काम न करने दीजिए — सद्भावना रजिस्टर का विकल्प नहीं है।'),
+  ),
 ];
 
 module.exports = {
