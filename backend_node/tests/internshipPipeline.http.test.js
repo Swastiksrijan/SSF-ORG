@@ -30,6 +30,8 @@ const internshipRoutes = require('../routes/internshipRoutes');
 const documentRoutes = require('../routes/userDocumentRoutes');
 
 let passed = 0; let failed = 0;
+// Serials carry the current year, so a test must never hard-code one.
+const YR = String(new Date().getFullYear());
 const ok = (label, cond, detail) => {
   if (cond) { passed++; console.log(`  ✓ ${label}`); }
   else { failed++; console.log(`  ✗ ${label}${detail ? ` — ${detail}` : ''}`); }
@@ -98,12 +100,12 @@ async function main() {
   console.log('\nThe selection letter is issued, then acknowledged by the intern:');
   const letter = await post(`/api/admin/internships/${id}/issue`, { document: 'letter', supervisor: 'Dr. Meera' });
   const letterBody = await letter.json();
-  ok('the letter number shares the serial', letterBody.data.joiningLetterId === 'SSF-ILTR-2026-0001', letterBody.data.joiningLetterId);
+  ok('the letter number shares the serial', letterBody.data.joiningLetterId === `SSF-ILTR-${YR}-0001`, letterBody.data.joiningLetterId);
   ok('the letter is not accepted yet', !letterBody.data.letterAcceptedAt);
 
   const portal = await (await get(`/api/internship/portal?t=${token}`, {})).json();
   ok('the intern page opens with the token', portal.status === 'success' && portal.data.stage === 'letter-sent', JSON.stringify(portal).slice(0, 140));
-  ok('the letter is listed on the page', portal.data.documents.letter.number === 'SSF-ILTR-2026-0001');
+  ok('the letter is listed on the page', portal.data.documents.letter.number === `SSF-ILTR-${YR}-0001`);
 
   ok('accepting without a name is refused', (await post('/api/internship/portal/letter', { t: token, consent: true }, json)).status === 400);
   ok('accepting without consent is refused', (await post('/api/internship/portal/letter', { t: token, signedName: 'Aarav Sharma' }, json)).status === 400);
@@ -119,7 +121,7 @@ async function main() {
   ok('a closing date before the start is refused', (await post(`/api/admin/internships/${id}/issue`, { document: 'id', validFrom: '2026-03-01', validTill: '2026-01-01' })).status === 400);
   const idCard = await post(`/api/admin/internships/${id}/issue`, { document: 'id', validFrom: '2026-01-01', validTill: '2026-03-01' });
   const idBody = await idCard.json();
-  ok('the ID card is issued', idCard.status === 200 && idBody.data.internId === 'SSF-INT-2026-0001', JSON.stringify(idBody).slice(0, 160));
+  ok('the ID card is issued', idCard.status === 200 && idBody.data.internId === `SSF-INT-${YR}-0001`, JSON.stringify(idBody).slice(0, 160));
   ok('the card carries the period the office entered', String(idBody.data.validFrom).slice(0, 10) === '2026-01-01' && String(idBody.data.validTill).slice(0, 10) === '2026-03-01', `${idBody.data.validFrom} - ${idBody.data.validTill}`);
 
   console.log('\nAttendance and daily reports belong to the working period:');
@@ -135,17 +137,17 @@ async function main() {
   ok('the assessment is recorded', (await post(`/api/admin/internships/${id}/assess`, { rating: 5, note: 'Reliable and quick.' })).status === 200);
   const cert = await post(`/api/admin/internships/${id}/issue`, { document: 'certificate' });
   const certBody = await cert.json();
-  ok('the certificate is issued', cert.status === 200 && certBody.data.completionCertId === 'SSF-ICERT-2026-0001', JSON.stringify(certBody).slice(0, 160));
+  ok('the certificate is issued', cert.status === 200 && certBody.data.completionCertId === `SSF-ICERT-${YR}-0001`, JSON.stringify(certBody).slice(0, 160));
   const finalPortal = await (await get(`/api/internship/portal?t=${token}`, {})).json();
   ok('the page ends at certified', finalPortal.data.stage === 'certified', finalPortal.data.stage);
 
   console.log('\nThe intern opens the documents from the same link:');
-  const doc = await fetch(`${base}/api/user-document/intern-id/SSF-INT-2026-0001?t=${token}`);
+  const doc = await fetch(`${base}/api/user-document/intern-id/SSF-INT-${YR}-0001?t=${token}`);
   const html = await doc.text();
   ok('the ID card renders for the token holder', doc.status === 200 && /Intern ID/.test(html), `HTTP ${doc.status}`);
   ok('the card prints the no-authority line', /does not confer employment/.test(html));
   ok('the card carries the Secretary signature and seal', /Amit Kumar Pandey/.test(html) && /signature-secretary\.png/.test(html) && /seal-sanstha\.png/.test(html) && /stamp-secretary\.png/.test(html) && /सचिव/.test(html));
-  ok('a wrong token gets nothing', (await fetch(`${base}/api/user-document/intern-id/SSF-INT-2026-0001?t=${'f'.repeat(48)}`)).status === 403);
+  ok('a wrong token gets nothing', (await fetch(`${base}/api/user-document/intern-id/SSF-INT-${YR}-0001?t=${'f'.repeat(48)}`)).status === 403);
   ok('the token opens nothing outside the internship documents', (await fetch(`${base}/api/user-document/membership-certificate/SSF-MCERT-2026-0001?t=${token}`)).status >= 400);
 
   console.log('\nThe office sees the work record:');
@@ -154,9 +156,9 @@ async function main() {
   ok('reports are counted', work.data.summary.reportsSubmitted === 1);
 
   console.log('\nVerification of the issued numbers:');
-  const idVerify = await (await fetch(`${base}/api/verify/SSF-INT-2026-0001`)).json();
+  const idVerify = await (await fetch(`${base}/api/verify/SSF-INT-${YR}-0001`)).json();
   ok('the intern ID verifies', idVerify.valid === true && idVerify.name === 'Aarav Sharma', JSON.stringify(idVerify).slice(0, 120));
-  const certVerify = await (await fetch(`${base}/api/verify/SSF-ICERT-2026-0001`)).json();
+  const certVerify = await (await fetch(`${base}/api/verify/SSF-ICERT-${YR}-0001`)).json();
   ok('the certificate verifies', certVerify.valid === true && certVerify.type === 'Internship Completion Certificate', JSON.stringify(certVerify).slice(0, 140));
 
   console.log('\nThe paper slip is the verification, so saving it moves the record on:');

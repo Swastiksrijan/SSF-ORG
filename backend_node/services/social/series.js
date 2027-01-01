@@ -9,6 +9,7 @@ const gk = require('./discussionPrompts');
 const englishWord = require('./englishWordSeries');
 const prerna = require('./manavMulyaSeries');
 const join = require('./joinSeries');
+const vishwas = require('./trustSeries');
 
 // Default IST slot times, spread across the day so a learner meets a different
 // subject each time they open the phone. Nothing here removes any existing post.
@@ -24,6 +25,9 @@ const DEFAULT_SERIES_TIMES = {
   // The Join stream is the "ask": it goes out twice a day (morning + evening) so
   // the invitation is seen by both audiences.
   join: ['07:00', '19:00'],
+  // One noon post: a verifiable fact about the Foundation, for the funder and
+  // the officer reading the account, not for reach.
+  vishwas: '12:30',
 };
 
 // Safe default: only FOUR series are ON out of the box (the three original
@@ -39,9 +43,10 @@ const DEFAULT_SERIES_ENABLED = {
   'english-word': false,
   prerna: false,
   join: true,
+  vishwas: true,
 };
 
-const SERIES = [samvidhan, swasthya, yojana, gk, englishWord, prerna, join];
+const SERIES = [samvidhan, swasthya, yojana, gk, englishWord, prerna, join, vishwas];
 
 const seriesByKey = {};
 for (const s of SERIES) seriesByKey[s.key] = s;

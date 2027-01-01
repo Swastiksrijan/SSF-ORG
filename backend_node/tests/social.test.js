@@ -255,10 +255,10 @@ async function main() {
   ok('run is logged', logs.length >= 1);
   ok('run log records source', logs[0].source === 'test-run');
 
-  console.log('\nDaily awareness series (Samvidhan / Yojana / Charak / GK / English / Prerna / Join):');
+  console.log('\nDaily awareness series (Samvidhan / Yojana / Charak / GK / English / Prerna / Join / Vishwas):');
   const { SERIES } = publisher;
   const { buildSeriesPost } = require('../services/social/seriesEngine');
-  ok('seven awareness series registered', SERIES.length === 7, `n=${SERIES.length}`);
+  ok('eight awareness series registered', SERIES.length === 8, `n=${SERIES.length}`);
   for (const s of SERIES) {
     const p = buildSeriesPost(s, 1, new Date(2026, 9, 12), `series-${s.key}`);
     ok(`series ${s.key} builds a bilingual chapter`, p.bodyEn.length > 200 && p.bodyHi.length > 200 && p.kind === 'series' && p.seriesKey === s.key && p.chapterNo === 1);
@@ -353,16 +353,16 @@ async function main() {
     ok('slotList normalises a single time to a 1-array', JSON.stringify(slotList('16:00')) === JSON.stringify(['16:00']));
     ok('slotList keeps both times of an array', JSON.stringify(slotList(['16:00', '21:00'])) === JSON.stringify(['16:00', '21:00']));
     ok('slotList drops malformed values', JSON.stringify(slotList(['16:00', 'bad', '21:00'])) === JSON.stringify(['16:00', '21:00']));
-    ok('seriesSlotsPerDay = 3 single + 2 join = 5 by default', seriesSlotsPerDay(DEFAULT_SERIES_TIMES, DEFAULT_SERIES_ENABLED) === 5, `got=${seriesSlotsPerDay(DEFAULT_SERIES_TIMES, DEFAULT_SERIES_ENABLED)}`);
+    ok('seriesSlotsPerDay = 4 single + 2 join = 6 by default', seriesSlotsPerDay(DEFAULT_SERIES_TIMES, DEFAULT_SERIES_ENABLED) === 6, `got=${seriesSlotsPerDay(DEFAULT_SERIES_TIMES, DEFAULT_SERIES_ENABLED)}`);
   }
   const { SocialSeriesProgress } = require('../models/social');
   await SocialSeriesProgress.destroy({ where: {} });
   await SocialPost.destroy({ where: { kind: 'series' } });
-  // Safe default: 3 awareness series (1 slot each) + Join SSF (2 slots) = 5 posts.
+  // Safe default: 4 awareness series (1 slot each) + Join SSF (2 slots) = 6 posts.
   await publisher.setConfig('seriesEnabled', null);
   const dflt = await publisher.planAwarenessSeries(new Date(2026, 7, 1));
-  ok('fresh install plans the default set (3 series + Join twice a day = 5)', dflt.length === 5, `got=${dflt.length}`);
-  ok('Join SSF ships enabled by default', new Set(dflt.map((p) => p.data.seriesKey)).size === 4 && dflt.some((p) => p.data.seriesKey === 'join'), `keys=${[...new Set(dflt.map((p) => p.data.seriesKey))]}`);
+  ok('fresh install plans the default set (4 series + Join twice a day = 6)', dflt.length === 6, `got=${dflt.length}`);
+  ok('Join SSF ships enabled by default', new Set(dflt.map((p) => p.data.seriesKey)).size === 5 && dflt.some((p) => p.data.seriesKey === 'join'), `keys=${[...new Set(dflt.map((p) => p.data.seriesKey))]}`);
   ok('Join SSF drafts two slots a day (same chapter)', dflt.filter((p) => p.data.seriesKey === 'join').length === 2 && dflt.filter((p) => p.data.seriesKey === 'join').every((p) => p.data.chapterNo === 1));
   {
     const joinDrafts = dflt.filter((p) => p.data.seriesKey === 'join').sort((a, b) => a.scheduledFor - b.scheduledFor);
@@ -371,19 +371,19 @@ async function main() {
   }
   await SocialSeriesProgress.destroy({ where: {} });
   await SocialPost.destroy({ where: { kind: 'series' } });
-  // Enable all seven for the ordering/idempotency flow below.
-  await publisher.setConfig('seriesEnabled', { samvidhan: true, yojana: true, swasthya: true, gk: true, 'english-word': true, prerna: true, join: true });
+  // Enable all eight for the ordering/idempotency flow below.
+  await publisher.setConfig('seriesEnabled', { samvidhan: true, yojana: true, swasthya: true, gk: true, 'english-word': true, prerna: true, join: true, vishwas: true });
   const sday1 = new Date(2026, 8, 1);
   const sp1 = await publisher.planAwarenessSeries(sday1);
-  ok('all seven series planned (Join twice) = 8 posts a day', sp1.length === 8, `got=${sp1.length}`);
+  ok('all eight series planned (Join twice) = 9 posts a day', sp1.length === 9, `got=${sp1.length}`);
   const spAgain = await publisher.planAwarenessSeries(sday1);
   ok('repeated series ticks create no duplicates', spAgain.length === 0, `got=${spAgain.length}`);
-  ok('every series slot is distinct', new Set(sp1.map((p) => p.slot)).size === 8);
+  ok('every series slot is distinct', new Set(sp1.map((p) => p.slot)).size === 9);
   ok('all are series kind with chapter 1', sp1.every((p) => p.kind === 'series' && p.data.chapterNo === 1));
   const platforms1 = await publisher.enabledPlatforms();
   for (const p of sp1) await publisher.publishPost(p, platforms1);
   const sprog = await SocialSeriesProgress.findAll();
-  ok('all seven series pointers advanced to 1', sprog.length === 7 && sprog.every((x) => Number(x.lastChapter) === 1));
+  ok('all eight series pointers advanced to 1', sprog.length === 8 && sprog.every((x) => Number(x.lastChapter) === 1));
   {
     // Join's two slots both published, but its pointer advanced only ONCE — the
     // second slot must never burn a second chapter.
@@ -394,13 +394,13 @@ async function main() {
     ok('Join pointer advanced once despite two slots', jProg && Number(jProg.lastChapter) === 1, `lastChapter=${jProg && jProg.lastChapter}`);
   }
   const sp2 = await publisher.planAwarenessSeries(new Date(2026, 8, 2));
-  ok('day 2 releases chapter 2 of each series', sp2.length === 8 && sp2.every((p) => p.data.chapterNo === 2));
+  ok('day 2 releases chapter 2 of each series', sp2.length === 9 && sp2.every((p) => p.data.chapterNo === 2));
   // A disabled series is skipped without touching the others.
   await publisher.setConfig('seriesEnabled', { gk: false });
   await SocialPost.destroy({ where: { postDate: '2026-09-03', kind: 'series' } });
   const sp3 = await publisher.planAwarenessSeries(new Date(2026, 8, 3));
   ok('disabled series is skipped', !sp3.some((p) => p.data.seriesKey === 'gk'), `keys=${sp3.map((p) => p.data.seriesKey)}`);
-  ok('other series still run', sp3.length === 7, `got=${sp3.length}`);
+  ok('other series still run', sp3.length === 8, `got=${sp3.length}`);
   await publisher.setConfig('seriesEnabled', {});
 
   console.log('\nMembership post (Mon + Thu by default):');

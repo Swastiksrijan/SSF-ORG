@@ -52,22 +52,22 @@ async function main() {
     ok('dashboard exposes timezone + nextScheduledAt', !!dash.body.timezone && !!dash.body.nextScheduledAt);
     ok('dashboard lists 20 topic keys', Array.isArray(dash.body.topics) && dash.body.topics.length === 20, `n=${dash.body.topics && dash.body.topics.length}`);
     ok('dashboard exposes uncertain calendar warnings', dash.body.calendarWarnings && typeof dash.body.calendarWarnings.uncertainCount === 'number');
-    ok('dashboard lists the awareness series', Array.isArray(dash.body.series) && dash.body.series.length === 7, `n=${dash.body.series && dash.body.series.length}`);
+    ok('dashboard lists the awareness series', Array.isArray(dash.body.series) && dash.body.series.length === 8, `n=${dash.body.series && dash.body.series.length}`);
     ok('dashboard counts the series in posts/day', dash.body.scheduledPerDay >= 8, `perDay=${dash.body.scheduledPerDay}`);
 
     console.log('\nDaily awareness series API:');
     const series = await get('/api/social/series', auth);
     ok('series endpoint 200', series.status === 200, JSON.stringify(series.body).slice(0, 120));
-    ok('seven series returned', Array.isArray(series.body.series) && series.body.series.length === 7);
+    ok('eight series returned', Array.isArray(series.body.series) && series.body.series.length === 8);
     ok('each series carries a time', series.body.series.every((s) => /^\d{1,2}:\d{2}$/.test(String(s.time || ''))));
     ok('Join series runs twice a day (two slots)', (() => { const j = series.body.series.find((s) => s.key === 'join'); return !!j && Array.isArray(j.times) && j.times.length === 2 && j.postsPerDay === 2; })(), JSON.stringify(series.body.series.find((s) => s.key === 'join') || {}));
     ok('Join series exposes its CTA link + label', (() => { const j = series.body.series.find((s) => s.key === 'join'); return !!j && /JoinUs$/.test(j.ctaUrl || '') && j.ctaLabelEn === 'Join SSF'; })(), JSON.stringify((series.body.series.find((s) => s.key === 'join') || {}).ctaUrl));
     const sPlan = await send('/api/social/series/plan', 'POST', {});
-    ok('series/plan drafts the default set (3 series + Join twice = 5)', sPlan.body.created === 5, JSON.stringify(sPlan.body));
+    ok('series/plan drafts the default set (4 series + Join twice = 6)', sPlan.body.created === 6, JSON.stringify(sPlan.body));
     // Explicitly enabling all seven must be reflected by config (Join is on by default).
     await send('/api/social/config', 'POST', { seriesEnabled: { samvidhan: true, yojana: true, swasthya: true, gk: true, 'english-word': true, prerna: true, join: true } });
     const cfg = await get('/api/social/config', auth);
-    ok('config reports all seven enabled after the toggle', cfg.body.seriesEnabled && Object.values(cfg.body.seriesEnabled).filter(Boolean).length === 7, JSON.stringify(cfg.body.seriesEnabled));
+    ok('config reports all eight enabled after the toggle', cfg.body.seriesEnabled && Object.values(cfg.body.seriesEnabled).filter(Boolean).length === 8, JSON.stringify(cfg.body.seriesEnabled));
     // A partial payload must not wipe the series it does not mention.
     await send('/api/social/config', 'POST', { seriesEnabled: { gk: false }, seriesTimes: { gk: ['15:15'] } });
     const cfgPartial = await get('/api/social/config', auth);
