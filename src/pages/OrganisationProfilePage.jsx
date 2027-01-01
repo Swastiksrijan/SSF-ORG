@@ -1,0 +1,372 @@
+// Public web edition of the Organisation Profile.
+//
+// Renders the same content model as the printed PDF (src/ims/orgProfileData.js),
+// so a CSR team, department or donor can read the profile in the browser instead
+// of downloading it, and the website can never drift from the document.
+import { useState } from 'react';
+import { Link } from '@tanstack/react-router';
+import {
+  Download, Languages, ShieldCheck, Building2, FileText, ArrowRight, CheckCircle2,
+} from 'lucide-react';
+import { PROFILE_DOC, PROFILE_RENDER } from '../ims/orgProfileData';
+
+const PDF = {
+  both: '/profile/ssf-organisation-profile-2027.pdf',
+  en: '/profile/ssf-organisation-profile-2027.pdf',
+  hi: '/profile/ssf-organisation-profile-2027-hindi.pdf',
+};
+
+const LANGS = [
+  { id: 'both', label: 'English + हिंदी', short: 'Both' },
+  { id: 'en', label: 'English', short: 'EN' },
+  { id: 'hi', label: 'हिंदी', short: 'हिं' },
+];
+
+/** Pick the right script for prose-like strings. */
+function prose(value, lang) {
+  if (lang === 'hi') return <span className="font-hindi">{value.hi}</span>;
+  if (lang === 'en' || value.en === value.hi) return value.en;
+  return (
+    <>
+      {value.en}
+      <span className="mt-2 block font-hindi text-[.95em] leading-7 text-slate-500">{value.hi}</span>
+    </>
+  );
+}
+
+/** Inline bilingual value, collapsed when both scripts are identical. */
+function bi(value, lang) {
+  if (lang === 'hi') return <span className="font-hindi">{value.hi}</span>;
+  if (lang === 'en' || value.en === value.hi) return value.en;
+  return (
+    <>
+      {value.en}
+      <span className="ml-2 font-hindi text-[.92em] text-slate-500">/ {value.hi}</span>
+    </>
+  );
+}
+
+const ui = (value, lang) => (lang === 'hi' ? <span className="font-hindi">{value.hi}</span> : value.en);
+
+function Block({ b, lang }) {
+  switch (b.type) {
+    case 'para':
+      return (
+        <div className="mt-5">
+          {b.label && <p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">{bi(b.label, lang)}</p>}
+          <p className="mt-2 text-[15px] leading-8 text-slate-700">{prose(b.text, lang)}</p>
+        </div>
+      );
+    case 'bullets':
+      return (
+        <div className="mt-5">
+          {b.label && <p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">{bi(b.label, lang)}</p>}
+          <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+            {b.items.map((i, n) => (
+              <li key={n} className="relative pl-5 text-[14px] leading-7 text-slate-700">
+                <span className="absolute left-0 top-3 h-1.5 w-1.5 rounded-full bg-[#B0862F]" />
+                {prose(i, lang)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    case 'checklist':
+      return (
+        <div className="mt-5">
+          {b.label && <p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">{bi(b.label, lang)}</p>}
+          <div className="mt-3 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+            {b.items.map((i, n) => (
+              <div key={n} className="flex gap-2.5 text-[14px] leading-7 text-slate-700">
+                <CheckCircle2 size={16} className="mt-1.5 shrink-0 text-[#176447]" />
+                <span>{prose(i, lang)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    case 'kv':
+      return (
+        <dl className="mt-5 overflow-hidden rounded-xl border border-slate-200">
+          {b.rows.map((r, n) => (
+            <div key={n} className={`grid gap-1 px-4 py-3 sm:grid-cols-[minmax(150px,220px)_1fr] sm:gap-4 ${n % 2 ? '' : 'bg-slate-50/60'}`}>
+              <dt className="text-[13px] font-bold text-[#12345A]">{bi(r.l, lang)}</dt>
+              <dd className="text-[13.5px] leading-6 text-slate-700">{bi(r.v, lang)}</dd>
+            </div>
+          ))}
+        </dl>
+      );
+    case 'table':
+      return (
+        <div className="mt-5">
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full border-collapse text-left">
+              <thead className="bg-[#12345A] text-white">
+                <tr>{b.columns.map((c, n) => <th key={n} className="px-4 py-3 text-[12px] font-bold uppercase tracking-wider">{ui(c, lang)}</th>)}</tr>
+              </thead>
+              <tbody>
+                {b.rows.map((r, n) => (
+                  <tr key={n} className={n % 2 ? '' : 'bg-slate-50/60'}>
+                    {r.map((c, k) => (
+                      <td key={k} className={`px-4 py-3 align-top text-[13px] leading-6 text-slate-700 ${k > 0 && /^[₹\d]/.test(c.en) ? 'whitespace-nowrap text-right tabular-nums' : ''}`}>
+                        {bi(c, lang)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {b.note && <p className="mt-2 rounded-lg bg-[#F6F3EC] px-4 py-2.5 text-[12px] leading-6 text-slate-600">{prose(b.note, lang)}</p>}
+        </div>
+      );
+    case 'cards':
+      return (
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {b.items.map((c, n) => (
+            <div key={n} className="rounded-xl border border-slate-200 border-l-[3px] border-l-[#176447] p-4">
+              <p className="text-[14px] font-black text-[#12345A]">{bi(c.name, lang)}</p>
+              <dl className="mt-2 space-y-1.5">
+                {c.lines.map((ln, k) => (
+                  <div key={k} className="grid grid-cols-[88px_1fr] gap-2 text-[12.5px] leading-6">
+                    <dt className="font-bold uppercase tracking-wide text-slate-400">{ui(ln.l, lang)}</dt>
+                    <dd className="text-slate-700">{bi(ln.v, lang)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+      );
+    case 'callout':
+      return (
+        <div className={`mt-5 rounded-xl px-5 py-4 ${b.tone === 'accent' ? 'bg-[#F6F3EC] border-l-[3px] border-l-[#B0862F]' : 'bg-[#EEF2F6] border-l-[3px] border-l-[#12345A]'}`}>
+          {b.label && <p className="text-[11px] font-black uppercase tracking-[.18em] text-[#12345A]">{bi(b.label, lang)}</p>}
+          <p className="mt-1 text-[13.5px] leading-7 text-slate-700">{prose(b.text, lang)}</p>
+        </div>
+      );
+    case 'quote':
+      return (
+        <blockquote className="mt-6 border-l-[3px] border-l-[#B0862F] pl-5 font-serif text-[16px] italic leading-8 text-[#12345A]">
+          {prose(b.text, lang)}
+        </blockquote>
+      );
+    case 'kpi':
+    case 'facts':
+      return (
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          {b.items.map((f, n) => (
+            <div key={n} className="rounded-xl border border-slate-200 border-t-2 border-t-[#B0862F] bg-[#F6F3EC] px-2 py-3 text-center">
+              <p className="font-serif text-[15px] font-bold text-[#12345A]">{ui(f.value, lang)}</p>
+              <p className="mt-1 text-[9.5px] font-bold uppercase tracking-wider text-slate-500">{ui(f.label, lang)}</p>
+            </div>
+          ))}
+        </div>
+      );
+    case 'steps':
+      return (
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {b.items.map((s, n) => (
+            <div key={n} className="rounded-xl border border-slate-200 p-4">
+              <p className="font-serif text-lg font-bold text-[#B0862F]">{String(n + 1).padStart(2, '0')}</p>
+              <p className="mt-1 text-[13.5px] font-black text-[#12345A]">{bi(s.title, lang)}</p>
+              <p className="mt-1 text-[12.5px] leading-6 text-slate-600">{prose(s.text, lang)}</p>
+            </div>
+          ))}
+        </div>
+      );
+    case 'timeline':
+      return (
+        <ol className="mt-5 space-y-0">
+          {b.items.map((m, n) => (
+            <li key={n} className="grid gap-2 border-t border-dashed border-slate-200 py-3 first:border-t-0 sm:grid-cols-[84px_1fr]">
+              <span className="font-serif text-[13px] font-bold text-[#12345A]">{m.year}</span>
+              <div>
+                <p className="text-[13.5px] font-black text-[#12345A]">{bi(m.title, lang)}</p>
+                <p className="mt-0.5 text-[12.5px] leading-6 text-slate-600">{prose(m.text, lang)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
+    case 'links':
+      return (
+        <div className="mt-5">
+          {b.label && <p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">{bi(b.label, lang)}</p>}
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {b.links.map((l, n) => (
+              <a key={n} href={l.url} target="_blank" rel="noreferrer"
+                className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-4 py-2.5 text-[13px] hover:bg-slate-50">
+                <span className="font-bold text-[#12345A]">{l.label}</span>
+                <span className="truncate text-[11.5px] text-[#176447]">{l.url.replace(/^https?:\/\//, '')}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      );
+    case 'gallery':
+      return (
+        <div className="mt-6">
+          {b.label && <p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">{bi(b.label, lang)}</p>}
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {b.items.map((g, n) => (
+              <figure key={n} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <img src={g.src} alt={g.caption.en} loading="lazy" className="h-44 w-full object-cover" />
+                <figcaption className="px-3 py-2 text-[11.5px] font-semibold text-[#12345A]">{prose(g.caption, lang)}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      );
+    case 'years':
+      return (
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {b.items.map((y, n) => (
+            <a key={n} href={y.url} target="_blank" rel="noreferrer"
+              className="rounded-lg border border-slate-200 px-3 py-3 text-center hover:bg-slate-50">
+              <span className="block font-serif text-[13px] font-bold text-[#12345A]">{y.year}</span>
+              <span className="mt-0.5 block text-[10.5px] font-bold text-[#176447]">{lang === 'hi' ? 'देखें' : 'View'} →</span>
+            </a>
+          ))}
+        </div>
+      );
+    case 'docCards':
+      return (
+        <div className="mt-5">
+          {b.label && <p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">{bi(b.label, lang)}</p>}
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+            {b.items.map((d, n) => (
+              <a key={n} href={d.url} target="_blank" rel="noreferrer"
+                className="rounded-xl border border-slate-200 border-l-[3px] border-l-[#176447] px-4 py-3 hover:bg-slate-50">
+                <div className="flex items-center justify-between gap-3">
+                  <FileText size={15} className="text-[#B0862F]" />
+                  <span className="rounded-full bg-[#F6F3EC] px-2.5 py-0.5 text-[9.5px] font-black uppercase tracking-wide text-[#176447]">{ui(d.tag, lang)}</span>
+                </div>
+                <p className="mt-1.5 text-[13px] font-black text-[#12345A]">{bi(d.name, lang)}</p>
+                <p className="mt-1 text-[11px] font-bold text-[#176447]">{lang === 'hi' ? 'दस्तावेज़ देखें' : 'View document'} →</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      );
+    case 'contents':
+      return null; // the web edition has a sticky section index instead
+    default:
+      return null;
+  }
+}
+
+export default function OrganisationProfilePage() {
+  const [lang, setLang] = useState('both');
+  const sections = PROFILE_RENDER.sections.filter((s) => s.id !== 'contents');
+  const cover = PROFILE_RENDER.cover;
+  const heroes = cover.heroes || [];
+
+  return (
+    <main className="min-h-screen bg-[#F7F9FC] text-[#26343D]">
+      {/* hero */}
+      <section className="relative overflow-hidden bg-[#0B2643] text-white">
+        <div className="absolute inset-0 opacity-25" style={{ backgroundImage: `url('${heroes[0]?.src || ''}')`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0B2643] via-[#0B2643]/95 to-[#12345A]/80" />
+        <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-32 md:px-8 md:pb-20 md:pt-40">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-black uppercase tracking-[.2em] text-[#E4C889]">
+              {ui(cover.kicker, lang)}
+            </span>
+            <span className="font-mono text-[11px] text-white/60">{PROFILE_DOC.code}</span>
+          </div>
+          <h1 className="mt-5 max-w-3xl font-serif text-4xl font-bold leading-tight md:text-5xl">
+            {lang === 'hi' ? PROFILE_DOC.title.hi : PROFILE_DOC.title.en}
+          </h1>
+          <p className="mt-3 font-hindi text-lg font-semibold text-[#E4C889]">{PROFILE_DOC.org.hi}</p>
+          <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/80">{prose(PROFILE_DOC.subtitle, lang)}</p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
+            <a href={PDF[lang]} target="_blank" rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#B0862F] px-5 py-3 text-sm font-bold text-white hover:bg-[#96701f]">
+              <Download size={16} /> {lang === 'hi' ? 'PDF डाउनलोड करें' : 'Download the PDF'}
+            </a>
+            <Link to="/CSRPartnership"
+              className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20">
+              {lang === 'hi' ? 'सीएसआर साझेदारी' : 'CSR partnership'} <ArrowRight size={16} />
+            </Link>
+            <div className="ml-auto flex items-center gap-1.5 rounded-xl bg-white/10 p-1">
+              <Languages size={15} className="ml-2 text-white/70" />
+              {LANGS.map((l) => (
+                <button key={l.id} type="button" onClick={() => setLang(l.id)}
+                  className={`rounded-lg px-2.5 py-1.5 text-[11.5px] font-bold ${lang === l.id ? 'bg-white text-[#12345A]' : 'text-white/80 hover:bg-white/10'}`}>
+                  {l.short}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+            {cover.kpis.map((k, n) => (
+              <div key={n} className="rounded-xl border border-white/15 bg-white/5 px-3 py-3">
+                <p className="font-serif text-base font-bold text-white">{ui(k.value, lang)}</p>
+                <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-white/60">{ui(k.label, lang)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* body */}
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:px-8 lg:grid-cols-[240px_1fr]">
+        {/* section index */}
+        <aside className="hidden lg:block">
+          <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-4">
+            <p className="text-[11px] font-black uppercase tracking-[.18em] text-[#176447]">
+              {lang === 'hi' ? 'विषय-सूची' : 'Contents'}
+            </p>
+            <nav className="mt-3 space-y-0.5">
+              {sections.map((s, n) => (
+                <a key={s.id} href={`#${s.id}`}
+                  className="flex gap-2 rounded-lg px-2 py-1.5 text-[12px] leading-5 text-slate-600 hover:bg-slate-50 hover:text-[#12345A]">
+                  <span className="font-serif text-[10.5px] font-bold text-[#B0862F]">{String(n + 1).padStart(2, '0')}</span>
+                  <span className="font-semibold">{lang === 'hi' ? s.hi : s.en}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+        </aside>
+
+        <div className="min-w-0">
+          {sections.map((s, n) => (
+            <section key={s.id} id={s.id} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-7 [&+&]:mt-5">
+              <div className="flex items-end gap-3 border-b border-slate-200 pb-3">
+                <span className="font-serif text-2xl font-bold leading-none text-[#B0862F]">{String(n + 1).padStart(2, '0')}</span>
+                <div>
+                  <h2 className="font-serif text-xl font-bold text-[#12345A]">{lang === 'hi' ? s.hi : s.en}</h2>
+                  {lang !== 'hi' && <p className="font-hindi text-[12.5px] font-bold text-slate-400">{s.hi}</p>}
+                </div>
+              </div>
+              {s.intro && <p className="mt-3 text-[13px] leading-7 text-slate-500">{prose(s.intro, lang)}</p>}
+              {s.blocks.map((b, k) => <Block key={k} b={b} lang={lang} />)}
+            </section>
+          ))}
+
+          {/* closing */}
+          <section className="mt-5 overflow-hidden rounded-2xl bg-[#0B2643] p-7 text-center text-white">
+            <Building2 size={26} className="mx-auto text-[#E4C889]" />
+            <p className="mt-3 font-serif text-xl font-bold">{PROFILE_DOC.org.en}</p>
+            <p className="mt-1 font-hindi text-sm text-white/70">{PROFILE_DOC.org.hi}</p>
+            <p className="mx-auto mt-4 max-w-xl font-serif text-[15px] italic leading-8 text-white/85">{prose(PROFILE_RENDER.closing.statement, lang)}</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+              <a href={PDF[lang]} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#B0862F] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#96701f]">
+                <Download size={15} /> {lang === 'hi' ? 'PDF डाउनलोड' : 'Download PDF'}
+              </a>
+              <Link to="/CSRPartnership" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/20">
+                <ShieldCheck size={15} /> {lang === 'hi' ? 'सीएसआर साझेदारी' : 'Partnership desk'}
+              </Link>
+            </div>
+            <p className="mt-5 font-mono text-[10.5px] text-white/45">
+              {PROFILE_DOC.code} · {PROFILE_RENDER.closing.issued}
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+  );
+}
