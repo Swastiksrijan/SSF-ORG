@@ -54,3 +54,4 @@ backend_node/uploads/
 .env
 .env.local
 .env.*.local
+.vercel

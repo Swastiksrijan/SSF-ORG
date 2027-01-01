@@ -80,6 +80,7 @@ const pages = {
   '/Donate': ['Donate to Swastik Srijan Foundation | Support Our Mission', 'Support education, health, livelihoods and community development through Swastik Srijan Foundation.', '/images/uploads/donate-hero.jpg'],
   '/Donor': ['Become a Donor | Swastik Srijan Foundation', 'Support transparent giving and help strengthen education, health and community development initiatives.', '/images/real/direct-relief-women.jpg'],
   '/CSRPartnership': ['CSR Partnership | Corporate Social Responsibility', 'Partner with Swastik Srijan Foundation for meaningful CSR initiatives and sustainable community impact.', '/images/csr-hero.png'],
+  '/organisation-profile': ['Organisation Profile 2027 | Swastik Srijan Foundation Samiti', 'Institutional profile for CSR teams, government departments, grant-makers and donors — registration, governance, audited finances and due-diligence documents, in English and हिंदी.', '/images/real/education_girls.webp'],
   '/PartnerWithUs': ['Partner With Us | Swastik Srijan Foundation', 'Explore partnership opportunities for institutions, NGOs, healthcare organizations, companies and community initiatives.', '/images/uploads/csr-unity.jpg'],
   '/Contact': ['Contact Us | Swastik Srijan Foundation', 'Call +91 97183 46691 or email info@swastiksrijan.org. Registered office: Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh 486446, India.', '/images/og-contact-2026-12c.jpg'],
   '/Blog': ['Blog & Impact Stories | Swastik Srijan Foundation', 'Read real stories about education, health, community support, volunteering and social impact across India.', homeImage],
@@ -391,7 +392,7 @@ fs.writeFileSync(indexPath, buildHtml('/', pages['/']));
 // without being listed. Redirect-only entries are left out: Google should index
 // the destination, not the hop.
 const today = new Date().toISOString().slice(0, 10);
-const hubRoutes = ['/About', '/OurInitiatives', '/Campaign', '/Campaigns', '/Donate', '/GetInvolved', '/Contact', '/Blog', '/Members'];
+const hubRoutes = ['/About', '/OurInitiatives', '/Campaign', '/Campaigns', '/Donate', '/GetInvolved', '/Contact', '/Blog', '/Members', '/organisation-profile', '/CSRPartnership'];
 const sitemapEntries = Object.entries(pages)
   .filter(([route, data]) => !data[3] && !(data[4] && data[4].canonical) && !NOINDEX_ROUTES.has(route))
   .map(([route, data]) => {

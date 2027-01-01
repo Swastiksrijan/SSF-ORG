@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as OrganisationProfileRouteImport } from './routes/organisation-profile'
 import { Route as InstitutionalDnaRouteImport } from './routes/institutional-dna'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as FoundersVisionRouteImport } from './routes/founders-vision'
@@ -160,6 +161,11 @@ import { Route as LearningHubCourseSubjectIdRouteImport } from './routes/Learnin
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganisationProfileRoute = OrganisationProfileRouteImport.update({
+  id: '/organisation-profile',
+  path: '/organisation-profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InstitutionalDnaRoute = InstitutionalDnaRouteImport.update({
@@ -971,6 +977,7 @@ export interface FileRoutesByFullPath {
   '/founders-vision': typeof FoundersVisionRoute
   '/home': typeof HomeRoute
   '/institutional-dna': typeof InstitutionalDnaRoute
+  '/organisation-profile': typeof OrganisationProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/Blog/$topic': typeof BlogTopicRoute
   '/Internship/portal': typeof InternshipPortalRoute
@@ -1119,6 +1126,7 @@ export interface FileRoutesByTo {
   '/founders-vision': typeof FoundersVisionRoute
   '/home': typeof HomeRoute
   '/institutional-dna': typeof InstitutionalDnaRoute
+  '/organisation-profile': typeof OrganisationProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/Blog/$topic': typeof BlogTopicRoute
   '/Internship/portal': typeof InternshipPortalRoute
@@ -1269,6 +1277,7 @@ export interface FileRoutesById {
   '/founders-vision': typeof FoundersVisionRoute
   '/home': typeof HomeRoute
   '/institutional-dna': typeof InstitutionalDnaRoute
+  '/organisation-profile': typeof OrganisationProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/Blog/$topic': typeof BlogTopicRoute
   '/Internship_/portal': typeof InternshipPortalRoute
@@ -1420,6 +1429,7 @@ export interface FileRouteTypes {
     | '/founders-vision'
     | '/home'
     | '/institutional-dna'
+    | '/organisation-profile'
     | '/reset-password'
     | '/Blog/$topic'
     | '/Internship/portal'
@@ -1568,6 +1578,7 @@ export interface FileRouteTypes {
     | '/founders-vision'
     | '/home'
     | '/institutional-dna'
+    | '/organisation-profile'
     | '/reset-password'
     | '/Blog/$topic'
     | '/Internship/portal'
@@ -1717,6 +1728,7 @@ export interface FileRouteTypes {
     | '/founders-vision'
     | '/home'
     | '/institutional-dna'
+    | '/organisation-profile'
     | '/reset-password'
     | '/Blog/$topic'
     | '/Internship_/portal'
@@ -1867,6 +1879,7 @@ export interface RootRouteChildren {
   FoundersVisionRoute: typeof FoundersVisionRoute
   HomeRoute: typeof HomeRoute
   InstitutionalDnaRoute: typeof InstitutionalDnaRoute
+  OrganisationProfileRoute: typeof OrganisationProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   InternshipPortalRoute: typeof InternshipPortalRoute
   FinancialLiteracyRegisterRoute: typeof FinancialLiteracyRegisterRoute
@@ -1948,6 +1961,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organisation-profile': {
+      id: '/organisation-profile'
+      path: '/organisation-profile'
+      fullPath: '/organisation-profile'
+      preLoaderRoute: typeof OrganisationProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/institutional-dna': {
@@ -3075,6 +3095,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoundersVisionRoute: FoundersVisionRoute,
   HomeRoute: HomeRoute,
   InstitutionalDnaRoute: InstitutionalDnaRoute,
+  OrganisationProfileRoute: OrganisationProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   InternshipPortalRoute: InternshipPortalRoute,
   FinancialLiteracyRegisterRoute: FinancialLiteracyRegisterRoute,

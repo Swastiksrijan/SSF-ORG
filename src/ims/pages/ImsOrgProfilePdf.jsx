@@ -11,7 +11,7 @@ import { useLang } from '../LangContext';
 import { ims } from '../api';
 import { PAGE_TITLE_ON_DARK } from '../ui';
 import { PROFILE_DOC } from '../orgProfileData';
-import { previewProfilePdf, downloadProfilePdf } from '../orgProfilePdf';
+import { previewProfilePdf, downloadProfilePdf, profilePdfBlob } from '../orgProfilePdf';
 
 const LANGS = [
   { id: 'both', en: 'Bilingual', hi: 'द्विभाषी', note: { en: 'English + हिंदी', hi: 'अंग्रेज़ी + हिंदी' } },
@@ -54,7 +54,7 @@ export default function ImsOrgProfilePdf() {
   const doSave = async () => {
     setBusy('save'); setNotice('');
     try {
-      const blob = await previewProfilePdf({ lang: pdfLang }).then((p) => p.blob);
+      const blob = await profilePdfBlob({ lang: pdfLang });
       const dataUrl = await new Promise((res, rej) => {
         const fr = new FileReader();
         fr.onload = () => res(fr.result);

@@ -12,7 +12,7 @@ import {
     FaPhoneAlt
 } from "react-icons/fa";
 import { CONTACT_INFO } from "../config/contact";
-import profilePdf from "../assets/Swastik-Srijan-Profile-2026.pdf";
+const profilePdf = "/profile/ssf-organisation-profile-2027.pdf";
 import PageHero from "../components/PageHero";
 import { Field, Input, Select, SubmitButton } from "../components/forms/FormUI";
 

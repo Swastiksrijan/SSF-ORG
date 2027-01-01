@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Building2, FileText, GraduationCap, HeartPulse, Users, Sprout, BookOpenCheck, Handshake, Mail, Phone, Download, CheckCircle2, AlertTriangle } from "lucide-react";
 import CSRProposalForm from "../components/CSRProposalForm";
-import orgProfilePdf from "../assets/Swastik-Srijan-Profile-2026.pdf";
+const orgProfilePdf = "/profile/ssf-organisation-profile-2027.pdf";
 
 const focusAreas = [
   { icon: GraduationCap, title: "Education & knowledge", detail: "School education, adult and continuing education, literacy, digital learning, libraries, educational access, scholarships and learning resources." },
@@ -147,7 +147,8 @@ export default function CSRPartnershipPage() {
           <h2 className="mt-3 font-serif text-3xl font-bold text-[#002344]">Documents and current status</h2>
           <p className="mt-4 text-sm leading-7 text-slate-600">The Foundation can share its organisation profile and available statutory/financial records for review. Sensitive documents will be shared securely with an authorised company representative as part of due diligence.</p>
           <div className="mt-6 space-y-3">
-            <a className="flex items-center justify-between rounded-xl border border-slate-200 p-4 font-bold text-[#002344] hover:bg-slate-50" href={orgProfilePdf} target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><FileText className="text-[#2d6a4f]"/>Organisation profile (2026)</span><Download size={18}/></a>
+            <a className="flex items-center justify-between rounded-xl border border-slate-200 p-4 font-bold text-[#002344] hover:bg-slate-50" href={orgProfilePdf} target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><FileText className="text-[#2d6a4f]"/>Organisation profile (2027, English + हिंदी)</span><Download size={18}/></a>
+            <Link className="flex items-center justify-between rounded-xl border border-slate-200 p-4 font-bold text-[#002344] hover:bg-slate-50" to="/organisation-profile"><span className="flex items-center gap-3"><FileText className="text-[#2d6a4f]"/>Read the organisation profile online</span><ArrowRight size={18}/></Link>
             <a className="flex items-center justify-between rounded-xl border border-slate-200 p-4 font-bold text-[#002344] hover:bg-slate-50" href="/audit-reports/fy-2025-26/SSF-Audit-Report_FY-2025-2026.pdf" target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><FileText className="text-[#2d6a4f]"/>FY 2025–26 audit report</span><Download size={18}/></a>
           </div>
           <ul className="mt-6 space-y-3 text-sm leading-6 text-slate-700">

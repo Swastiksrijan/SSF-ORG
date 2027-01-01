@@ -7,11 +7,15 @@
 // We deliberately do NOT draw Devanagari with jsPDF: jsPDF has no Indic
 // shaping, so Hindi conjuncts break. Instead we lay the document out as real
 // HTML (the browser shapes Devanagari perfectly), rasterise it with
-// html2canvas, and slice the tall canvas into A4 pages. Slicing is done at
-// safe element boundaries (never through a line of text), and the page footer
-// ("Swastik Srijan Foundation Samiti | Organisation Profile" + page n / N) is
-// stamped with jsPDF per page. Link blocks get jsPDF clickable-link
-// annotations over the rasterised rows.
+// html2canvas, and slice the tall canvas into A4 pages. Slicing happens at
+// safe element boundaries (never through a line of text), and the running
+// header/footer (chapter name, organisation, page n / N) is stamped with
+// jsPDF per page. Link blocks get jsPDF clickable-link annotations over the
+// rasterised rows.
+//
+// The printed Contents page carries real page numbers: the body is mounted,
+// measured, the numbers are written into the DOM, and only then rasterised —
+// see planPages() / fillTocPages().
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import logoImg from '../assets/new-logo.webp';
@@ -20,16 +24,23 @@ import devaBoldUrl from '../assets/fonts/NotoSansDevanagari-Bold.ttf?url';
 import { PROFILE_DOC, PROFILE_RENDER } from './orgProfileData';
 
 const NAVY = '#12345A';
-const BLUE = '#12345A';
-const TEAL = '#176447';
-const ORANGE = '#176447';
+const NAVY_DEEP = '#0B2643';
+const GREEN = '#176447';
+const GOLD = '#B0862F';
+const SAND = '#F6F3EC';
+const SAND_2 = '#EEF2F6';
+const INK = '#26343D';
+const MUTED = '#5A6B78';
+const LINE = '#DCE3E9';
+
 const PAGE_W_MM = 210;
 const PAGE_H_MM = 297;
 const MARGIN_MM = 12;
 const FOOTER_MM = 12;
 const BODY_MM = PAGE_H_MM - MARGIN_MM - FOOTER_MM; // usable slice height
 const IMG_W_MM = PAGE_W_MM - 2 * MARGIN_MM; // rendered body image width (inset by margins)
-const PAGE_W_PX = 794;   // A4 @ 96dpi
+const PAGE_W_PX = 794; // A4 @ 96dpi
+const PAGE_BODY_PX = Math.round(BODY_MM * (PAGE_W_PX / PAGE_W_MM)); // usable px per page
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -66,83 +77,162 @@ function pick(en, hi, lang) {
   return en;
 }
 const t = (obj, lang) => pick(esc(obj.en), esc(obj.hi), lang);
+// Hindi-only variant, used where the two scripts must not run together
+// (Devanagari never takes uppercase or wide tracking).
+const hiOf = (obj) => esc(obj.hi);
+
+// Interface labels (uppercase chips, KPI captions, table of contents) stay in
+// one script: a Devanagari run inside wide-tracked uppercase type looks broken,
+// and the Hindi reader already has the Hindi title beside it.
+const ui = (en, hi, lang) => (lang === 'hi' ? hi : en);
+
+// Inline bilingual value: "English / हिंदी", collapsed to a single string when
+// both scripts carry the same text (numbers, IDs, addresses), so an ID is never
+// printed twice.
+function bi(obj, lang) {
+  if (lang === 'hi') return esc(obj.hi);
+  if (lang === 'en' || obj.en === obj.hi) return esc(obj.en);
+  return `${esc(obj.en)} <span class="hi-inline">/ ${esc(obj.hi)}</span>`;
+}
+
+// Stacked bilingual: English on the line, Hindi beneath it in a lighter cut.
+// Used for list items, captions and other narrow columns where an inline slash
+// would wrap into an unreadable block.
+function stacked(obj, lang) {
+  if (lang === 'hi') return esc(obj.hi);
+  if (lang === 'en' || obj.en === obj.hi) return esc(obj.en);
+  return `${esc(obj.en)}<span class="hi-stack">${esc(obj.hi)}</span>`;
+}
+
+// Long prose: English paragraph, then the Hindi rendering as its own paragraph.
+function prose(obj, lang) {
+  const en = `<p class="para-text">${esc(obj.en)}</p>`;
+  const hi = `<p class="para-text hi-para">${esc(obj.hi)}</p>`;
+  if (lang === 'hi') return hi;
+  if (lang === 'en' || obj.en === obj.hi) return en;
+  return en + hi;
+}
 
 // ── block renderers ─────────────────────────────────────────────────────────
 function renderBlock(b, lang) {
   switch (b.type) {
     case 'para':
       return `<div class="blk para" data-safe>
-        ${b.label ? `<div class="para-label">${t(b.label, lang)}</div>` : ''}
-        <p class="para-text">${t(b.text, lang)}</p>
+        ${b.label ? `<div class="para-label">${bi(b.label, lang)}</div>` : ''}
+        ${prose(b.text, lang)}
       </div>`;
     case 'bullets':
       return `<div class="blk bullets" data-safe>
-        ${b.label ? `<div class="block-label">${t(b.label, lang)}</div>` : ''}
-        <ul>${b.items.map((i) => `<li data-safe>${t(i, lang)}</li>`).join('')}</ul>
+        ${b.label ? `<div class="block-label">${bi(b.label, lang)}</div>` : ''}
+        <ul>${b.items.map((i) => `<li data-safe>${stacked(i, lang)}</li>`).join('')}</ul>
+      </div>`;
+    case 'checklist':
+      return `<div class="blk checklist" data-safe>
+        ${b.label ? `<div class="block-label">${bi(b.label, lang)}</div>` : ''}
+        <div class="check-grid">${b.items.map((i) => `<div class="check-row" data-safe>
+          <span class="check-mark">✓</span><span class="check-text">${stacked(i, lang)}</span>
+        </div>`).join('')}</div>
       </div>`;
     case 'kv':
-      return `<div class="blk kv" data-safe>${b.rows.map((r) => `<div class="kvrow" data-safe>
-        <div class="kv-label">${t(r.l, lang)}</div>
-        <div class="kv-value">${t(r.v, lang)}</div>
+      return `<div class="blk kv" data-safe>${b.rows.map((r) => `<div class="kvrow">
+        <div class="kv-label">${bi(r.l, lang)}</div>
+        <div class="kv-value">${bi(r.v, lang)}</div>
       </div>`).join('')}</div>`;
-    case 'table':
+    case 'table': {
+      const cls = `t${b.cols || b.columns.length}`;
       return `<div class="blk tablewrap" data-safe>
-        <table>
-          <thead><tr>${b.columns.map((c) => `<th>${t(c, lang)}</th>`).join('')}</tr></thead>
-          <tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${t(c, lang)}</td>`).join('')}</tr>`).join('')}</tbody>
+        <table class="${cls}">
+          <thead><tr>${b.columns.map((c) => `<th>${ui(c.en, c.hi, lang)}</th>`).join('')}</tr></thead>
+          <tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${bi(c, lang)}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
-        ${b.note ? `<div class="table-note">${t(b.note, lang)}</div>` : ''}
+        ${b.note ? `<div class="table-note">${prose(b.note, lang)}</div>` : ''}
       </div>`;
-    case 'cards':
-      return b.items.map((c) => `<div class="blk card" data-safe>
-        <div class="card-name">${t(c.name, lang)}</div>
-        <div class="card-lines">${c.lines.map((ln) => `<div class="card-line" data-safe>
-          <span class="cl-label">${t(ln.l, lang)}</span>
-          <span class="cl-value">${t(ln.v, lang)}</span>
+    }
+    case 'cards': {
+      const cols = b.cols || 1;
+      return `<div class="card-grid c${cols}">${b.items.map((c) => `<div class="blk card" data-safe>
+        <div class="card-name">${bi(c.name, lang)}</div>
+        <div class="card-lines">${c.lines.map((ln) => `<div class="card-line">
+          <span class="cl-label">${ui(ln.l.en, ln.l.hi, lang)}</span>
+          <span class="cl-value">${bi(ln.v, lang)}</span>
         </div>`).join('')}</div>
-      </div>`).join('');
+      </div>`).join('')}</div>`;
+    }
     case 'callout':
       return `<div class="blk callout${b.tone === 'accent' ? ' accent' : b.tone === 'muted' ? ' muted' : ''}" data-safe>
-        ${b.label ? `<div class="callout-label">${t(b.label, lang)}</div>` : ''}
-        <p>${t(b.text, lang)}</p>
+        ${b.label ? `<div class="callout-label">${bi(b.label, lang)}</div>` : ''}
+        ${prose(b.text, lang)}
+      </div>`;
+    case 'quote':
+      return `<div class="blk quote" data-safe>
+        <div class="quote-mark">“</div>
+        ${prose(b.text, lang)}
       </div>`;
     case 'links':
       return `<div class="blk links" data-safe>
-        ${b.label ? `<div class="block-label">${t(b.label, lang)}</div>` : ''}
+        ${b.label ? `<div class="block-label">${bi(b.label, lang)}</div>` : ''}
         <div class="link-grid">${b.links.map((ln, i) => `<a class="link-row" data-safe data-link="${esc(ln.url)}" data-link-i="${i}">
           <span class="link-name">${esc(ln.label)}</span>
           <span class="link-url">${esc(ln.url.replace(/^https?:\/\//, ''))}</span>
         </a>`).join('')}</div>
       </div>`;
     case 'facts':
-      return `<div class="blk facts" data-safe>${b.items.map((f) => `<div class="fact" data-safe>
-        <div class="fact-value">${pick(esc(f.value.en), esc(f.value.hi), lang)}</div>
-        <div class="fact-label">${t(f.label, lang)}</div>
+    case 'kpi':
+      return `<div class="blk ${b.type === 'kpi' ? 'kpi' : 'facts'}" data-safe>${b.items.map((f) => `<div class="fact" data-safe>
+        <div class="fact-value">${ui(f.value.en, f.value.hi, lang)}</div>
+        <div class="fact-label">${ui(f.label.en, f.label.hi, lang)}</div>
       </div>`).join('')}</div>`;
-    case 'gallery':
-      return `<div class="blk gallery" data-safe>
-        ${b.label ? `<div class="block-label">${t(b.label, lang)}</div>` : ''}
-        <div class="gal-grid">${b.items.map((g) => `<figure class="gal-item" data-safe>
+    case 'steps':
+      return `<div class="blk steps" data-safe><div class="step-grid">${b.items.map((s, i) => `<div class="step" data-safe>
+        <div class="step-num">${String(i + 1).padStart(2, '0')}</div>
+        <div class="step-body">
+          <div class="step-title">${bi(s.title, lang)}</div>
+          <div class="step-text">${stacked(s.text, lang)}</div>
+        </div>
+      </div>`).join('')}</div></div>`;
+    case 'timeline':
+      return `<div class="blk timeline" data-safe>${b.items.map((m) => `<div class="tl-row" data-safe>
+        <div class="tl-year">${esc(m.year)}</div>
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-title">${bi(m.title, lang)}</div>
+          <div class="tl-text">${stacked(m.text, lang)}</div>
+        </div>
+      </div>`).join('')}</div>`;
+    case 'contents':
+      return `<div class="blk toc" data-safe>${PROFILE_RENDER.sections
+        .filter((s) => s.id !== 'contents')
+        .map((s, i) => `<div class="toc-row" data-safe>
+          <span class="toc-num">${String(i + 1).padStart(2, '0')}</span>
+          <span class="toc-name">${esc(s.en)}<span class="toc-hi">${hiOf(s)}</span></span>
+          <span class="toc-dots"></span>
+          <span class="toc-page" data-toc-page="${s.id}">—</span>
+        </div>`).join('')}</div>`;
+    case 'gallery': {
+      const cols = b.cols || 3;
+      return `<div class="blk gallery" data-safe${b.breakBefore ? ' data-break-before="1"' : ''}>
+        ${b.label ? `<div class="block-label">${bi(b.label, lang)}</div>` : ''}
+        <div class="gal-grid g${cols}">${b.items.map((g) => `<figure class="gal-item" data-safe>
           <div class="gal-img" style="background-image:url('${esc(g.src)}')"></div>
-          <figcaption>${t(g.caption, lang)}</figcaption>
+          <figcaption>${stacked(g.caption, lang)}</figcaption>
         </figure>`).join('')}</div>
       </div>`;
+    }
     case 'years':
       return `<div class="blk years" data-safe>
-        ${b.label ? `<div class="block-label">${t(b.label, lang)}</div>` : ''}
+        ${b.label ? `<div class="block-label">${bi(b.label, lang)}</div>` : ''}
         <div class="yr-grid">${b.items.map((y) => `<a class="yr-chip" data-safe data-link="${esc(y.url)}">
           <div class="yr-year">${esc(y.year)}</div>
-          <div class="yr-open">${pick('View', 'देखें', lang)} →</div>
+          <div class="yr-open">${lang === 'hi' ? 'देखें' : 'View'} →</div>
         </a>`).join('')}</div>
       </div>`;
     case 'docCards':
       return `<div class="blk docs" data-safe>
-        ${b.label ? `<div class="block-label">${t(b.label, lang)}</div>` : ''}
+        ${b.label ? `<div class="block-label">${bi(b.label, lang)}</div>` : ''}
         <div class="doc-grid">${b.items.map((d) => `<a class="doc-card" data-safe data-link="${esc(d.url)}">
-          <div class="doc-card-top"><span class="doc-icon">▤</span><span class="doc-tag">${t(d.tag, lang)}</span></div>
-          <div class="doc-name">${t(d.name, lang)}</div>
-          ${lang === 'en' ? '' : `<div class="doc-hi">${esc(d.hi || '')}</div>`}
-          <div class="doc-open">${pick('View document', 'दस्तावेज़ देखें', lang)} →</div>
+          <div class="doc-card-top"><span class="doc-icon">▤</span><span class="doc-tag">${ui(d.tag.en, d.tag.hi, lang)}</span></div>
+          <div class="doc-name">${bi(d.name, lang)}</div>
+          <div class="doc-open">${lang === 'hi' ? 'दस्तावेज़ देखें' : 'View document'} →</div>
         </a>`).join('')}</div>
       </div>`;
     case 'signature':
@@ -154,85 +244,150 @@ function renderBlock(b, lang) {
   }
 }
 
+// ── cover ───────────────────────────────────────────────────────────────────
+const T2 = (en, hi) => ({ en, hi });
+
 function renderCover(lang) {
   const c = PROFILE_RENDER.cover;
-  // Cover art: an elegant hand-coded vector (no stock-photo collage), echoing
-  // SSF's focus areas — learning, community, growth, health, environment.
-  const art = `<svg class="cover-art" viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#12345A"/><stop offset="1" stop-color="#176447"/>
-      </linearGradient>
-    </defs>
-    <!-- rising bars = growth -->
-    <rect x="40"  y="150" width="26" height="50"  rx="5" fill="#EAF0F6"/>
-    <rect x="78"  y="128" width="26" height="72"  rx="5" fill="#EAF0F6"/>
-    <rect x="116" y="104" width="26" height="96"  rx="5" fill="#EAF0F6"/>
-    <rect x="154" y="78"  width="26" height="122" rx="5" fill="#EAF0F6"/>
-    <!-- sun / health -->
-    <circle cx="300" cy="86" r="34" fill="none" stroke="#176447" stroke-width="6"/>
-    <circle cx="300" cy="86" r="14" fill="#176447" opacity="0.85"/>
-    <!-- open book / education -->
-    <path d="M400 96 q38 -20 76 0 v66 q-38 -20 -76 0 z" fill="url(#cg)"/>
-    <path d="M476 96 q38 -20 76 0 v66 q-38 -20 -76 0 z" fill="#12345A" opacity="0.85"/>
-    <line x1="476" y1="96" x2="476" y2="162" stroke="#ffffff" stroke-width="3"/>
-    <!-- ground line -->
-    <line x1="30" y1="200" x2="590" y2="200" stroke="#EAF0F6" stroke-width="4" stroke-linecap="round"/>
-  </svg>`;
+  const heroes = c.heroes || [];
+  const kpis = c.kpis || [];
+  const chips = ['CSR-1 Registered', '12AB', '80G (Provisional)', 'NGO Darpan', 'PAN AAKAS7123H'];
   return `<div class="cover" data-safe>
-    <div class="cover-top">
-      <img class="cover-logo" src="${logoImg}" alt="SSF" />
-      <div class="cover-orgblock">
-        <div class="cover-org-en">${esc(PROFILE_DOC.org.en)}</div>
-        <div class="cover-org-hi">${esc(PROFILE_DOC.org.hi)}</div>
+    <div class="cover-band">
+      <div class="cover-band-left">
+        <img class="cover-logo" src="${logoImg}" alt="SSF" />
+        <div class="cover-orgwrap">
+          <div class="cover-org-en">${esc(PROFILE_DOC.org.en)}</div>
+          <div class="cover-org-hi">${esc(PROFILE_DOC.org.hi)}</div>
+          <div class="cover-tagline">${ui(c.tagline.en, c.tagline.hi, lang)}</div>
+        </div>
+      </div>
+      <div class="cover-edition">
+        <div class="cover-edition-top">${ui(c.edition.en, c.edition.hi, lang)}</div>
+        <div class="cover-edition-rule"></div>
+        <div class="cover-edition-org">Estd. 2013 &nbsp;·&nbsp; Rewa, MP &nbsp;·&nbsp; Pan India</div>
       </div>
     </div>
-    <div class="cover-mid">
-      <div class="cover-title">${pick(esc(c.title.en), esc(c.title.hi), lang)}</div>
-      <div class="cover-sub">${pick(esc(c.subtitle.en), esc(c.subtitle.hi), lang)}</div>
-      ${art}
+
+    <div class="cover-titlewrap">
+      <div class="cover-kicker">${ui(c.kicker.en, c.kicker.hi, lang)}</div>
+      <h1 class="cover-title">${lang === 'hi' ? esc(c.title.hi) : esc(c.title.en)}</h1>
+      <div class="cover-title-hi">${lang === 'hi' ? esc(PROFILE_DOC.org.en) : `${esc(c.title.hi)} · ${esc(c.edition.hi)}`}</div>
+      <div class="cover-sub">${bi(PROFILE_DOC.subtitle, lang)}</div>
     </div>
+
+    <div class="cover-heroes">
+      <figure class="cover-hero big" style="background-image:url('${esc(heroes[0] ? heroes[0].src : '')}')">
+        <figcaption>${heroes[0] ? ui(heroes[0].caption.en, heroes[0].caption.hi, lang) : ''}</figcaption>
+      </figure>
+      <div class="cover-hero-side">
+        ${heroes.slice(1, 3).map((h) => `<figure class="cover-hero small" style="background-image:url('${esc(h.src)}')">
+          <figcaption>${ui(h.caption.en, h.caption.hi, lang)}</figcaption>
+        </figure>`).join('')}
+      </div>
+    </div>
+
+    <div class="cover-kpis">
+      ${kpis.map((k) => `<div class="cover-kpi">
+        <div class="cover-kpi-value">${ui(k.value.en, k.value.hi, lang)}</div>
+        <div class="cover-kpi-label">${ui(k.label.en, k.label.hi, lang)}</div>
+      </div>`).join('')}
+    </div>
+
+    <div class="cover-chips">
+      ${chips.map((x) => `<span class="cover-chip">${esc(x)}</span>`).join('')}
+    </div>
+
+    <div class="cover-aud">
+      ${[
+        [T2('For CSR teams', 'सीएसआर टीमों हेतु'), T2('Compliance status, project design, budget and reporting trail', 'अनुपालन स्थिति, परियोजना रूपरेखा, बजट एवं रिपोर्टिंग श्रृंखला')],
+        [T2('For government departments', 'शासकीय विभागों हेतु'), T2('Registered society, 12AB, NGO Darpan and district-level presence', 'पंजीकृत सोसाइटी, 12AB, एनजीओ दर्पण एवं जिला-स्तरीय उपस्थिति')],
+        [T2('For donors & grant-makers', 'दानदाताओं एवं अनुदानकर्ताओं हेतु'), T2('Audited statements, 13 annual reports and 80G status', 'लेखा-परीक्षित विवरण, 13 वार्षिक प्रतिवेदन एवं 80G स्थिति')],
+      ].map(([tt, dd]) => `<div class="cover-aud-item">
+        <div class="ca-t">${ui(tt.en, tt.hi, lang)}</div>
+        <div class="ca-d">${bi(dd, lang)}</div>
+      </div>`).join('')}
+    </div>
+
     <div class="cover-foot">
-      <div class="cover-reg">Registered under the Madhya Pradesh Societies Registration Act, 1973 · Regn. No. 05/22/03/11448/13</div>
-      <div class="cover-reg-hi">मध्य प्रदेश सोसाइटी पंजीकरण अधिनियम, 1973 के अंतर्गत पंजीकृत · पंजीकरण सं. 05/22/03/11448/13</div>
-      <div class="cover-ver"><span class="ver-lbl">${pick(esc(c.docIdLabel.en), esc(c.docIdLabel.hi), lang)}:</span> <span class="ver-code">${esc(c.code)}</span> &nbsp;·&nbsp; <span class="ver-lbl">${pick(esc(c.issuedLabel.en), esc(c.issuedLabel.hi), lang)}:</span> <span class="ver-code">${esc(c.issued)}</span></div>
+      <div class="cover-foot-main">
+        <div class="cover-reg">Registered under the Madhya Pradesh Societies Registration Act, 1973 &nbsp;·&nbsp; Regn. No. 05/22/03/11448/13</div>
+        <div class="cover-reg-hi">मध्य प्रदेश सोसाइटी पंजीकरण अधिनियम, 1973 के अंतर्गत पंजीकृत · पंजीकरण सं. 05/22/03/11448/13</div>
+      </div>
+      <div class="cover-ver">
+        <span><span class="ver-lbl">${ui(c.docIdLabel.en, c.docIdLabel.hi, lang)}</span> <span class="ver-code">${esc(c.code)}</span></span>
+        <span class="ver-sep">·</span>
+        <span><span class="ver-lbl">${ui(c.issuedLabel.en, c.issuedLabel.hi, lang)}</span> <span class="ver-code">${esc(c.issued)}</span></span>
+        <span class="ver-sep">·</span>
+        <span class="ver-lbl">www.swastiksrijan.org</span>
+      </div>
     </div>
   </div>`;
 }
 
-function renderSection(s, lang) {
+function renderSection(s, lang, num) {
   const title = lang === 'hi'
     ? `<h2 class="sec-title">${esc(s.hi)}</h2>`
     : lang === 'both'
       ? `<h2 class="sec-title">${esc(s.en)}</h2><div class="sec-title-hi">${esc(s.hi)}</div>`
       : `<h2 class="sec-title">${esc(s.en)}</h2>`;
   return `<section class="sec" data-sec="${s.id}">
-    <div class="sec-head" data-safe>${title}</div>
-    ${s.intro ? `<p class="sec-intro" data-safe>${t(s.intro, lang)}</p>` : ''}
+    <div class="sec-head" data-safe>
+      ${num ? `<div class="sec-num">${num}</div>` : `<div class="sec-num plain">§</div>`}
+      <div class="sec-titles">${title}</div>
+    </div>
+    ${s.intro ? `<div class="sec-intro" data-safe>${prose(s.intro, lang)}</div>` : ''}
     ${s.blocks.map((b) => renderBlock(b, lang)).join('')}
   </section>`;
 }
 
 function renderClosing(lang) {
   const c = PROFILE_RENDER.closing;
+  const lbl = (en, hi) => ui(en, hi, lang);
   return `<section class="sec closing" data-sec="closing" data-safe>
+    <img class="cl-logo" src="${logoImg}" alt="SSF" />
     <div class="cl-org-en">${esc(PROFILE_DOC.org.en)}</div>
     <div class="cl-org-hi">${esc(PROFILE_DOC.org.hi)}</div>
-    <div class="cl-statement">${t(c.statement, lang)}</div>
-    <div class="cl-band">${t(c.audience, lang)}</div>
-    <div class="cl-contact">
-      <div class="cl-contact-lbl">${pick('Registered Office', 'पंजीकृत कार्यालय', lang)}</div>
-      <div>${esc(CONTACT_BLOCK.address)}</div>
-      <div class="cl-contact-lbl">${pick('Operational Scope', 'कार्यक्षेत्र', lang)}</div>
-      <div>${pick('Pan India', 'सम्पूर्ण भारत', lang)}</div>
-      <div class="cl-contact-lbl">${pick('Contact', 'संपर्क', lang)}</div>
-      <div>${esc(CONTACT_BLOCK.email)} · ${esc(CONTACT_BLOCK.phone)}</div>
-      <div>${esc(CONTACT_BLOCK.website)}</div>
+    <div class="cl-rule"></div>
+    <div class="cl-statement">${prose(c.statement, lang)}</div>
+    <div class="cl-band">${lbl(c.audience.en, c.audience.hi)}</div>
+
+    ${(c.photos || []).length ? `<div class="cl-photos">
+      ${c.photos.map((ph) => `<figure class="cl-photo" style="background-image:url('${esc(ph.src)}')">
+        <figcaption>${ui(ph.caption.en, ph.caption.hi, lang)}</figcaption>
+      </figure>`).join('')}
+    </div>` : ''}
+
+    <div class="cl-grid">
+      <div class="cl-cell">
+        <div class="cl-contact-lbl">${lbl('Registered Office', 'पंजीकृत कार्यालय')}</div>
+        <div class="cl-cell-body">${esc(CONTACT_BLOCK.address)}</div>
+      </div>
+      <div class="cl-cell">
+        <div class="cl-contact-lbl">${lbl('Write to us', 'हमें लिखें')}</div>
+        <div class="cl-cell-body">${esc(CONTACT_BLOCK.email)}<br/>${esc(CONTACT_BLOCK.phone)}</div>
+      </div>
+      <div class="cl-cell">
+        <div class="cl-contact-lbl">${lbl('Operational scope', 'कार्यक्षेत्र')}</div>
+        <div class="cl-cell-body">${lbl('Pan India', 'सम्पूर्ण भारत')}<br/>${esc(CONTACT_BLOCK.website)}</div>
+      </div>
     </div>
-    <div class="cl-meta">
-      <span>${pick('Organisation Profile', 'संस्था परिचय', lang)}</span> ·
-      <span>${pick('Document ID', 'दस्तावेज़ आईडी', lang)}: ${esc(PROFILE_DOC.code)}</span> ·
-      <span>${pick('Issued / Updated', 'जारी / अद्यतन', lang)}: ${esc(c.issued)}</span>
+
+    <div class="cl-note">${bi(T2(
+      'Registration, statutory, financial and audit documents are shared as PDF for authorised due diligence. Write to the Secretary at the email above.',
+      'पंजीकरण, सांविधिक, वित्तीय एवं लेखा-परीक्षण दस्तावेज़ अधिकृत जाँच हेतु पीडीएफ में साझा किए जाते हैं। ऊपर दिए ईमेल पर सचिव को लिखें।'), lang)}</div>
+
+    <div class="cl-bottom">
+      <div class="cl-strip">
+        <span>${esc(PROFILE_DOC.org.en)}</span>
+        <span>${esc(PROFILE_DOC.code)}</span>
+        <span>${esc(c.issued)}</span>
+      </div>
+      <div class="cl-meta">
+        ${lbl('Organisation Profile', 'संस्था परिचय')} ·
+        ${lbl('Document ID', 'दस्तावेज़ आईडी')}: ${esc(PROFILE_DOC.code)} ·
+        ${lbl('Issued / Updated', 'जारी / अद्यतन')}: ${esc(c.issued)}
+      </div>
     </div>
   </section>`;
 }
@@ -255,133 +410,295 @@ function setContactBlock() {
 }
 
 function buildCoverHtml(lang) {
-  return `<div class="doc cover-doc">${renderCover(lang)}</div>`;
+  return `<div class="doc cover-doc${lang === 'hi' ? ' lang-hi' : ''}">${renderCover(lang)}</div>`;
 }
 
 function buildBodyHtml(lang) {
   setContactBlock();
-  const secs = PROFILE_RENDER.sections.map((s) => renderSection(s, lang)).join('');
-  return `<div class="doc"><div class="content">${secs}${renderClosing(lang)}</div></div>`;
+  let n = 0;
+  const secs = PROFILE_RENDER.sections.map((s) => {
+    if (s.id === 'contents') return renderSection(s, lang, null);
+    n += 1;
+    return renderSection(s, lang, String(n).padStart(2, '0'));
+  }).join('');
+  return `<div class="doc${lang === 'hi' ? ' lang-hi' : ''}"><div class="content">${secs}${renderClosing(lang)}</div></div>`;
 }
 
+// ── styles ──────────────────────────────────────────────────────────────────
 const STYLE = `
-  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Mukta:wght@400;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mukta:wght@400;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   .doc {
-    width: ${PAGE_W_PX}px; background: #ffffff; color: #26343D;
+    width: ${PAGE_W_PX}px; background: #ffffff; color: ${INK};
     font-family: 'Plus Jakarta Sans', 'SSFDevanagari', 'Mukta', system-ui, sans-serif;
-    font-size: 12.5px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    font-size: 12px; line-height: 1.55; -webkit-font-smoothing: antialiased;
   }
-  .hi-inline { color: #26343D; font-family: 'SSFDevanagari','Mukta',sans-serif; }
-  h2, .sec-title { font-family: 'Plus Jakarta Sans','SSFDevanagari',sans-serif; }
+  .serif { font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif; }
+  /* Hindi edition: every serif/display slot must use the Devanagari face,
+     because the Latin serif has no Devanagari glyphs and renders as boxes. */
+  .doc.lang-hi, .doc.lang-hi .cover-title, .doc.lang-hi .cover-org-en, .doc.lang-hi .sec-title,
+  .doc.lang-hi .sec-num, .doc.lang-hi .fact-value, .doc.lang-hi .cover-kpi-value,
+  .doc.lang-hi .card-name, .doc.lang-hi .tl-year, .doc.lang-hi .step-num, .doc.lang-hi .toc-num,
+  .doc.lang-hi .cl-org-en, .doc.lang-hi .cl-statement .para-text, .doc.lang-hi .quote .para-text,
+  .doc.lang-hi .yr-year, .doc.lang-hi .cl-strip span:first-child {
+    font-family: 'SSFDevanagari', 'Mukta', sans-serif; font-style: normal;
+  }
+  .hi-inline { color: ${MUTED}; font-family: 'SSFDevanagari','Mukta',sans-serif; font-weight: 400; }
+  .hi-stack { display: block; font-family: 'SSFDevanagari','Mukta',sans-serif; font-weight: 400;
+    color: ${MUTED}; font-size: .93em; line-height: 1.5; margin-top: 1px; }
+  .hi-para { font-family: 'SSFDevanagari','Mukta',sans-serif; color: #3D4C57; font-size: 10.6px;
+    margin-top: 4px; padding-left: 9px; border-left: 2px solid ${SAND_2}; text-align: justify; }
 
   /* ── Cover ─────────────────────────────────────────────── */
-  .cover { padding: 46px 44px 40px; min-height: 1080px; display: flex; flex-direction: column; }
-  .cover-top { display: flex; align-items: center; gap: 18px; }
-  .cover-logo { width: 84px; height: 84px; object-fit: contain; }
-  .cover-org-en { font-size: 22px; font-weight: 800; color: ${NAVY}; letter-spacing: .01em; }
-  .cover-org-hi { font-size: 17px; font-weight: 700; color: ${BLUE}; font-family: 'SSFDevanagari','Mukta',sans-serif; margin-top: 2px; }
-  .cover-mid { margin-top: 150px; border-left: 6px solid ${ORANGE}; padding-left: 26px; }
-  .cover-title { font-size: 42px; font-weight: 800; color: ${NAVY}; line-height: 1.1; }
-  .cover-sub { margin-top: 18px; font-size: 14px; font-weight: 600; color: ${TEAL}; max-width: 560px; line-height: 1.6; }
-  .cover-art { display: block; width: 100%; max-width: 560px; margin-top: 44px; }
-  .cover-foot { margin-top: auto; padding-top: 20px; border-top: 2px solid ${NAVY}; }
-  .cover-reg { font-size: 11.5px; font-weight: 700; color: ${NAVY}; }
-  .cover-reg-hi { font-size: 10.5px; color: #26343D; margin-top: 3px; font-family: 'SSFDevanagari','Mukta',sans-serif; }
-  .cover-ver { margin-top: 8px; font-family: ui-monospace, monospace; font-size: 11px; color: #26343D; }
+  .cover { height: 1156px; display: flex; flex-direction: column; }
+  .cover-band { background: linear-gradient(135deg, ${NAVY_DEEP} 0%, ${NAVY} 55%, #1B4A72 100%);
+    padding: 30px 44px 26px; display: flex; align-items: flex-start; justify-content: space-between; }
+  .cover-band-left { display: flex; align-items: center; gap: 16px; }
+  .cover-logo { width: 74px; height: 74px; object-fit: contain; background: #fff; border-radius: 50%; padding: 6px; }
+  .cover-org-en { font-family: 'Libre Baskerville', Georgia, serif; font-size: 21px; font-weight: 700; color: #fff; line-height: 1.25; }
+  .cover-org-hi { font-size: 14px; font-weight: 600; color: #E8D9B8; font-family: 'SSFDevanagari','Mukta',sans-serif; margin-top: 3px; }
+  .cover-tagline { margin-top: 7px; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #9FB6CC; }
+  .cover-edition { text-align: right; color: #fff; padding-top: 4px; }
+  .cover-edition-top { font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: ${GOLD}; }
+  .cover-edition-rule { width: 84px; height: 1px; background: rgba(255,255,255,.35); margin: 8px 0 6px auto; }
+  .cover-edition-org { font-size: 9px; font-weight: 600; color: #B9CBDC; letter-spacing: .06em; }
+
+  .cover-titlewrap { padding: 30px 44px 0; }
+  .cover-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: ${GOLD}; }
+  .cover-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 40px; line-height: 1.12; color: ${NAVY}; margin-top: 10px; }
+  .cover-title-hi { font-size: 14px; font-weight: 700; color: #6C7C89; font-family: 'SSFDevanagari','Mukta',sans-serif; margin-top: 8px; }
+  .cover-sub { margin-top: 12px; font-size: 11.5px; font-weight: 600; color: ${GREEN}; max-width: 520px; line-height: 1.6; }
+
+  .cover-heroes { padding: 26px 44px 0; display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; height: 452px; }
+  .cover-hero { position: relative; border-radius: 10px; background-size: cover; background-position: center; overflow: hidden;
+    border: 1px solid ${LINE}; }
+  .cover-hero-side { display: grid; grid-template-rows: 1fr 1fr; gap: 10px; }
+  .cover-hero figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 10px 6px;
+    font-size: 8.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff;
+    background: linear-gradient(to top, rgba(11,38,67,.88), rgba(11,38,67,0)); }
+
+  .cover-kpis { margin: 18px 44px 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+    background: ${LINE}; border: 1px solid ${LINE}; border-radius: 10px; overflow: hidden; }
+  .cover-kpi { background: ${SAND}; padding: 12px 10px 11px; text-align: center; }
+  .cover-kpi-value { font-family: 'Libre Baskerville', Georgia, serif; font-size: 15px; font-weight: 700; color: ${NAVY}; line-height: 1.2; }
+  .cover-kpi-label { font-size: 8px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: ${MUTED}; margin-top: 4px; }
+
+  .cover-chips { margin: 12px 44px 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  .cover-chip { font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: ${GREEN}; background: #F1F6F3; border: 1px solid #DCE9E1; border-radius: 999px; padding: 3px 9px; }
+  .cover-aud { margin: 16px 44px 0; padding-top: 12px; border-top: 1px solid ${LINE};
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ca-t { font-size: 8.4px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: ${NAVY}; }
+  .ca-d { font-size: 8.8px; color: ${MUTED}; line-height: 1.45; margin-top: 3px; }
+  .cover-foot { margin-top: auto; padding: 16px 44px 22px; border-top: 3px double ${NAVY}; display: flex;
+    align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .cover-reg { font-size: 9.5px; font-weight: 700; color: ${NAVY}; }
+  .cover-reg-hi { font-size: 9px; color: ${MUTED}; margin-top: 3px; font-family: 'SSFDevanagari','Mukta',sans-serif; }
+  .cover-ver { text-align: right; font-size: 8.5px; color: ${MUTED}; font-family: ui-monospace, 'SFMono-Regular', monospace; line-height: 1.9; }
+  .cover-ver > span { display: block; }
+  .cover-ver .ver-sep { display: none; }
+  .ver-lbl { color: ${MUTED}; letter-spacing: .04em; }
   .ver-code { color: ${NAVY}; font-weight: 700; }
 
   /* ── Content ───────────────────────────────────────────── */
-  .content { padding: 4px 44px 24px; }
-  .sec { margin-top: 22px; }
-  .sec-head { border-bottom: 2.5px solid ${NAVY}; padding-bottom: 7px; margin-bottom: 12px; break-after: avoid; }
-  .sec-title { font-size: 19px; font-weight: 800; color: ${NAVY}; letter-spacing: .005em; }
-  .sec-title-hi { font-size: 13px; font-weight: 700; color: ${BLUE}; margin-top: 2px; font-family: 'SSFDevanagari','Mukta',sans-serif; }
-  .sec-intro { font-size: 11.5px; color: #26343D; margin-bottom: 12px; }
-  .blk { margin-bottom: 14px; }
+  .content { padding: 2px 44px 20px; }
+  .sec { margin-top: 26px; }
+  .sec:first-child { margin-top: 4px; }
+  .sec-head { display: flex; align-items: flex-end; gap: 11px; border-bottom: 1px solid ${LINE};
+    padding-bottom: 8px; margin-bottom: 12px; break-after: avoid; }
+  .sec-num { font-family: 'Libre Baskerville', Georgia, serif; font-size: 22px; font-weight: 700; color: ${GOLD};
+    line-height: 1; padding-bottom: 1px; }
+  .sec-num.plain { color: ${LINE}; }
+  .sec-titles { flex: 1; }
+  .sec-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 17.5px; font-weight: 700; color: ${NAVY}; line-height: 1.25; }
+  .sec-title-hi { font-size: 11.5px; font-weight: 700; color: #6C7C89; margin-top: 2px; font-family: 'SSFDevanagari','Mukta',sans-serif; }
+  .sec-intro { font-size: 10.6px; color: ${MUTED}; margin-bottom: 11px; line-height: 1.6; }
+  .sec-intro .para-text { font-size: 10.6px; color: ${MUTED}; text-align: left; }
+  .sec-intro .hi-para { font-size: 10px; color: #6B7A86; }
+  .blk { margin-bottom: 12px; }
 
-  .para-label, .block-label { font-size: 13px; font-weight: 800; color: ${BLUE}; margin-bottom: 5px; }
-  .para-text { font-size: 12.5px; color: #26343D; text-align: justify; }
-  .bullets ul { columns: 2; column-gap: 26px; list-style: none; }
-  .bullets li { position: relative; padding-left: 15px; margin-bottom: 5px; color: #26343D; font-size: 12px; break-inside: avoid; }
-  .bullets li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: ${ORANGE}; }
+  .para-label, .block-label { font-size: 11px; font-weight: 800; color: ${GREEN}; letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 5px; }
+  .block-label .hi-inline { letter-spacing: 0; text-transform: none; }
+  .para-text { font-size: 11.4px; color: ${INK}; text-align: justify; line-height: 1.68; }
+  .para-label + .para-text { font-size: 11.4px; }
 
-  .kv { border: 1px solid #EAF0F6; border-radius: 10px; overflow: hidden; }
-  .kvrow { display: flex; gap: 14px; padding: 8px 14px; border-bottom: 1px solid #EAF0F6; }
+  .bullets ul { columns: 2; column-gap: 24px; list-style: none; }
+  .bullets li { position: relative; padding-left: 14px; margin-bottom: 4px; color: ${INK}; font-size: 10.8px;
+    line-height: 1.55; break-inside: avoid; }
+  .bullets li::before { content: ''; position: absolute; left: 1px; top: 6px; width: 4px; height: 4px;
+    border-radius: 50%; background: ${GOLD}; }
+
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 20px; }
+  .check-row { display: flex; gap: 7px; align-items: flex-start; font-size: 10.6px; line-height: 1.5; break-inside: avoid; }
+  .check-mark { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: ${GREEN};
+    color: #fff; font-size: 8px; font-weight: 800; text-align: center; line-height: 12px; margin-top: 2px; }
+  .check-text { flex: 1; }
+
+  .kv { border: 1px solid ${LINE}; border-radius: 8px; overflow: hidden; }
+  .kvrow { display: flex; gap: 12px; padding: 6.5px 12px; border-bottom: 1px solid ${LINE}; }
   .kvrow:last-child { border-bottom: 0; }
-  .kvrow:nth-child(even) { background: #EAF0F6; }
-  .kv-label { flex: 0 0 210px; font-weight: 700; color: ${BLUE}; font-size: 11.5px; }
-  .kv-value { flex: 1; color: #26343D; font-size: 12px; word-break: break-word; }
+  .kvrow:nth-child(odd) { background: #FBFBFC; }
+  .kv-label { flex: 0 0 168px; font-weight: 700; color: ${NAVY}; font-size: 10.2px; }
+  .kv-value { flex: 1; color: ${INK}; font-size: 10.6px; word-break: break-word; }
 
-  .tablewrap { border: 1px solid #EAF0F6; border-radius: 10px; overflow: hidden; }
+  .tablewrap { border: 1px solid ${LINE}; border-radius: 8px; overflow: hidden; }
   table { width: 100%; border-collapse: collapse; }
-  th { background: ${NAVY}; color: #fff; text-align: left; font-size: 11px; font-weight: 700; padding: 9px 12px; }
-  td { padding: 8px 12px; font-size: 11.5px; color: #26343D; border-bottom: 1px solid #EAF0F6; vertical-align: top; }
-  tr:nth-child(even) td { background: #EAF0F6; }
-  tr:last-child td { border-bottom: 0; }
-  th:nth-child(1), td:nth-child(1) { width: 27%; }
-  th:nth-child(2), td:nth-child(2) { width: 34%; }
-  .table-note { font-size: 10.5px; color: #26343D; padding: 7px 12px; background: #FFFFFF; border-top: 1px solid #EAF0F6; }
+  th { background: ${NAVY}; color: #fff; text-align: left; font-size: 9.4px; font-weight: 700;
+    letter-spacing: .04em; padding: 7px 10px; vertical-align: bottom; }
+  th .hi-inline { color: #C7D6E4; }
+  td { padding: 6.5px 10px; font-size: 9.9px; color: ${INK}; border-bottom: 1px solid ${LINE}; vertical-align: top; line-height: 1.45; }
+  tbody tr:nth-child(even) td { background: #FBFBFC; }
+  tbody tr:last-child td { border-bottom: 0; }
+  table.t3 th:nth-child(1), table.t3 td:nth-child(1) { width: 27%; }
+  table.t3 th:nth-child(2), table.t3 td:nth-child(2) { width: 30%; }
+  table.t2 th:nth-child(1), table.t2 td:nth-child(1) { width: 30%; }
+  table.t5 th, table.t5 td { font-size: 9.4px; }
+  table.t5 th:nth-child(1), table.t5 td:nth-child(1) { width: 13%; }
+  .table-note { font-size: 8.8px; color: ${MUTED}; padding: 7px 10px; background: ${SAND}; border-top: 1px solid ${LINE}; line-height: 1.5; }
+  .table-note .para-text { font-size: 8.8px; color: ${MUTED}; text-align: left; }
+  .table-note .hi-para { font-size: 8.4px; color: #6B7A86; padding-left: 0; border-left: 0; margin-top: 3px; }
+  table.t5 td:nth-child(n+2), table.t5 th:nth-child(n+2) { text-align: right; }
+  table.t5 td:nth-child(2), table.t5 th:nth-child(2) { width: 12%; }
+  table.t5 td:nth-child(3), table.t5 th:nth-child(3) { width: 14%; }
+  table.t5 td:nth-child(4), table.t5 th:nth-child(4) { width: 18%; }
 
-  .card { border: 1px solid #EAF0F6; border-left: 4px solid ${TEAL}; border-radius: 10px; padding: 11px 14px; break-inside: avoid; }
-  .card-name { font-size: 13.5px; font-weight: 800; color: ${NAVY}; margin-bottom: 6px; }
-  .card-line { display: flex; gap: 12px; font-size: 11.5px; padding: 2px 0; }
-  .cl-label { flex: 0 0 130px; font-weight: 700; color: ${BLUE}; }
-  .cl-value { flex: 1; color: #26343D; }
+  .card-grid { display: grid; gap: 9px; }
+  .card-grid.c2 { grid-template-columns: 1fr 1fr; }
+  .card-grid.c2 > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .card-grid.c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .card { border: 1px solid ${LINE}; border-left: 3px solid ${GREEN}; border-radius: 8px;
+    padding: 9px 11px 8px; background: #fff; break-inside: avoid; }
+  .card-name { font-size: 11px; font-weight: 800; color: ${NAVY}; margin-bottom: 5px; line-height: 1.35; }
+  .card-line { display: flex; gap: 8px; font-size: 9.5px; padding: 1.5px 0; line-height: 1.45; }
+  .cl-label { flex: 0 0 74px; font-weight: 700; color: ${MUTED}; font-size: 8.6px; text-transform: uppercase;
+    letter-spacing: .04em; padding-top: 1px; }
+  .cl-value { flex: 1; color: ${INK}; }
 
-  .callout { border-radius: 10px; padding: 12px 16px; background: #EAF0F6; border-left: 4px solid ${NAVY}; }
-  .callout.accent { background: #FAF9F5; border-left-color: ${ORANGE}; }
-  .callout.muted { background: #EAF0F6; border-left-color: #EAF0F6; }
-  .callout-label { font-size: 11.5px; font-weight: 800; color: ${BLUE}; margin-bottom: 4px; }
-  .callout p { font-size: 12px; color: #26343D; }
+  .callout { border-radius: 8px; padding: 10px 14px; background: ${SAND_2}; border-left: 3px solid ${NAVY}; }
+  .callout.accent { background: ${SAND}; border-left-color: ${GOLD}; }
+  .callout.muted { background: #FBFBFC; border-left-color: ${LINE}; }
+  .callout-label { font-size: 9.4px; font-weight: 800; color: ${NAVY}; letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 3px; }
+  .callout-label .hi-inline { letter-spacing: 0; text-transform: none; }
+  .callout .para-text { font-size: 10.4px; color: ${INK}; line-height: 1.6; }
+  .callout .hi-para { font-size: 10px; }
 
-  .link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+  .quote { border-left: 3px solid ${GOLD}; padding: 4px 0 4px 16px; position: relative; }
+  .quote-mark { position: absolute; left: 6px; top: -10px; font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 34px; color: ${SAND_2}; line-height: 1; }
+  .quote .para-text { font-family: 'Libre Baskerville', Georgia, serif; font-style: italic; font-size: 11.5px;
+    color: ${NAVY}; line-height: 1.65; text-align: left; }
+  .quote .hi-para { font-family: 'SSFDevanagari','Mukta',sans-serif; font-style: normal; font-size: 10.5px;
+    border-left: 0; padding-left: 0; color: #3D4C57; }
+
+  .link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; }
   .link-row { display: flex; justify-content: space-between; gap: 10px; text-decoration: none;
-    padding: 7px 12px; border: 1px solid #EAF0F6; border-radius: 8px; background: #EAF0F6; break-inside: avoid; }
-  .link-name { font-size: 11.5px; font-weight: 700; color: ${NAVY}; }
-  .link-url { font-size: 10.5px; color: ${TEAL}; }
+    padding: 6px 11px; border: 1px solid ${LINE}; border-radius: 6px; background: #FBFBFC; break-inside: avoid; }
+  .link-name { font-size: 9.8px; font-weight: 700; color: ${NAVY}; }
+  .link-url { font-size: 8.6px; color: ${GREEN}; max-width: 62%; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap; }
 
-  /* facts strip */
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .fact { border: 1px solid #EAF0F6; border-top: 3px solid ${ORANGE}; border-radius: 10px;
-    padding: 12px 10px; text-align: center; background: #FFFFFF; break-inside: avoid; }
-  .fact-value { font-size: 21px; font-weight: 800; color: ${NAVY}; line-height: 1; }
-  .fact-label { font-size: 10.5px; color: #26343D; margin-top: 6px; font-weight: 600; }
+  /* stat strips */
+  .facts, .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kpi { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .fact { border: 1px solid ${LINE}; border-top: 2px solid ${GOLD}; border-radius: 8px;
+    padding: 10px 8px; text-align: center; background: ${SAND}; break-inside: avoid; }
+  .fact-value { font-family: 'Libre Baskerville', Georgia, serif; font-size: 15px; font-weight: 700;
+    color: ${NAVY}; line-height: 1.15; }
+  .fact-label { font-size: 8px; color: ${MUTED}; margin-top: 4px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase; }
+  .kpi .fact-label { font-size: 7.4px; letter-spacing: .04em; }
+
+  /* delivery steps */
+  .step-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
+  .step { border: 1px solid ${LINE}; border-radius: 8px; padding: 9px 11px; background: #fff; break-inside: avoid; }
+  .step-num { font-family: 'Libre Baskerville', Georgia, serif; font-size: 15px; font-weight: 700; color: ${GOLD}; line-height: 1; }
+  .step-title { font-size: 10.4px; font-weight: 800; color: ${NAVY}; margin: 5px 0 3px; }
+  .step-text { font-size: 9.4px; color: ${INK}; line-height: 1.5; }
+
+  /* timeline */
+  .timeline { position: relative; padding-left: 4px; }
+  .tl-row { display: flex; gap: 10px; padding: 6px 0; break-inside: avoid; position: relative; }
+  .tl-row + .tl-row { border-top: 1px dashed ${LINE}; }
+  .tl-year { flex: 0 0 62px; font-family: 'Libre Baskerville', Georgia, serif; font-size: 10.5px;
+    font-weight: 700; color: ${NAVY}; padding-top: 1px; }
+  .tl-dot { flex: 0 0 7px; height: 7px; border-radius: 50%; background: ${GREEN}; margin-top: 6px; }
+  .tl-body { flex: 1; }
+  .tl-title { font-size: 10.6px; font-weight: 800; color: ${NAVY}; }
+  .tl-text { font-size: 9.8px; color: ${INK}; line-height: 1.5; margin-top: 2px; }
+
+  /* contents */
+  .toc { border-top: 1px solid ${LINE}; }
+  .toc-row { display: flex; align-items: baseline; gap: 9px; padding: 6.5px 2px; border-bottom: 1px solid ${LINE}; }
+  .toc-num { flex: 0 0 24px; font-family: 'Libre Baskerville', Georgia, serif; font-size: 10px;
+    font-weight: 700; color: ${GOLD}; }
+  .toc-name { font-size: 10.8px; font-weight: 700; color: ${NAVY}; }
+  .toc-hi { font-size: 9.6px; font-weight: 600; color: ${MUTED}; font-family: 'SSFDevanagari','Mukta',sans-serif; margin-left: 7px; }
+  .toc-dots { flex: 1; border-bottom: 1px dotted #C3CDD6; margin: 0 4px; transform: translateY(-3px); }
+  .toc-page { flex: 0 0 26px; text-align: right; font-size: 10px; font-weight: 700; color: ${NAVY};
+    font-variant-numeric: tabular-nums; }
 
   /* photo gallery */
-  .gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .gal-item { border: 1px solid #EAF0F6; border-radius: 10px; overflow: hidden; background: #fff; break-inside: avoid; }
-  .gal-img { width: 100%; height: 128px; background-size: cover; background-position: center; background-repeat: no-repeat; }
-  .gal-item figcaption { font-size: 10.5px; font-weight: 600; color: ${BLUE}; padding: 7px 9px; line-height: 1.35; }
+  .gal-grid { display: grid; gap: 8px; }
+  .gal-grid.g3 { grid-template-columns: repeat(3, 1fr); }
+  .gal-grid.g4 { grid-template-columns: repeat(4, 1fr); }
+  .gal-item { border: 1px solid ${LINE}; border-radius: 8px; overflow: hidden; background: #fff; break-inside: avoid; }
+  .gal-img { width: 100%; background-size: cover; background-position: center; background-repeat: no-repeat; }
+  .g3 .gal-img { height: 132px; }
+  .g4 .gal-img { height: 92px; }
+  .gal-item figcaption { font-size: 8.4px; font-weight: 600; color: ${NAVY}; padding: 5px 7px; line-height: 1.4; }
 
   /* public document cards */
-  .doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .doc-card { display: block; text-decoration: none; border: 1px solid #EAF0F6; border-left: 4px solid ${TEAL};
-    border-radius: 10px; padding: 10px 13px; background: #EAF0F6; break-inside: avoid; }
+  .doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .doc-grid > .doc-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .doc-card { display: block; text-decoration: none; border: 1px solid ${LINE}; border-left: 3px solid ${GREEN};
+    border-radius: 8px; padding: 8px 11px; background: #FBFBFC; break-inside: avoid; }
   .doc-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .doc-icon { color: ${ORANGE}; font-weight: 800; font-size: 13px; }
-  .doc-tag { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
-    color: #176447; background: #FAF9F5; border: 1px solid #FAF9F5; border-radius: 999px; padding: 2px 8px; }
-  .doc-name { font-size: 12px; font-weight: 800; color: ${NAVY}; margin-top: 5px; }
-  .doc-hi { font-size: 10.5px; color: #26343D; font-family: 'SSFDevanagari','Mukta',sans-serif; }
-  .doc-open { font-size: 10px; font-weight: 700; color: ${TEAL}; margin-top: 6px; }
+  .doc-icon { color: ${GOLD}; font-weight: 800; font-size: 11px; }
+  .doc-tag { font-size: 7.4px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em;
+    color: ${GREEN}; background: ${SAND}; border-radius: 999px; padding: 2px 7px; text-align: right; }
+  .doc-name { font-size: 10.2px; font-weight: 800; color: ${NAVY}; margin-top: 4px; }
+  .doc-hi { font-size: 9px; color: ${MUTED}; font-family: 'SSFDevanagari','Mukta',sans-serif; }
+  .doc-open { font-size: 8.4px; font-weight: 700; color: ${GREEN}; margin-top: 4px; }
 
   /* year-wise annual reports */
-  .yr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .yr-chip { display: block; text-decoration: none; text-align: center; border: 1px solid #EAF0F6;
-    border-radius: 8px; padding: 9px 6px; background: #FFFFFF; break-inside: avoid; }
-  .yr-year { font-size: 13px; font-weight: 800; color: ${NAVY}; }
-  .yr-open { font-size: 9px; font-weight: 700; color: ${TEAL}; margin-top: 3px; }
+  .yr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .yr-chip { display: block; text-decoration: none; text-align: center; border: 1px solid ${LINE};
+    border-radius: 7px; padding: 8px 5px; background: #fff; break-inside: avoid; }
+  .yr-year { font-family: 'Libre Baskerville', Georgia, serif; font-size: 11px; font-weight: 700; color: ${NAVY}; }
+  .yr-open { font-size: 7.6px; font-weight: 700; color: ${GREEN}; margin-top: 2px; }
 
-  /* ── Closing page ──────────────────────────────────────── */
-  .closing { text-align: center; padding-top: 60px; }
-  .cl-org-en { font-size: 26px; font-weight: 800; color: ${NAVY}; }
-  .cl-org-hi { font-size: 19px; font-weight: 700; color: ${BLUE}; font-family: 'SSFDevanagari','Mukta',sans-serif; margin-top: 4px; }
-  .cl-statement { margin: 24px auto 0; max-width: 560px; font-size: 14px; font-style: italic; color: #26343D; }
-  .cl-band { margin: 26px auto 0; display: inline-block; background: ${NAVY}; color: #fff; font-weight: 700; font-size: 12.5px; padding: 10px 22px; border-radius: 999px; }
-  .cl-contact { margin-top: 30px; font-size: 12.5px; color: #26343D; line-height: 1.6; }
-  .cl-contact-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: ${TEAL}; margin-top: 12px; }
-  .cl-meta { margin-top: 34px; font-size: 11px; color: #26343D; font-family: ui-monospace, monospace; }
+  /* ── Closing page (back cover) ─────────────────────────── */
+  .closing { text-align: center; padding: 26px 0 0; min-height: 980px; display: flex; flex-direction: column; align-items: center; }
+  .cl-logo { width: 76px; height: 76px; object-fit: contain; }
+  .cl-org-en { font-family: 'Libre Baskerville', Georgia, serif; font-size: 21px; font-weight: 700; color: ${NAVY}; margin-top: 12px; }
+  .cl-org-hi { font-size: 14.5px; font-weight: 700; color: #6C7C89; font-family: 'SSFDevanagari','Mukta',sans-serif; margin-top: 5px; }
+  .cl-rule { width: 54px; height: 2px; background: ${GOLD}; margin: 18px auto 0; }
+  .cl-statement { margin: 20px auto 0; max-width: 480px; }
+  .cl-statement .para-text { font-family: 'Libre Baskerville', Georgia, serif; font-style: italic;
+    font-size: 13px; color: ${INK}; line-height: 1.75; text-align: center; }
+  .cl-statement .hi-para { font-family: 'SSFDevanagari','Mukta',sans-serif; font-style: normal;
+    font-size: 11.5px; border-left: 0; padding-left: 0; text-align: center; color: #4A5A66; }
+  .cl-band { margin: 22px auto 0; display: inline-block; background: ${NAVY}; color: #fff; font-weight: 700;
+    font-size: 10px; padding: 9px 20px; border-radius: 999px; letter-spacing: .04em; max-width: 92%; }
+  .cl-photos { margin: 26px auto 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cl-photo { position: relative; height: 212px; border-radius: 10px; background-size: cover;
+    background-position: center; overflow: hidden; border: 1px solid ${LINE}; }
+  .cl-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 9px 5px;
+    font-size: 7.6px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff;
+    background: linear-gradient(to top, rgba(11,38,67,.86), rgba(11,38,67,0)); }
+  .cl-grid { margin: 26px auto 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px;
+    background: ${LINE}; border: 1px solid ${LINE}; border-radius: 10px; overflow: hidden; width: 100%; }
+  .cl-cell { background: #fff; padding: 14px 12px; text-align: center; }
+  .cl-contact-lbl { font-size: 8.2px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: ${GREEN}; }
+  .cl-cell-body { font-size: 9.6px; color: ${INK}; line-height: 1.55; margin-top: 5px; }
+  .cl-note { margin: 18px auto 0; max-width: 520px; font-size: 9.2px; color: ${MUTED}; line-height: 1.55; }
+  .cl-bottom { margin-top: auto; width: 100%; padding-top: 26px; }
+  .cl-strip { background: ${NAVY}; color: #fff; border-radius: 8px; padding: 12px 16px;
+    display: flex; justify-content: space-between; font-size: 9px; font-weight: 700; letter-spacing: .05em; }
+  .cl-strip span:first-child { font-family: 'Libre Baskerville', Georgia, serif; }
+  .cl-meta { margin-top: 10px; font-size: 8.4px; color: ${MUTED}; font-family: ui-monospace, monospace; }
 `;
 
 async function ensureFonts() {
@@ -389,6 +706,7 @@ async function ensureFonts() {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const faces = [
       "800 20px 'Plus Jakarta Sans'", "400 13px 'Plus Jakarta Sans'",
+      "700 20px 'Libre Baskerville'", "400 13px 'Libre Baskerville'",
       "400 13px 'SSFDevanagari'", "700 14px 'SSFDevanagari'",
     ];
     await Promise.all(faces.map((f) => document.fonts.load(f).catch(() => {})));
@@ -418,43 +736,102 @@ function safeBoundaries(host, scale) {
   if (!content) return [];
   const hostTop = host.getBoundingClientRect().top;
   const pts = new Set();
-  const add = (el) => {
-    const r = el.getBoundingClientRect();
-    pts.add(Math.round((r.top - hostTop) * scale));
-  };
+  const add = (el) => { const r = el.getBoundingClientRect(); pts.add(Math.round((r.top - hostTop) * scale)); };
+  const del = (el) => { const r = el.getBoundingClientRect(); pts.delete(Math.round((r.top - hostTop) * scale)); };
   content.querySelectorAll(':scope > section').forEach(add);
   content.querySelectorAll('[data-safe]').forEach(add);
-  // line-level boundaries so an oversized block can still split cleanly
-  content.querySelectorAll('li, .kvrow, .card-line, .link-row, .callout p, .para-text, tbody tr, .gal-item, .doc-card, .yr-chip, .fact').forEach(add);
+  // Line-level boundaries, so an oversized block can still split cleanly.
+  content.querySelectorAll('li, .para-text, .gal-item, .doc-card, .yr-chip, .fact, .toc-row, .tl-row, .step, .check-row')
+    .forEach(add);
+  // A short table stays whole: splitting a five-row table across pages strands
+  // a row and repeats nothing, because the header lives only on page one. Only
+  // long tables may break, and never immediately after their header row.
+  content.querySelectorAll('table').forEach((tbl) => {
+    const rows = tbl.querySelectorAll('tbody tr');
+    if (rows.length > 8) rows.forEach(add);
+    if (rows[0]) del(rows[0]);
+  });
+  content.querySelectorAll('.kv').forEach((box) => {
+    const rows = box.querySelectorAll('.kvrow');
+    if (rows.length > 8) rows.forEach(add);
+  });
   // Keep-with-next: a section head must never be the last thing on a page, so
   // the top of the element immediately following a head is not a valid break.
   content.querySelectorAll('.sec-head').forEach((h) => {
     let nxt = h.nextElementSibling;
     while (nxt) {
       const r = nxt.getBoundingClientRect();
-      if (r.height > 0) { pts.delete(Math.round((r.top - hostTop) * scale)); break; }
+      if (r.height > 0) { del(nxt); break; }
       nxt = nxt.nextElementSibling;
     }
   });
   return [...pts].sort((a, b) => a - b);
 }
 
-function sliceToPdf(canvas, pdf, scale, host, { newPageFirst = false } = {}) {
-  const pageContentPx = Math.round(BODY_MM * (PAGE_W_PX / PAGE_W_MM) * scale); // usable px height
-  const boundaries = [0, ...safeBoundaries(host, scale), canvas.height];
-  const total = canvas.height;
-  let y = 0;
+// Slice plan for the body: page ranges plus which section starts on which page.
+// Shared by the rasteriser and by the Contents page (which needs the numbers
+// before the canvas exists), so the printed numbers cannot drift from reality.
+function planPages(host, scale) {
+  const content = host.querySelector('.content');
+  const hostTop = host.getBoundingClientRect().top;
+  const total = Math.round(host.getBoundingClientRect().height * scale);
+  const bounds = safeBoundaries(host, scale);
+  const secOrder = [];
+  const secStarts = [];
+  if (content) {
+    content.querySelectorAll(':scope > section').forEach((el) => {
+      secOrder.push(el.getAttribute('data-sec'));
+      secStarts.push(Math.round((el.getBoundingClientRect().top - hostTop) * scale));
+    });
+  }
+  const forced = content
+    ? [...content.querySelectorAll('[data-break-before]')].map((el) => Math.round((el.getBoundingClientRect().top - hostTop) * scale))
+    : [];
+  const pageH = Math.round(PAGE_BODY_PX * scale);
+  const minTail = Math.round(300 * scale); // a head + intro + first block must fit
   const pages = [];
+  let y = 0;
   while (y < total) {
-    let end = Math.min(y + pageContentPx, total);
+    let end = Math.min(y + pageH, total);
     if (end < total) {
-      let best = -1;
-      for (const b of boundaries) { if (b > y && b <= end) best = b; else if (b > end) break; }
-      if (best > y) end = best;
+      const f = forced.find((b) => b > y && b < end);
+      const s = f == null ? secStarts.find((b) => b > y && b < end && end - b < minTail) : null;
+      if (f != null) end = f;
+      else if (s != null) end = s;
+      else {
+        let best = -1;
+        for (const b of bounds) { if (b > y && b <= end) best = b; else if (b > end) break; }
+        if (best > y) end = best;
+      }
     }
+    if (end <= y) end = Math.min(y + pageH, total);
     pages.push([y, end]);
     y = end;
   }
+  const secPage = {};
+  secOrder.forEach((id, i) => {
+    if (!id) return;
+    let idx = pages.findIndex(([a, b]) => secStarts[i] >= a && secStarts[i] < b);
+    if (idx < 0) idx = pages.length - 1;
+    secPage[id] = idx;
+  });
+  return { pages, secPage, order: secOrder.filter(Boolean), total };
+}
+
+// Write the measured page numbers into the Contents rows. Text-only change, so
+// the layout (and therefore every measured boundary) stays identical.
+function fillTocPages(host, map) {
+  const toc = host.querySelector('.toc');
+  if (!toc) return;
+  toc.querySelectorAll('[data-toc-page]').forEach((cell) => {
+    const idx = map.secPage[cell.getAttribute('data-toc-page')];
+    cell.textContent = idx == null ? '—' : String(idx + 2); // +1 cover page, +1 1-based
+  });
+}
+
+function sliceToPdf(canvas, pdf, scale, host, { newPageFirst = false, quality = 0.94 } = {}) {
+  const plan = planPages(host, scale);
+  const pages = plan.pages.map(([a, b]) => [a, Math.min(b, canvas.height)]);
   pages.forEach(([start, end], i) => {
     const h = end - start;
     const slice = document.createElement('canvas');
@@ -464,33 +841,55 @@ function sliceToPdf(canvas, pdf, scale, host, { newPageFirst = false } = {}) {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, slice.width, slice.height);
     ctx.drawImage(canvas, 0, start, canvas.width, h, 0, 0, canvas.width, h);
-    const img = slice.toDataURL('image/jpeg', 0.94);
+    const img = slice.toDataURL('image/jpeg', quality);
     if (i > 0 || newPageFirst) pdf.addPage();
     pdf.addImage(img, 'JPEG', MARGIN_MM, MARGIN_MM, PAGE_W_MM - 2 * MARGIN_MM, (h / scale) * (PAGE_W_MM / PAGE_W_PX), undefined, 'FAST');
   });
   return { count: pages.length, pages };
 }
 
-function addCoverPage(pdf, canvas) {
+function addCoverPage(pdf, canvas, quality = 0.94) {
   const wMm = PAGE_W_MM - 2 * MARGIN_MM;
   let hMm = wMm * (canvas.height / canvas.width);
   if (hMm > BODY_MM) hMm = BODY_MM;
-  pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', MARGIN_MM, MARGIN_MM, wMm, hMm, undefined, 'FAST');
+  pdf.addImage(canvas.toDataURL('image/jpeg', quality), 'JPEG', MARGIN_MM, MARGIN_MM, wMm, hMm, undefined, 'FAST');
 }
 
-function drawFooters(pdf) {
-  const pages = pdf.internal.getNumberOfPages();
-  for (let p = 1; p <= pages; p++) {
+// Running header (chapter name) and footer (document id, page n / N).
+// English only: jsPDF cannot shape Devanagari.
+function drawChrome(pdf, map) {
+  const total = pdf.internal.getNumberOfPages();
+  const titleFor = (pdfPage) => {
+    const bodyIdx = pdfPage - 2; // page 1 is the cover
+    if (bodyIdx < 0) return '';
+    const starting = map.order.filter((id) => map.secPage[id] === bodyIdx);
+    const id = starting.length
+      ? starting[0]
+      : map.order.filter((x) => map.secPage[x] < bodyIdx).pop();
+    const s = id && PROFILE_RENDER.sections.find((x) => x.id === id);
+    return s ? s.en : '';
+  };
+  for (let p = 1; p <= total; p++) {
     pdf.setPage(p);
-    pdf.setDrawColor(226, 232, 240);
+    if (p > 1) {
+      pdf.setFontSize(7);
+      pdf.setTextColor(120, 133, 145);
+      pdf.text(PROFILE_DOC.org.en, MARGIN_MM, 8);
+      const sec = titleFor(p);
+      if (sec) pdf.text(sec.toUpperCase(), PAGE_W_MM - MARGIN_MM, 8, { align: 'right' });
+      pdf.setDrawColor(200, 210, 220);
+      pdf.setLineWidth(0.2);
+      pdf.line(MARGIN_MM, 10.5, PAGE_W_MM - MARGIN_MM, 10.5);
+    }
+    pdf.setDrawColor(216, 224, 231);
     pdf.setLineWidth(0.2);
     pdf.line(MARGIN_MM, PAGE_H_MM - FOOTER_MM + 2, PAGE_W_MM - MARGIN_MM, PAGE_H_MM - FOOTER_MM + 2);
-    pdf.setTextColor(100, 116, 139);
-    pdf.setFontSize(7.5);
-    pdf.text('Swastik Srijan Foundation Samiti  |  Organisation Profile', MARGIN_MM, PAGE_H_MM - 6);
-    pdf.text(`${p} / ${pages}`, PAGE_W_MM - MARGIN_MM, PAGE_H_MM - 6, { align: 'right' });
-    pdf.setTextColor(148, 163, 184);
-    pdf.setFontSize(6.5);
+    pdf.setTextColor(120, 133, 145);
+    pdf.setFontSize(7);
+    pdf.text('Organisation Profile  |  Swastik Srijan Foundation Samiti', MARGIN_MM, PAGE_H_MM - 6);
+    pdf.text(`${p} / ${total}`, PAGE_W_MM - MARGIN_MM, PAGE_H_MM - 6, { align: 'right' });
+    pdf.setTextColor(160, 172, 183);
+    pdf.setFontSize(6.4);
     pdf.text(`Document ID: ${PROFILE_DOC.code}`, PAGE_W_MM / 2, PAGE_H_MM - 6, { align: 'center' });
   }
 }
@@ -533,47 +932,64 @@ function addLinkAnnotations(pdf, host, scale, pages, pageOffset) {
   });
 }
 
-async function renderHost(html) {
+async function mountHost(html) {
   const host = document.createElement('div');
   host.setAttribute('data-ssf-profile', 'pdf');
   host.style.cssText = `position:fixed;left:-99999px;top:0;width:${PAGE_W_PX}px;background:#fff;z-index:-1;`;
   const fontCss = await devaFontFaceCss();
   host.innerHTML = `<style>${fontCss}${STYLE}</style>${html}`;
   document.body.appendChild(host);
+  return { host };
+}
+
+async function rasterize(host, scale = 2) {
+  return html2canvas(host, {
+    scale, backgroundColor: '#ffffff', useCORS: true, logging: false,
+    width: PAGE_W_PX, windowWidth: PAGE_W_PX,
+  });
+}
+
+/** Render the full profile (cover + body) to a tall canvas. Kept for reuse. */
+export async function renderProfileCanvas({ lang = 'both' } = {}) {
+  setContactBlock();
+  let n = 0;
+  const secs = PROFILE_RENDER.sections.map((s) => {
+    if (s.id === 'contents') return renderSection(s, lang, null);
+    n += 1;
+    return renderSection(s, lang, String(n).padStart(2, '0'));
+  }).join('');
+  const inner = `${renderCover(lang)}<div class="content">${secs}${renderClosing(lang)}</div>`;
+  const { host } = await mountHost(`<div class="doc${lang === 'hi' ? ' lang-hi' : ''}">${inner}</div>`);
   try {
     await ensureFonts();
     await preloadImages(host);
-    const canvas = await html2canvas(host, {
-      scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false,
-      width: PAGE_W_PX, windowWidth: PAGE_W_PX,
-    });
-    return { canvas, host };
+    return { canvas: await rasterize(host), host };
   } catch (e) {
     host.remove();
     throw e;
   }
 }
 
-/** Render the full profile (cover + body) to a tall canvas. Kept for reuse. */
-export async function renderProfileCanvas({ lang = 'both' } = {}) {
-  setContactBlock();
-  const inner = `${renderCover(lang)}<div class="content">${PROFILE_RENDER.sections
-    .map((s) => renderSection(s, lang)).join('')}${renderClosing(lang)}</div>`;
-  return renderHost(`<div class="doc">${inner}</div>`);
-}
-
 /** Render the profile to a jsPDF document (not yet saved). */
-export async function buildProfilePdf({ lang = 'both' } = {}) {
+// `raster`/`quality` exist for the print-ready static copy: the on-screen
+// preview uses 2x/0.94, the published file 1.5x/0.86 at roughly half the size.
+export async function buildProfilePdf({ lang = 'both', raster = 2, quality = 0.94 } = {}) {
   setContactBlock();
-  const cover = await renderHost(buildCoverHtml(lang));
+  const cover = await mountHost(buildCoverHtml(lang));
   let body;
   try {
-    body = await renderHost(buildBodyHtml(lang));
-    const scale = body.canvas.width / PAGE_W_PX;
+    body = await mountHost(buildBodyHtml(lang));
+    await ensureFonts();
+    await preloadImages(body.host);
+    const map = planPages(body.host, 1);
+    fillTocPages(body.host, map);
+    const coverCanvas = await rasterize(cover.host, raster);
+    const canvas = await rasterize(body.host, raster);
+    const scale = canvas.width / PAGE_W_PX;
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-    addCoverPage(pdf, cover.canvas);                 // page 1 = cover
-    const { pages } = sliceToPdf(body.canvas, pdf, scale, body.host, { newPageFirst: true });
-    drawFooters(pdf);
+    addCoverPage(pdf, coverCanvas, quality);        // page 1 = cover
+    const { pages } = sliceToPdf(canvas, pdf, scale, body.host, { newPageFirst: true, quality });
+    drawChrome(pdf, map);
     addLinkAnnotations(pdf, body.host, scale, pages, 1);
     return pdf;
   } finally {
