@@ -263,6 +263,26 @@
       "permanent": true
     },
     {
+      "source": "/BharatVikas",
+      "destination": "/BharatVikasModel",
+      "permanent": true
+    },
+    {
+      "source": "/Bharatvikas",
+      "destination": "/BharatVikasModel",
+      "permanent": true
+    },
+    {
+      "source": "/BVM",
+      "destination": "/BharatVikasModel",
+      "permanent": true
+    },
+    {
+      "source": "/Upcoming",
+      "destination": "/BharatVikasModel#upcoming",
+      "permanent": true
+    },
+    {
       "source": "/bharatvikas",
       "destination": "/BharatVikasModel",
       "permanent": true
