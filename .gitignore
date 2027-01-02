@@ -48,7 +48,7 @@ public/tmp-sheet.jpg
 __pycache__/
 *.pyc
 
-# uploaded reels (generated at runtime)
+# uploaded files (generated at runtime)
 backend_node/uploads/
 .vercel/
 .env

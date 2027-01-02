@@ -177,10 +177,6 @@ setup used to throw straight out of the request.
 
 ## Known gaps
 
-`news-awareness.yml` and `seva-reels.yml` have only `workflow_dispatch`, so
-their "daily" reels never run on their own. Add a `schedule:` block to the `on:`
-mapping to automate them; both need a decision about posting unattended.
-
 Register PDF tables (`src/ims/pdf.js`) print Latin text only: jsPDF cannot shape
 Devanagari, so `latin()` keeps the English half of a bilingual title and a
 Hindi-only cell prints empty. The CSV and Excel exports keep the full text. Use

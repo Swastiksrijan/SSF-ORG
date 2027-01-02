@@ -3,7 +3,7 @@
 Run once per change:  python3 scripts/generate-og-cards.py
 Outputs land in public/images/og/ and are committed with the site.
 
-The look follows public/social-covers/: navy gradient, gold rule, white title,
+Look: navy gradient, gold rule, white title,
 gold Hindi line, white subtitle. Bharat Vikas Model adds a mosaic of the six
 work areas because that page is about all of them at once.
 
