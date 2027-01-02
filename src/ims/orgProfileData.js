@@ -105,7 +105,7 @@ const MILESTONES = [
   { year: '2021–23', title: T('Digital learning & skills', 'डिजिटल शिक्षा एवं कौशल'), text: T('Post-pandemic recovery through learning support, digital and skill-development activities and environment work.', 'अध्ययन सहयोग, डिजिटल एवं कौशल विकास गतिविधियों तथा पर्यावरण कार्य के माध्यम से महामारी-उपरांत पुनर्प्राप्ति।') },
   { year: '2023–24', title: T('Audited accounts & transparency', 'लेखा-परीक्षित खाते एवं पारदर्शिता'), text: T('Audited Income & Expenditure account (S R S N & Associates); health-awareness, nutrition and environment activities continued.', 'लेखा-परीक्षित आय-व्यय लेखा (एस आर एस एन एंड एसोसिएट्स); स्वास्थ्य-जागरूकता, पोषण एवं पर्यावरण गतिविधियाँ जारी।') },
   { year: '2024–25', title: T('Governance strengthening', 'शासन सुदृढ़ीकरण'), text: T('Audit completed by CA Kapil Tiwari & Associates; plantation, cleanliness and animal-care drives; public transparency page published.', 'सीए कपिल तिवारी एंड एसोसिएट्स द्वारा लेखा-परीक्षण; वृक्षारोपण, स्वच्छता एवं पशु-देखभाल अभियान; सार्वजनिक पारदर्शिता पृष्ठ प्रकाशित।') },
-  { year: '2025–26', title: T('Internships, CSR-1 & digital systems', 'इंटर्नशिप, सीएसआर-1 एवं डिजिटल प्रणाली'), text: T('Internship programme launched (01-05-2025), CSR-1 filing completed, 14 recorded governance meetings, SSF Learning Hub and documented-register systems; FY 2025-26 accounts audited (UDIN 26447133DYFGHU7036).', 'इंटर्नशिप कार्यक्रम प्रारंभ (01-05-2025), सीएसआर-1 फाइलिंग पूर्ण, 14 अभिलिखित शासन बैठकें, एसएसएफ लर्निंग हब एवं पंजिका-प्रणाली; वित्त वर्ष 2025-26 के खाते लेखा-परीक्षित (UDIN 26447133DYFGHU7036)।') },
+  { year: '2025–26', title: T('Internships, CSR-1 & digital systems', 'इंटर्नशिप, सीएसआर-1 एवं डिजिटल प्रणाली'), text: T('Internship programme launched (01-05-2025), CSR-1 filing completed, 12 minuted governance meetings, SSF Learning Hub and documented-register systems; FY 2025-26 accounts audited (UDIN 26447133DYFGHU7036).', 'इंटर्नशिप कार्यक्रम प्रारंभ (01-05-2025), सीएसआर-1 फाइलिंग पूर्ण, 12 अभिलिखित शासन बैठकें, एसएसएफ लर्निंग हब एवं पंजिका-प्रणाली; वित्त वर्ष 2025-26 के खाते लेखा-परीक्षित (UDIN 26447133DYFGHU7036)।') },
 ];
 
 // Newspaper clippings reproduced as published. Captions describe only what the
@@ -489,17 +489,33 @@ const SECTIONS = [
       },
       { type: 'bullets', label: T('Governance practice', 'शासन व्यवहार'), items: [
         T('Meetings held and minuted under the registered Niyamavali (notice and quorum rules applied)', 'पंजीकृत नियमावली के अनुसार बैठकें एवं कार्यवाही (सूचना एवं कोरम नियम लागू)'),
-        T('14 recorded meetings in FY 2025-26 — AGM, Executive Committee, Advisory and Core Group', 'वित्त वर्ष 2025-26 में 14 अभिलिखित बैठकें — वार्षिक साधारण सभा, कार्यकारिणी, सलाहकार एवं कोर ग्रुप'),
+        T('Every sitting in FY 2025-26 is minuted — AGM, General Body, two Special General Body meetings and the committee meetings (12 entries in the register to date)', 'वित्त वर्ष 2025-26 की प्रत्येक बैठक अभिलिखित है — वार्षिक सामान्य सभा, सामान्य सभा, दो विशेष सामान्य सभाएँ एवं समिति बैठकें (पंजिका में अब तक 12 प्रविष्टियाँ)'),
         T('Audit committee constituted; annual accounts audited by an independent chartered accountant', 'लेखा-परीक्षा समिति गठित; वार्षिक खातों का लेखा-परीक्षण स्वतंत्र चार्टर्ड अकाउंटेंट द्वारा'),
         T('Ethics & Vigilance Unit and a public grievance mechanism', 'नैतिकता एवं सतर्कता इकाई तथा सार्वजनिक शिकायत तंत्र'),
         T('Honorary advisors — chartered accountant, advocates and social workers', 'मानद सलाहकार — चार्टर्ड अकाउंटेंट, अधिवक्ता एवं समाजसेवी'),
       ] },
+      // Counted from the meeting register (backend_node/data/meetingsRegister.js):
+      // every recorded sitting in FY 2025-26 has approved minutes, so the table
+      // is a count of entries, not an estimate.
+      { type: 'table', cols: 3,
+        label: T('Meeting record · FY 2025-26', 'बैठक अभिलेख · वित्त वर्ष 2025-26'),
+        columns: [T('Sitting', 'बैठक'), T('Sittings held', 'आयोजित बैठकें'), T('Minutes', 'कार्यवृत्त')],
+        rows: [
+          [T('Annual General Body + General Body', 'वार्षिक सामान्य सभा + सामान्य सभा'), T('2', '2'), T('Approved', 'स्वीकृत')],
+          [T('Special General Body', 'विशेष सामान्य सभा'), T('2', '2'), T('Approved', 'स्वीकृत')],
+          [T('Managing Committee / Executive Committee', 'प्रबंधकारिणी / कार्यकारिणी समिति'), T('6', '6'), T('Approved', 'स्वीकृत')],
+          [T('Project & other meetings', 'परियोजना एवं अन्य बैठकें'), T('2', '2'), T('Approved', 'स्वीकृत')],
+          [T('Total', 'कुल'), T('12', '12'), T('All approved', 'सभी स्वीकृत')],
+        ],
+        note: T(
+          'Counted from the Foundation\u2019s meeting register (बैठक पंजिका), which records each sitting with date, venue, chair, agenda and approved minutes. The register is open for inspection during due diligence.',
+          'संस्था की बैठक पंजिका से गणना, जिसमें प्रत्येक बैठक की तिथि, स्थान, अध्यक्षता, कार्यसूची एवं स्वीकृत कार्यवृत्त अंकित हैं। देय-जाँच के दौरान पंजिका निरीक्षण हेतु उपलब्ध रहती है।') },
     ],
   },
 
   // 11 ──────────────────────────────────────────────────────── FINANCIAL GOVERNANCE
   {
-    id: 'finance',
+    id: 'finance', breakBefore: true,
     en: 'Financial Governance & Transparency', hi: 'वित्तीय पारदर्शिता एवं उत्तरदायित्व',
     intro: T('Institutional financial information. Sensitive banking identifiers are masked in this public profile.', 'संस्थागत वित्तीय जानकारी। इस सार्वजनिक परिचय में संवेदनशील बैंकिंग विवरण छिपाए गए हैं।'),
     blocks: [
@@ -521,6 +537,13 @@ const SECTIONS = [
         note: T(
           'Source: audited Income & Expenditure accounts. Programme & activity spend counts only the activity heads printed in the audited statement (education, environment protection & awareness, yoga training, banner & poster); establishment heads — rent, telephone, stationery, travel, refreshments, bank charges and administrative expenses — are excluded. Figures are reproduced as audited; no estimate or projection is added.',
           'स्रोत: लेखा-परीक्षित आय-व्यय लेखा। कार्यक्रम एवं गतिविधि व्यय में केवल लेखा-परीक्षित विवरण में मुद्रित गतिविधि शीर्ष (शिक्षा, पर्यावरण संरक्षण एवं जागरूकता, योग प्रशिक्षण, बैनर एवं पोस्टर) गिने गए हैं; स्थापना शीर्ष — किराया, दूरभाष, स्टेशनरी, यात्रा, जलपान, बैंक शुल्क एवं प्रशासनिक व्यय — शामिल नहीं हैं। आँकड़े लेखा-परीक्षित रूप में ही दिए गए हैं; कोई अनुमान नहीं जोड़ा गया।') },
+      // A deficit year is the one place a reader will suspect something is
+      // hidden, so the funding of the gap is stated here, in the audited
+      // figures a partner can reconcile, rather than left to inference.
+      { type: 'callout', tone: 'accent', label: T('Where expenditure exceeded income', 'जहाँ व्यय आय से अधिक रहा'),
+        text: T(
+          'In FY 2024-25 expenditure exceeded income by ₹9,771.25, and in FY 2025-26 by ₹2,781.33. Both gaps were met from the Foundation\u2019s own funds — the general fund carried forward from earlier years together with the voluntary contributions of the founders and members — which is why the general fund and the bank balance fell by exactly those amounts (general fund ₹1,54,061.09 → ₹1,44,289.84 → ₹1,41,508.51). No loan, overdraft or external borrowing was taken in either year, and no grant was received: income consists of donations and membership fees only. FY 2023-24 closed with a surplus of ₹22,280.89, which is what carried the two deficit years.',
+          'वित्त वर्ष 2024-25 में व्यय आय से ₹9,771.25 अधिक रहा और वित्त वर्ष 2025-26 में ₹2,781.33 अधिक। दोनों अंतर संस्था की अपनी निधि से पूरे किए गए — पूर्व वर्षों से आगे लायी गई सामान्य निधि तथा संस्थापकों एवं सदस्यों के स्वैच्छिक योगदान से — इसीलिए सामान्य निधि एवं बैंक शेष ठीक उतने ही घटे (सामान्य निधि ₹1,54,061.09 → ₹1,44,289.84 → ₹1,41,508.51)। दोनों वर्षों में कोई ऋण, ओवरड्राफ्ट अथवा बाह्य उधार नहीं लिया गया और कोई अनुदान प्राप्त नहीं हुआ: आय केवल दान एवं सदस्यता शुल्क से है। वित्त वर्ष 2023-24 ₹22,280.89 के अधिशेष के साथ बंद हुआ, और उसी से ये दो घाटे वर्ष पूरे हुए।') },
       { type: 'kv', rows: [
         kv('Financial Year', 'वित्तीय वर्ष', '2025-26', '2025-26'),
         kv('Books of Accounts', 'बहीखाता', 'Audited accounts and supporting records maintained.', 'लेखा-परीक्षित खाते एवं सहायक अभिलेख संधारित।'),
@@ -659,7 +682,7 @@ const SECTIONS = [
       { type: 'years', items: ANNUAL_REPORTS },
       { type: 'callout', tone: 'accent', label: T('Audited statements, every year since 2013-14', '2013-14 से प्रत्येक वर्ष के लेखा-परीक्षित विवरण'),
         text: T(
-          'The Foundation holds audited Income & Expenditure accounts and balance sheets for all years from 2013-14 to 2025-26, signed by a Chartered Accountant with UDIN. The three latest are summarised in the Financial Governance section of this profile. Earlier audited statements are not all posted online, but they are provided on request — a partner does not have to rely on the summary.',
+          'The Foundation holds audited Income & Expenditure accounts and balance sheets for all years from 2013-14 to 2025-26, signed by a Chartered Accountant with UDIN. The three latest are summarised in the Financial Governance section of this profile, including how the two deficit years were funded from the general fund. Earlier audited statements are not all posted online, but they are provided on request — a partner does not have to rely on the summary.',
           'संस्था के पास 2013-14 से 2025-26 तक प्रत्येक वर्ष का लेखा-परीक्षित आय-व्यय लेखा एवं तुलन-पत्र सुरक्षित है, जिस पर चार्टर्ड अकाउंटेंट द्वारा यूडीआईएन सहित हस्ताक्षर हैं। इस परिचय के वित्तीय पारदर्शिता खंड में विगत तीन वर्षों का सारांश दिया गया है। पुराने लेखा-परीक्षित विवरण सभी ऑनलाइन नहीं हैं, परंतु अनुरोध पर उपलब्ध कराए जाते हैं — साझेदार को केवल सारांश पर निर्भर रहने की आवश्यकता नहीं।') },
     ],
   },
@@ -691,7 +714,7 @@ const SECTIONS = [
 
   // 18 ──────────────────────────────────────────────────────────── DECLARATION
   {
-    id: 'declaration',
+    id: 'declaration', breakBefore: true,
     en: 'Declaration', hi: 'घोषणा',
     blocks: [
       { type: 'para',
@@ -702,6 +725,24 @@ const SECTIONS = [
         text: T(
           'Where a figure, date or outcome is not supported by a maintained record, this profile leaves it out rather than estimate it. That principle is stated on the Foundation’s transparency page and applies to this document as well.',
           'जहाँ कोई आँकड़ा, तिथि या परिणाम संधारित अभिलेख से प्रमाणित नहीं है, वहाँ इस परिचय में उसे अनुमान लगाने के स्थान पर छोड़ दिया गया है। यह सिद्धांत संस्था के पारदर्शिता पृष्ठ पर उल्लिखित है और इस दस्तावेज़ पर भी लागू है।') },
+      { type: 'kv', label: T('Document control', 'दस्तावेज़ नियंत्रण'), rows: [
+        kv('Document ID', 'दस्तावेज़ आईडी', 'SSF/PROFILE/2027/V2', 'SSF/PROFILE/2027/V2'),
+        kv('Edition', 'संस्करण', '2027 edition · bilingual (English + हिन्दी)', '2027 संस्करण · द्विभाषी (अंग्रेज़ी + हिन्दी)'),
+        kv('Issued / updated', 'जारी / अद्यतन', 'January 2027', 'जनवरी 2027'),
+        kv('Built from', 'आधार दस्तावेज़', 'Registration records, statutory registers, the meeting register, audited statements and annual progress reports', 'पंजीकरण अभिलेख, सांविधिक रजिस्टर, बैठक पंजिका, लेखा-परीक्षित विवरण एवं वार्षिक प्रगति प्रतिवेदन'),
+        kv('Verification route', 'सत्यापन मार्ग', 'Every figure and date can be checked against the document named beside it; anything unverified is left out rather than estimated', 'प्रत्येक आँकड़ा एवं तिथि उसके साथ नामित दस्तावेज़ से जाँची जा सकती है; अप्रमाणित विषय अनुमान के स्थान पर छोड़े गए हैं'),
+        kv('Reissue', 'पुनर्जारी', 'Replaced whenever a figure, registration or programme status changes', 'किसी आँकड़े, पंजीकरण या कार्यक्रम स्थिति में परिवर्तन पर पुनः जारी'),
+      ] },
+      { type: 'callout', label: T('Corrections', 'शुद्धिपत्र'),
+        text: T(
+          'If a reader finds an error, write to info@swastiksrijan.org quoting the document ID printed at the foot of each page. A corrected edition is issued and the change is recorded, so the copy in circulation and the copy on the website stay the same document.',
+          'यदि पाठक को कोई त्रुटि मिले तो प्रत्येक पृष्ठ के नीचे मुद्रित दस्तावेज़ आईडी उद्धृत करते हुए info@swastiksrijan.org पर लिखें। शुद्ध संस्करण जारी किया जाता है और परिवर्तन अभिलिखित होता है, जिससे परिचालन में रही प्रति और वेबसाइट की प्रति एक ही दस्तावेज़ रहें।') },
+      { type: 'signoff',
+        forLabel: T('For Swastik Srijan Foundation Samiti', 'स्वास्तिक सृजन फाउंडेशन समिति की ओर से'),
+        role: T('Authorised signatory · Secretary', 'अधिकृत हस्ताक्षरकर्ता · सचिव'),
+        place: T('Place: Rewa, Madhya Pradesh', 'स्थान: रीवा, मध्य प्रदेश'),
+        date: T('Date: January 2027', 'दिनांक: जनवरी 2027'),
+        note: T('Issued for institutional readers. Quotations should carry the document ID printed at the foot of each page.', 'संस्थागत पाठकों हेतु जारी। उद्धरण के साथ प्रत्येक पृष्ठ के नीचे मुद्रित दस्तावेज़ आईडी देना चाहिए।') },
     ],
   },
 ];

@@ -87,7 +87,9 @@ function Block({ b, lang }) {
       );
     case 'kv':
       return (
-        <dl className="mt-5 overflow-hidden rounded-xl border border-slate-200">
+        <div className="mt-5">
+        {b.label && <p className="mb-2 text-[11px] font-black uppercase tracking-[.14em] text-[#176447]">{bi(b.label, lang)}</p>}
+        <dl className="overflow-hidden rounded-xl border border-slate-200">
           {b.rows.map((r, n) => (
             <div key={n} className={`grid gap-1 px-4 py-3 sm:grid-cols-[minmax(150px,220px)_1fr] sm:gap-4 ${n % 2 ? '' : 'bg-slate-50/60'}`}>
               <dt className="text-[13px] font-bold text-[#12345A]">{bi(r.l, lang)}</dt>
@@ -95,6 +97,7 @@ function Block({ b, lang }) {
             </div>
           ))}
         </dl>
+        </div>
       );
     case 'finbars': {
       const num = (v) => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
@@ -133,6 +136,7 @@ function Block({ b, lang }) {
     case 'table':
       return (
         <div className="mt-5">
+          {b.label && <p className="mb-2 text-[11px] font-black uppercase tracking-[.14em] text-[#176447]">{bi(b.label, lang)}</p>}
           <div className="overflow-x-auto rounded-xl border border-slate-200">
             <table className="w-full border-collapse text-left">
               <thead className="bg-[#12345A] text-white">
@@ -198,6 +202,21 @@ function Block({ b, lang }) {
         <div className={`mt-5 rounded-xl px-5 py-4 ${b.tone === 'accent' ? 'bg-[#F6F3EC] border-l-[3px] border-l-[#B0862F]' : 'bg-[#EEF2F6] border-l-[3px] border-l-[#12345A]'}`}>
           {b.label && <p className="text-[11px] font-black uppercase tracking-[.18em] text-[#12345A]">{bi(b.label, lang)}</p>}
           <p className="mt-1 text-[13.5px] leading-7 text-slate-700">{prose(b.text, lang)}</p>
+        </div>
+      );
+    case 'signoff':
+      return (
+        <div className="mt-6 grid gap-6 border-t border-slate-200 pt-5 sm:grid-cols-2">
+          <div>
+            <p className="text-[12.5px] font-black text-[#12345A]">{bi(b.forLabel, lang)}</p>
+            <div className="mt-2 h-9 max-w-[240px] border-b border-slate-400" />
+            <p className="mt-2 text-[11px] font-bold uppercase tracking-[.08em] text-slate-500">{bi(b.role, lang)}</p>
+          </div>
+          <div className="text-[12.5px] leading-7 text-slate-700 sm:text-right">
+            <p>{bi(b.place, lang)}</p>
+            <p>{bi(b.date, lang)}</p>
+            {b.note && <p className="mt-2 text-[11px] leading-5 text-slate-500">{bi(b.note, lang)}</p>}
+          </div>
         </div>
       );
     case 'quote':

@@ -142,6 +142,7 @@ function renderBlock(b, lang) {
     case 'table': {
       const cls = `t${b.cols || b.columns.length}`;
       return `<div class="blk tablewrap" data-safe>
+        ${b.label ? `<div class="block-label">${bi(b.label, lang)}</div>` : ''}
         <table class="${cls}">
           <thead><tr>${b.columns.map((c) => `<th>${ui(c.en, c.hi, lang)}</th>`).join('')}</tr></thead>
           <tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${bi(c, lang)}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -199,6 +200,19 @@ function renderBlock(b, lang) {
       return `<div class="blk callout${b.tone === 'accent' ? ' accent' : b.tone === 'muted' ? ' muted' : ''}" data-safe>
         ${b.label ? `<div class="callout-label">${bi(b.label, lang)}</div>` : ''}
         ${prose(b.text, lang)}
+      </div>`;
+    case 'signoff':
+      return `<div class="blk signoff" data-safe>
+        <div class="so-sign">
+          <div class="so-for">${bi(b.forLabel, lang)}</div>
+          <div class="so-line"></div>
+          <div class="so-role">${bi(b.role, lang)}</div>
+        </div>
+        <div class="so-meta">
+          <div>${bi(b.place, lang)}</div>
+          <div>${bi(b.date, lang)}</div>
+          ${b.note ? `<div class="so-note">${bi(b.note, lang)}</div>` : ''}
+        </div>
       </div>`;
     case 'quote':
       return `<div class="blk quote" data-safe>
@@ -368,7 +382,7 @@ function renderSection(s, lang, num) {
     : lang === 'both'
       ? `<h2 class="sec-title">${esc(s.en)}</h2><div class="sec-title-hi">${esc(s.hi)}</div>`
       : `<h2 class="sec-title">${esc(s.en)}</h2>`;
-  return `<section class="sec" data-sec="${s.id}">
+  return `<section class="sec" data-sec="${s.id}"${s.breakBefore ? ' data-break-before="1"' : ''}>
     <div class="sec-head" data-safe>
       ${num ? `<div class="sec-num">${num}</div>` : `<div class="sec-num plain">§</div>`}
       <div class="sec-titles">${title}</div>
@@ -382,7 +396,7 @@ function renderSection(s, lang, num) {
 function renderClosing(lang) {
   const c = PROFILE_RENDER.closing;
   const lbl = (en, hi) => ui(en, hi, lang);
-  return `<section class="sec closing" data-sec="closing" data-safe>
+  return `<section class="sec closing" data-sec="closing" data-safe data-break-before>
     <img class="cl-logo" src="${logoImg}" alt="SSF" />
     <div class="cl-org-en">${esc(PROFILE_DOC.org.en)}</div>
     <div class="cl-org-hi">${esc(PROFILE_DOC.org.hi)}</div>
@@ -599,6 +613,7 @@ const STYLE = `
   table.t2 th:nth-child(1), table.t2 td:nth-child(1) { width: 30%; }
   table.t5 th, table.t5 td { font-size: 10px; }
   table.t5 th:nth-child(1), table.t5 td:nth-child(1) { width: 13%; }
+  .tablewrap > .block-label { padding: 8px 11px 0; }
   .table-note { font-size: 8.8px; color: ${MUTED}; padding: 7px 10px; background: ${SAND}; border-top: 1px solid ${LINE}; line-height: 1.5; }
   .table-note .para-text { font-size: 8.8px; color: ${MUTED}; text-align: left; }
   .table-note .hi-para { font-size: 8.4px; color: #6B7A86; padding-left: 0; border-left: 0; margin-top: 3px; }
@@ -615,6 +630,15 @@ const STYLE = `
   .card-badge { display: inline-block; font-size: 7.2px; font-weight: 800; letter-spacing: .1em;
     text-transform: uppercase; color: #7A5A14; background: #F6EBD2; border: 1px solid #E7D3A8;
     border-radius: 999px; padding: 2px 8px; margin-bottom: 5px; }
+
+  /* sign-off: a real signature block, no invented name */
+  .signoff { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px;
+    border-top: 1px solid ${LINE}; padding-top: 14px; }
+  .so-for { font-size: 10.4px; font-weight: 800; color: ${NAVY}; }
+  .so-line { height: 34px; border-bottom: 1px solid #9FB0BC; margin: 6px 0 5px; max-width: 240px; }
+  .so-role { font-size: 9.6px; font-weight: 700; color: ${MUTED}; text-transform: uppercase; letter-spacing: .08em; }
+  .so-meta { font-size: 10.2px; color: ${INK}; line-height: 1.7; text-align: right; }
+  .so-note { font-size: 8.8px; color: ${MUTED}; margin-top: 8px; line-height: 1.55; }
 
   /* press clippings — shown whole, on a paper mat, never cropped */
   .press-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -830,10 +854,21 @@ function safeBoundaries(host, scale) {
   // A short table stays whole: splitting a five-row table across pages strands
   // a row and repeats nothing, because the header lives only on page one. Only
   // long tables may break, and never immediately after their header row.
+  // The closing page is one composition (logo, statement, photo strip, contact
+  // grid, document strip): it may start a page but must never be cut.
+  content.querySelectorAll('section.closing').forEach((sec) => {
+    sec.querySelectorAll('.para-text, .hi-para, .cl-photo, .cl-cell').forEach(del);
+  });
   content.querySelectorAll('table').forEach((tbl) => {
     const rows = tbl.querySelectorAll('tbody tr');
     if (rows.length > 8) rows.forEach(add);
     if (rows[0]) del(rows[0]);
+  });
+  // A table and its source note are one unit. The note's inner paragraph is a
+  // valid line boundary, and breaking there strands the note alone at the top
+  // of the next page, separated from the figures it explains.
+  content.querySelectorAll('.table-note').forEach((note) => {
+    note.querySelectorAll('.para-text, .hi-para').forEach(del);
   });
   // A short callout or quote is one thought: never split it across a page, even
   // though its inner paragraphs are otherwise valid line boundaries.
