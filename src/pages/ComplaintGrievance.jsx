@@ -48,9 +48,31 @@ export default function ComplaintGrievance() {
     finally { setTracking(false); }
   };
 
-  return <main className="min-h-screen bg-[#F5F7FA] pb-16 pt-32 text-[#12345A]">
-    <section className="bg-[#12345A] text-white ssf-hero-top">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+  return <main className="min-h-screen bg-[#F5F7FA] pb-16 text-[#12345A]">
+    <section className="relative overflow-hidden bg-[#12345A] text-white ssf-hero-top">
+      <div className="absolute inset-0 z-0" aria-hidden="true">
+        <img
+          src="/images/real/complaint-box-2027.jpg"
+          alt=""
+          className="h-full w-full object-cover opacity-25 md:hidden"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 md:hidden" style={{ background: 'rgba(18,52,90,0.82)' }} />
+        {/* the copy owns the left half, so the box sits in its own panel on the right */}
+        <div className="absolute inset-y-0 right-0 hidden w-[46%] md:block">
+          <img
+            src="/images/real/complaint-box-2027.jpg"
+            alt=""
+            className="h-full w-full object-contain object-right"
+            fetchPriority="high"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(90deg,#12345A 0%,rgba(18,52,90,0.55) 28%,rgba(18,52,90,0) 62%)' }}
+          />
+        </div>
+      </div>
+      <div className="relative z-10 mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#F7A814]">Swastik Srijan Foundation Samiti</p>
         <h1 className="mt-3 text-3xl font-black sm:text-5xl ssf-hero-title">Complaint & Grievance Redressal</h1>
         <p className="mt-3 max-w-3xl text-lg text-white/85">शिकायत एवं शिकायत निवारण केंद्र</p>
