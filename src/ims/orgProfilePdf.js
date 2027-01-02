@@ -298,7 +298,7 @@ function renderBlock(b, lang) {
             <th>SHA-256</th>
           </tr></thead>
           <tbody>${b.items.map((d) => `<tr>
-            <td>${bi(d.title, lang)}<span class="doc-ref">${esc(d.reference)}</span><span class="doc-ref">${esc(d.access ? d.access[lang] || d.access.en : '')}</span></td>
+            <td><a class="doc-link" data-link="${esc(d.url)}">${bi(d.title, lang)}</a><span class="doc-ref">${esc(d.reference)}</span><span class="doc-ref">${esc(d.access ? d.access[lang] || d.access.en : '')}</span></td>
             <td>${bi(d.authority, lang)}</td>
             <td>${bi(d.validity, lang)}</td>
             <td><span class="hash">${esc(d.sha256.slice(0, 16))}</span></td>
@@ -763,6 +763,7 @@ const STYLE = `
   .doc-icon { color: ${GOLD}; font-weight: 800; font-size: 11px; }
   .doc-tag { font-size: 7.4px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em;
     color: ${GREEN}; background: ${SAND}; border-radius: 999px; padding: 2px 7px; text-align: right; }
+  .doc-link { color: inherit; text-decoration: none; }
   .doc-name { font-size: 10.2px; font-weight: 800; color: ${NAVY}; margin-top: 4px; }
   .doc-hi { font-size: 9px; color: ${MUTED}; font-family: 'SSFDevanagari','Mukta',sans-serif; }
   .doc-ref { display:block; font-size:5.5pt; color:#6b7a86; margin-top:1pt; }
@@ -1069,6 +1070,13 @@ function addLinkAnnotations(pdf, host, scale, pages, pageOffset) {
       acc = e;
     }
     if (!page) return;
+    // jsPDF writes a relative target as a /Launch file action, which no PDF
+    // viewer can follow (Acrobat and Chrome ask the reader to "allow" it and
+    // then open nothing). Resolve every target to an absolute https URL so the
+    // annotation is a /URI action.
+    const target = String(a.getAttribute('data-link') || '').trim();
+    if (!target) return;
+    const url = /^https?:\/\//i.test(target) ? target : `https://swastiksrijan.org${target.startsWith('/') ? '' : '/'}${target}`;
     // Horizontal position must follow the element's column, not a fixed margin:
     // multi-column link grids otherwise stack every annotation on the left edge,
     // so clicking one card opens another card's document.
@@ -1084,7 +1092,7 @@ function addLinkAnnotations(pdf, host, scale, pages, pageOffset) {
     const hMm = (hPx / scale) * (PAGE_W_MM / PAGE_W_PX);
     const wMm = (wPx / scale) * mmX;
     pdf.setPage(page + pageOffset);
-    pdf.link(localLeftMm, localTopMm, wMm, hMm, { url: a.getAttribute('data-link') });
+    pdf.link(localLeftMm, localTopMm, wMm, hMm, { url });
   });
 }
 
