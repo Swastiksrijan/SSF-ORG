@@ -5,7 +5,7 @@
 // had to correct at least once.
 //
 // To publish a sentence that trips a rule, add it verbatim to
-// scripts/claims-allowlist.txt with a reason. Nothing else bypasses the check.
+// scripts/claims-allowlist.md with a reason. Nothing else bypasses the check.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -67,7 +67,7 @@ function walk(target, out = []) {
   return out;
 }
 
-const allowPath = join(root, 'scripts/claims-allowlist.txt');
+const allowPath = join(root, 'scripts/claims-allowlist.md');
 const allow = [];
 if (existsSync(allowPath)) {
   for (const line of readFileSync(allowPath, 'utf8').split('\n')) {
@@ -101,7 +101,7 @@ if (found.length) {
     console.error(`  ${f.file}:${f.line}  [${f.rule.id}]  "${f.text}"`);
     console.error(`     ${f.rule.why}`);
   }
-  console.error('\nFix the sentence, or allow it in scripts/claims-allowlist.txt as:');
+  console.error('\nFix the sentence, or allow it in scripts/claims-allowlist.md as:');
   console.error('   <path> :: <exact text on that line> :: <who recorded it and where>');
   console.error('');
   process.exit(1);
