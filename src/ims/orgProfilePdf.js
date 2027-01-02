@@ -298,7 +298,7 @@ function renderBlock(b, lang) {
             <th>SHA-256</th>
           </tr></thead>
           <tbody>${b.items.map((d) => `<tr>
-            <td><a class="doc-link" data-link="${esc(d.url)}">${bi(d.title, lang)}</a><span class="doc-ref">${esc(d.reference)}</span><span class="doc-ref">${esc(d.access ? d.access[lang] || d.access.en : '')}</span></td>
+            <td><a class="doc-link" data-link="${esc(d.url)}">${bi(d.title, lang)}</a><span class="doc-ref">${esc(d.reference)}${d.access ? ` · ${esc(d.access[lang] || d.access.en)}` : ''}</span></td>
             <td>${bi(d.authority, lang)}</td>
             <td>${bi(d.validity, lang)}</td>
             <td><span class="hash">${esc(d.sha256.slice(0, 16))}</span></td>
@@ -873,6 +873,9 @@ function safeBoundaries(host, scale) {
   // Line-level boundaries, so an oversized block can still split cleanly.
   content.querySelectorAll('li, .para-text, .gal-item, .doc-card, .yr-chip, .fact, .toc-row, .tl-row, .step, .check-row')
     .forEach(add);
+  // A link grid is a set of peers, not a flow: cutting it leaves a stray row
+  // (a lone social link) alone on a page. Keep each grid on one page.
+  content.querySelectorAll('.link-row').forEach(del);
   // A short table stays whole: splitting a five-row table across pages strands
   // a row and repeats nothing, because the header lives only on page one. Only
   // long tables may break, and never immediately after their header row.
@@ -885,6 +888,12 @@ function safeBoundaries(host, scale) {
     const rows = tbl.querySelectorAll('tbody tr');
     if (rows.length > 8) rows.forEach(add);
     if (rows[0]) del(rows[0]);
+  });
+  // A split table is already cut into page-sized pieces that each repeat the
+  // header row. Cutting a piece again would separate its rows from that header,
+  // which is exactly what the split exists to prevent.
+  content.querySelectorAll('table.tbl-piece').forEach((tbl) => {
+    tbl.querySelectorAll('tbody tr').forEach(del);
   });
   // A table and its source note are one unit. The note's inner paragraph is a
   // valid line boundary, and breaking there strands the note alone at the top
@@ -925,6 +934,100 @@ function safeBoundaries(host, scale) {
   return [...pts].sort((a, b) => a - b);
 }
 
+// A table taller than a page is cut by the slicer, so the reader turns the page
+// and finds rows whose column names stayed behind. Split long tables into
+// page-sized pieces that each carry the header row and their own frame, and
+// start every piece after the first on a fresh page.
+function splitLongTables(host) {
+  const content = host.querySelector('.content');
+  if (!content) return;
+  content.querySelectorAll('table').forEach((table) => {
+    const block = table.closest('.tablewrap');
+    const box = block || table.parentElement;
+    if (!box) return;
+    const thead = table.querySelector('thead');
+    const rows = [...table.querySelectorAll('tbody > tr')];
+    if (rows.length < 2) return;
+    const boxH = box.getBoundingClientRect().height;
+    const overhead = boxH - table.getBoundingClientRect().height;
+    const pageCap = PAGE_BODY_PX * 0.97;
+    const headH = thead ? thead.getBoundingClientRect().height : 0;
+    const heights = rows.map((tr) => tr.getBoundingClientRect().height);
+    const total = heights.reduce((a, b) => a + b, 0);
+    const firstCap = Math.max(240, pageCap - headH - overhead);
+    const otherCap = Math.max(240, pageCap - headH);
+    if (total <= firstCap) return;
+    // Pages needed, then spread the rows evenly over them: filling each page to
+    // the brim leaves a four-row tail on a page of its own.
+    let pagesNeeded = 1;
+    let leftH = total - firstCap;
+    while (leftH > 0) { leftH -= otherCap; pagesNeeded += 1; }
+    const chunks = [];
+    let i = 0;
+    let restH = total;
+    for (let p = 0; p < pagesNeeded && i < rows.length; p += 1) {
+      const cap = p === 0 ? firstCap : otherCap;
+      const aim = Math.min(cap, restH / (pagesNeeded - p));
+      const chunk = [];
+      let used = 0;
+      while (i < rows.length) {
+        const h = heights[i];
+        if (chunk.length && used + h > aim) break;
+        chunk.push(rows[i]);
+        used += h;
+        restH -= h;
+        i += 1;
+      }
+      chunks.push(chunk);
+    }
+    while (i < rows.length) { chunks[chunks.length - 1].push(rows[i]); i += 1; }
+    if (chunks.length < 2) return;
+    const pieces = chunks.map((chunk) => {
+      const t = table.cloneNode(false);
+      t.classList.add('tbl-piece');
+      if (thead) t.appendChild(thead.cloneNode(true));
+      const tb = document.createElement('tbody');
+      chunk.forEach((tr) => tb.appendChild(tr.cloneNode(true)));
+      t.appendChild(tb);
+      return t;
+    });
+    table.replaceWith(pieces[0]);
+    let prev = box;
+    pieces.slice(1).forEach((piece) => {
+      const next = box.cloneNode(false);
+      next.setAttribute('data-break-before', '1');
+      next.appendChild(piece);
+      prev.after(next);
+      prev = next;
+    });
+  });
+}
+
+// A table that fits a page but not the rest of the page it starts on would be
+// cut, and its continuation would arrive without a header. Move such a table
+// (with its frame and note) to the next page instead. The plan shifts as blocks
+// move, so iterate until nothing more needs moving.
+function snapTablesToPages(host) {
+  const content = host.querySelector('.content');
+  if (!content) return;
+  const hostTop = host.getBoundingClientRect().top;
+  for (let pass = 0; pass < 6; pass += 1) {
+    const plan = planPages(host, 1);
+    let moved = false;
+    content.querySelectorAll('table').forEach((table) => {
+      const box = table.closest('.tablewrap') || table;
+      if (box.hasAttribute('data-break-before')) return;
+      const rect = box.getBoundingClientRect();
+      const top = Math.round(rect.top - hostTop);
+      const page = plan.pages.find(([a, b]) => top >= a && top < b);
+      if (!page) return;
+      const [a, b] = page;
+      if (top > a && b - top < rect.height + 24) { box.setAttribute('data-break-before', '1'); moved = true; }
+    });
+    if (!moved) return;
+  }
+}
+
 // Slice plan for the body: page ranges plus which section starts on which page.
 // Shared by the rasteriser and by the Contents page (which needs the numbers
 // before the canvas exists), so the printed numbers cannot drift from reality.
@@ -946,22 +1049,44 @@ function planPages(host, scale) {
     : [];
   const pageH = Math.round(PAGE_BODY_PX * scale);
   const minTail = Math.round(300 * scale); // a head + intro + first block must fit
-  const pages = [];
-  let y = 0;
-  while (y < total) {
-    let end = Math.min(y + pageH, total);
+  // Where one page ends if it is filled as far as its boundaries allow.
+  const pageEnd = (from) => {
+    let end = Math.min(from + pageH, total);
     if (end < total) {
-      const f = forced.find((b) => b > y && b < end);
-      const s = f == null ? secStarts.find((b) => b > y && b < end && end - b < minTail) : null;
+      const f = forced.find((b) => b > from && b < end);
+      const s = f == null ? secStarts.find((b) => b > from && b < end && end - b < minTail) : null;
       if (f != null) end = f;
       else if (s != null) end = s;
       else {
         let best = -1;
-        for (const b of bounds) { if (b > y && b <= end) best = b; else if (b > end) break; }
-        if (best > y) end = best;
+        for (const b of bounds) { if (b > from && b <= end) best = b; else if (b > end) break; }
+        if (best > from) end = best;
       }
     }
-    if (end <= y) end = Math.min(y + pageH, total);
+    return end <= from ? Math.min(from + pageH, total) : end;
+  };
+  const pages = [];
+  let y = 0;
+  while (y < total) {
+    let end = pageEnd(y);
+    // A page that leaves only a sliver for the next one (a lone callout, a
+    // single link grid) reads as a mistake. End this page a block earlier and
+    // let both blocks travel together.
+    if (end < total) {
+      const peek = pageEnd(end);
+      if (peek - end < pageH * 0.4) {
+        // Give the next page a useful share of this one: pick the boundary
+        // nearest to a fifth of a page before the greedy end.
+        const want = end - pageH * 0.22;
+        let prev = -1;
+        for (const b of bounds) {
+          if (b <= y + pageH * 0.45) continue;
+          if (b >= end) break;
+          if (prev < 0 || Math.abs(b - want) < Math.abs(prev - want)) prev = b;
+        }
+        if (prev > y + pageH * 0.45) end = prev;
+      }
+    }
     pages.push([y, end]);
     y = end;
   }
@@ -1145,6 +1270,8 @@ export async function buildProfilePdf({ lang = 'both', raster = 1.75, quality = 
     body = await mountHost(buildBodyHtml(lang));
     await ensureFonts();
     await preloadImages(body.host);
+    splitLongTables(body.host);
+    snapTablesToPages(body.host);
     const map = planPages(body.host, 1);
     fillTocPages(body.host, map);
     const coverCanvas = await rasterize(cover.host, raster);

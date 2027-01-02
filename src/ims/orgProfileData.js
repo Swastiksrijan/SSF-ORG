@@ -688,8 +688,8 @@ const SECTIONS = [
       { type: 'docRegister',
         label: T('Document room · integrity fingerprints', 'दस्तावेज़ कक्ष · अखंडता फिंगरप्रिंट'),
         intro: T(
-          'Each file above is published here with a SHA-256 fingerprint, computed from the file itself. Download a document, run a hash on it, and compare: if the fingerprints match, the file is byte-for-byte the one the Foundation published — nothing has been swapped or edited afterwards. The same list is available in machine-readable form at /profile/documents/register.json.',
-          'ऊपर का प्रत्येक दस्तावेज़ यहाँ उसकी SHA-256 फिंगरप्रिंट के साथ प्रकाशित है, जो फ़ाइल से ही निकाली गई है। दस्तावेज़ डाउनलोड कर उसका हैश निकालें और मिलाएँ: फिंगरप्रिंट मिलने का अर्थ है कि फ़ाइल ठीक वही है जो संस्था ने प्रकाशित की — बाद में उसे बदला या संशोधित नहीं किया गया। यही सूची /profile/documents/register.json पर मशीन-पठनीय रूप में भी उपलब्ध है।'),
+          'Each file above is published here with a SHA-256 fingerprint, computed from the file itself. To check one: download the document, run a hash on it — certutil -hashfile <file> SHA256 on Windows, shasum -a 256 <file> on macOS or Linux — and compare. If the fingerprints match, the file is byte-for-byte the one the Foundation published, with nothing swapped or edited afterwards. The same list is available in machine-readable form at /profile/documents/register.json.',
+          'ऊपर का प्रत्येक दस्तावेज़ यहाँ उसकी SHA-256 फिंगरप्रिंट के साथ प्रकाशित है, जो फ़ाइल से ही निकाली गई है। जाँचने के लिए: दस्तावेज़ डाउनलोड करें, उसका हैश निकालें — विंडोज़ पर certutil -hashfile <file> SHA256, मैकओएस या लिनक्स पर shasum -a 256 <file> — और मिलाएँ। फिंगरप्रिंट मिलने का अर्थ है कि फ़ाइल ठीक वही है जो संस्था ने प्रकाशित की, बाद में उसे बदला या संशोधित नहीं किया गया। यही सूची /profile/documents/register.json पर मशीन-पठनीय रूप में भी उपलब्ध है।'),
         items: DOC_REGISTER },
       { type: 'table',
         label: T('Access levels · nothing is password-locked', 'पहुँच स्तर · कोई दस्तावेज़ पासवर्ड से बंद नहीं'),
@@ -722,10 +722,6 @@ const SECTIONS = [
         text: T(
           'A password-protected certificate proves nothing to the person who asked for it: they cannot read it, cannot search it, and cannot tell whether the lock hides a different document. So nothing here is locked. Instead each file is published exactly as issued, and its SHA-256 fingerprint is printed beside it, so a partner can prove the copy they hold is the copy that was published. Where a person\u2019s own data would be exposed, the answer is a mask on that one block — not a lock on the whole file.',
           'पासवर्ड से बंद प्रमाणपत्र माँगने वाले के लिए कुछ सिद्ध नहीं करता: वह उसे पढ़ नहीं सकता, खोज नहीं सकता, और यह भी नहीं जान सकता कि ताले के पीछे कोई दूसरा दस्तावेज़ तो नहीं। इसलिए यहाँ कुछ भी बंद नहीं है। इसके स्थान पर प्रत्येक फ़ाइल जैसी जारी हुई वैसी ही प्रकाशित है, और उसके सामने उसकी SHA-256 फिंगरप्रिंट छपी है, जिससे साझेदार सिद्ध कर सके कि उसके पास की प्रति वही है जो प्रकाशित हुई। जहाँ किसी व्यक्ति का निजी डेटा उजागर होता, वहाँ उपाय उस एक भाग पर आवरण है — पूरी फ़ाइल पर ताला नहीं।') },
-      { type: 'callout', tone: 'muted', label: T('How to check a fingerprint in one minute', 'फिंगरप्रिंट एक मिनट में कैसे जाँचें'),
-        text: T(
-          'On Windows: certutil -hashfile <file> SHA256. On macOS or Linux: shasum -a 256 <file>. Compare the long string with the fingerprint printed beside that document. None of the documents below need a login, a Drive account or an email request.',
-          'विंडोज़ पर: certutil -hashfile <file> SHA256। मैकओएस या लिनक्स पर: shasum -a 256 <file>। प्राप्त लंबी संख्या की तुलना उस दस्तावेज़ के सामने छपी फिंगरप्रिंट से करें। नीचे के किसी दस्तावेज़ के लिए लॉगिन, ड्राइव खाता या ईमेल अनुरोध आवश्यक नहीं है।') },
       { type: 'callout', tone: 'muted', label: T('The three documents that stay on request, and why', 'तीन दस्तावेज़ जो अनुरोध पर रहते हैं, और क्यों'),
         text: T(
           'Every registration, approval, audit report and progress report above is public and needs no request. Three items are sent instead of posted: the registered Rules & Regulations (Niyamavali), the signed governing-body resolutions, and bank particulars. The first two are long internal documents that a partner usually reads once with the Secretary present; the third is withheld only because publishing account details invites payment fraud — it is sent to a verified CSR or grant team on their letterhead. Nothing else is held back, and nothing at all is locked.',
@@ -735,7 +731,7 @@ const SECTIONS = [
 
   // 16 ───────────────────────────────────────────────────────── ANNUAL REPORTS
   {
-    id: 'reports',
+    id: 'reports', breakBefore: true,
     en: 'Annual Reports', hi: 'वार्षिक प्रतिवेदन',
     intro: T(
       'Thirteen year-wise progress reports, 2013-14 to 2025-26. Each file is hosted on this site — not on an external drive — so the year you click, the fingerprint in section 16 and the file you receive are the same object.',
@@ -751,7 +747,7 @@ const SECTIONS = [
 
   // 17 ─────────────────────────────────────────────────────── CONTACT & PRESENCE
   {
-    id: 'contact',
+    id: 'contact', breakBefore: true,
     en: 'Contact & Presence', hi: 'संपर्क एवं उपस्थिति',
     intro: T('Reach the Foundation and follow its work.', 'संस्था से जुड़ें एवं उसके कार्य से जुड़े रहें।'),
     blocks: [
