@@ -250,10 +250,10 @@ export default function CampaignPage() {
       <section className=" relative flex min-h-[380px] items-center justify-center overflow-hidden bg-[#071B32] px-5 pb-14 pt-10 text-white md:min-h-[520px] ssf-hero-top">
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/real/ssf-classroom-2026-12.jpg"
-            alt="स्वास्तिक सृजन फाउंडेशन समिति — शिक्षा, स्वास्थ्य और आजीविका की पहल"
+            src="/gallery/ssf-nutrition-relief-collage-2026.webp"
+            alt="स्वास्तिक सृजन फाउंडेशन समिति — गाँव में बैठक, पोषण सामग्री वितरण और पौधरोपण"
             className="h-full w-full object-cover object-[center_42%] md:object-[center_35%]"
-            style={{ filter: "brightness(0.86) saturate(1.06) contrast(1.03)" }}
+            style={{ filter: "brightness(0.62) saturate(1.05) contrast(1.02)" }}
             fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#061627]/88 via-[#061627]/74 to-[#061627]/93" />

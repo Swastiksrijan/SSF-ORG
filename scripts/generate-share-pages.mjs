@@ -97,7 +97,7 @@ const pages = {
   '/Blog/learning-and-responsibility': ['Learning & Responsibility (सीख) | SSF Blog', 'Continuous learning, discipline, teamwork, leadership and responsibility in everyday life.', '/images/og-academy-2026-12.jpg'],
   '/Blog/public-awareness': ['Public Awareness / जन-जागरूकता | SSF Knowledge & Awareness', 'Responsible public-interest information, safety messages, campaigns and community participation.', '/images/real/community-education-meeting.jpg'],
   '/Media': ['Media Gallery | Swastik Srijan Foundation', 'Photos and videos from our programs, events and community impact work.', '/images/gallery.png'],
-  '/Campaign': ['दादर शिक्षा अभियान — दान करें, लाइव प्रगति देखें | SSF', 'हर बच्चे के लिए सीखना — दादर (रीवा) शिक्षा अभियान। लक्ष्य ₹1,00,000, लाइव प्रगति, रसीद और उपयोग रिपोर्ट। Support the Dadar education campaign; progress updates automatically as payments are verified.', '/images/share/campaign-hub.jpg'],
+  '/Campaign': ['दादर शिक्षा अभियान — दान करें, लाइव प्रगति देखें | SSF', 'हर बच्चे के लिए सीखना — दादर (रीवा) शिक्षा अभियान। लक्ष्य ₹1,00,000, लाइव प्रगति, रसीद और उपयोग रिपोर्ट। Support the Dadar education campaign; progress updates automatically as payments are verified.', '/images/og/campaign-2027.jpg'],
   '/Campaigns': ['Our Campaigns & Ways to Support | Swastik Srijan Foundation', 'Explore SSF campaigns in education, skills, women and child development, health, environment and rural livelihoods, with progress and ways to support each one.', '/images/share/campaign-hub.jpg', '/Campaign'],
   // One share URL per campaign area. The preview image is the SAME photograph the
   // card shows on /Campaign — a plain 1200x630 crop, no poster overlay — and the
