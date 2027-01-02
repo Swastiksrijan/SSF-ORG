@@ -34,6 +34,7 @@ import { Route as RegistrationDetailsRouteImport } from './routes/RegistrationDe
 import { Route as RefundPolicyRouteImport } from './routes/RefundPolicy'
 import { Route as RefundAndCancellationRouteImport } from './routes/RefundAndCancellation'
 import { Route as PrivacyPolicyRouteImport } from './routes/PrivacyPolicy'
+import { Route as PhotoConsentRouteImport } from './routes/PhotoConsent'
 import { Route as PartnerWithUsRouteImport } from './routes/PartnerWithUs'
 import { Route as PartnerOutreachRouteImport } from './routes/PartnerOutreach'
 import { Route as OurInitiativesRouteImport } from './routes/OurInitiatives'
@@ -281,6 +282,11 @@ const RefundAndCancellationRoute = RefundAndCancellationRouteImport.update({
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/PrivacyPolicy',
   path: '/PrivacyPolicy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhotoConsentRoute = PhotoConsentRouteImport.update({
+  id: '/PhotoConsent',
+  path: '/PhotoConsent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnerWithUsRoute = PartnerWithUsRouteImport.update({
@@ -954,6 +960,7 @@ export interface FileRoutesByFullPath {
   '/OurInitiatives': typeof OurInitiativesRoute
   '/PartnerOutreach': typeof PartnerOutreachRoute
   '/PartnerWithUs': typeof PartnerWithUsRoute
+  '/PhotoConsent': typeof PhotoConsentRoute
   '/PrivacyPolicy': typeof PrivacyPolicyRoute
   '/RefundAndCancellation': typeof RefundAndCancellationRoute
   '/RefundPolicy': typeof RefundPolicyRoute
@@ -1103,6 +1110,7 @@ export interface FileRoutesByTo {
   '/OurInitiatives': typeof OurInitiativesRoute
   '/PartnerOutreach': typeof PartnerOutreachRoute
   '/PartnerWithUs': typeof PartnerWithUsRoute
+  '/PhotoConsent': typeof PhotoConsentRoute
   '/PrivacyPolicy': typeof PrivacyPolicyRoute
   '/RefundAndCancellation': typeof RefundAndCancellationRoute
   '/RefundPolicy': typeof RefundPolicyRoute
@@ -1254,6 +1262,7 @@ export interface FileRoutesById {
   '/OurInitiatives': typeof OurInitiativesRoute
   '/PartnerOutreach': typeof PartnerOutreachRoute
   '/PartnerWithUs': typeof PartnerWithUsRoute
+  '/PhotoConsent': typeof PhotoConsentRoute
   '/PrivacyPolicy': typeof PrivacyPolicyRoute
   '/RefundAndCancellation': typeof RefundAndCancellationRoute
   '/RefundPolicy': typeof RefundPolicyRoute
@@ -1406,6 +1415,7 @@ export interface FileRouteTypes {
     | '/OurInitiatives'
     | '/PartnerOutreach'
     | '/PartnerWithUs'
+    | '/PhotoConsent'
     | '/PrivacyPolicy'
     | '/RefundAndCancellation'
     | '/RefundPolicy'
@@ -1555,6 +1565,7 @@ export interface FileRouteTypes {
     | '/OurInitiatives'
     | '/PartnerOutreach'
     | '/PartnerWithUs'
+    | '/PhotoConsent'
     | '/PrivacyPolicy'
     | '/RefundAndCancellation'
     | '/RefundPolicy'
@@ -1705,6 +1716,7 @@ export interface FileRouteTypes {
     | '/OurInitiatives'
     | '/PartnerOutreach'
     | '/PartnerWithUs'
+    | '/PhotoConsent'
     | '/PrivacyPolicy'
     | '/RefundAndCancellation'
     | '/RefundPolicy'
@@ -1856,6 +1868,7 @@ export interface RootRouteChildren {
   OurInitiativesRoute: typeof OurInitiativesRoute
   PartnerOutreachRoute: typeof PartnerOutreachRoute
   PartnerWithUsRoute: typeof PartnerWithUsRoute
+  PhotoConsentRoute: typeof PhotoConsentRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefundAndCancellationRoute: typeof RefundAndCancellationRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
@@ -2129,6 +2142,13 @@ declare module '@tanstack/react-router' {
       path: '/PrivacyPolicy'
       fullPath: '/PrivacyPolicy'
       preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/PhotoConsent': {
+      id: '/PhotoConsent'
+      path: '/PhotoConsent'
+      fullPath: '/PhotoConsent'
+      preLoaderRoute: typeof PhotoConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/PartnerWithUs': {
@@ -3072,6 +3092,7 @@ const rootRouteChildren: RootRouteChildren = {
   OurInitiativesRoute: OurInitiativesRoute,
   PartnerOutreachRoute: PartnerOutreachRoute,
   PartnerWithUsRoute: PartnerWithUsRoute,
+  PhotoConsentRoute: PhotoConsentRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefundAndCancellationRoute: RefundAndCancellationRoute,
   RefundPolicyRoute: RefundPolicyRoute,

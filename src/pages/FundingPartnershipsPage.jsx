@@ -59,7 +59,7 @@ export default function FundingPartnershipsPage() {
           </div>
         </div>
         <div className="mt-14 grid gap-3 sm:grid-cols-3">
-          {[[ "2013", "Foundation journey" ],[ "Rewa, MP", "Grassroots focus" ],[ "Pan-India", "Long-term ambition" ]].map(([v,l])=><div key={l} className="rounded-2xl border border-white/15 bg-white/10 p-5"><div className="text-2xl font-black text-[#ffb347]">{v}</div><div className="mt-1 text-sm text-white/75">{l}</div></div>)}
+          {[[ "2013", "Foundation journey" ],[ "Rewa, MP", "Grassroots focus" ],[ "All India", "Registered work area" ]].map(([v,l])=><div key={l} className="rounded-2xl border border-white/15 bg-white/10 p-5"><div className="text-2xl font-black text-[#ffb347]">{v}</div><div className="mt-1 text-sm text-white/75">{l}</div></div>)}
         </div>
       </div>
     </section>

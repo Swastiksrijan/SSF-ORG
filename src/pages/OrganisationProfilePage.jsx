@@ -324,6 +324,42 @@ function Block({ b, lang }) {
           </div>
         </div>
       );
+    case 'docRegister':
+      return (
+        <div className="mt-6">
+          {b.label && <p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">{bi(b.label, lang)}</p>}
+          {b.intro && <p className="mt-2 max-w-3xl text-[13px] leading-7 text-[#53616C]">{bi(b.intro, lang)}</p>}
+          <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr className="bg-[#F6F3EC] text-[10px] font-black uppercase tracking-[.14em] text-[#176447]">
+                  <th className="px-3 py-2">{lang === 'hi' ? 'दस्तावेज़' : 'Document'}</th>
+                  <th className="px-3 py-2">{lang === 'hi' ? 'जारीकर्ता' : 'Issued by'}</th>
+                  <th className="px-3 py-2">{lang === 'hi' ? 'वैधता' : 'Validity'}</th>
+                  <th className="px-3 py-2">SHA-256</th>
+                </tr>
+              </thead>
+              <tbody>
+                {b.items.map((d, n) => (
+                  <tr key={n} className="border-t border-slate-200 align-top">
+                    <td className="px-3 py-2.5">
+                      <a href={d.url} target="_blank" rel="noreferrer" className="text-[12.5px] font-black text-[#12345A] hover:text-[#176447]">
+                        {bi(d.title, lang)}
+                      </a>
+                      <p className="mt-0.5 text-[10.5px] font-semibold text-slate-500">{d.reference} · {(d.bytes / 1024 / 1024).toFixed(2)} MB</p>
+                    </td>
+                    <td className="px-3 py-2.5 text-[11.5px] text-[#53616C]">{bi(d.authority, lang)}</td>
+                    <td className="px-3 py-2.5 text-[11.5px] text-[#53616C]">{bi(d.validity, lang)}</td>
+                    <td className="px-3 py-2.5">
+                      <code title={d.sha256} className="whitespace-nowrap font-mono text-[10.5px] text-[#176447]">{d.sha256.slice(0, 12)}…</code>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      );
     case 'contents':
       return null; // the web edition has a sticky section index instead
     default:

@@ -18,6 +18,7 @@
 // Contents are measured at render time, so a new section never needs a manual
 // page-number edit.
 import { CONTACT_INFO } from '../config/contact';
+import { DOC_REGISTER } from './docRegister.generated';
 
 const P = { en: 'Swastik Srijan Foundation Samiti', hi: 'स्वास्तिक सृजन फाउंडेशन समिति' };
 const T = (en, hi) => ({ en, hi });
@@ -56,13 +57,13 @@ const HERO = [
 // Each entry maps to ONE specific document only — never a fallback URL, so a
 // reader is never sent to the wrong document.
 const PUB_DOCS = [
-  { name: T('Registration Certificate', 'पंजीकरण प्रमाणपत्र'), tag: T('Registered · 2013', 'पंजीकृत · 2013'), url: 'https://drive.google.com/file/d/1mvFn14TYtG-tiiE5_spHrUClTls1-Ii-/view?usp=sharing' },
-  { name: T('12AB Registration', '12AB पंजीकरण'), tag: T('Registered', 'पंजीकृत'), url: 'https://drive.google.com/file/d/1MVtgKePT2WNTSrF1vrjrDIdrCZ6HaNrS/view?usp=drivesdk' },
-  { name: T('80G Approval', '80G अनुमोदन'), tag: T('Provisional · up to AY 2026-27', 'अस्थायी · निर्धारण वर्ष 2026-27 तक'), url: 'https://drive.google.com/file/d/1uUAQuXCkz6H_sEJGgDvSx2Gj_PsIIVvB/view?usp=drivesdk' },
-  { name: T('CSR-1 Registration (MCA)', 'सीएसआर-1 पंजीकरण (एमसीए)'), tag: T('Registered', 'पंजीकृत'), url: 'https://drive.google.com/file/d/1LdL8_IC3K6f4ZEddb68ki_393QkIBvcX/view?usp=drivesdk' },
-  { name: T('NGO Darpan', 'एनजीओ दर्पण'), tag: T('Active', 'सक्रिय'), url: 'https://drive.google.com/file/d/15OX155DuYsymGQmEKCcoux1FGES_DSLH/view?usp=sharing' },
+  { name: T('Registration Certificate', 'पंजीकरण प्रमाणपत्र'), tag: T('Registered · 2013', 'पंजीकृत · 2013'), url: '/profile/documents/legal/SSF-Society-Registration-2013.pdf' },
+  { name: T('12AB Registration', '12AB पंजीकरण'), tag: T('Registered', 'पंजीकृत'), url: '/profile/documents/legal/SSF-12AB-Registration.pdf' },
+  { name: T('80G Approval', '80G अनुमोदन'), tag: T('Provisional · up to AY 2026-27', 'अस्थायी · निर्धारण वर्ष 2026-27 तक'), url: '/profile/documents/legal/SSF-80G-Provisional-Approval.pdf' },
+  { name: T('CSR-1 Registration (MCA)', 'सीएसआर-1 पंजीकरण (एमसीए)'), tag: T('Registered', 'पंजीकृत'), url: '/profile/documents/legal/SSF-CSR1-MCA-Registration.pdf' },
+  { name: T('NGO Darpan', 'एनजीओ दर्पण'), tag: T('Active', 'सक्रिय'), url: '/profile/documents/legal/SSF-NGO-Darpan.pdf' },
   { name: T('Audited Accounts · FY 2025-26', 'लेखा-परीक्षित खाते · वित्त वर्ष 2025-26'), tag: T('CA-signed · UDIN 26447133DYFGHU7036', 'सीए-हस्ताक्षरित · यूडीआईएन 26447133DYFGHU7036'), url: '/profile/documents/audit/SSF-Audit-Report_FY-2025-2026.pdf' },
-  { name: T('PAN Verification', 'पैन सत्यापन'), tag: T('Verified', 'सत्यापित'), url: 'https://drive.google.com/file/d/1RkC1uHQRBSBqTbUv_H20Ri0sgcQ2zlmT/view?usp=sharing' },
+  { name: T('PAN Verification', 'पैन सत्यापन'), tag: T('Verified', 'सत्यापित'), url: '/profile/documents/legal/SSF-PAN-Verification.pdf' },
 ];
 
 // Every audited year, hosted on this site. The CSR team opens the CA-signed
@@ -502,7 +503,7 @@ const SECTIONS = [
       // reads the two together: who decides, and where a complaint goes.
       { type: 'kv', label: T('Accountability & public policies', 'उत्तरदायित्व एवं सार्वजनिक नीतियाँ'), rows: [
         kv('Grievance & complaints', 'शिकायत एवं निवारण', 'Any person may file a complaint through the public grievance page; every complaint is acknowledged and tracked to closure.', 'कोई भी व्यक्ति सार्वजनिक शिकायत पृष्ठ से शिकायत दर्ज कर सकता है; प्रत्येक शिकायत की पावती दी जाती है और निस्तारण तक निगरानी की जाती है।'),
-        kv('Photo consent', 'छायाचित्र सहमति', 'Photographs of children are published only with a parent’s or guardian’s consent. Anyone shown may ask for removal at info@swastiksrijan.org and the photograph is removed within seven days.', 'बच्चों के छायाचित्र केवल माता-पिता या संरक्षक की सहमति से प्रकाशित किए जाते हैं। चित्रित कोई भी व्यक्ति info@swastiksrijan.org पर हटाने का अनुरोध कर सकता है और छायाचित्र सात दिनों में हटा दिया जाता है।'),
+        kv('Photo consent', 'छायाचित्र सहमति', 'Photographs of children are published only with a parent’s or guardian’s consent, recorded on a numbered slip. Consent can be given, withdrawn or a photograph’s removal requested on the photo consent page; removal happens within seven days.', 'बच्चों के छायाचित्र केवल माता-पिता या संरक्षक की सहमति से, क्रमांकित पर्ची पर दर्ज करके प्रकाशित किए जाते हैं। सहमति देना, वापस लेना अथवा छायाचित्र हटाने का अनुरोध छायाचित्र सहमति पृष्ठ पर किया जा सकता है; छायाचित्र सात दिनों में हटा दिया जाता है।'),
         kv('Privacy policy', 'गोपनीयता नीति', 'Published on this website and applied to every form, donation and application.', 'इस वेबसाइट पर प्रकाशित तथा प्रत्येक फॉर्म, दान एवं आवेदन पर लागू।'),
         kv('Donation & refund policy', 'दान एवं वापसी नीति', 'Published, with the conditions under which a donation is refunded.', 'प्रकाशित, उन शर्तों सहित जिनके अंतर्गत दान वापस किया जाता है।'),
         kv('Terms of use', 'उपयोग की शर्तें', 'Published on this website.', 'इस वेबसाइट पर प्रकाशित।'),
@@ -511,6 +512,7 @@ const SECTIONS = [
         { label: 'Privacy policy', url: '/privacy-policy.html' },
         { label: 'Donation & refund policy', url: '/donation-refund-policy.html' },
         { label: 'Terms of use', url: '/terms-of-use.html' },
+        { label: 'Photo consent & removal', url: '/PhotoConsent' },
         { label: 'File a grievance', url: '/ComplaintGrievance' },
         { label: 'Public transparency page', url: '/transparency.html' },
       ] },
@@ -675,6 +677,16 @@ const SECTIONS = [
           'Swastik Srijan Foundation Samiti maintains documented records relating to governance, programmes, finances and statutory/compliance matters, subject to applicable requirements and periodic updating.',
           'स्वास्तिक सृजन फाउंडेशन समिति शासन, कार्यक्रम, वित्त एवं सांविधिक/अनुपालन संबंधी प्रलेखित अभिलेख संधारित करती है, जो प्रचलित अपेक्षाओं एवं आवधिक अद्यतन के अधीन हैं।') },
       { type: 'docCards', label: T('Public Documents', 'सार्वजनिक दस्तावेज़'), items: PUB_DOCS },
+      { type: 'docRegister',
+        label: T('Document room · integrity fingerprints', 'दस्तावेज़ कक्ष · अखंडता फिंगरप्रिंट'),
+        intro: T(
+          'Each file above is published here with a SHA-256 fingerprint, computed from the file itself. Download a document, run a hash on it, and compare: if the fingerprints match, the file is byte-for-byte the one the Foundation published — nothing has been swapped or edited afterwards. The same list is available in machine-readable form at /profile/documents/register.json.',
+          'ऊपर का प्रत्येक दस्तावेज़ यहाँ उसकी SHA-256 फिंगरप्रिंट के साथ प्रकाशित है, जो फ़ाइल से ही निकाली गई है। दस्तावेज़ डाउनलोड कर उसका हैश निकालें और मिलाएँ: फिंगरप्रिंट मिलने का अर्थ है कि फ़ाइल ठीक वही है जो संस्था ने प्रकाशित की — बाद में उसे बदला या संशोधित नहीं किया गया। यही सूची /profile/documents/register.json पर मशीन-पठनीय रूप में भी उपलब्ध है।'),
+        items: DOC_REGISTER },
+      { type: 'callout', tone: 'muted', label: T('How to check a fingerprint in one minute', 'फिंगरप्रिंट एक मिनट में कैसे जाँचें'),
+        text: T(
+          'On Windows: certutil -hashfile <file> SHA256. On macOS or Linux: shasum -a 256 <file>. Compare the long string with the fingerprint printed beside that document. None of the documents below need a login, a Drive account or an email request.',
+          'विंडोज़ पर: certutil -hashfile <file> SHA256। मैकओएस या लिनक्स पर: shasum -a 256 <file>। प्राप्त लंबी संख्या की तुलना उस दस्तावेज़ के सामने छपी फिंगरप्रिंट से करें। नीचे के किसी दस्तावेज़ के लिए लॉगिन, ड्राइव खाता या ईमेल अनुरोध आवश्यक नहीं है।') },
       { type: 'callout', tone: 'muted', label: T('Nothing here is withheld behind a request', 'यहाँ कोई दस्तावेज़ अनुरोध के पीछे नहीं छिपाया गया'),
         text: T(
           'Every document listed above opens the actual official file — the same links that are published on the website. The only documents provided on request are those that cannot be posted publicly (blank cheque details, bank account particulars and personal identifiers), or a document that is not yet scanned. If any link fails, write to info@swastiksrijan.org and the file will be sent, normally within two working days.',

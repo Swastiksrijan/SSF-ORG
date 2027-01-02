@@ -8,7 +8,7 @@ const { databaseUnavailableResponse } = require('../services/dbHealth');
 
 const router = express.Router();
 const attempts = new Map();
-const categories = new Set(['service', 'staff', 'volunteer', 'donation', 'website', 'programme', 'safety', 'other']);
+const categories = new Set(['service', 'staff', 'volunteer', 'donation', 'website', 'programme', 'safety', 'other', 'photo_consent', 'photo_removal']);
 const statuses = new Set(['received', 'under_review', 'awaiting_information', 'resolved', 'closed']);
 const clean = (v, max) => String(v || '').trim().slice(0, max);
 const adminOnly = (req, res, next) => {

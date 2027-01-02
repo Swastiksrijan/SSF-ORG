@@ -36,7 +36,7 @@ export const JOURNEY_POSTS = [
     title: { en: 'Roots in Rewa, Reach Across India', hi: 'जड़ें रीवा में, पहुँच पूरे भारत में' },
     short: { en: 'The Foundation began in a small district of Madhya Pradesh but kept its vision open for all of India.', hi: 'संस्था की शुरुआत मध्य प्रदेश के एक छोटे जिले से हुई, पर दृष्टि पूरे भारत के लिए खुली रही।' },
     full: {
-      en: `Registration in Rewa gave the Foundation its roots — a place, a family of volunteers and a promise. But the need for education, health and awareness is not limited to one district.\n\nSo from the very beginning the operational scope was kept Pan-India. Wherever a child needed a classroom, wherever a family needed health support, wherever a community needed guidance, the Foundation wanted to be able to reach.`,
+      en: `Registration in Rewa gave the Foundation its roots — a place, a family of volunteers and a promise. But the need for education, health and awareness is not limited to one district.\n\nSo from the very beginning the memorandum kept the whole country in view, even though the work began in Rewa. Wherever a child needed a classroom, wherever a family needed health support, wherever a community needed guidance, the Foundation wanted to be able to reach.`,
       hi: `रीवा में पंजीयन ने संस्था को जड़ें दीं — एक स्थान, स्वयंसेवकों का परिवार और एक वचन। पर शिक्षा, स्वास्थ्य और जागरूकता की आवश्यकता एक जिले तक सीमित नहीं है।\n\nइसलिए शुरुआत से ही कार्यक्षेत्र पूरे भारत के लिए खुला रखा गया। जहाँ किसी बच्चे को कक्षा चाहिए, किसी परिवार को स्वास्थ्य सहयोग, किसी समुदाय को मार्गदर्शन — संस्था वहाँ पहुँचना चाहती थी।`,
     },
   },
@@ -294,7 +294,7 @@ export const JOURNEY_POSTS = [
     id: 'j2026b', year: 2026, date: '2026', category: 'community',
     image: '/images/community-team-group.webp',
     title: { en: 'A Journey That Continues', hi: 'एक यात्रा जो जारी है' },
-    short: { en: 'From a single registration to a Pan-India mission — with people always at the centre.', hi: 'एक पंजीयन से पूरे भारत के मिशन तक — हमेशा लोगों को केंद्र में रखते हुए।' },
+    short: { en: 'From a single registration to an all-India mission — with people always at the centre.', hi: 'एक पंजीयन से पूरे भारत के मिशन तक — हमेशा लोगों को केंद्र में रखते हुए।' },
     full: {
       en: `From a registration in Rewa to a shared mission across India, the Foundation's journey has been built on the trust of ordinary people doing extraordinary service.\n\nThe road ahead is long, but the promise stays the same: serve with dignity, work with accountability, and help every person rise.`,
       hi: `रीवा के एक पंजीयन से पूरे भारत के साझा मिशन तक, संस्था की यात्रा साधारण लोगों के असाधारण सेवा-भाव के भरोसे पर बनी है।\n\nआगे की राह लंबी है, पर वचन वही है: गरिमा के साथ सेवा, जवाबदेही के साथ कार्य, और हर व्यक्ति को आगे बढ़ाने में सहायता।`,

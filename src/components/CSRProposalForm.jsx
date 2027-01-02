@@ -9,7 +9,7 @@ const initialForm = {
   countryCode: "+91",
   phone: "",
   interestArea: "Multiple / cross-sector",
-  geography: "Pan-India / open to suggestions",
+  geography: "Rewa district, Delhi-NCR, or the partner's location",
   proposal: "",
 };
 
@@ -86,7 +86,7 @@ export default function CSRProposalForm() {
         </Select>
       </Field>
       <Field label="Preferred Project Geography">
-        <Input name="geography" value={form.geography} onChange={update} placeholder="Any Indian state, Union Territory, district or Pan-India" />
+        <Input name="geography" value={form.geography} onChange={update} placeholder="Any Indian state, Union Territory or district" />
       </Field>
       <Field label="Proposal / Requirement" required><Textarea name="proposal" value={form.proposal} onChange={update} rows={4} placeholder="Tell us about your CSR proposal, collaboration or requirement." /></Field>
       <FormNote>SSF may explore suitable projects across India, subject to registered objects, project feasibility, local permissions, available resources and applicable CSR law. This is an enquiry, not a confirmed partnership or funding approval.</FormNote>

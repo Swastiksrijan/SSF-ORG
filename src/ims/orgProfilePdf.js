@@ -286,6 +286,25 @@ function renderBlock(b, lang) {
           <div class="doc-open">${lang === 'hi' ? 'दस्तावेज़ देखें' : 'View document'} →</div>
         </a>`).join('')}</div>
       </div>`;
+    case 'docRegister':
+      return `<div class="blk tablewrap" data-safe>
+        ${b.label ? `<div class="block-label">${bi(b.label, lang)}</div>` : ''}
+        ${b.intro ? `<div class="table-note">${prose(b.intro, lang)}</div>` : ''}
+        <table class="t4">
+          <thead><tr>
+            <th>${ui('Document', 'दस्तावेज़', lang)}</th>
+            <th>${ui('Issued by', 'जारीकर्ता', lang)}</th>
+            <th>${ui('Validity', 'वैधता', lang)}</th>
+            <th>SHA-256</th>
+          </tr></thead>
+          <tbody>${b.items.map((d) => `<tr>
+            <td>${bi(d.title, lang)}<span class="doc-ref">${esc(d.reference)}</span></td>
+            <td>${bi(d.authority, lang)}</td>
+            <td>${bi(d.validity, lang)}</td>
+            <td><span class="hash">${esc(d.sha256.slice(0, 16))}</span></td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>`;
     case 'signature':
       // Intentionally not used: this is a professional institutional profile,
       // not a signed certificate — no Authorised Signatory / seal block.
@@ -746,7 +765,9 @@ const STYLE = `
     color: ${GREEN}; background: ${SAND}; border-radius: 999px; padding: 2px 7px; text-align: right; }
   .doc-name { font-size: 10.2px; font-weight: 800; color: ${NAVY}; margin-top: 4px; }
   .doc-hi { font-size: 9px; color: ${MUTED}; font-family: 'SSFDevanagari','Mukta',sans-serif; }
-  .doc-open { font-size: 8.4px; font-weight: 700; color: ${GREEN}; margin-top: 4px; }
+  .doc-ref { display:block; font-size:5.5pt; color:#6b7a86; margin-top:1pt; }
+.hash { font-family: ui-monospace, Menlo, monospace; font-size:6pt; letter-spacing:0.2pt; }
+.doc-open { font-size: 8.4px; font-weight: 700; color: ${GREEN}; margin-top: 4px; }
 
   /* income vs expenditure bars */
   .fin { border: 1px solid ${LINE}; border-radius: 10px; background: #FDFCF9; padding: 9px 12px 7px; }
