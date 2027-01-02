@@ -78,20 +78,20 @@ const AUDIT_DOCS = [
 
 // Year-wise annual (progress) reports. Each year links ONLY to its own report.
 const ANNUAL_REPORTS = [
-  ['2013–14', 'https://drive.google.com/file/d/1dRT8fkKgxHhPdiiiHmz8DA0ZSUYWTDDi/view?usp=drivesdk'],
-  ['2014–15', 'https://drive.google.com/file/d/1D1Ak2S__z4yrZQ4ctR0qczBHdJtBcGkm/view?usp=drivesdk'],
-  ['2015–16', 'https://drive.google.com/file/d/1JxbRRc3v-LAy-iBeDVO11nPuYmedy_76/view?usp=drivesdk'],
-  ['2016–17', 'https://drive.google.com/file/d/1A75HkUwGyTAUzS2IrtJgv3zByw6OyrKK/view?usp=drivesdk'],
-  ['2017–18', 'https://drive.google.com/file/d/1JlFCdN7dGRLAK3NXZa1WlaRV6PBRjSaJ/view?usp=drivesdk'],
-  ['2018–19', 'https://drive.google.com/file/d/1u_ewjd6MUhARR_g35PRCQQX12TpmZd_F/view?usp=drivesdk'],
-  ['2019–20', 'https://drive.google.com/file/d/1ogaIch6vpZXL7SDGRYokdm0ARdzif5Od/view?usp=drivesdk'],
+  ['2013–14', '/profile/documents/reports/SSF-Annual-Report-FY-2013-14.pdf'],
+  ['2014–15', '/profile/documents/reports/SSF-Annual-Report-FY-2014-15.pdf'],
+  ['2015–16', '/profile/documents/reports/SSF-Annual-Report-FY-2015-16.pdf'],
+  ['2016–17', '/profile/documents/reports/SSF-Annual-Report-FY-2016-17.pdf'],
+  ['2017–18', '/profile/documents/reports/SSF-Annual-Report-FY-2017-18.pdf'],
+  ['2018–19', '/profile/documents/reports/SSF-Annual-Report-FY-2018-19.pdf'],
+  ['2019–20', '/profile/documents/reports/SSF-Annual-Report-FY-2019-20.pdf'],
   // 2020–21 was the "Annual Progress & Community Service Report" (COVID-19 year).
-  ['2020–21', 'https://drive.google.com/file/d/1osL_PaieAjLxLPK9lX52aNj4Gk51jgBg/view?usp=drivesdk'],
-  ['2021–22', 'https://drive.google.com/file/d/1FolHQb41PjtJDbbJxDK4tz8xgEgh2744/view?usp=drivesdk'],
-  ['2022–23', 'https://drive.google.com/file/d/19aC8NZ0q0-yjUxhOgJLzQFES7IIrh4tq/view?usp=drivesdk'],
-  ['2023–24', 'https://drive.google.com/file/d/18U4BtmY2N7nBC7mVUZ__UEzit1Lx2kUA/view?usp=drivesdk'],
-  ['2024–25', 'https://drive.google.com/file/d/1CymtYEy3BiUOpUn-enpIqyrsMbqunkRm/view?usp=drivesdk'],
-  ['2025–26', 'https://drive.google.com/file/d/1tftxk1SfpHwMSifNUhnxeenw7dfizjDW/view?usp=drivesdk'],
+  ['2020–21', '/profile/documents/reports/SSF-Annual-Report-FY-2020-21.pdf'],
+  ['2021–22', '/profile/documents/reports/SSF-Annual-Report-FY-2021-22.pdf'],
+  ['2022–23', '/profile/documents/reports/SSF-Annual-Report-FY-2022-23.pdf'],
+  ['2023–24', '/profile/documents/reports/SSF-Annual-Report-FY-2023-24.pdf'],
+  ['2024–25', '/profile/documents/reports/SSF-Annual-Report-FY-2024-25.pdf'],
+  ['2025–26', '/profile/documents/reports/SSF-Annual-Report-FY-2025-26.pdf'],
 ].map(([year, url]) => ({ year, url }));
 
 // Audited financial summary — transcribed from the CA-signed Income &
@@ -676,6 +676,14 @@ const SECTIONS = [
         text: T(
           'Swastik Srijan Foundation Samiti maintains documented records relating to governance, programmes, finances and statutory/compliance matters, subject to applicable requirements and periodic updating.',
           'स्वास्तिक सृजन फाउंडेशन समिति शासन, कार्यक्रम, वित्त एवं सांविधिक/अनुपालन संबंधी प्रलेखित अभिलेख संधारित करती है, जो प्रचलित अपेक्षाओं एवं आवधिक अद्यतन के अधीन हैं।') },
+      { type: 'facts', items: [
+        { value: T(String(DOC_REGISTER.length), String(DOC_REGISTER.length)), label: T('Documents published', 'प्रकाशित दस्तावेज़') },
+        { value: T(String(DOC_REGISTER.length), String(DOC_REGISTER.length)), label: T('SHA-256 fingerprints', 'SHA-256 फिंगरप्रिंट') },
+        { value: T('0', '0'), label: T('Behind a login', 'लॉगिन के पीछे') },
+        { value: T('3', '3'), label: T('Sent on request', 'अनुरोध पर भेजे जाते') },
+        { value: T('13', '13'), label: T('Years of annual reports', 'वर्षों के वार्षिक प्रतिवेदन') },
+        { value: T('5', '5'), label: T('Years of audited accounts', 'वर्षों के लेखा-परीक्षित खाते') },
+      ] },
       { type: 'docCards', label: T('Public Documents', 'सार्वजनिक दस्तावेज़'), items: PUB_DOCS },
       { type: 'docRegister',
         label: T('Document room · integrity fingerprints', 'दस्तावेज़ कक्ष · अखंडता फिंगरप्रिंट'),
@@ -694,7 +702,7 @@ const SECTIONS = [
           [
             T('Open — as issued', 'खुला — जैसा जारी'),
             T('Opens, prints and can be hashed by anyone on any device, with no login, no Drive account and no email request. Every document in this profile is published this way.', 'किसी भी व्यक्ति, किसी भी डिवाइस पर खुलता, छपता एवं हैश हो सकता है — बिना लॉगिन, बिना ड्राइव खाता, बिना ईमेल अनुरोध। इस परिचय का प्रत्येक दस्तावेज़ इसी प्रकार प्रकाशित है।'),
-            T('12 of 12 documents', '12 में से 12 दस्तावेज़'),
+            T(`${DOC_REGISTER.length} of ${DOC_REGISTER.length} documents`, `${DOC_REGISTER.length} में से ${DOC_REGISTER.length} दस्तावेज़`),
           ],
           [
             T('Open — masked copy', 'खुला — छिपायी प्रति'),
@@ -729,7 +737,9 @@ const SECTIONS = [
   {
     id: 'reports',
     en: 'Annual Reports', hi: 'वार्षिक प्रतिवेदन',
-    intro: T('Year-wise progress reports, each linked to its own official document.', 'वर्षानुसार प्रगति प्रतिवेदन, प्रत्येक अपने आधिकारिक दस्तावेज़ से लिंकित।'),
+    intro: T(
+      'Thirteen year-wise progress reports, 2013-14 to 2025-26. Each file is hosted on this site — not on an external drive — so the year you click, the fingerprint in section 16 and the file you receive are the same object.',
+      'वर्षानुसार तेरह प्रगति प्रतिवेदन, 2013-14 से 2025-26। प्रत्येक फ़ाइल इसी साइट पर रखी है — किसी बाहरी ड्राइव पर नहीं — इसलिए जिस वर्ष पर आप क्लिक करते हैं, खंड 16 की फिंगरप्रिंट और आपको मिलने वाली फ़ाइल, तीनों एक ही हैं।'),
     blocks: [
       { type: 'years', items: ANNUAL_REPORTS },
       { type: 'callout', tone: 'accent', label: T('Audited statements, every year since 2013-14', '2013-14 से प्रत्येक वर्ष के लेखा-परीक्षित विवरण'),

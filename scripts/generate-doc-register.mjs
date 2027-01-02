@@ -120,6 +120,25 @@ const DOCS = [
   },
 ];
 
+// Annual progress reports 2013-14 → 2025-26. These used to sit on an external
+// drive, which meant the link in the profile and the file a partner received
+// were two different objects. They are hosted here so the year link, the
+// fingerprint and the file are one and the same.
+const REPORT_YEARS = [
+  '2013-14', '2014-15', '2015-16', '2016-17', '2017-18', '2018-19', '2019-20',
+  '2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26',
+];
+for (const fy of REPORT_YEARS) {
+  DOCS.push({
+    file: `profile/documents/reports/SSF-Annual-Report-FY-${fy}.pdf`,
+    title: { en: `Annual report · FY ${fy}`, hi: `वार्षिक प्रतिवेदन · वित्त वर्ष ${fy}` },
+    authority: { en: 'Swastik Srijan Foundation Samiti', hi: 'स्वास्तिक सृजन फाउंडेशन समिति' },
+    reference: `FY ${fy}`,
+    validity: { en: 'Published', hi: 'प्रकाशित' },
+    access: OPEN,
+  });
+}
+
 const rows = [];
 for (const doc of DOCS) {
   const abs = join(base, doc.file);

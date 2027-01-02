@@ -1,29 +1,36 @@
 // Statutory documents and year-wise annual reports, shared by the
 // Transparency page and the homepage accountability block so the two can
-// never drift apart. Links point at the Foundation's own record copies.
+// never drift apart.
+//
+// Every href points at a file hosted on this site under /profile/documents/ —
+// the same file that carries a SHA-256 fingerprint in the Organisation Profile
+// document room. Nothing here is a drive link or a request-only copy: a proof a
+// visitor cannot open is not a proof. The 80G entry states the provisional
+// approval exactly as the Income Tax Department issued it, because a
+// provisional approval is not a final one.
 
 export const publicDocuments = [
-    { title: "Registration / Legal Identity", hindi: "पंजीकरण एवं कानूनी पहचान", status: "Registered Since 2013", description: "Official registration record of Swastik Srijan Foundation Samiti.", href: "https://drive.google.com/file/d/1mvFn14TYtG-tiiE5_spHrUClTls1-Ii-/view?usp=sharing" },
-    { title: "12AB Registration", hindi: "12AB पंजीकरण", status: "Registered", description: "Income Tax statutory registration record available for public verification.", href: "https://drive.google.com/file/d/1MVtgKePT2WNTSrF1vrjrDIdrCZ6HaNrS/view?usp=drivesdk" },
-    { title: "80G Status", hindi: "80G स्थिति", status: "Application Submitted", description: "Application submitted; final 80G approval is not being claimed. Please refer to the latest official order/status for confirmation.", href: "https://drive.google.com/file/d/1uUAQuXCkz6H_sEJGgDvSx2Gj_PsIIVvB/view?usp=drivesdk" },
-    { title: "CSR-1 Registration", hindi: "CSR-1 पंजीकरण", status: "Registered", description: "CSR-1 registration record maintained for corporate partnership documentation.", href: "https://drive.google.com/file/d/1LdL8_IC3K6f4ZEddb68ki_393QkIBvcX/view?usp=drivesdk" },
-    { title: "NGO Darpan", hindi: "एनजीओ दर्पण", status: "Registered", description: "NGO Darpan registration record shared for transparency and verification.", href: "https://drive.google.com/file/d/15OX155DuYsymGQmEKCcoux1FGES_DSLH/view?usp=sharing" },
-    { title: "Audited Accounts", hindi: "ऑडिटेड खाते", status: "Audit Records", description: "Audited financial records are maintained as part of the Foundation's accountability practices.", href: "https://drive.google.com/file/d/1ka7G73eU1SamorxUJivAJKldnOuNIdZU/view?usp=sharing" },
-    { title: "PAN Verification", hindi: "PAN सत्यापन", status: "Verified PAN Record", description: "PAN identity documentation is maintained for statutory and financial records.", href: "https://drive.google.com/file/d/1RkC1uHQRBSBqTbUv_H20Ri0sgcQ2zlmT/view?usp=sharing" }
+    { title: "Registration / Legal Identity", hindi: "पंजीकरण एवं कानूनी पहचान", status: "Registered 30-12-2013", description: "Certificate of registration as a society under the Madhya Pradesh Societies Registrikaran Adhiniyam, 1973 (No. 05/22/03/11448/13).", href: "/profile/documents/legal/SSF-Society-Registration-2013.pdf" },
+    { title: "12AB Registration", hindi: "12AB पंजीकरण", status: "Registered · Income Tax", description: "Registration under section 12AB of the Income Tax Act, issued by the Income Tax Department.", href: "/profile/documents/legal/SSF-12AB-Registration.pdf" },
+    { title: "80G Status", hindi: "80G स्थिति", status: "Provisional approval", description: "Provisional approval under section 80G, valid up to AY 2026-27. It is provisional, not final, and is described here as provisional.", href: "/profile/documents/legal/SSF-80G-Provisional-Approval.pdf" },
+    { title: "CSR-1 Registration", hindi: "CSR-1 पंजीकरण", status: "Registered · MCA", description: "CSR-1 registration with the Ministry of Corporate Affairs (CSR00093974) for corporate partnership documentation.", href: "/profile/documents/legal/SSF-CSR1-MCA-Registration.pdf" },
+    { title: "NGO Darpan", hindi: "एनजीओ दर्पण", status: "Active · NITI Aayog", description: "NGO Darpan registration (MP/2017/0169529), the unique ID used by government departments.", href: "/profile/documents/legal/SSF-NGO-Darpan.pdf" },
+    { title: "Audited Accounts", hindi: "ऑडिटेड खाते", status: "CA-signed · FY 2025-26", description: "Audited income and expenditure statement signed by the Chartered Accountant, with UDIN. Five years are published in the Organisation Profile.", href: "/profile/documents/audit/SSF-Audit-Report_FY-2025-2026.pdf" },
+    { title: "PAN Verification", hindi: "पैन सत्यापन", status: "Verified", description: "PAN of the society as recorded with the Income Tax Department (AAKAS7123H).", href: "/profile/documents/legal/SSF-PAN-Verification.pdf" }
 ];
 
 export const annualReports = [
-    { year: "2013–14", href: "https://drive.google.com/file/d/1dRT8fkKgxHhPdiiiHmz8DA0ZSUYWTDDi/view?usp=drivesdk" },
-    { year: "2014–15", href: "https://drive.google.com/file/d/1D1Ak2S__z4yrZQ4ctR0qczBHdJtBcGkm/view?usp=drivesdk" },
-    { year: "2015–16", href: "https://drive.google.com/file/d/1JxbRRc3v-LAy-iBeDVO11nPuYmedy_76/view?usp=drivesdk" },
-    { year: "2016–17", href: "https://drive.google.com/file/d/1A75HkUwGyTAUzS2IrtJgv3zByw6OyrKK/view?usp=drivesdk" },
-    { year: "2017–18", href: "https://drive.google.com/file/d/1JlFCdN7dGRLAK3NXZa1WlaRV6PBRjSaJ/view?usp=drivesdk" },
-    { year: "2018–19", href: "https://drive.google.com/file/d/1u_ewjd6MUhARR_g35PRCQQX12TpmZd_F/view?usp=drivesdk" },
-    { year: "2019–20", href: "https://drive.google.com/file/d/1ogaIch6vpZXL7SDGRYokdm0ARdzif5Od/view?usp=drivesdk" },
-    { year: "2020–21", href: "https://drive.google.com/file/d/1osL_PaieAjLxLPK9lX52aNj4Gk51jgBg/view?usp=drivesdk" },
-    { year: "2021–22", href: "https://drive.google.com/file/d/1FolHQb41PjtJDbbJxDK4tz8xgEgh2744/view?usp=drivesdk" },
-    { year: "2022–23", href: "https://drive.google.com/file/d/19aC8NZ0q0-yjUxhOgJLzQFES7IIrh4tq/view?usp=drivesdk" },
-    { year: "2023–24", href: "https://drive.google.com/file/d/18U4BtmY2N7nBC7mVUZ__UEzit1Lx2kUA/view?usp=drivesdk" },
-    { year: "2024–25", href: "https://drive.google.com/file/d/1CymtYEy3BiUOpUn-enpIqyrsMbqunkRm/view?usp=drivesdk" },
-    { year: "2025–26", href: "https://drive.google.com/file/d/1tftxk1SfpHwMSifNUhnxeenw7dfizjDW/view?usp=drivesdk" }
+    { year: "2013–14", href: "/profile/documents/reports/SSF-Annual-Report-FY-2013-14.pdf" },
+    { year: "2014–15", href: "/profile/documents/reports/SSF-Annual-Report-FY-2014-15.pdf" },
+    { year: "2015–16", href: "/profile/documents/reports/SSF-Annual-Report-FY-2015-16.pdf" },
+    { year: "2016–17", href: "/profile/documents/reports/SSF-Annual-Report-FY-2016-17.pdf" },
+    { year: "2017–18", href: "/profile/documents/reports/SSF-Annual-Report-FY-2017-18.pdf" },
+    { year: "2018–19", href: "/profile/documents/reports/SSF-Annual-Report-FY-2018-19.pdf" },
+    { year: "2019–20", href: "/profile/documents/reports/SSF-Annual-Report-FY-2019-20.pdf" },
+    { year: "2020–21", href: "/profile/documents/reports/SSF-Annual-Report-FY-2020-21.pdf" },
+    { year: "2021–22", href: "/profile/documents/reports/SSF-Annual-Report-FY-2021-22.pdf" },
+    { year: "2022–23", href: "/profile/documents/reports/SSF-Annual-Report-FY-2022-23.pdf" },
+    { year: "2023–24", href: "/profile/documents/reports/SSF-Annual-Report-FY-2023-24.pdf" },
+    { year: "2024–25", href: "/profile/documents/reports/SSF-Annual-Report-FY-2024-25.pdf" },
+    { year: "2025–26", href: "/profile/documents/reports/SSF-Annual-Report-FY-2025-26.pdf" }
 ];

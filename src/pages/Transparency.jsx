@@ -86,7 +86,15 @@ export default function Transparency() {
                         <FaShieldAlt className="mt-1 shrink-0 text-[#9A5B10] text-xl" />
                         <div>
                             <h2 className="font-bold text-[#12345A]">महत्वपूर्ण स्थिति सूचना / Important status note</h2>
-                            <p className="mt-2 text-sm leading-7 text-zinc-700">80G के संबंध में आवेदन प्रस्तुत किया गया है; इस वेबसाइट पर अंतिम 80G स्वीकृति का दावा नहीं किया जा रहा है। कृपया इसे स्वीकृति प्रमाण-पत्र न मानें। किसी भी दस्तावेज़ की स्थिति के लिए संबंधित नवीनतम आधिकारिक आदेश/पोर्टल रिकॉर्ड ही मान्य होगा। अन्य रिपोर्ट और वित्तीय जानकारी भी उपलब्ध रिकॉर्ड तथा गोपनीयता/वैधानिक सीमाओं के अनुसार साझा की जाएगी। पेज की समीक्षा: 24 नवम्बर 2026।</p>
+                            <p className="mt-2 text-sm leading-7 text-zinc-700">
+                                80G की स्थिति: आयकर विभाग ने <strong>अस्थायी (provisional) 80G स्वीकृति</strong> प्रदान की है, जो निर्धारण वर्ष 2026-27 तक मान्य है। यह अंतिम स्वीकृति नहीं है और इस पेज पर अंतिम स्वीकृति का कोई दावा नहीं किया गया है — आदेश की मूल प्रति नीचे दस्तावेज़ सूची से खुलती है।
+                            </p>
+                            <p className="mt-2 text-sm leading-7 text-zinc-700">
+                                80G status: the Income Tax Department has granted <strong>provisional 80G approval</strong>, valid up to AY 2026-27. It is provisional, not final, and no final approval is claimed on this page — the order itself opens from the document list below.
+                            </p>
+                            <p className="mt-2 text-sm leading-7 text-zinc-700">
+                                हर दस्तावेज़ इसी साइट पर रखा है और उसकी SHA-256 फिंगरप्रिंट संस्था परिचय के दस्तावेज़ कक्ष में प्रकाशित है; किसी के लिए लॉगिन या अनुरोध आवश्यक नहीं। किसी दस्तावेज़ की स्थिति के लिए संबंधित विभाग का नवीनतम आधिकारिक आदेश ही मान्य होगा। पेज की समीक्षा: 2 जनवरी 2027।
+                            </p>
                         </div>
                     </div>
                 </div>
