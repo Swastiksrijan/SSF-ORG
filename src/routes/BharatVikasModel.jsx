@@ -298,13 +298,19 @@ function BharatVikasModelPage() {
         </div>
       </section>
 
-      <section id="upcoming" className="bg-white px-5 py-16 sm:px-8 sm:py-24">
+      <section id="upcoming" className="scroll-mt-24 bg-white px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-6xl">
-          <SectionHeading eyebrow="Announced, not started" title="Upcoming & planned projects" text="Two projects are announced by name, and one campus stage follows them. None of the three has started: no land, construction, approval, funding or launch date is confirmed. They are listed here so a partner can read the plan and its status together." />
+          <SectionHeading eyebrow="Announced, not started" title="Upcoming & planned projects" text="Six items are listed here: the projects announced by name, one extension of work already running, and the campus stage that follows them. None of them has started — no land, construction, approval, funding, trainer, equipment or launch date is confirmed. They are listed so a partner can read the plan and its status together." />
           <div className="grid gap-5 lg:grid-cols-3">
             {[
               { title: "The SSF National Academy", hindi: "एसएसएफ नेशनल अकादमी", status: "Announced · not started",
                 text: "The Foundation’s long-term educational vision: a school and knowledge hub for children in rural communities. It can move forward only after site feasibility, required permissions, a detailed project report and secured resources." },
+              { title: "SSF Skill & Livelihood Centre", hindi: "एसएसएफ कौशल एवं आजीविका केंद्र", status: "Announced · not started",
+                text: "A small training room for tailoring, computer work and trades that local people actually ask for. It needs a trainer, a space, equipment and a running-cost plan before it can open — none of these is arranged yet." },
+              { title: "Water & Soil Conservation", hindi: "जल एवं मृदा संरक्षण", status: "Announced · not started",
+                text: "Pond and recharge work, plantation and soil-health activity with the village. Any work will follow local permissions, technical advice and a written maintenance plan, so a structure does not fall into disuse after the first season." },
+              { title: "Elder & Disability Support", hindi: "वृद्धजन एवं दिव्यांग सहायता", status: "Planned extension of current work",
+                text: "Builds on the health and awareness camps that already run: assistive aids, guidance for disability and pension paperwork, and regular home visits for elderly residents. It is not a separate scheme today." },
               { title: "Nutrition & Meal Support (Poshan Sankalp)", hindi: "पोषण एवं भोजन सहयोग (पोषण संकल्प)", status: "To start when resources are committed",
                 text: "Planned as a regular meal and nutrition-kit programme. Food-grain and grocery relief has so far been given occasionally, case by case — it is not a running scheme today." },
               { title: "Integrated Rewa campus", hindi: "एकीकृत रीवा परिसर", status: "Planning stage",
