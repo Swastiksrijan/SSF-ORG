@@ -6,7 +6,7 @@
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import {
-  Download, Languages, ShieldCheck, Building2, FileText, ArrowRight, CheckCircle2,
+  Download, Eye, Languages, ShieldCheck, Building2, FileText, ArrowRight, CheckCircle2,
 } from 'lucide-react';
 import { PROFILE_DOC, PROFILE_RENDER } from '../ims/orgProfileData';
 
@@ -282,9 +282,13 @@ export default function OrganisationProfilePage() {
           <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/80">{prose(PROFILE_DOC.subtitle, lang)}</p>
 
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
-            <a href={PDF[lang]} target="_blank" rel="noreferrer"
+            <a href={PDF[lang]} download={PDF[lang].split('/').pop()}
               className="inline-flex items-center gap-2 rounded-xl bg-[#B0862F] px-5 py-3 text-sm font-bold text-white hover:bg-[#96701f]">
               <Download size={16} /> {lang === 'hi' ? 'PDF डाउनलोड करें' : 'Download the PDF'}
+            </a>
+            <a href={PDF[lang]} target="_blank" rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-4 py-3 text-sm font-bold text-white hover:bg-white/10">
+              <Eye size={16} /> {lang === 'hi' ? 'खोलें' : 'View'}
             </a>
             <Link to="/CSRPartnership"
               className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20">
@@ -354,7 +358,7 @@ export default function OrganisationProfilePage() {
             <p className="mt-1 font-hindi text-sm text-white/70">{PROFILE_DOC.org.hi}</p>
             <p className="mx-auto mt-4 max-w-xl font-serif text-[15px] italic leading-8 text-white/85">{prose(PROFILE_RENDER.closing.statement, lang)}</p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-              <a href={PDF[lang]} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#B0862F] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#96701f]">
+              <a href={PDF[lang]} download={PDF[lang].split('/').pop()} className="inline-flex items-center gap-2 rounded-xl bg-[#B0862F] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#96701f]">
                 <Download size={15} /> {lang === 'hi' ? 'PDF डाउनलोड' : 'Download PDF'}
               </a>
               <Link to="/CSRPartnership" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/20">
