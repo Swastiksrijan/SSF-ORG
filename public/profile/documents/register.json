@@ -3,12 +3,20 @@
   "registration": "05/22/03/11448/13",
   "algorithm": "sha256",
   "note": "SHA-256 of each file as published. Re-compute after download to confirm the document is unaltered.",
+  "accessPolicy": {
+    "locking": "No file in this register is password-protected, restricted or behind a login.",
+    "why": "A locked file cannot be verified by the partner who asked for it. Proof has to open.",
+    "masking": "If a document shows a private individual's identity number, mobile number, home address or bank account, the published copy carries a covered block and the entry is marked \"masked\".",
+    "onRequest": "Registered Rules & Regulations (Niyamavali), governing-body resolutions and bank details are sent by the Secretary on request, normally within two working days.",
+    "integrity": "Every file is published exactly as issued. Compare the SHA-256 above with the file you downloaded; a mismatch means the copy has been altered."
+  },
   "documents": [
     {
       "title": "Society Registration Certificate",
       "authority": "Registrar of Firms & Societies, Rewa (MP)",
       "reference": "05/22/03/11448/13",
       "validity": "Registered 30-12-2013 · valid",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/legal/SSF-Society-Registration-2013.pdf",
       "bytes": 341427,
       "sha256": "4ce2d8d155822dd7e327d5d2625892e6590e32bc9b6c26c9cfcb159fc10eff17"
@@ -18,6 +26,7 @@
       "authority": "Swastik Srijan Foundation Samiti",
       "reference": "SSF/CONSENT",
       "validity": "In use",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/legal/SSF-Photo-Consent-Slip.pdf",
       "bytes": 94291,
       "sha256": "4173631c374ea0ffec7f9a5e5b3a9bc5ebbb1842c9d53000e9ca9fecb8a6e73e"
@@ -27,6 +36,7 @@
       "authority": "Income Tax Department",
       "reference": "AAKAS7123H",
       "validity": "Permanent",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/legal/SSF-PAN-Verification.pdf",
       "bytes": 269597,
       "sha256": "f3c570228d95fd7b6091b9b2f34d4ce620782fb8eb70f77801887fd45b40f0cc"
@@ -36,6 +46,7 @@
       "authority": "Income Tax Department",
       "reference": "AAKAS7123H25BP01",
       "validity": "Registered",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/legal/SSF-12AB-Registration.pdf",
       "bytes": 197195,
       "sha256": "326e02eb1385eb4530ca2930a318e19255beb5050ba1313cd636e992e704fd30"
@@ -45,6 +56,7 @@
       "authority": "Income Tax Department",
       "reference": "AAKAS7123HF20231",
       "validity": "Provisional · up to AY 2026-27",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/legal/SSF-80G-Provisional-Approval.pdf",
       "bytes": 55712,
       "sha256": "7c2586c821dd1214e2d1a5579fd88db0f706731ba5bb5237a24e9263a2ab40fd"
@@ -54,6 +66,7 @@
       "authority": "Ministry of Corporate Affairs",
       "reference": "CSR00093974",
       "validity": "Registered",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/legal/SSF-CSR1-MCA-Registration.pdf",
       "bytes": 71995,
       "sha256": "38327b63ab4bb988ee6c727fcfde2e49c0b5b0d838873aff48560b9c7ce57595"
@@ -63,6 +76,7 @@
       "authority": "NITI Aayog",
       "reference": "MP/2017/0169529",
       "validity": "Active",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/legal/SSF-NGO-Darpan.pdf",
       "bytes": 105841,
       "sha256": "a27b7351e66e52e6cf992879c5614f113cf1619365ac1260e60c0944b43bd8e4"
@@ -72,6 +86,7 @@
       "authority": "Chartered Accountant · UDIN 26447133DYFGHU7036",
       "reference": "FY 2025-26",
       "validity": "Signed",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/audit/SSF-Audit-Report_FY-2025-2026.pdf",
       "bytes": 1587671,
       "sha256": "bfa9a8c98f5575de03d3b3c9fa7c11e060a99695db731a8b92798205b32846a5"
@@ -81,6 +96,7 @@
       "authority": "Chartered Accountant",
       "reference": "FY 2024-25",
       "validity": "Signed",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/audit/SSF-Audit-Report_FY-2024-2025.pdf",
       "bytes": 604001,
       "sha256": "6d85d281ceb7ffe896e8908664afb7626eaf248b7f24d46244b79284eb2e453d"
@@ -90,6 +106,7 @@
       "authority": "Chartered Accountant",
       "reference": "FY 2023-24",
       "validity": "Signed",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/audit/SSF-Audit-Report_FY-2023-2024.pdf",
       "bytes": 864886,
       "sha256": "785401f2d6775eefcd989f2a9df2f02de35f1bcef26c8c3598bd6c3da44df21d"
@@ -99,6 +116,7 @@
       "authority": "Chartered Accountant",
       "reference": "FY 2022-23",
       "validity": "Signed",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/audit/SSF-Audit-Report_FY-2022-2023.pdf",
       "bytes": 829279,
       "sha256": "6ffb72d7e640f499136f323edceef0833f1e6e66da18587a61dda628304af219"
@@ -108,6 +126,7 @@
       "authority": "Chartered Accountant",
       "reference": "FY 2021-22",
       "validity": "Signed",
+      "access": "Open — as issued",
       "url": "https://swastiksrijan.org/profile/documents/audit/SSF-Audit-Report_FY-2021-2022.pdf",
       "bytes": 746197,
       "sha256": "1eeee6007b13a2dc949cff20cc5d86183c12f48c649915e1af57ed85eace1425"

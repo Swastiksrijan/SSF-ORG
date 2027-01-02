@@ -347,6 +347,11 @@ function Block({ b, lang }) {
                         {bi(d.title, lang)}
                       </a>
                       <p className="mt-0.5 text-[11.5px] font-semibold text-[#54626E]">{d.reference} · {(d.bytes / 1024 / 1024).toFixed(2)} MB</p>
+                      {d.access && (
+                        <span className={`mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-black uppercase tracking-[.08em] ${d.access.level === 'masked' ? 'bg-[#FBF0DC] text-[#7A5A14]' : 'bg-[#E8F2EC] text-[#14603F]'}`}>
+                          {d.access.level === 'masked' ? 'masked copy' : 'open · no password'}
+                        </span>
+                      )}
                     </td>
                     <td className="px-3 py-2.5 text-[13px] text-[#53616C]">{bi(d.authority, lang)}</td>
                     <td className="px-3 py-2.5 text-[13px] text-[#53616C]">{bi(d.validity, lang)}</td>

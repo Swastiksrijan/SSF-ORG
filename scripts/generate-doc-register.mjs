@@ -13,6 +13,14 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const base = join(root, 'public');
 
+// Every document in this room is published open — no password, no login. A
+// locked file cannot be checked by the partner who asked for it, so a mask is
+// used instead of a lock: if a document ever shows a private individual's
+// identity number, mobile, home address or bank account, the published copy
+// carries a covered block and the entry says so.
+const OPEN = { level: 'open', en: 'Open — as issued', hi: 'खुला — जैसा जारी' };
+const MASKED = { level: 'masked', en: 'Open — masked copy', hi: 'खुला — छिपायी प्रति' };
+
 const DOCS = [
   {
     file: 'profile/documents/legal/SSF-Society-Registration-2013.pdf',
@@ -20,6 +28,7 @@ const DOCS = [
     authority: { en: 'Registrar of Firms & Societies, Rewa (MP)', hi: 'फर्म एवं सोसाइटी रजिस्ट्रार, रीवा (म.प्र.)' },
     reference: '05/22/03/11448/13',
     validity: { en: 'Registered 30-12-2013 · valid', hi: 'पंजीकृत 30-12-2013 · वैध' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/legal/SSF-Photo-Consent-Slip.pdf',
@@ -27,6 +36,7 @@ const DOCS = [
     authority: { en: 'Swastik Srijan Foundation Samiti', hi: 'स्वास्तिक सृजन फाउंडेशन समिति' },
     reference: 'SSF/CONSENT',
     validity: { en: 'In use', hi: 'प्रचलन में' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/legal/SSF-PAN-Verification.pdf',
@@ -34,6 +44,7 @@ const DOCS = [
     authority: { en: 'Income Tax Department', hi: 'आयकर विभाग' },
     reference: 'AAKAS7123H',
     validity: { en: 'Permanent', hi: 'स्थायी' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/legal/SSF-12AB-Registration.pdf',
@@ -41,6 +52,7 @@ const DOCS = [
     authority: { en: 'Income Tax Department', hi: 'आयकर विभाग' },
     reference: 'AAKAS7123H25BP01',
     validity: { en: 'Registered', hi: 'पंजीकृत' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/legal/SSF-80G-Provisional-Approval.pdf',
@@ -48,6 +60,7 @@ const DOCS = [
     authority: { en: 'Income Tax Department', hi: 'आयकर विभाग' },
     reference: 'AAKAS7123HF20231',
     validity: { en: 'Provisional · up to AY 2026-27', hi: 'अस्थायी · निर्धारण वर्ष 2026-27 तक' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/legal/SSF-CSR1-MCA-Registration.pdf',
@@ -55,6 +68,7 @@ const DOCS = [
     authority: { en: 'Ministry of Corporate Affairs', hi: 'कॉर्पोरेट कार्य मंत्रालय' },
     reference: 'CSR00093974',
     validity: { en: 'Registered', hi: 'पंजीकृत' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/legal/SSF-NGO-Darpan.pdf',
@@ -62,6 +76,7 @@ const DOCS = [
     authority: { en: 'NITI Aayog', hi: 'नीति आयोग' },
     reference: 'MP/2017/0169529',
     validity: { en: 'Active', hi: 'सक्रिय' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/audit/SSF-Audit-Report_FY-2025-2026.pdf',
@@ -69,6 +84,7 @@ const DOCS = [
     authority: { en: 'Chartered Accountant · UDIN 26447133DYFGHU7036', hi: 'चार्टर्ड अकाउंटेंट · यूडीआईएन 26447133DYFGHU7036' },
     reference: 'FY 2025-26',
     validity: { en: 'Signed', hi: 'हस्ताक्षरित' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/audit/SSF-Audit-Report_FY-2024-2025.pdf',
@@ -76,6 +92,7 @@ const DOCS = [
     authority: { en: 'Chartered Accountant', hi: 'चार्टर्ड अकाउंटेंट' },
     reference: 'FY 2024-25',
     validity: { en: 'Signed', hi: 'हस्ताक्षरित' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/audit/SSF-Audit-Report_FY-2023-2024.pdf',
@@ -83,6 +100,7 @@ const DOCS = [
     authority: { en: 'Chartered Accountant', hi: 'चार्टर्ड अकाउंटेंट' },
     reference: 'FY 2023-24',
     validity: { en: 'Signed', hi: 'हस्ताक्षरित' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/audit/SSF-Audit-Report_FY-2022-2023.pdf',
@@ -90,6 +108,7 @@ const DOCS = [
     authority: { en: 'Chartered Accountant', hi: 'चार्टर्ड अकाउंटेंट' },
     reference: 'FY 2022-23',
     validity: { en: 'Signed', hi: 'हस्ताक्षरित' },
+    access: OPEN,
   },
   {
     file: 'profile/documents/audit/SSF-Audit-Report_FY-2021-2022.pdf',
@@ -97,6 +116,7 @@ const DOCS = [
     authority: { en: 'Chartered Accountant', hi: 'चार्टर्ड अकाउंटेंट' },
     reference: 'FY 2021-22',
     validity: { en: 'Signed', hi: 'हस्ताक्षरित' },
+    access: OPEN,
   },
 ];
 
@@ -125,6 +145,7 @@ ${rows
     authority: { en: ${q(r.authority.en)}, hi: ${q(r.authority.hi)} },
     reference: ${q(r.reference)},
     validity: { en: ${q(r.validity.en)}, hi: ${q(r.validity.hi)} },
+    access: { level: ${q(r.access.level)}, en: ${q(r.access.en)}, hi: ${q(r.access.hi)} },
     bytes: ${r.bytes},
     sha256: ${q(r.sha256)},
   },`,
@@ -143,11 +164,19 @@ writeFileSync(
       registration: '05/22/03/11448/13',
       algorithm: 'sha256',
       note: 'SHA-256 of each file as published. Re-compute after download to confirm the document is unaltered.',
+      accessPolicy: {
+        locking: 'No file in this register is password-protected, restricted or behind a login.',
+        why: 'A locked file cannot be verified by the partner who asked for it. Proof has to open.',
+        masking: 'If a document shows a private individual\'s identity number, mobile number, home address or bank account, the published copy carries a covered block and the entry is marked "masked".',
+        onRequest: 'Registered Rules & Regulations (Niyamavali), governing-body resolutions and bank details are sent by the Secretary on request, normally within two working days.',
+        integrity: 'Every file is published exactly as issued. Compare the SHA-256 above with the file you downloaded; a mismatch means the copy has been altered.',
+      },
       documents: rows.map((r) => ({
         title: r.title.en,
         authority: r.authority.en,
         reference: r.reference,
         validity: r.validity.en,
+        access: r.access.en,
         url: `https://swastiksrijan.org${r.url}`,
         bytes: r.bytes,
         sha256: r.sha256,

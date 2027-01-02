@@ -560,7 +560,7 @@ const SECTIONS = [
         kv('Books of Accounts', 'बहीखाता', 'Audited accounts and supporting records maintained.', 'लेखा-परीक्षित खाते एवं सहायक अभिलेख संधारित।'),
         kv('Auditor / CA', 'लेखा परीक्षक / सीए', 'CA Kapil Tiwari, Kapil Tiwari & Associates (M.No. 447133)', 'सीए कपिल तिवारी, कपिल तिवारी एंड एसोसिएट्स (एम.नं. 447133)'),
         kv('Latest audit report', 'नवीनतम लेखा-परीक्षण प्रतिवेदन', 'FY 2025-26 · dated 30-06-2026 · UDIN 26447133DYFGHU7036', 'वित्त वर्ष 2025-26 · दिनांक 30-06-2026 · UDIN 26447133DYFGHU7036'),
-        kv('Audited Accounts', 'लेखा-परीक्षित खाते', 'Available for authorised due diligence on request.', 'अधिकृत जाँच हेतु अनुरोध पर उपलब्ध।'),
+        kv('Audited Accounts', 'लेखा-परीक्षित खाते', 'Published openly — five signed years, FY 2021-22 to 2025-26, in section 16.', 'खुले रूप में प्रकाशित — पाँच हस्ताक्षरित वर्ष, वित्त वर्ष 2021-22 से 2025-26, खंड 16 में।'),
       ] },
       { type: 'callout', label: T('Banking (masked)', 'बैंकिंग (छिपा हुआ)'),
         text: T(
@@ -683,14 +683,45 @@ const SECTIONS = [
           'Each file above is published here with a SHA-256 fingerprint, computed from the file itself. Download a document, run a hash on it, and compare: if the fingerprints match, the file is byte-for-byte the one the Foundation published — nothing has been swapped or edited afterwards. The same list is available in machine-readable form at /profile/documents/register.json.',
           'ऊपर का प्रत्येक दस्तावेज़ यहाँ उसकी SHA-256 फिंगरप्रिंट के साथ प्रकाशित है, जो फ़ाइल से ही निकाली गई है। दस्तावेज़ डाउनलोड कर उसका हैश निकालें और मिलाएँ: फिंगरप्रिंट मिलने का अर्थ है कि फ़ाइल ठीक वही है जो संस्था ने प्रकाशित की — बाद में उसे बदला या संशोधित नहीं किया गया। यही सूची /profile/documents/register.json पर मशीन-पठनीय रूप में भी उपलब्ध है।'),
         items: DOC_REGISTER },
+      { type: 'table',
+        label: T('Access levels · nothing is password-locked', 'पहुँच स्तर · कोई दस्तावेज़ पासवर्ड से बंद नहीं'),
+        columns: [
+          T('Level', 'स्तर'),
+          T('What it means', 'अर्थ'),
+          T('Where it applies', 'कहाँ लागू'),
+        ],
+        rows: [
+          [
+            T('Open — as issued', 'खुला — जैसा जारी'),
+            T('Opens, prints and can be hashed by anyone on any device, with no login, no Drive account and no email request. Every document in this profile is published this way.', 'किसी भी व्यक्ति, किसी भी डिवाइस पर खुलता, छपता एवं हैश हो सकता है — बिना लॉगिन, बिना ड्राइव खाता, बिना ईमेल अनुरोध। इस परिचय का प्रत्येक दस्तावेज़ इसी प्रकार प्रकाशित है।'),
+            T('12 of 12 documents', '12 में से 12 दस्तावेज़'),
+          ],
+          [
+            T('Open — masked copy', 'खुला — छिपायी प्रति'),
+            T('The same official file with one block covered: a private individual\u2019s identity number, mobile number, home address or bank account. The entry says what was covered, and nothing else on the page is altered.', 'वही आधिकारिक फ़ाइल, परंतु एक भाग ढका हुआ: किसी व्यक्ति की पहचान-संख्या, मोबाइल नंबर, निवास-पता या बैंक खाता। प्रविष्टि पर लिखा रहता है कि क्या ढका गया; पृष्ठ पर शेष कुछ नहीं बदला जाता।'),
+            T('Used only where such data appears — none at present', 'केवल जहाँ ऐसा डेटा हो — फिलहाल कोई नहीं'),
+          ],
+          [
+            T('On request', 'अनुरोध पर'),
+            T('Sent by the Secretary with a covering note, normally within two working days, for due diligence: the registered Rules & Regulations (Niyamavali), governing-body resolutions and bank particulars.', 'सचिव द्वारा आवरण-पत्र के साथ, सामान्यतः दो कार्य-दिवसों में, ड्यू-डिलिजेंस हेतु: पंजीकृत नियमावली, कार्यकारी मंडल के संकल्प एवं बैंक विवरण।'),
+            T('3 items — sections 10 and 16', '3 मद — खंड 10 एवं 16'),
+          ],
+        ],
+        note: T(
+          'No file in this profile is encrypted, password-protected or held behind a login. If a link ever fails, write to info@swastiksrijan.org and the same file is sent by email.',
+          'इस परिचय की कोई फ़ाइल एन्क्रिप्टेड, पासवर्ड-संरक्षित अथवा लॉगिन के पीछे नहीं है। यदि कोई लिंक काम न करे तो info@swastiksrijan.org पर लिखें — वही फ़ाइल ईमेल से भेज दी जाती है।') },
+      { type: 'callout', tone: 'accent', label: T('Why the documents are open, not locked', 'दस्तावेज़ बंद क्यों नहीं, खुले क्यों'),
+        text: T(
+          'A password-protected certificate proves nothing to the person who asked for it: they cannot read it, cannot search it, and cannot tell whether the lock hides a different document. So nothing here is locked. Instead each file is published exactly as issued, and its SHA-256 fingerprint is printed beside it, so a partner can prove the copy they hold is the copy that was published. Where a person\u2019s own data would be exposed, the answer is a mask on that one block — not a lock on the whole file.',
+          'पासवर्ड से बंद प्रमाणपत्र माँगने वाले के लिए कुछ सिद्ध नहीं करता: वह उसे पढ़ नहीं सकता, खोज नहीं सकता, और यह भी नहीं जान सकता कि ताले के पीछे कोई दूसरा दस्तावेज़ तो नहीं। इसलिए यहाँ कुछ भी बंद नहीं है। इसके स्थान पर प्रत्येक फ़ाइल जैसी जारी हुई वैसी ही प्रकाशित है, और उसके सामने उसकी SHA-256 फिंगरप्रिंट छपी है, जिससे साझेदार सिद्ध कर सके कि उसके पास की प्रति वही है जो प्रकाशित हुई। जहाँ किसी व्यक्ति का निजी डेटा उजागर होता, वहाँ उपाय उस एक भाग पर आवरण है — पूरी फ़ाइल पर ताला नहीं।') },
       { type: 'callout', tone: 'muted', label: T('How to check a fingerprint in one minute', 'फिंगरप्रिंट एक मिनट में कैसे जाँचें'),
         text: T(
           'On Windows: certutil -hashfile <file> SHA256. On macOS or Linux: shasum -a 256 <file>. Compare the long string with the fingerprint printed beside that document. None of the documents below need a login, a Drive account or an email request.',
           'विंडोज़ पर: certutil -hashfile <file> SHA256। मैकओएस या लिनक्स पर: shasum -a 256 <file>। प्राप्त लंबी संख्या की तुलना उस दस्तावेज़ के सामने छपी फिंगरप्रिंट से करें। नीचे के किसी दस्तावेज़ के लिए लॉगिन, ड्राइव खाता या ईमेल अनुरोध आवश्यक नहीं है।') },
-      { type: 'callout', tone: 'muted', label: T('Nothing here is withheld behind a request', 'यहाँ कोई दस्तावेज़ अनुरोध के पीछे नहीं छिपाया गया'),
+      { type: 'callout', tone: 'muted', label: T('The three documents that stay on request, and why', 'तीन दस्तावेज़ जो अनुरोध पर रहते हैं, और क्यों'),
         text: T(
-          'Every document listed above opens the actual official file — the same links that are published on the website. The only documents provided on request are those that cannot be posted publicly (blank cheque details, bank account particulars and personal identifiers), or a document that is not yet scanned. If any link fails, write to info@swastiksrijan.org and the file will be sent, normally within two working days.',
-          'ऊपर सूचीबद्ध प्रत्येक दस्तावेज़ वास्तविक आधिकारिक फ़ाइल खोलता है — वही लिंक जो वेबसाइट पर प्रकाशित हैं। अनुरोध पर केवल वे दस्तावेज़ दिए जाते हैं जिन्हें सार्वजनिक रूप से नहीं रखा जा सकता (रिक्त चेक विवरण, बैंक खाता विवरण एवं व्यक्तिगत पहचान) अथवा जो अभी स्कैन नहीं हुए हैं। यदि कोई लिंक काम न करे तो info@swastiksrijan.org पर लिखें — सामान्यतः दो कार्य-दिवसों में फ़ाइल भेज दी जाती है।') },
+          'Every registration, approval, audit report and progress report above is public and needs no request. Three items are sent instead of posted: the registered Rules & Regulations (Niyamavali), the signed governing-body resolutions, and bank particulars. The first two are long internal documents that a partner usually reads once with the Secretary present; the third is withheld only because publishing account details invites payment fraud — it is sent to a verified CSR or grant team on their letterhead. Nothing else is held back, and nothing at all is locked.',
+          'ऊपर के सभी पंजीकरण, स्वीकृतियाँ, लेखा-परीक्षित विवरण एवं प्रगति प्रतिवेदन सार्वजनिक हैं और किसी अनुरोध की आवश्यकता नहीं। तीन मद प्रकाशित न कर भेजी जाती हैं: पंजीकृत नियमावली, हस्ताक्षरित कार्यकारी मंडल संकल्प, एवं बैंक विवरण। पहले दो लंबे आंतरिक दस्तावेज़ हैं जिन्हें साझेदार सामान्यतः सचिव की उपस्थिति में एक बार पढ़ता है; तीसरा केवल इसलिए नहीं प्रकाशित कि खाता विवरण सार्वजनिक करने से भुगतान-धोखाधड़ी का मार्ग खुलता है — यह सत्यापित सीएसआर या अनुदान टीम को उनके लेटरहेड पर भेजा जाता है। शेष कुछ नहीं रोका गया, और कुछ भी बंद नहीं है।') },
     ],
   },
 

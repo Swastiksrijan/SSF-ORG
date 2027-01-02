@@ -298,7 +298,7 @@ function renderBlock(b, lang) {
             <th>SHA-256</th>
           </tr></thead>
           <tbody>${b.items.map((d) => `<tr>
-            <td>${bi(d.title, lang)}<span class="doc-ref">${esc(d.reference)}</span></td>
+            <td>${bi(d.title, lang)}<span class="doc-ref">${esc(d.reference)}</span><span class="doc-ref">${esc(d.access ? d.access[lang] || d.access.en : '')}</span></td>
             <td>${bi(d.authority, lang)}</td>
             <td>${bi(d.validity, lang)}</td>
             <td><span class="hash">${esc(d.sha256.slice(0, 16))}</span></td>
@@ -445,8 +445,8 @@ function renderClosing(lang) {
     </div>
 
     <div class="cl-note">${bi(T2(
-      'Registration, statutory, financial and audit documents are shared as PDF for authorised due diligence. Write to the Secretary at the email above.',
-      'पंजीकरण, सांविधिक, वित्तीय एवं लेखा-परीक्षण दस्तावेज़ अधिकृत जाँच हेतु पीडीएफ में साझा किए जाते हैं। ऊपर दिए ईमेल पर सचिव को लिखें।'), lang)}</div>
+      'Every registration, approval, audit report and progress report is published openly at swastiksrijan.org/organisation-profile — no login, no password, no request. Only the registered Niyamavali, the governing-body resolutions and bank particulars are sent by the Secretary, on request.',
+      'प्रत्येक पंजीकरण, स्वीकृति, लेखा-परीक्षण प्रतिवेदन एवं प्रगति प्रतिवेदन swastiksrijan.org/organisation-profile पर खुले रूप में प्रकाशित है — बिना लॉगिन, बिना पासवर्ड, बिना अनुरोध। केवल पंजीकृत नियमावली, कार्यकारी मंडल के संकल्प एवं बैंक विवरण सचिव द्वारा अनुरोध पर भेजे जाते हैं।'), lang)}</div>
 
     <div class="cl-bottom">
       <div class="cl-strip">
