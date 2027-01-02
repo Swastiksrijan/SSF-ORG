@@ -395,7 +395,10 @@ export default function OrganisationProfilePage() {
   }, [sectionIds]);
   const cover = PROFILE_RENDER.cover;
   const heroes = cover.heroes || [];
-  const heroPhoto = heroes[0];
+  // The web hero carries its own field photograph. The printed profile's cover
+  // still uses heroes[0], so changing this one does not alter the PDF.
+  const WEB_HERO = { src: "/images/real/education-outdoor-class.webp" };
+  const heroPhoto = { ...WEB_HERO, caption: heroes.find((h) => h.src.includes("education-outdoor-class"))?.caption };
 
   return (
     <main className="relative min-h-screen bg-[#F1F5F9] text-[#1F2C36]">
