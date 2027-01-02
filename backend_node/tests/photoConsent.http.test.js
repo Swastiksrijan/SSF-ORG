@@ -26,7 +26,7 @@ require(realPgPath);
 require.cache[realPgPath].exports = { ...require.cache[realPgPath].exports, Client: pgAdapter.Client, Pool: pgAdapter.Pool };
 
 const express = require('express');
-const { sequelize } = require('../models/social');
+const sequelize = require('../config/database');
 const Complaint = require('../models/Complaint');
 
 let passed = 0;

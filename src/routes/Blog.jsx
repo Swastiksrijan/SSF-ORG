@@ -2,19 +2,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Blog from "../pages/Blog";
 import BlogShareEnhancer from "../components/BlogShareEnhancer";
-import SingleKnowledgeStory from "../components/SingleKnowledgeStory";
-import BlogKnowledgeStories from "../components/BlogKnowledgeStories";
 import BlogHubHeader from "../components/BlogHubHeader";
 
 function BlogRoutePage() {
   return (
     <BlogShareEnhancer>
-      <div className="pt-28 bg-[#0B1F35] min-h-screen text-white px-4">
+      <div className="min-h-screen bg-[#0B1F35] px-4 pt-28 text-white">
         <BlogHubHeader />
-        <BlogKnowledgeStories>
-          <Blog />
-        </BlogKnowledgeStories>
-        <SingleKnowledgeStory />
+        <Blog />
       </div>
     </BlogShareEnhancer>
   );

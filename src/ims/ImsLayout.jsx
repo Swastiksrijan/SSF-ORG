@@ -236,7 +236,7 @@ export default function ImsLayout({ children, active }) {
             {[
               { title: 'Dashboard', hi: 'डैशबोर्ड', keys: ['main_dashboard'] },
               { title: 'Departments', hi: 'विभाग', keys: ['organisation', 'governance', 'programmes', 'finance', 'resources', 'compliance', 'records', 'admin'] },
-              { title: 'More tools', hi: 'अन्य साधन', keys: ['quick_entry', 'global_search', 'notifications', 'complaint_grievance', 'social_publisher', 'volunteer_network'] },
+              { title: 'More tools', hi: 'अन्य साधन', keys: ['quick_entry', 'global_search', 'notifications', 'complaint_grievance', 'volunteer_network'] },
             ].map((group) => (
               <section key={group.title} aria-label={lang === 'en' ? group.title : group.hi}>
                 <h2 className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">

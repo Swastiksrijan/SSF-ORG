@@ -84,7 +84,7 @@ const ok = (name, cond, extra = '') => {
 
 async function main() {
   const express = require('express');
-  const { sequelize } = require('../models/social');
+  const sequelize = require('../config/database');
   // Register every model under test before sync so the tables are created.
   const Member = require('../models/Member');
   require('../models/GovernanceVerification');

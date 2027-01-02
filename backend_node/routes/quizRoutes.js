@@ -16,7 +16,7 @@ const router = express.Router();
 const LearningCertificate = require('../models/LearningCertificate');
 const QuizAttempt = require('../models/QuizAttempt');
 const Member = require('../models/Member');
-const { buildQuiz, scoreQuiz, SUBJECTS, QUIZ_CATALOG } = require('../services/social/quizBank');
+const { buildQuiz, scoreQuiz, SUBJECTS, QUIZ_CATALOG } = require('../services/quiz/quizBank');
 const { authorizeAccount } = require('../services/userAuth');
 const { canonicalSiteUrl } = require('../services/siteUrl');
 

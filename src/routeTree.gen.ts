@@ -90,7 +90,6 @@ import { Route as ImsUsersRouteImport } from './routes/ims/users'
 import { Route as ImsTrainingRegistrationsRouteImport } from './routes/ims/training-registrations'
 import { Route as ImsSystemMapRouteImport } from './routes/ims/system-map'
 import { Route as ImsSubmissionsRouteImport } from './routes/ims/submissions'
-import { Route as ImsSocialRouteImport } from './routes/ims/social'
 import { Route as ImsSeparationsRouteImport } from './routes/ims/separations'
 import { Route as ImsSearchRouteImport } from './routes/ims/search'
 import { Route as ImsRoleIdsRouteImport } from './routes/ims/role-ids'
@@ -566,11 +565,6 @@ const ImsSubmissionsRoute = ImsSubmissionsRouteImport.update({
   path: '/ims/submissions',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ImsSocialRoute = ImsSocialRouteImport.update({
-  id: '/ims/social',
-  path: '/ims/social',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ImsSeparationsRoute = ImsSeparationsRouteImport.update({
   id: '/ims/separations',
   path: '/ims/separations',
@@ -1043,7 +1037,6 @@ export interface FileRoutesByFullPath {
   '/ims/role-ids': typeof ImsRoleIdsRoute
   '/ims/search': typeof ImsSearchRoute
   '/ims/separations': typeof ImsSeparationsRoute
-  '/ims/social': typeof ImsSocialRoute
   '/ims/submissions': typeof ImsSubmissionsRoute
   '/ims/system-map': typeof ImsSystemMapRoute
   '/ims/training-registrations': typeof ImsTrainingRegistrationsRoute
@@ -1193,7 +1186,6 @@ export interface FileRoutesByTo {
   '/ims/role-ids': typeof ImsRoleIdsRoute
   '/ims/search': typeof ImsSearchRoute
   '/ims/separations': typeof ImsSeparationsRoute
-  '/ims/social': typeof ImsSocialRoute
   '/ims/submissions': typeof ImsSubmissionsRoute
   '/ims/system-map': typeof ImsSystemMapRoute
   '/ims/training-registrations': typeof ImsTrainingRegistrationsRoute
@@ -1345,7 +1337,6 @@ export interface FileRoutesById {
   '/ims/role-ids': typeof ImsRoleIdsRoute
   '/ims/search': typeof ImsSearchRoute
   '/ims/separations': typeof ImsSeparationsRoute
-  '/ims/social': typeof ImsSocialRoute
   '/ims/submissions': typeof ImsSubmissionsRoute
   '/ims/system-map': typeof ImsSystemMapRoute
   '/ims/training-registrations': typeof ImsTrainingRegistrationsRoute
@@ -1498,7 +1489,6 @@ export interface FileRouteTypes {
     | '/ims/role-ids'
     | '/ims/search'
     | '/ims/separations'
-    | '/ims/social'
     | '/ims/submissions'
     | '/ims/system-map'
     | '/ims/training-registrations'
@@ -1648,7 +1638,6 @@ export interface FileRouteTypes {
     | '/ims/role-ids'
     | '/ims/search'
     | '/ims/separations'
-    | '/ims/social'
     | '/ims/submissions'
     | '/ims/system-map'
     | '/ims/training-registrations'
@@ -1799,7 +1788,6 @@ export interface FileRouteTypes {
     | '/ims/role-ids'
     | '/ims/search'
     | '/ims/separations'
-    | '/ims/social'
     | '/ims/submissions'
     | '/ims/system-map'
     | '/ims/training-registrations'
@@ -1947,7 +1935,6 @@ export interface RootRouteChildren {
   ImsRoleIdsRoute: typeof ImsRoleIdsRoute
   ImsSearchRoute: typeof ImsSearchRoute
   ImsSeparationsRoute: typeof ImsSeparationsRoute
-  ImsSocialRoute: typeof ImsSocialRoute
   ImsSubmissionsRoute: typeof ImsSubmissionsRoute
   ImsSystemMapRoute: typeof ImsSystemMapRoute
   ImsTrainingRegistrationsRoute: typeof ImsTrainingRegistrationsRoute
@@ -2534,13 +2521,6 @@ declare module '@tanstack/react-router' {
       path: '/ims/submissions'
       fullPath: '/ims/submissions'
       preLoaderRoute: typeof ImsSubmissionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ims/social': {
-      id: '/ims/social'
-      path: '/ims/social'
-      fullPath: '/ims/social'
-      preLoaderRoute: typeof ImsSocialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ims/separations': {
@@ -3171,7 +3151,6 @@ const rootRouteChildren: RootRouteChildren = {
   ImsRoleIdsRoute: ImsRoleIdsRoute,
   ImsSearchRoute: ImsSearchRoute,
   ImsSeparationsRoute: ImsSeparationsRoute,
-  ImsSocialRoute: ImsSocialRoute,
   ImsSubmissionsRoute: ImsSubmissionsRoute,
   ImsSystemMapRoute: ImsSystemMapRoute,
   ImsTrainingRegistrationsRoute: ImsTrainingRegistrationsRoute,

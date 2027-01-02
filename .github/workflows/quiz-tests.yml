@@ -6,7 +6,7 @@ on:
     paths:
       - "backend_node/routes/quizRoutes.js"
       - "backend_node/models/QuizAttempt.js"
-      - "backend_node/services/social/quizBank.js"
+      - "backend_node/services/quiz/quizBank.js"
       - "backend_node/tests/quiz.http.test.js"
       - "backend_node/package.json"
       - "backend_node/package-lock.json"
@@ -15,7 +15,7 @@ on:
     paths:
       - "backend_node/routes/quizRoutes.js"
       - "backend_node/models/QuizAttempt.js"
-      - "backend_node/services/social/quizBank.js"
+      - "backend_node/services/quiz/quizBank.js"
       - "backend_node/tests/quiz.http.test.js"
       - "backend_node/package.json"
       - "backend_node/package-lock.json"

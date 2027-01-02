@@ -17,7 +17,6 @@ if (process.env.NODE_ENV === 'production') {
 }
 const cors = require('cors');
 const path = require('path');
-const { Op } = require('sequelize');
 const sequelize = require('./config/database');
 const { ensureColumns } = require('./services/ensureColumns');
 
@@ -242,7 +241,6 @@ const roleDocumentRoutes = require('./routes/roleDocumentRoutes');
 const passwordResetRoutes = require('./routes/passwordResetRoutes');
 const imsRoutes = require('./routes/imsRoutes');
 const publicTeamRoutes = require('./routes/publicTeamRoutes');
-const socialRoutes = require('./routes/socialRoutes');
 const quizRoutes = require('./routes/quizRoutes');
 const adminDashboardRoutes = require('./routes/adminDashboardRoutes');
 const adminAutomationRoutes = require('./routes/adminAutomationRoutes');
@@ -252,8 +250,6 @@ const memberActionRoutes = require('./routes/memberActionRoutes');
 const { adminAuditTrail } = require('./middleware/adminAuditTrail');
 // Register SSF-IMS models so sequelize.sync creates their tables.
 require('./models/ims');
-// Register Social Publisher models (separate file, same sync pass).
-require('./models/social');
 // Register the audit trail model so sequelize.sync creates its table.
 require('./models/AuditLog');
 require('./models/FileBlob');
@@ -271,23 +267,6 @@ require('./models/InternshipAttendance');
 require('./models/InternshipDailyReport');
 require('./models/MemberAction');
 require('./models/RegisterSnapshot'); // daily copies of the register
-
-// Watchdog (registered BEFORE the routes so it runs on every request): any
-// request that reaches the app proves Render is awake, so kick the publisher
-// then too. This is what makes the GitHub keep-alive loop (or any visitor)
-// immediately publish a due post instead of waiting for the next 5-minute tick.
-// Throttled to at most once a minute; never fires for the publisher's own cron
-// call, so there is no feedback loop. socialTick is defined further down but
-// only ever runs after the event loop has moved on, by which time it exists.
-let lastSocialKick = 0;
-app.use((req, _res, next) => {
-    const now = Date.now();
-    if (now - lastSocialKick > 60000 && !/\/api\/social\//.test(req.path)) {
-        lastSocialKick = now;
-        socialTick();
-    }
-    next();
-});
 
 // Every state-changing /api/admin request is recorded in the audit trail.
 // Mounted first so it wraps ALL admin routes, including the ones registered by
@@ -321,7 +300,6 @@ app.use('/api', streamMeetingRoutes);
 app.use('/api', passwordResetRoutes);
 app.use('/api', imsRoutes);
 app.use('/api', publicTeamRoutes);
-app.use('/api', socialRoutes);
 // Awareness quiz + automatic certificate issuance.
 app.use('/api', quizRoutes);
 // Admin command-centre: KPIs, audit trail, exports.
@@ -526,15 +504,6 @@ async function runSeeds() {
     } catch (e) {
         console.error('⚠️ Official workbook seed skipped:', e.parent?.detail || e.errors?.[0]?.message || e.message);
     }
-    // Multicultural festival & observance calendar. Seeds only MISSING keys, so
-    // an admin's edits, approvals or exclusions are never overwritten.
-    try {
-        const { seedSocialEvents } = require('./services/social/calendarSeed');
-        const seeded = await seedSocialEvents();
-        if (seeded.created) console.log(`✅ Seeded ${seeded.created} calendar entr(ies) for the social awareness calendar`);
-    } catch (e) {
-        console.error('⚠️ Social calendar seed skipped:', e.message);
-    }
     // Correspondence & Communication: fill the fields added after the first
     // records existed (mode, department, reply/follow-up status). Additive and
     // idempotent — only empty columns are filled, reference numbers/dates kept.
@@ -647,85 +616,6 @@ async function syncWithRecovery() {
 app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
 syncWithRecovery();
 
-// In-process safety net: while this instance is awake, publish any due post
-// within a few minutes. The free GitHub Actions cron is best-effort and can
-// skip hours, so this guarantees the morning/evening posts go out as soon as
-// the backend is serving. Idempotent (drafts flip to published once).
-let socialTickRunning = false;
-let socialTickStartedAt = 0;
-// A tick that never returns would otherwise block every later one, including the
-// reel inbox, for the life of the process.
-const TICK_STUCK_MS = 10 * 60 * 1000;
-
-async function socialTick() {
-    if (socialTickRunning && Date.now() - socialTickStartedAt < TICK_STUCK_MS) return;
-    socialTickRunning = true;
-    socialTickStartedAt = Date.now();
-    try {
-        // Reels first and on their own: a slow or failing image publish must never
-        // keep a queued reel from being picked up.
-        try {
-            const inbox = await require('./services/social/reelInbox').tick();
-            if (inbox && !inbox.skipped) console.log(`✅ Reel inbox: ${JSON.stringify(inbox)}`);
-        } catch (e) {
-            console.error('⚠️ Reel inbox skipped:', e.message);
-        }
-        try {
-            const { planDue, runPending } = require('./services/social/publisher');
-            const created = await planDue({});
-            if (created.length) console.log(`✅ Social publisher planned ${created.length} post(s) for today`);
-            const out = await runPending({ source: 'internal-timer' });
-            if (out.published.length) console.log(`✅ Social publisher published ${out.published.length} due post(s)`);
-            await socialMissedAlert();
-        } catch (e) {
-            console.error('⚠️ Social publisher tick skipped:', e.message);
-        }
-    } finally {
-        socialTickRunning = false;
-    }
-}
-
-// If the day's post time has long passed and the post is still an unpublished
-// draft, something is genuinely broken — tell the admins on Telegram so it never
-// goes unnoticed for days. At most one alert per day.
-async function socialMissedAlert() {
-    try {
-        const { getConfig, dailyTime } = require('./services/social/publisher');
-        const { SocialPost, SocialChannel } = require('./models/social');
-        const tz = (await getConfig('timezone', process.env.SOCIAL_TZ || 'Asia/Kolkata')) || 'Asia/Kolkata';
-        const time = await dailyTime();
-        const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', year: 'numeric', month: '2-digit', day: '2-digit', hour12: false }).formatToParts(new Date());
-        const p = {}; for (const { type, value } of parts) p[type] = value;
-        const postDate = `${p.year}-${p.month}-${p.day}`;
-        const hhmm = `${p.hour}:${p.minute}`;
-        const [sh, sm] = String(time).split(':').map(Number);
-        const lateBy = (Number(p.hour) * 60 + Number(p.minute)) - (sh * 60 + (sm || 0));
-        if (lateBy <= 45) return;
-        // Only the single daily awareness post is "missed" — course chapters
-        // are scheduled across the day and would otherwise alert before their
-        // own slot time.
-        const row = await SocialPost.findOne({ where: { postDate, status: 'draft', kind: { [Op.ne]: 'course' } } });
-        if (!row) return;
-        const ch = await SocialChannel.findOne({ where: { platform: 'telegram', enabled: true } });
-        const creds = (ch && ch.credentials) || {};
-        const token = creds.botToken || creds.token;
-        const chatId = creds.chatId;
-        if (!token || !chatId) return; // no alert channel configured — nothing to do
-        const key = `missed-${postDate}`;
-        if (await getConfig(key, null)) return; // already alerted
-        const msg = `⚠️ SSF Publisher: today's post for ${postDate} is still NOT published (scheduled ${time}, now ${hhmm} ${tz}). Please check the Social Publisher.`;
-        await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: chatId, text: msg }),
-        }).catch(() => {});
-        const { setConfig } = require('./services/social/publisher');
-        await setConfig(key, new Date().toISOString());
-    } catch (e) { /* alerting must never break publishing */ }
-}
-
-// One catch-up shortly after boot (in case we woke after a slot time)…
-setTimeout(socialTick, 15000);
-// …then keep checking every 5 minutes for as long as the instance is awake.
 // Role IDs and joining letters run for a year. Check them every six hours so a
 // lapsed card is marked expired and the holder is reminded before the date.
 let roleReminderRunning = false;
@@ -763,9 +653,6 @@ async function donationReconcileTick() {
 const donationReconcileTimer = setInterval(donationReconcileTick, 10 * 60 * 1000);
 if (donationReconcileTimer.unref) donationReconcileTimer.unref();
 setTimeout(donationReconcileTick, 60 * 1000).unref?.();
-
-const socialTimer = setInterval(socialTick, 5 * 60 * 1000);
-if (socialTimer.unref) socialTimer.unref();
 
 // A copy of the whole register every few hours: one row inside the database and
 // one email to the office, so neither a wrong delete nor a database reset can

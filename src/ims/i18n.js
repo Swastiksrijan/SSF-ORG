@@ -545,8 +545,6 @@ export const DICT = {
   updated_label: { en: 'Updated', hi: 'अद्यतन' },
   live_from_transactions: { en: 'Live from central money transactions', hi: 'केंद्रीय धन लेन-देन से सीधे' },
 
-  // ---- Social Awareness Publisher ----
-  social_publisher: { en: 'Social Media', hi: 'सोशल मीडिया' },
   volunteer_network: { en: 'Volunteer Network', hi: 'स्वयंसेवक नेटवर्क' },
   volunteer_dashboard: { en: 'Volunteer Network', hi: 'स्वयंसेवक नेटवर्क' },
   grp_volunteer_network: { en: 'Volunteer Network', hi: 'स्वयंसेवक नेटवर्क' },
@@ -556,7 +554,6 @@ export const DICT = {
   volunteer_tasks: { en: 'Volunteer Tasks', hi: 'स्वयंसेवक कार्य' },
   volunteer_funds: { en: 'Volunteer Funds', hi: 'स्वयंसेवक निधि' },
   chapterMembers: { en: 'Unit Role Assignments', hi: 'इकाई पद / दायित्व आवंटन' },
-  grp_communications: { en: 'Communications', hi: 'संचार' },
   awareness_publisher: { en: 'Awareness Publisher', hi: 'जागरूकता प्रकाशक' },
 
   // ---- Notification & Action Centre ---------------------------------------

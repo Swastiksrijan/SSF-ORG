@@ -70,7 +70,7 @@ const ok = (name, cond, extra = '') => {
 
 async function main() {
   const express = require('express');
-  const { sequelize } = require('../models/social');
+  const sequelize = require('../config/database');
   const Member = require('../models/Member');
   const Volunteer = require('../models/Volunteer');
   const Donor = require('../models/Donor');

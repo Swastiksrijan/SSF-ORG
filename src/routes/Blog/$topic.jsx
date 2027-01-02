@@ -1,25 +1,10 @@
-import { createFileRoute, useParams } from "@tanstack/react-router";
-import Blog from "../../pages/Blog";
-import BlogShareEnhancer from "../../components/BlogShareEnhancer";
-import SingleKnowledgeStory from "../../components/SingleKnowledgeStory";
-import BlogKnowledgeStories from "../../components/BlogKnowledgeStories";
-import BlogHubHeader from "../../components/BlogHubHeader";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-function BlogTopicRoutePage() {
-  const { topic } = useParams({ from: "/Blog/$topic" });
-  return (
-    <BlogShareEnhancer>
-      <div className="pt-28 bg-black min-h-screen text-white px-4">
-        <BlogHubHeader initialTopic={topic} />
-        <BlogKnowledgeStories>
-          <Blog />
-        </BlogKnowledgeStories>
-        <SingleKnowledgeStory />
-      </div>
-    </BlogShareEnhancer>
-  );
-}
-
+// The per-topic Blog hubs were retired with the category grid: old links and
+// shared cards land on the one Blog page instead of a page that no longer has
+// anything topic-specific on it.
 export const Route = createFileRoute("/Blog/$topic")({
-  component: BlogTopicRoutePage,
+  beforeLoad: () => {
+    throw redirect({ to: "/Blog", replace: true });
+  },
 });

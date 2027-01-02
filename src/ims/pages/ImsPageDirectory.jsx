@@ -107,7 +107,6 @@ const GROUPS = [
       { href: '/ims/constitution', icon: 'ScrollText', en: 'Memorandum & Rules', hi: 'उद्देश्य एवं नियम' },
       { href: '/ims/annual-reports', icon: 'BookOpen', en: 'Annual reports', hi: 'वार्षिक प्रतिवेदन' },
       { href: '/ims/knowledge', icon: 'GraduationCap', en: 'Knowledge base', hi: 'ज्ञान आधार' },
-      { href: '/ims/social', icon: 'Share2', en: 'Social media & publicity', hi: 'सोशल मीडिया एवं प्रचार' },
       { href: '/Admin', icon: 'LayoutDashboard', en: 'Back to Admin panel', hi: 'प्रबंधन पैनल पर लौटें' },
     ],
   },

@@ -29,13 +29,13 @@ const ok = (name, cond, extra = '') => {
 
 async function main() {
   const express = require('express');
-  const { sequelize } = require('../models/social');
+  const sequelize = require('../config/database');
   const Member = require('../models/Member');
   const LearningCertificate = require('../models/LearningCertificate');
   const QuizAttempt = require('../models/QuizAttempt');
   await sequelize.sync({ force: true });
 
-  const { buildQuiz, scoreQuiz, QUESTIONS, QUIZ_CATALOG, SUBJECTS } = require('../services/social/quizBank');
+  const { buildQuiz, scoreQuiz, QUESTIONS, QUIZ_CATALOG, SUBJECTS } = require('../services/quiz/quizBank');
 
   console.log('\nQuiz bank (server-side answers):');
   ok('bank has at least 30 questions', QUESTIONS.length >= 30, `n=${QUESTIONS.length}`);
@@ -53,7 +53,7 @@ async function main() {
 
   // A perfect submission passes; a blank one fails.
   const allRight = {};
-  for (const q of paper.questions) allRight[q.id] = require('../services/social/quizBank').byId[q.id].answer;
+  for (const q of paper.questions) allRight[q.id] = require('../services/quiz/quizBank').byId[q.id].answer;
   const scored = scoreQuiz('ssf-awareness-1', allRight);
   ok('all-correct scores 100% and passes', scored.percent === 100 && scored.passed === true, JSON.stringify(scored).slice(0, 80));
   const blank = scoreQuiz('ssf-awareness-1', {});

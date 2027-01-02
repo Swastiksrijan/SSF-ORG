@@ -241,9 +241,6 @@ export const SECTIONS = {
         { key: 'audit_trail', icon: 'ClipboardList', path: '/ims/audit-trail' },
         { key: 'import_export', icon: 'Database', path: '/ims/data' },
       ] },
-      { labelKey: 'grp_communications', items: [
-        { key: 'social_publisher', icon: 'Megaphone', path: '/ims/social' },
-      ] },
       { labelKey: 'grp_learning_admin', items: [
         { key: 'learning_certificates', icon: 'Award', path: '/ims/learning-certificates' },
         P('learning_admin', 'GraduationCap'),
@@ -281,7 +278,6 @@ export const SIDEBAR = [
   { key: 'global_search', icon: 'Search', path: '/ims/search' },
   { key: 'notifications', icon: 'Bell', path: '/ims/sections/notifications' },
   { key: 'complaint_grievance', icon: 'ShieldAlert', path: '/ims/complaints' },
-  { key: 'social_publisher', icon: 'Megaphone', path: '/ims/social' },
   { key: 'volunteer_network', icon: 'Network', path: '/ims/volunteer-network' },
   { key: 'organisation', icon: 'Building2', path: '/ims/sections/organisation' },
   { key: 'governance', icon: 'Scale', path: '/ims/sections/governance' },
@@ -319,7 +315,6 @@ const ACTIVE_ALIASES = {
   notification_centre: 'notifications',
   contacts: 'notifications',
   complaint_grievance: 'complaint_grievance',
-  social_publisher: 'social_publisher',
   volunteer_dashboard: 'volunteer_network',
   finance_dashboard: 'finance',
   cost_centres: 'finance',

@@ -66,7 +66,7 @@ const signatureFor = (payload) => crypto.createHmac('sha256', process.env.RAZORP
 
 async function main() {
   const express = require('express');
-  const { sequelize } = require('../models/social');
+  const sequelize = require('../config/database');
   const Donor = require('../models/Donor');
   // The mailer queues every message here when no provider is configured; the
   // table must exist or each send logs a stack trace.

@@ -298,32 +298,27 @@ export default function Blogs() {
   };
 
   return (
-    <main className="pt-28 bg-black min-h-screen text-white px-4">
-      {/* ===== Header ===== */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center max-w-3xl mx-auto mb-16"
-      >
-        <div className="flex justify-center items-center gap-4 mb-4">
-          <h2 className="text-4xl md:text-5xl font-bold">
-            {language === "en" ? "Our Impact Stories" : "हमारी प्रभाव कहानियाँ"}
-          </h2>
-          <button
-            onClick={toggleLanguage}
-            className="bg-[#12345A] hover:bg-[#12345A] text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
-            title={language === "en" ? "Switch to Hindi" : "Switch to English"}
-          >
-            <Languages size={20} />
-            <span className="text-sm font-semibold">{language === "en" ? "हिं" : "EN"}</span>
-          </button>
+    <main className="text-white">
+      {/* The page hero already carries the title, so this row only labels the
+          archive and switches the story language. */}
+      <div className="mx-auto mb-8 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">{language === "en" ? "Archive" : "संग्रह"}</p>
+          <p className="mt-1 hidden text-sm text-zinc-400 sm:block sm:text-base">
+            {language === "en"
+              ? "Stories and historical accounts from the Foundation’s archive. Details should be read with their supporting records."
+              : "परिवर्तन, करुणा और सामुदायिक उत्थान की वास्तविक कहानियाँ।"}
+          </p>
         </div>
-        <p className="text-zinc-400">
-          {language === "en"
-            ? "Stories and historical accounts from the Foundation’s archive. Details should be read with their supporting records."
-            : "परिवर्तन, करुणा और सामुदायिक उत्थान की वास्तविक कहानियाँ।"}
-        </p>
-      </motion.div>
+        <button
+          onClick={toggleLanguage}
+          className="flex shrink-0 items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-white transition-colors hover:bg-white/20"
+          title={language === "en" ? "Switch to Hindi" : "Switch to English"}
+        >
+          <Languages size={18} />
+          <span className="text-sm font-semibold">{language === "en" ? "हिंदी में" : "In English"}</span>
+        </button>
+      </div>
 
       {/* ===== Blog Grid ===== */}
       <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pb-20">

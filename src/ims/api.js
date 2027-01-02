@@ -245,35 +245,8 @@ export const ims = {
     fetch(`${API_BASE_URL}/api/ims/correspondence/gmail-sync`, {
       method: 'POST', headers: headers(), body: JSON.stringify(options),
     }).then(handle),
-
-  // ---- SOCIAL AWARENESS PUBLISHER ----
-  socialDashboard: () => fetch(`${API_BASE_URL}/api/social/dashboard`, { headers: headers() }).then(handle),
   trainingRegistrations: () => fetch(`${API_BASE_URL}/api/admin/training-registrations`, { headers: headers() }).then(handle),
   trainingUpdate: (id, payload) => fetch(`${API_BASE_URL}/api/admin/training-registrations/${id}`, { method: 'PATCH', headers: headers(), body: JSON.stringify(payload) }).then(handle),
-  socialCourses: () => fetch(`${API_BASE_URL}/api/social/courses`, { headers: headers() }).then(handle),
-  socialCoursesPlan: () => fetch(`${API_BASE_URL}/api/social/courses/plan`, { method: 'POST', headers: headers() }).then(handle),
-  socialCoursesRun: () => fetch(`${API_BASE_URL}/api/social/courses/run`, { method: 'POST', headers: headers() }).then(handle),
-  socialSeries: () => fetch(`${API_BASE_URL}/api/social/series`, { headers: headers() }).then(handle),
-  socialSeriesPlan: () => fetch(`${API_BASE_URL}/api/social/series/plan`, { method: 'POST', headers: headers() }).then(handle),
-  socialConfig: () => fetch(`${API_BASE_URL}/api/social/config`, { headers: headers() }).then(handle),
-  socialSaveConfig: (payload) => fetch(`${API_BASE_URL}/api/social/config`, { method: 'POST', headers: headers(), body: JSON.stringify(payload) }).then(handle),
-  socialPlan: (rebuild = false) => fetch(`${API_BASE_URL}/api/social/plan`, { method: 'POST', headers: headers(), body: JSON.stringify({ rebuild }) }).then(handle),
-  socialRun: (force = true) => fetch(`${API_BASE_URL}/api/social/run`, { method: 'POST', headers: headers(), body: JSON.stringify({ force }) }).then(handle),
-  socialPostNow: () => fetch(`${API_BASE_URL}/api/social/post-now`, { method: 'POST', headers: headers() }).then(handle),
-  socialEditPost: (id, payload) => fetch(`${API_BASE_URL}/api/social/posts/${id}`, { method: 'PATCH', headers: headers(), body: JSON.stringify(payload) }).then(handle),
-  socialPublishPost: (id) => fetch(`${API_BASE_URL}/api/social/posts/${id}/publish`, { method: 'POST', headers: headers() }).then(handle),
-  socialConnect: (platform, payload) => fetch(`${API_BASE_URL}/api/social/channels/${platform}`, { method: 'POST', headers: headers(), body: JSON.stringify(payload) }).then(handle),
-  socialDisconnect: (platform) => fetch(`${API_BASE_URL}/api/social/channels/${platform}`, { method: 'DELETE', headers: headers() }).then(handle),
-  socialTestChannel: (platform) => fetch(`${API_BASE_URL}/api/social/channels/${platform}/test`, { method: 'POST', headers: headers() }).then(handle),
-  socialFbExchange: (payload) => fetch(`${API_BASE_URL}/api/social/facebook/exchange`, { method: 'POST', headers: headers(), body: JSON.stringify(payload) }).then(handle),
-  socialIgResolve: (payload) => fetch(`${API_BASE_URL}/api/social/instagram/resolve`, { method: 'POST', headers: headers(), body: JSON.stringify(payload || {}) }).then(handle),
-  socialPause: () => fetch(`${API_BASE_URL}/api/social/pause`, { method: 'POST', headers: headers() }).then(handle),
-  socialResume: () => fetch(`${API_BASE_URL}/api/social/resume`, { method: 'POST', headers: headers() }).then(handle),
-  socialPreview: (date, slot = 'morning') => fetch(`${API_BASE_URL}/api/social/preview?date=${date}&slot=${slot}`, { headers: headers() }).then(handle),
-  socialEvents: () => fetch(`${API_BASE_URL}/api/social/events`, { headers: headers() }).then(handle),
-  socialSaveEvent: (payload) => fetch(`${API_BASE_URL}/api/social/events`, { method: 'POST', headers: headers(), body: JSON.stringify(payload) }).then(handle),
-  socialPatchEvent: (id, payload) => fetch(`${API_BASE_URL}/api/social/events/${id}`, { method: 'PATCH', headers: headers(), body: JSON.stringify(payload) }).then(handle),
-  socialRemoveEvent: (id) => fetch(`${API_BASE_URL}/api/social/events/${id}`, { method: 'DELETE', headers: headers() }).then(handle),
 
   // ---- Unified submissions register (every public form, live) ----
   submissions: (params = {}) => {
@@ -342,8 +315,3 @@ export const ims = {
   }).then(handle),
 };
 
-// Public (no auth) social feed for the website News/Blog section.
-export const publicSocial = {
-  posts: (limit = 20) => fetch(`${API_BASE_URL}/api/social/posts?limit=${limit}`).then(handle),
-  imageUrl: (post) => `${API_BASE_URL}/api/social/image/daily?postId=${post.id}&format=png`,
-};
