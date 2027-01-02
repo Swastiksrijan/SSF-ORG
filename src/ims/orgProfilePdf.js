@@ -1259,6 +1259,47 @@ export async function renderProfileCanvas({ lang = 'both' } = {}) {
   }
 }
 
+// A downloaded profile is filed, forwarded and read in a PDF viewer, so it
+// carries its own identity instead of showing up as an untitled file.
+function setDocumentProperties(pdf, lang) {
+  const hi = lang === 'hi';
+  pdf.setProperties({
+    title: hi
+      ? `${PROFILE_DOC.org.hi} — संस्था परिचय 2027`
+      : `${PROFILE_DOC.org.en} — Organisation Profile 2027`,
+    subject: hi
+      ? 'सीएसआर, शासकीय, अनुदान एवं दानदाता ड्यू-डिलिजेंस हेतु संस्थागत परिचय'
+      : 'Institutional profile for CSR, government, grant-maker and donor due diligence',
+    author: hi ? PROFILE_DOC.org.hi : PROFILE_DOC.org.en,
+    keywords: [
+      hi ? PROFILE_DOC.org.hi : PROFILE_DOC.org.en,
+      'NGO profile', 'CSR due diligence', '12AB', 'CSR-1', '80G', 'FCRA',
+      'audited statements', 'annual reports', 'Rewa', 'Madhya Pradesh',
+    ].join(', '),
+    creator: 'swastiksrijan.org',
+  });
+  pdf.setLanguage(hi ? 'hi-IN' : 'en-IN');
+}
+
+// Section bookmarks, so a reader can jump from the sidebar instead of scrolling.
+function addSectionBookmarks(pdf, map, lang) {
+  const hi = lang === 'hi';
+  let number = 0;
+  map.order.forEach((id) => {
+    const sec = PROFILE_RENDER.sections.find((x) => x.id === id);
+    const page = map.secPage[id];
+    if (!sec || page == null) return;
+    // The Contents page is a section but not a numbered one: keep the bookmark
+    // numbers equal to the numbers printed in the contents list.
+    const isContents = id === 'contents';
+    if (!isContents) number += 1;
+    const label = isContents
+      ? (hi ? 'विषय-सूची' : 'Contents')
+      : `${String(number).padStart(2, '0')}  ${hi ? sec.hi : sec.en}`;
+    pdf.outline.add(null, label, { pageNumber: page + 2 }); // +1 cover, +1 1-based
+  });
+}
+
 /** Render the profile to a jsPDF document (not yet saved). */
 // `raster`/`quality` exist for the print-ready static copy: the on-screen
 // preview uses 2x/0.94, the published file 1.5x/0.86 at roughly half the size.
@@ -1278,10 +1319,12 @@ export async function buildProfilePdf({ lang = 'both', raster = 1.75, quality = 
     const canvas = await rasterize(body.host, raster);
     const scale = canvas.width / PAGE_W_PX;
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    setDocumentProperties(pdf, lang);
     addCoverPage(pdf, coverCanvas, quality);        // page 1 = cover
     const { pages } = sliceToPdf(canvas, pdf, scale, body.host, { newPageFirst: true, quality });
     drawChrome(pdf, map);
     addLinkAnnotations(pdf, body.host, scale, pages, 1);
+    addSectionBookmarks(pdf, map, lang);
     return pdf;
   } finally {
     cover.host.remove();
