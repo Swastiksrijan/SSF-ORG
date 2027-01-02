@@ -176,7 +176,7 @@ export default function CSRPartnership() {
                         className="p-4 rounded-3xl bg-zinc-50 border border-zinc-100 shadow-lg hover:shadow-xl transition-all"
                     >
                         <div className="rounded-2xl overflow-hidden h-64 relative group cursor-pointer">
-                            <img
+                            <img loading="lazy" decoding="async"
                                 src="/images/uploads/pm-cares-cert.webp"
                                 alt="PM CARES Certificate"
                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -195,7 +195,7 @@ export default function CSRPartnership() {
                         className="p-4 rounded-3xl bg-zinc-50 border border-zinc-100 shadow-lg hover:shadow-xl transition-all"
                     >
                         <div className="rounded-2xl overflow-hidden h-64 relative group cursor-pointer">
-                            <img
+                            <img loading="lazy" decoding="async"
                                 src="/images/uploads/integrity-pledge.webp"
                                 alt="Integrity Pledge Certificate"
                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -214,7 +214,7 @@ export default function CSRPartnership() {
                         className="p-4 rounded-3xl bg-zinc-50 border border-zinc-100 shadow-lg hover:shadow-xl transition-all"
                     >
                         <div className="rounded-2xl overflow-hidden h-64 relative group cursor-pointer flex items-center justify-center bg-white">
-                            <img
+                            <img loading="lazy" decoding="async"
                                 src="/images/uploads/ssf-golden-seal.webp"
                                 alt="SSF All India Registered Seal"
                                 className="w-auto h-full object-contain transition-transform duration-500 group-hover:scale-110"
@@ -266,7 +266,7 @@ export default function CSRPartnership() {
                     viewport={{ once: true }}
                     className="rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white"
                 >
-                    <img
+                    <img loading="lazy" decoding="async"
                         src="/images/uploads/academy-csr-invitation.webp"
                         alt="Invitation to CSR Partners"
                         className="w-full h-auto"

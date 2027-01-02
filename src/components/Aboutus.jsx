@@ -17,7 +17,7 @@ function Aboutus() {
         >
           <div className="relative">
             <div className="absolute -inset-4 bg-[#12345A] rounded-2xl transform rotate-3 opacity-20"></div>
-            <img
+            <img loading="lazy" decoding="async"
               src={image1}
               className="relative rounded-lg shadow-xl w-full object-cover transform transition hover:scale-[1.02] duration-500"
               alt="About us visual"

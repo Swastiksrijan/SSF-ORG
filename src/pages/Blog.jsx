@@ -335,7 +335,7 @@ export default function Blogs() {
           >
             {/* Image */}
             <div className="relative w-full aspect-[4/3] overflow-hidden">
-              <img
+              <img loading="lazy" decoding="async"
                 src={post.image}
                 alt={post.title[language]}
                 className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
@@ -382,7 +382,7 @@ export default function Blogs() {
 
             {/* Modal Image */}
             <div className="w-full aspect-[16/9]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={activePost.image}
                 alt={activePost.title[language]}
                 className="w-full h-full object-cover"

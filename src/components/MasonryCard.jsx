@@ -64,7 +64,7 @@ export default function MasonryCards() {
               {card.img && (
                 <div className="rounded-xl overflow-hidden h-40 w-full bg-zinc-100 mb-4 relative">
                   <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors z-10"></div>
-                  <img src={card.img} alt={card.title} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" />
+                  <img loading="lazy" decoding="async" src={card.img} alt={card.title} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" />
                 </div>
               )}
               <div className="inline-flex items-center gap-2 font-bold text-[10px] uppercase tracking-wider text-[#12345A]">

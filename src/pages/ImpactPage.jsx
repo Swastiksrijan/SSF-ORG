@@ -232,7 +232,7 @@ export default function ImpactPage() {
                     <div className="bg-white rounded-[3.5rem] p-4 md:p-8 border border-[#EAF0F6] shadow-xl overflow-hidden mb-16 group">
                         <div className="flex flex-col lg:flex-row items-center gap-12">
                             <div className="lg:w-1/2 w-full h-[400px] md:h-[600px] rounded-[2.5rem] overflow-hidden relative shadow-2xl">
-                                <img
+                                <img loading="lazy" decoding="async"
                                     src={programs[0].image}
                                     alt={programs[0].title}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
@@ -320,7 +320,7 @@ export default function ImpactPage() {
                                     >
                                         {program.image && (
                                             <div className="h-48 overflow-hidden relative">
-                                                <img
+                                                <img loading="lazy" decoding="async"
                                                     src={program.image}
                                                     alt={program.title}
                                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
@@ -404,7 +404,7 @@ export default function ImpactPage() {
                             className="lg:w-1/2 relative"
                         >
                             <div className="relative rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white group">
-                                <img
+                                <img loading="lazy" decoding="async"
                                     src="/images/real/vision-health-camp.webp"
                                     alt="Health Camp Impact"
                                     className="w-full aspect-[4/5] object-cover group-hover:scale-110 transition-transform duration-1000"
@@ -510,7 +510,7 @@ export default function ImpactPage() {
                                 className="absolute inset-0 grayscale group-hover:grayscale-0 transition-all duration-1000"
                                 whileHover={{ scale: 1.05 }}
                             >
-                                <img
+                                <img loading="lazy" decoding="async"
                                     src="/images/real/cricket-child.webp"
                                     alt="Child playing cricket"
                                     className="w-full h-full object-cover"
@@ -553,21 +553,21 @@ export default function ImpactPage() {
                             whileInView={{ opacity: 1, scale: 1 }}
                             className="rounded-3xl overflow-hidden shadow-lg h-[400px]"
                         >
-                            <img src="/images/community-team-group.webp" alt="SSF Community Group" className="w-full h-full object-cover" />
+                            <img loading="lazy" decoding="async" src="/images/community-team-group.webp" alt="SSF Community Group" className="w-full h-full object-cover" />
                         </motion.div>
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             className="rounded-3xl overflow-hidden shadow-lg h-[400px]"
                         >
-                            <img src="/images/children-exercise-session.webp" alt="Health & Fitness" className="w-full h-full object-cover" />
+                            <img loading="lazy" decoding="async" src="/images/children-exercise-session.webp" alt="Health & Fitness" className="w-full h-full object-cover" />
                         </motion.div>
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             className="rounded-3xl overflow-hidden shadow-lg h-[400px]"
                         >
-                            <img src="/images/cultural-event-children.webp" alt="Cultural Enrichment" className="w-full h-full object-cover" />
+                            <img loading="lazy" decoding="async" src="/images/cultural-event-children.webp" alt="Cultural Enrichment" className="w-full h-full object-cover" />
                         </motion.div>
                     </div>
                 </div>

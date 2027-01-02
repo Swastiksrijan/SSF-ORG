@@ -158,7 +158,7 @@ export default function FundingPartnershipsPage() {
               <div className="p-4"><p className="text-xs text-slate-500">IFSC</p><p className="mt-1 font-mono font-bold text-[#002344]">UBIN0548146</p></div>
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-4 rounded-2xl border border-dashed border-[#C9DDD1] bg-[#F7F9FC] p-4">
-              <img src={qrCode} alt="Swastik Srijan Foundation Samiti UPI payment QR code" className="h-24 w-24 rounded-xl border border-slate-200 bg-white object-contain"/>
+              <img loading="lazy" decoding="async" src={qrCode} alt="Swastik Srijan Foundation Samiti UPI payment QR code" className="h-24 w-24 rounded-xl border border-slate-200 bg-white object-contain"/>
               <div className="min-w-0 flex-1"><p className="font-bold text-[#002344]">Scan to Pay</p><p className="mt-1 text-xs text-slate-600">Use the existing official QR scanner.</p><p className="mt-3 text-xs font-semibold text-slate-500">Paytm mobile number</p><a href="tel:9718346691" className="text-xl font-black tracking-wide text-[#2d6a4f]">9718346691</a></div>
             </div>
             <p className="mt-4 text-xs leading-6 text-slate-500">Before confirming a bank transfer, verify that the beneficiary name displayed by your bank matches the account’s actual registered name. Please share transaction details with the Foundation for acknowledgement.</p>

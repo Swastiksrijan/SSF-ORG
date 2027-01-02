@@ -30,7 +30,7 @@ function Supportour() {
           <p className=" text-3xl lg:text-5xl gap-4 text-white font-bold flex items-center">
             <span>
               {" "}
-              <img src={Heart} className=""></img>
+              <img loading="lazy" decoding="async" src={Heart} className=""></img>
             </span>
             <i>Support Our Cause</i>
           </p>
@@ -51,7 +51,7 @@ function Supportour() {
 
           {/* QR Box */}
           <div className="flex flex-col items-center justify-center bg-[#12345A]/10 p-6 rounded border border-dashed w-full max-w-[420px]">
-            <img src={Scanner} alt="Swastik Srijan Foundation Paytm UPI scanner"
+            <img loading="lazy" decoding="async" src={Scanner} alt="Swastik Srijan Foundation Paytm UPI scanner"
               className="w-full max-w-[260px] rounded-xl shadow-lg" />
 
             {/* UPI ID */}

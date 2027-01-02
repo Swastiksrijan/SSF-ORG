@@ -27,14 +27,14 @@
 //             </Link>
 //           </div>
 //           <div className="s_content w-full md:w-1/2">
-//             <img src="./images/volunteers.png" alt="" />
+//             <img loading="lazy" decoding="async" src="./images/volunteers.png" alt="" />
 //           </div>
 //         </div>
 
 //         {/* members */}
 //         <div className="w-full bg-[#FAF9F5] grid grid-cols-1 md:grid-cols-2 gap-10 p-6 rounded-2xl">
 //           <div className="f_content">
-//             <img src="./images/members.png" alt="" />
+//             <img loading="lazy" decoding="async" src="./images/members.png" alt="" />
 //           </div>
 //           <div className="s_content flex flex-col gap-4 justify-around">
 //             <h3 className="text-3xl font-black">Member</h3>
@@ -57,7 +57,7 @@
 //         {/* SSF Learning Hub */}
 //         <div className="w-full bg-[#EAF0F6] p-6 rounded-2xl grid grid-cols-1 gap-10">
 //           <div className="f_content">
-//             <img src="./images/learningHub.png" alt="" />
+//             <img loading="lazy" decoding="async" src="./images/learningHub.png" alt="" />
 //           </div>
 //           <div className="s_content flex flex-col items-center gap-4 justify-center text-center space-y-2">
 //             <h3 className="text-3xl font-black">SSF Learning Hub</h3>
@@ -79,7 +79,7 @@
 //           <div className="content space-y-6 text-center flex flex-col items-center justify-center">
 //             <h2 className="text-4xl italic font-black">Want to do more ?</h2>
 //             <div className="">
-//               <img src="./images/cpi_group.svg" alt="" />
+//               <img loading="lazy" decoding="async" src="./images/cpi_group.svg" alt="" />
 //             </div>
 //             <button className="bg-[#F7A814] hover:bg-[#F7A814] hover:scale-105 mt-6 text-zinc-800 font-bold text-xl px-8 border-2 border-zinc-600/60 py-3 flex items-center justify-center gap-2 rounded-xl cursor-pointer active:scale-95 duration-200 transition-all ease">
 //               <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3Wb-839SLDzv3A9QkbfpnJt_ORBQZbVByModSfDjQs-JuBQ/viewform" target="_blank">Apply Now</a>
@@ -140,7 +140,7 @@ const GetInvolved = () => {
             <div className="absolute top-0 right-0 w-24 h-24 bg-[#12345A] opacity-10 rounded-bl-full -mr-12 -mt-12 transition-transform group-hover:scale-150 duration-500"></div>
 
             <div className="w-full md:w-1/3">
-              <img src="./images/volunteers.png" alt="Volunteer" className="w-full rounded-lg shadow-md transform group-hover:rotate-2 transition-transform duration-300" />
+              <img loading="lazy" decoding="async" src="./images/volunteers.png" alt="Volunteer" className="w-full rounded-lg shadow-md transform group-hover:rotate-2 transition-transform duration-300" />
             </div>
             <div className="w-full md:w-2/3 space-y-4">
               <h3 className="text-2xl font-bold text-zinc-900 group-hover:text-[#12345A] transition-colors">Volunteer</h3>
@@ -162,7 +162,7 @@ const GetInvolved = () => {
             <div className="absolute top-0 right-0 w-24 h-24 bg-black opacity-5 rounded-bl-full -mr-12 -mt-12 transition-transform group-hover:scale-150 duration-500"></div>
 
             <div className="w-full md:w-1/3">
-              <img src="./images/members.png" alt="Members" className="w-full rounded-lg shadow-md transform group-hover:-rotate-2 transition-transform duration-300" />
+              <img loading="lazy" decoding="async" src="./images/members.png" alt="Members" className="w-full rounded-lg shadow-md transform group-hover:-rotate-2 transition-transform duration-300" />
             </div>
             <div className="w-full md:w-2/3 space-y-4">
               <h3 className="text-2xl font-bold text-zinc-900 group-hover:text-[#12345A] transition-colors">Become a Member</h3>

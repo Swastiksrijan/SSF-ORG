@@ -416,7 +416,7 @@ export default function OrganisationProfilePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B2643]/80 via-[#0B2643]/25 to-[#0B2643]/40" />
         <div className="relative mx-auto max-w-6xl px-5 pb-14 md:px-8 md:pb-20" style={{ paddingTop: 'calc(var(--ssf-header-h, 120px) + 28px)' }}>
           <div className="flex flex-wrap items-center gap-3">
-            <img src={logoImg} alt="Swastik Srijan Foundation Samiti" className="h-14 w-14 rounded-xl bg-white/95 p-1 object-contain shadow-lg" />
+            <img loading="lazy" decoding="async" src={logoImg} alt="Swastik Srijan Foundation Samiti" className="h-14 w-14 rounded-xl bg-white/95 p-1 object-contain shadow-lg" />
             <div>
               <p className="font-serif text-[17px] font-bold leading-tight">Swastik Srijan Foundation Samiti</p>
               <p className="text-[12px] font-semibold uppercase tracking-[.16em] text-white/60">

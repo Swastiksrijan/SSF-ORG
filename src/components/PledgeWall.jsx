@@ -37,7 +37,7 @@ export default function PledgeWall({ limit = 20, className = '' }) {
             <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="absolute right-3 top-3 rounded-full bg-white/90 p-2 text-[#12345A] shadow hover:bg-white">
               <X size={18} />
             </button>
-            <img src={open.src} alt={`${open.en} — ${open.hi}`} className="mx-auto max-h-[72vh] w-auto object-contain" />
+            <img loading="lazy" decoding="async" src={open.src} alt={`${open.en} — ${open.hi}`} className="mx-auto max-h-[72vh] w-auto object-contain" />
             <div className="mt-3 text-center">
               <p className="text-sm font-bold text-[#12345A]">{open.en}</p>
               <p className="text-xs text-[#176447]">{open.hi}</p>

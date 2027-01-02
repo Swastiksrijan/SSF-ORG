@@ -63,7 +63,7 @@ export default function DonateAndSupport() {
               आपका सहयोग स्वास्तिक सृजन फाउंडेशन समिति को स्थानीय जरूरतों की पहचान, शिक्षा और सामुदायिक विकास की जिम्मेदार पहल आगे बढ़ाने में मदद कर सकता है। ₹100 से शुरुआत करें या अपनी क्षमता के अनुसार कोई भी राशि चुनें। हर योगदान संस्था के अभिलेखों में दर्ज होगा और घोषित उद्देश्य, स्वीकृत बजट तथा लागू नियमों के अनुसार उपयोग किया जाएगा।
             </p>
             <div className="pt-6 flex justify-center">
-              <img
+              <img loading="lazy" decoding="async"
                 src={heroInvestImage}
                 alt="Investing in Future"
                 className="w-full max-w-lg h-60 md:h-80 object-cover rounded-2xl shadow-2xl opacity-80 hover:opacity-100 transition-opacity border-4 border-white/10"

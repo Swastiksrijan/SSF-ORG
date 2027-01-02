@@ -1081,7 +1081,7 @@ export default function Home() {
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-auto bg-gradient-to-br from-[#F6F2E9] via-[#F9FAFB] to-[#EAF0F6] p-4 sm:p-6">
-              <img
+              <img loading="lazy" decoding="async"
                 src={openPress.image}
                 alt={openPress.alt}
                 className="mx-auto max-h-[48vh] w-auto max-w-full rounded-xl object-contain shadow-[0_14px_40px_-18px_rgba(18,52,90,0.45)] sm:max-h-[62vh]"

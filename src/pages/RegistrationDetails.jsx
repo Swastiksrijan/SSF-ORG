@@ -164,7 +164,7 @@ export default function RegistrationDetails() {
               The images below document contribution, pledge participation and NGO Darpan registration. A contribution acknowledgement or pledge certificate is not a government endorsement or special government affiliation.
             </p>
             <div className="max-w-4xl mx-auto rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white mb-16 group">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/images/real/academy-board-compliance.webp"
                 alt="SSF National Academy Official Board - Registration & Compliance"
                 className="w-full h-auto group-hover:scale-105 transition-transform duration-700"
@@ -173,15 +173,15 @@ export default function RegistrationDetails() {
           </div>
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             <div className="bg-white p-4 rounded-3xl shadow-sm border border-zinc-100 hover:shadow-xl transition-all">
-              <img src="/images/uploads/pm-cares-cert.webp" alt="PM CARES Certificate" className="w-full h-auto rounded-2xl" />
+              <img loading="lazy" decoding="async" src="/images/uploads/pm-cares-cert.webp" alt="PM CARES Certificate" className="w-full h-auto rounded-2xl" />
               <p className="text-center font-bold text-[#12345A] mt-4">PM CARES Fund Contribution Acknowledgement</p>
             </div>
             <div className="bg-white p-4 rounded-3xl shadow-sm border border-zinc-100 hover:shadow-xl transition-all">
-              <img src="/images/uploads/integrity-pledge.webp" alt="Integrity Pledge" className="w-full h-auto rounded-2xl" />
+              <img loading="lazy" decoding="async" src="/images/uploads/integrity-pledge.webp" alt="Integrity Pledge" className="w-full h-auto rounded-2xl" />
               <p className="text-center font-bold text-[#12345A] mt-4">Integrity Pledge Certificate</p>
             </div>
             <div className="bg-white p-4 rounded-3xl shadow-sm border border-zinc-100 hover:shadow-xl transition-all">
-              <img src="/images/uploads/ngo-darpan.jpg" alt="NITI Aayog DARPAN" className="w-full h-auto rounded-2xl" />
+              <img loading="lazy" decoding="async" src="/images/uploads/ngo-darpan.jpg" alt="NITI Aayog DARPAN" className="w-full h-auto rounded-2xl" />
               <p className="text-center font-bold text-[#12345A] mt-4">NITI Aayog DARPAN Registration</p>
             </div>
           </div>

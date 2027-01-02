@@ -725,7 +725,7 @@ export default function MediaGallery() {
           >
             {/* Image / Video Container */}
             <div className="flex-1 bg-black flex items-center justify-center p-4 md:p-8">
-              <img
+              <img loading="lazy" decoding="async"
                 src={selectedImg.src}
                 alt={selectedImg.alt}
                 className="max-w-full max-h-[70vh] md:max-h-[85vh] object-contain shadow-2xl"

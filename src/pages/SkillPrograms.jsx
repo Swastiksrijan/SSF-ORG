@@ -20,7 +20,7 @@ export default function SkillPrograms() {
             <section className="py-24 px-4 bg-white">
                 <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
                     <div className="order-2 md:order-1 relative rounded-2xl overflow-hidden shadow-2xl group">
-                        <img
+                        <img loading="lazy" decoding="async"
                             src="/images/real/women_empowerment_tailoring.webp"
                             alt="Women receiving tailoring training"
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

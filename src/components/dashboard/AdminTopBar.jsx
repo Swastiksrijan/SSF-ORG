@@ -10,7 +10,7 @@ export default function AdminTopBar({ children }) {
     <header className="sticky top-0 z-40 border-b border-[#EAF0F6] bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-3 py-2.5 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2.5">
-          <img src={logoImg} alt="Swastik Srijan Foundation" className="h-9 w-9 object-contain" />
+          <img loading="lazy" decoding="async" src={logoImg} alt="Swastik Srijan Foundation" className="h-9 w-9 object-contain" />
           <span className="leading-tight">
             <span className="block text-sm font-black text-[#12345A]">Swastik Srijan Foundation</span>
             <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.15em] text-[#176447]">

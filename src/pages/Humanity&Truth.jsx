@@ -23,7 +23,7 @@ const HumanityAndTruth = () => {
           </p>
           <div className="mt-10 h-px w-24 bg-[#176447] mx-auto opacity-50"></div>
           <figure className="mt-10 mx-auto max-w-2xl overflow-hidden rounded-2xl border border-[#EAF0F6] shadow-[0_20px_50px_-40px_rgba(18,52,90,0.6)]">
-            <img
+            <img loading="lazy" decoding="async"
               src={BRAND.humanityAndTruth}
               alt="मानवता और सत्य: एक सार्वभौमिक यात्रा — Humanity and Truth: a universal journey"
               className="w-full object-cover"

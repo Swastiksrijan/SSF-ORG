@@ -170,7 +170,7 @@ export default function PledgeCarousel() {
             >
               <FaTimes aria-hidden="true" />
             </button>
-            <img
+            <img loading="lazy" decoding="async"
               src={active.src}
               alt={`${active.title} certificate — ${active.issuer}, ${active.date}`}
               className="max-h-[78vh] w-full rounded-xl bg-white object-contain shadow-2xl"

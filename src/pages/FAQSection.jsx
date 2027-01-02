@@ -47,7 +47,7 @@
 //                 onClick={() => toggleFAQ(index)}
 //                 className="w-full flex items-start gap-4 p-6 text-left hover:bg-gray-250 transition-colors"
 //               >
-//                 <img src="./images/Back.png"
+//                 <img loading="lazy" decoding="async" src="./images/Back.png"
 //                   className={`flex-shrink-0 w-5 mt-1 transition-transform duration-300 ${
 //                     openIndex === index ? 'rotate-180' : ''
 //                   }`}

@@ -90,7 +90,7 @@ export default function RecognitionBand({
             <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="absolute right-3 top-3 rounded-full bg-white/90 p-2 text-[#12345A] shadow hover:bg-white">
               <X size={18} />
             </button>
-            <img src={open.src} alt={open.label} className="mx-auto max-h-[70vh] w-auto object-contain" />
+            <img loading="lazy" decoding="async" src={open.src} alt={open.label} className="mx-auto max-h-[70vh] w-auto object-contain" />
             <p className="mt-3 text-center text-sm font-bold text-[#12345A]">{open.label}</p>
             <p className="text-center text-xs text-slate-500">{open.sub}</p>
           </div>

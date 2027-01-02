@@ -502,7 +502,7 @@ export default function UserPortal() {
           leading={
             <div className="relative shrink-0">
               <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-white/15 text-3xl ring-2 ring-white/30 backdrop-blur-sm">
-                {displayPhoto ? <img src={displayPhoto} alt="Profile" className="h-full w-full object-cover" /> : <FaUserCircle className="text-white/60" />}
+                {displayPhoto ? <img loading="lazy" decoding="async" src={displayPhoto} alt="Profile" className="h-full w-full object-cover" /> : <FaUserCircle className="text-white/60" />}
               </div>
               <label htmlFor="profile-photo-input" role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileRef.current?.click(); } }} aria-label="Change profile photo" className="absolute -bottom-2 -right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#F7A814] text-[#12345A] shadow-lg"><FaCamera /></label>
             </div>

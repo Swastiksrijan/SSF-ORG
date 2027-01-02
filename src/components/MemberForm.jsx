@@ -151,7 +151,7 @@ export default function MemberForm({ initialMemberType = "general" }) {
           <p className="mt-1 text-xs leading-relaxed text-slate-500">हाल की रंगीन पासपोर्ट आकार की फोटो (लगभग 3.5 × 4.5 सेमी), JPG / PNG / WebP, 2 MB तक। फोटो न देने पर भी आवेदन जमा हो जाएगा। / Recent colour passport-size photo (approx. 3.5 × 4.5 cm), JPG / PNG / WebP up to 2 MB. The application is still accepted without a photo.</p>
           <div className="mt-3 flex flex-wrap items-center gap-4">
             {photoPreview
-              ? <img src={photoPreview} alt="Selected photograph / चुनी गई फोटो" className="h-[90px] w-[70px] rounded-lg border border-slate-300 object-cover" />
+              ? <img loading="lazy" decoding="async" src={photoPreview} alt="Selected photograph / चुनी गई फोटो" className="h-[90px] w-[70px] rounded-lg border border-slate-300 object-cover" />
               : <div className="flex h-[90px] w-[70px] items-center justify-center rounded-lg border border-dashed border-slate-300 text-center text-[10px] font-semibold text-slate-400">35×45 mm</div>}
             <div className="min-w-0">
               <input id="member-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={onPhotoChange} className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#12345A] file:px-4 file:py-2 file:text-sm file:font-bold file:text-white" />

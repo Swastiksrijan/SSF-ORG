@@ -129,7 +129,7 @@ const Header = () => {
 
   const account = user && (
     <div className="absolute right-0 top-12 w-64 bg-white text-[#12345A] rounded-2xl shadow-2xl border border-[#EAF0F6] p-2 z-[80]">
-      <div className="px-3 py-3 border-b border-[#EAF0F6] mb-1 flex items-center gap-3">{profilePhoto ? <img src={profilePhoto} alt="Profile" className="w-10 h-10 rounded-full object-cover border-2 border-white shadow" /> : <FaUserCircle className="text-3xl text-[#26343D]" />}<div className="min-w-0"><p className="font-black truncate">{user.fullName || "Member"}</p><p className="text-xs text-[#26343D] truncate">{user.email}</p></div></div>
+      <div className="px-3 py-3 border-b border-[#EAF0F6] mb-1 flex items-center gap-3">{profilePhoto ? <img loading="lazy" decoding="async" src={profilePhoto} alt="Profile" className="w-10 h-10 rounded-full object-cover border-2 border-white shadow" /> : <FaUserCircle className="text-3xl text-[#26343D]" />}<div className="min-w-0"><p className="font-black truncate">{user.fullName || "Member"}</p><p className="text-xs text-[#26343D] truncate">{user.email}</p></div></div>
       <Link to="/UserPortal" onClick={() => setAccountOpen(false)} className="flex gap-3 px-3 py-2.5 rounded-xl hover:bg-[#EAF0F6] font-semibold"><FaTachometerAlt /> My SSF Dashboard</Link>
       <a href="/UserPortal#profile" onClick={() => setAccountOpen(false)} className="flex gap-3 px-3 py-2.5 rounded-xl hover:bg-[#EAF0F6] font-semibold"><FaUserEdit /> My Profile</a>
       <a href="/UserPortal#applications" onClick={() => setAccountOpen(false)} className="flex gap-3 px-3 py-2.5 rounded-xl hover:bg-[#EAF0F6] font-semibold"><FaClipboardList /> My Applications</a>
@@ -147,7 +147,7 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 py-2 xl:h-20 flex flex-wrap xl:flex-nowrap items-center justify-between gap-x-3 gap-y-1">
         <Link to="/" onClick={closeMenu} className="order-1 xl:order-none flex items-center gap-3 shrink-0 group">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/95 p-1.5 shadow-lg ring-1 ring-white/40 group-hover:scale-105 transition-transform">
-            <img src={logoImg} alt="Swastik Srijan Foundation" className="h-full w-full object-contain" />
+            <img loading="lazy" decoding="async" src={logoImg} alt="Swastik Srijan Foundation" className="h-full w-full object-contain" />
           </span>
           <span className="flex flex-col leading-none min-w-0">
             <span className="block font-black text-base sm:text-lg leading-none tracking-tight text-white">Swastik Srijan</span>
@@ -181,7 +181,7 @@ const Header = () => {
 
         <div className="order-2 xl:order-none ml-auto xl:ml-0 flex items-center gap-2.5 shrink-0">
 
-          {user ? <div className="relative hidden lg:block"><button onClick={() => setAccountOpen(!accountOpen)} aria-expanded={accountOpen} aria-haspopup="menu" className="group flex items-center gap-2.5 px-3 py-2 rounded-full border border-white/25 bg-white/10 text-white font-extrabold text-[13px] tracking-[0.02em] hover:border-[#F7A814]/70 hover:bg-white/15 transition-all duration-200"><span className="w-8 h-8 rounded-full overflow-hidden bg-white/20 flex items-center justify-center shrink-0 ring-1 ring-white/30">{profilePhoto ? <img src={profilePhoto} alt="Profile" className="w-full h-full object-cover" /> : <FaUserCircle className="text-2xl text-white/80" />}</span><span className="max-w-28 truncate">{user.fullName || user.email}</span><IoIosArrowDown className={`transition-transform duration-200 ${accountOpen ? "rotate-180" : ""}`} /></button>{accountOpen && account}</div> : null}
+          {user ? <div className="relative hidden lg:block"><button onClick={() => setAccountOpen(!accountOpen)} aria-expanded={accountOpen} aria-haspopup="menu" className="group flex items-center gap-2.5 px-3 py-2 rounded-full border border-white/25 bg-white/10 text-white font-extrabold text-[13px] tracking-[0.02em] hover:border-[#F7A814]/70 hover:bg-white/15 transition-all duration-200"><span className="w-8 h-8 rounded-full overflow-hidden bg-white/20 flex items-center justify-center shrink-0 ring-1 ring-white/30">{profilePhoto ? <img loading="lazy" decoding="async" src={profilePhoto} alt="Profile" className="w-full h-full object-cover" /> : <FaUserCircle className="text-2xl text-white/80" />}</span><span className="max-w-28 truncate">{user.fullName || user.email}</span><IoIosArrowDown className={`transition-transform duration-200 ${accountOpen ? "rotate-180" : ""}`} /></button>{accountOpen && account}</div> : null}
 
           <button aria-label={menuOpen ? "Close menu" : "Open menu"} className={`xl:hidden text-2xl p-2 rounded-xl text-white hover:bg-white/10`} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <HiX /> : <HiOutlineMenu />}</button>
         </div>

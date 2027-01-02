@@ -73,7 +73,7 @@ export default function BlogKnowledgeStories({ children }) {
             {KNOWLEDGE_STORIES.map((story) => (
               <motion.article key={story.id} whileHover={{ y: -5 }} className="overflow-hidden rounded-2xl bg-white text-black shadow-lg border border-zinc-200">
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img src={story.image} alt={story.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+                  <img loading="lazy" decoding="async" src={story.image} alt={story.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
                 </div>
                 <div className="p-5">
                   <p className="text-xs font-bold text-[#176447] mb-2">SSF • KNOWLEDGE STORY</p>
@@ -95,7 +95,7 @@ export default function BlogKnowledgeStories({ children }) {
         <div className="fixed inset-0 z-[60] bg-black/80 flex items-center justify-center px-4" onClick={() => setActive(null)}>
           <motion.div initial={{ scale: .92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} onClick={(e) => e.stopPropagation()} className="bg-white text-black max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl">
             <div className="relative aspect-[16/9]">
-              <img src={active.image} alt={active.title} className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={active.image} alt={active.title} className="w-full h-full object-cover" />
               <button onClick={() => setActive(null)} className="absolute top-4 right-4 rounded-full bg-white p-2 shadow-lg"><X size={20} /></button>
             </div>
             <div className="p-7">

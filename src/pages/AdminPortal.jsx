@@ -185,7 +185,7 @@ export default function AdminPortal() {
 
                 <div className="rounded-2xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm text-blue-900"><strong>Certificate roadmap:</strong> Membership and Volunteer certificates are connected. Internship, Training/Program and Participation certificates should be connected to their respective application/approval workflows before they are issued from this portal.</div>
 
-                {selectedDocument && <div className="fixed inset-0 z-[200] bg-black/80 flex items-center justify-center p-6" onClick={() => setSelectedDocument(null)}><div className="bg-white rounded-3xl p-4 max-w-2xl w-full" onClick={e => e.stopPropagation()}><button onClick={() => setSelectedDocument(null)} className="mb-3 font-bold"><FaTimesCircle /> Close</button><img src={selectedDocument} alt="Identity document" className="w-full rounded-2xl" /></div></div>}
+                {selectedDocument && <div className="fixed inset-0 z-[200] bg-black/80 flex items-center justify-center p-6" onClick={() => setSelectedDocument(null)}><div className="bg-white rounded-3xl p-4 max-w-2xl w-full" onClick={e => e.stopPropagation()}><button onClick={() => setSelectedDocument(null)} className="mb-3 font-bold"><FaTimesCircle /> Close</button><img loading="lazy" decoding="async" src={selectedDocument} alt="Identity document" className="w-full rounded-2xl" /></div></div>}
             </div>
         </div>
     );

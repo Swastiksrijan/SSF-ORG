@@ -53,7 +53,7 @@ export default function JourneyPage() {
               className="relative"
             >
               <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/images/real/journey-seeds.webp"
                   alt="Young participants our seeds of change"
                   className="w-full h-auto block"
@@ -100,7 +100,7 @@ export default function JourneyPage() {
 
                   {/* Coordinator Signature with SMALL Image */}
                   <div className="flex items-center gap-4 pt-4 border-t border-zinc-50">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src="/Teams_Images/founder-ramesh-pandey.jpg?v=2"
                       alt="Mr. Ramesh Pandey, Founder & President of Swastik Srijan Foundation Samiti (SSF)"
                       className="w-16 h-16 rounded-full border-2 border-[#176447]/20 object-cover shadow-sm"

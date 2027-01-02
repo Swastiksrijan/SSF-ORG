@@ -54,7 +54,7 @@
 //                 ${logo.name === "Navankur" ? "bg-zinc-800 border-zinc-700" : ""}
 //                 flex items-center justify-center p-4`}
 //             >
-//               <img
+//               <img loading="lazy" decoding="async"
 //                 src={logo.img}
 //                 alt={logo.name}
 //                 className="w-full h-full object-contain"
@@ -123,7 +123,7 @@ export default function InfiniteLogoScroll() {
               key={index}
               className="flex-shrink-0 w-40 h-20 flex items-center justify-center"
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={logo.img}
                 alt={logo.name}
                 className="max-h-16 object-contain grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition"

@@ -40,7 +40,7 @@ export default function ImpactStories() {
                     <div className="flex flex-col lg:flex-row items-center gap-12">
                         {/* Image Column */}
                         <div className="lg:w-1/2 w-full h-[400px] md:h-[600px] rounded-[2.5rem] overflow-hidden relative shadow-2xl">
-                            <img
+                            <img loading="lazy" decoding="async"
                                 src={featuredStory.img}
                                 alt={featuredStory.title.en}
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"

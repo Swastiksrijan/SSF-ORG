@@ -43,7 +43,7 @@ export default function StoryModal({ story, isOpen, onClose, lang, onToggleLang 
                         <div className="flex flex-col lg:flex-row">
                             {/* Image Section */}
                             <div className="lg:w-2/5 relative min-h-[300px] lg:min-h-full bg-zinc-100">
-                                <img
+                                <img loading="lazy" decoding="async"
                                     src={story.img || "/images/placeholder.jpg"}
                                     alt={story.title[lang] || story.title.en}
                                     className="absolute inset-0 w-full h-full object-cover"

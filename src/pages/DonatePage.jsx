@@ -56,7 +56,7 @@ export default function DonatePage() {
             </div>
             <div className="relative">
               <div className="absolute -inset-3 rounded-[2rem] bg-[#176447]/25 blur-2xl" />
-              <img src="/images/uploads/donate-hero.webp" alt="Donate - Children holding signs" className="relative w-full max-h-[520px] object-cover rounded-[2rem] shadow-2xl border border-white/10" />
+              <img loading="lazy" decoding="async" src="/images/uploads/donate-hero.webp" alt="Donate - Children holding signs" className="relative w-full max-h-[520px] object-cover rounded-[2rem] shadow-2xl border border-white/10" />
             </div>
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function DonatePage() {
             </div>
             <div className="relative">
               <div className="absolute -inset-2 bg-[#12345A] rounded-[2rem] rotate-2" />
-              <img src="/images/real/community-education-meeting.webp" alt="Community education meeting" className="relative w-full h-[300px] md:h-[410px] object-cover rounded-[1.7rem] shadow-xl" />
+              <img loading="lazy" decoding="async" src="/images/real/community-education-meeting.webp" alt="Community education meeting" className="relative w-full h-[300px] md:h-[410px] object-cover rounded-[1.7rem] shadow-xl" />
             </div>
           </div>
         </div>
@@ -155,7 +155,7 @@ export default function DonatePage() {
               <div className="mt-4 flex flex-col items-center gap-3 p-5 bg-white rounded-2xl border-2 border-dashed border-[#EAF0F6] text-center">
                 <p className="font-bold text-lg text-[#12345A]">Scan to Pay via UPI / Paytm</p>
                 <a href={qrCode} target="_blank" rel="noopener noreferrer" aria-label="Open full-size official donation QR code">
-                  <img src={qrCode} alt="Swastik Srijan Foundation Paytm UPI scanner — open full size to scan" className="block w-full max-w-[260px] h-auto rounded-xl border border-[#EAF0F6] bg-white p-2" />
+                  <img loading="lazy" decoding="async" src={qrCode} alt="Swastik Srijan Foundation Paytm UPI scanner — open full size to scan" className="block w-full max-w-[260px] h-auto rounded-xl border border-[#EAF0F6] bg-white p-2" />
                 </a>
                 <p className="text-xs text-[#26343D]">QR कोड बड़ा करके स्कैन करें। जरूरत हो तो QR पर टैप करके पूरी फोटो खोलें।</p>
                 <p className="text-xs text-[#26343D]">The foundation's own Paytm scanner. The payee must read <span className="font-semibold">SWASTIK SRIJAN FOUNDATION SAMITI</span>.</p>

@@ -31,7 +31,7 @@ function BlogHero() {
 
       <div className="relative z-10 max-w-5xl px-6 pt-16 text-center">
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/95 p-2 shadow-2xl ring-1 ring-white/40">
-          <img src={logoImg} alt="Swastik Srijan Foundation" className="h-full w-full object-contain" />
+          <img loading="lazy" decoding="async" src={logoImg} alt="Swastik Srijan Foundation" className="h-full w-full object-contain" />
         </div>
         <p className="mb-3 text-[10px] md:text-xs font-bold uppercase tracking-[0.35em] text-[#176447]">
           Swastik Srijan Foundation

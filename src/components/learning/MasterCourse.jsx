@@ -343,7 +343,7 @@ export default function MasterCourse({ course, subject, onBack, art, HeroArt }) 
     <div className="bg-[#12345A]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-28 pb-3 md:pt-32">
         <a href="/LearningHub" className="flex items-center gap-2.5">
-          <img src={ssfLogo} alt="Swastik Srijan Foundation" className="h-11 w-11 object-contain drop-shadow md:h-12 md:w-12" />
+          <img loading="lazy" decoding="async" src={ssfLogo} alt="Swastik Srijan Foundation" className="h-11 w-11 object-contain drop-shadow md:h-12 md:w-12" />
           <span className="leading-none">
             <span className="block text-sm font-black text-white md:text-base">Swastik Srijan</span>
             <span className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#176447] md:text-[10px]">Foundation</span>

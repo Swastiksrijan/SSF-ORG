@@ -117,7 +117,7 @@ function ObjectivesPage() {
           <div className="mx-auto max-w-6xl">
             <motion.div initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12 sm:mb-16 overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem] border border-[#EAF0F6] bg-white shadow-xl">
               <div className="grid lg:grid-cols-2">
-                <div className="h-[330px] overflow-hidden lg:h-auto"><img src="/images/real/village-community-center.webp" alt="Community development and local participation" className="h-full w-full object-cover" /></div>
+                <div className="h-[330px] overflow-hidden lg:h-auto"><img loading="lazy" decoding="async" src="/images/real/village-community-center.webp" alt="Community development and local participation" className="h-full w-full object-cover" /></div>
                 <div className="flex flex-col justify-center bg-gradient-to-br from-[#12345A] to-[#12345A] p-9 text-white md:p-14">
                   <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#F7A814]">Our Objective | हमारा उद्देश्य</p>
                   <h2 className="mb-6 text-3xl font-serif font-bold text-[#F7A814] md:text-4xl">Promoting Holistic Development | समग्र विकास को बढ़ावा देना</h2>
