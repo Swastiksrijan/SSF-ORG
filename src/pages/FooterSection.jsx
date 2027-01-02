@@ -111,6 +111,7 @@ export default function FooterSection() {
             <FooterLink to="/Team">Our Team</FooterLink>
             <FooterLink to="/Founder">Founder Profile</FooterLink>
             <FooterLink to="/Transparency">Transparency &amp; Records</FooterLink>
+            <FooterLink to="/organisation-profile">Organisation Profile 2027</FooterLink>
           </FooterColumn>
           <FooterColumn label="Our Work">
             <FooterLink to="/BharatVikasModel">Bharat Vikas Model</FooterLink>

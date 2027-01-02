@@ -826,6 +826,13 @@ export default function AboutPage() {
                   </div>
                 </div>
               </div>
+              <Link to="/organisation-profile" className="mt-3 flex items-center justify-between gap-4 rounded-2xl bg-[#12345A] p-4 text-white transition hover:bg-[#0E2A4A]">
+                <span className="min-w-0">
+                  <span className="block text-sm font-extrabold">Organisation Profile 2027 · संस्था परिचय</span>
+                  <span className="mt-1 block text-xs leading-5 text-white/70">Registration, governance, audited finances and due-diligence documents — read it online or download the bilingual PDF.</span>
+                </span>
+                <FaArrowRight className="shrink-0 text-lg text-[#F2C879]" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>
