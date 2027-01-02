@@ -43,11 +43,13 @@ const GALLERY = [
   PHOTO('/images/real/community-rally-children.jpg', 'Community awareness rally with children', 'बच्चों के साथ सामुदायिक जागरूकता रैली'),
   PHOTO('/images/real/cricket-child.jpg', 'Sports and fitness activity for children', 'बच्चों हेतु खेल एवं फिटनेस गतिविधि'),
   PHOTO('/images/real/cultural-program.jpg', 'Cultural programme with school children', 'विद्यालयीन बच्चों के साथ सांस्कृतिक कार्यक्रम'),
-];// Cover hero band — three wide photographs, one per programme pillar.
+];
+// Cover hero band — three wide photographs, one per programme pillar. Printed
+// at full page width, so each one has to be large enough not to look upscaled.
 const HERO = [
-  PHOTO('/images/real/girls-study-group-mat.jpg', 'Education', 'शिक्षा'),
-  PHOTO('/images/real/health-center-visit.jpg', 'Health', 'स्वास्थ्य'),
-  PHOTO('/images/real/sonauri-livelihood-training.jpg', 'Livelihood', 'आजीविका'),
+  PHOTO('/images/real/ssf-classroom-2026-12.jpg', 'Classroom learning support, Rewa district', 'रीवा जिले में कक्षा अध्ययन सहयोग'),
+  PHOTO('/images/real/health-center-visit.jpg', 'Health centre visit with a family', 'परिवार के साथ स्वास्थ्य केंद्र भ्रमण'),
+  PHOTO('/images/real/sonauri-livelihood-training.jpg', 'Livelihood training session, Sonauri (Rewa)', 'आजीविका प्रशिक्षण सत्र, सोनौरी (रीवा)'),
 ];
 
 // Public documents the Foundation already publishes on its Transparency page.
@@ -56,11 +58,21 @@ const HERO = [
 const PUB_DOCS = [
   { name: T('Registration Certificate', 'पंजीकरण प्रमाणपत्र'), tag: T('Registered · 2013', 'पंजीकृत · 2013'), url: 'https://drive.google.com/file/d/1mvFn14TYtG-tiiE5_spHrUClTls1-Ii-/view?usp=sharing' },
   { name: T('12AB Registration', '12AB पंजीकरण'), tag: T('Registered', 'पंजीकृत'), url: 'https://drive.google.com/file/d/1MVtgKePT2WNTSrF1vrjrDIdrCZ6HaNrS/view?usp=drivesdk' },
-  { name: T('80G Approval', '80G अनुमोदन'), tag: T('Provisional approval; final application pending', 'अस्थायी स्वीकृति; अंतिम आवेदन लंबित'), url: 'https://drive.google.com/file/d/1uUAQuXCkz6H_sEJGgDvSx2Gj_PsIIVvB/view?usp=drivesdk' },
+  { name: T('80G Approval', '80G अनुमोदन'), tag: T('Provisional · up to AY 2026-27', 'अस्थायी · निर्धारण वर्ष 2026-27 तक'), url: 'https://drive.google.com/file/d/1uUAQuXCkz6H_sEJGgDvSx2Gj_PsIIVvB/view?usp=drivesdk' },
   { name: T('CSR-1 Registration (MCA)', 'सीएसआर-1 पंजीकरण (एमसीए)'), tag: T('Registered', 'पंजीकृत'), url: 'https://drive.google.com/file/d/1LdL8_IC3K6f4ZEddb68ki_393QkIBvcX/view?usp=drivesdk' },
   { name: T('NGO Darpan', 'एनजीओ दर्पण'), tag: T('Active', 'सक्रिय'), url: 'https://drive.google.com/file/d/15OX155DuYsymGQmEKCcoux1FGES_DSLH/view?usp=sharing' },
-  { name: T('Audited Accounts', 'लेखा-परीक्षित खाते'), tag: T('Audit records', 'लेखा परीक्षण अभिलेख'), url: 'https://drive.google.com/file/d/1ka7G73eU1SamorxUJivAJKldnOuNIdZU/view?usp=sharing' },
+  { name: T('Audited Accounts · FY 2025-26', 'लेखा-परीक्षित खाते · वित्त वर्ष 2025-26'), tag: T('CA-signed · UDIN 26447133DYFGHU7036', 'सीए-हस्ताक्षरित · यूडीआईएन 26447133DYFGHU7036'), url: '/profile/documents/audit/SSF-Audit-Report_FY-2025-2026.pdf' },
   { name: T('PAN Verification', 'पैन सत्यापन'), tag: T('Verified', 'सत्यापित'), url: 'https://drive.google.com/file/d/1RkC1uHQRBSBqTbUv_H20Ri0sgcQ2zlmT/view?usp=sharing' },
+];
+
+// Every audited year, hosted on this site. The CSR team opens the CA-signed
+// statement itself instead of asking for a copy.
+const AUDIT_DOCS = [
+  { fy: '2025-26', url: '/profile/documents/audit/SSF-Audit-Report_FY-2025-2026.pdf' },
+  { fy: '2024-25', url: '/profile/documents/audit/SSF-Audit-Report_FY-2024-2025.pdf' },
+  { fy: '2023-24', url: '/profile/documents/audit/SSF-Audit-Report_FY-2023-2024.pdf' },
+  { fy: '2022-23', url: '/profile/documents/audit/SSF-Audit-Report_FY-2022-2023.pdf' },
+  { fy: '2021-22', url: '/profile/documents/audit/SSF-Audit-Report_FY-2021-2022.pdf' },
 ];
 
 // Year-wise annual (progress) reports. Each year links ONLY to its own report.
@@ -95,7 +107,7 @@ const AUDITED = [
 ];
 
 // Milestones — each line is traceable to an annual progress report, the
-// meeting register or the audited statements.
+// governing-body resolutions or the audited statements.
 const MILESTONES = [
   { year: '2013', title: T('Foundation registered', 'संस्था पंजीकृत'), text: T('Registered on 30 December 2013 under the MP Societies Registration Act, 1973 at Rewa, Madhya Pradesh.', '30 दिसम्बर 2013 को म.प्र. सोसाइटी पंजीकरण अधिनियम, 1973 के अंतर्गत रीवा, मध्य प्रदेश में पंजीकृत।') },
   { year: '2015–17', title: T('Early community initiatives', 'आरंभिक सामुदायिक पहल'), text: T('Nutrition and preventive support, awareness against substance abuse, sports, cultural and rural-empowerment activities.', 'पोषण एवं निवारक सहयोग, नशा-विरोधी जागरूकता, खेल, सांस्कृतिक एवं ग्रामीण सशक्तिकरण गतिविधियाँ।') },
@@ -105,7 +117,7 @@ const MILESTONES = [
   { year: '2021–23', title: T('Digital learning & skills', 'डिजिटल शिक्षा एवं कौशल'), text: T('Post-pandemic recovery through learning support, digital and skill-development activities and environment work.', 'अध्ययन सहयोग, डिजिटल एवं कौशल विकास गतिविधियों तथा पर्यावरण कार्य के माध्यम से महामारी-उपरांत पुनर्प्राप्ति।') },
   { year: '2023–24', title: T('Audited accounts & transparency', 'लेखा-परीक्षित खाते एवं पारदर्शिता'), text: T('Audited Income & Expenditure account (S R S N & Associates); health-awareness, nutrition and environment activities continued.', 'लेखा-परीक्षित आय-व्यय लेखा (एस आर एस एन एंड एसोसिएट्स); स्वास्थ्य-जागरूकता, पोषण एवं पर्यावरण गतिविधियाँ जारी।') },
   { year: '2024–25', title: T('Governance strengthening', 'शासन सुदृढ़ीकरण'), text: T('Audit completed by CA Kapil Tiwari & Associates; plantation, cleanliness and animal-care drives; public transparency page published.', 'सीए कपिल तिवारी एंड एसोसिएट्स द्वारा लेखा-परीक्षण; वृक्षारोपण, स्वच्छता एवं पशु-देखभाल अभियान; सार्वजनिक पारदर्शिता पृष्ठ प्रकाशित।') },
-  { year: '2025–26', title: T('Internships, CSR-1 & digital systems', 'इंटर्नशिप, सीएसआर-1 एवं डिजिटल प्रणाली'), text: T('Internship programme launched (01-05-2025), CSR-1 filing completed, 12 minuted governance meetings, SSF Learning Hub and documented-register systems; FY 2025-26 accounts audited (UDIN 26447133DYFGHU7036).', 'इंटर्नशिप कार्यक्रम प्रारंभ (01-05-2025), सीएसआर-1 फाइलिंग पूर्ण, 12 अभिलिखित शासन बैठकें, एसएसएफ लर्निंग हब एवं पंजिका-प्रणाली; वित्त वर्ष 2025-26 के खाते लेखा-परीक्षित (UDIN 26447133DYFGHU7036)।') },
+  { year: '2025–26', title: T('Internships, CSR-1 & digital systems', 'इंटर्नशिप, सीएसआर-1 एवं डिजिटल प्रणाली'), text: T('Internship programme launched (01-05-2025), CSR-1 filing completed, SSF Learning Hub and documented-register systems; FY 2025-26 accounts audited (UDIN 26447133DYFGHU7036).', 'इंटर्नशिप कार्यक्रम प्रारंभ (01-05-2025), सीएसआर-1 फाइलिंग पूर्ण, एसएसएफ लर्निंग हब एवं पंजिका-प्रणाली; वित्त वर्ष 2025-26 के खाते लेखा-परीक्षित (UDIN 26447133DYFGHU7036)।') },
 ];
 
 // Newspaper clippings reproduced as published. Captions describe only what the
@@ -146,8 +158,8 @@ const SECTIONS = [
     blocks: [
       { type: 'para',
         text: T(
-          'This profile is issued for institutional readers — CSR teams, government departments, grant-makers, donors and due-diligence partners. Every section is drawn from records the Foundation maintains and can evidence: registration documents, the audited statements, the meeting register and the annual progress reports.',
-          'यह परिचय संस्थागत पाठकों — सीएसआर टीमों, शासकीय विभागों, अनुदानकर्ताओं, दानदाताओं एवं जाँच साझेदारों — हेतु जारी है। प्रत्येक अनुभाग संस्था द्वारा संधारित एवं प्रमाणित अभिलेखों से लिया गया है: पंजीकरण दस्तावेज़, लेखा-परीक्षित विवरण, बैठक पंजिका एवं वार्षिक प्रगति प्रतिवेदन।') },
+          'This profile is issued for institutional readers — CSR teams, government departments, grant-makers, donors and due-diligence partners. Every section is drawn from records the Foundation maintains and can evidence: registration documents, the audited statements and the annual progress reports.',
+          'यह परिचय संस्थागत पाठकों — सीएसआर टीमों, शासकीय विभागों, अनुदानकर्ताओं, दानदाताओं एवं जाँच साझेदारों — हेतु जारी है। प्रत्येक अनुभाग संस्था द्वारा संधारित एवं प्रमाणित अभिलेखों से लिया गया है: पंजीकरण दस्तावेज़, लेखा-परीक्षित विवरण एवं वार्षिक प्रगति प्रतिवेदन।') },
       { type: 'contents' },
       { type: 'callout', tone: 'accent', label: T('Reading note', 'पठन टिप्पणी'),
         text: T(
@@ -166,7 +178,7 @@ const SECTIONS = [
         { value: T('2013', '2013'), label: T('Established', 'स्थापना') },
         { value: T('Society', 'सोसाइटी'), label: T('Legal form', 'कानूनी स्वरूप') },
         { value: T('Rewa, MP', 'रीवा, म.प्र.'), label: T('Registered office', 'पंजीकृत कार्यालय') },
-        { value: T('Pan India', 'सम्पूर्ण भारत'), label: T('Operational scope', 'कार्यक्षेत्र') },
+        { value: T('MP · Delhi-NCR', 'म.प्र. · दिल्ली-एनसीआर'), label: T('Current operations', 'वर्तमान कार्यक्षेत्र') },
         { value: T('CSR-1', 'सीएसआर-1'), label: T('MCA CSR registration', 'एमसीए सीएसआर पंजीकरण') },
         { value: T('12AB', '12AB'), label: T('Income-tax registered', 'आयकर पंजीकृत') },
       ] },
@@ -181,7 +193,7 @@ const SECTIONS = [
         T('NGO Darpan registration (NITI Aayog)', 'एनजीओ दर्पण पंजीकरण (नीति आयोग)'),
         T('Audited financial statements, year by year', 'लेखा-परीक्षित वित्तीय विवरण, वर्षानुसार'),
         T('Annual progress reports, 2013-14 to 2025-26', 'वार्षिक प्रगति प्रतिवेदन, 2013-14 से 2025-26'),
-        T('Governing body composition and recorded minutes', 'कार्यकारी मंडल की संरचना एवं अभिलिखित कार्यवाही'),
+        T('Governing body constituted under the registered Niyamavali', 'पंजीकृत नियमावली के अनुसार गठित कार्यकारी मंडल'),
       ] },
       { type: 'callout', label: T('Positioning in one line', 'एक पंक्ति में परिचय'),
         text: T(
@@ -204,7 +216,7 @@ const SECTIONS = [
         kv('Registration Date', 'पंजीकरण दिनांक', '30-12-2013', '30-12-2013'),
         kv('Registration Act', 'पंजीकरण अधिनियम', 'Madhya Pradesh Societies Registration Act, 1973', 'मध्य प्रदेश सोसाइटी पंजीकरण अधिनियम, 1973'),
         kv('Registered Office', 'पंजीकृत कार्यालय', CONTACT_INFO.address.fullRegistered, CONTACT_INFO.address.fullRegistered),
-        kv('Operational Scope', 'कार्यक्षेत्र', 'Pan India', 'सम्पूर्ण भारत'),
+        kv('Operational Scope', 'कार्यक्षेत्र', 'Registered for all-India work · current delivery in Rewa district (MP) and Delhi-NCR', 'सम्पूर्ण भारत हेतु पंजीकृत · वर्तमान क्रियान्वयन रीवा जिला (म.प्र.) एवं दिल्ली-एनसीआर'),
         kv('Website', 'वेबसाइट', 'www.swastiksrijan.org', 'www.swastiksrijan.org'),
         kv('Official Email', 'आधिकारिक ईमेल', CONTACT_INFO.primaryEmail, CONTACT_INFO.primaryEmail),
         kv('Official Contact', 'आधिकारिक संपर्क', CONTACT_INFO.phones.primaryFormatted, CONTACT_INFO.phones.primaryFormatted),
@@ -219,16 +231,16 @@ const SECTIONS = [
     blocks: [
       { type: 'para',
         text: T(
-          'Swastik Srijan Foundation Samiti is a registered non-profit society established in 2013 in Rewa, Madhya Pradesh. The Foundation works with rural, tribal and underserved communities across India on education, health and nutrition, women and child welfare, livelihood, environment and social awareness. Its approach is community-led: programmes are designed with the people they serve, implemented through local participation, and documented so that governance, finances and outcomes remain accountable.',
-          'स्वास्तिक सृजन फाउंडेशन समिति 2013 में रीवा, मध्य प्रदेश में स्थापित एक पंजीकृत गैर-लाभकारी सोसाइटी है। संस्था सम्पूर्ण भारत में ग्रामीण, जनजातीय एवं अलाभित समुदायों के साथ शिक्षा, स्वास्थ्य एवं पोषण, महिला एवं बाल कल्याण, आजीविका, पर्यावरण एवं सामाजिक जागरूकता के क्षेत्र में कार्य करती है। इसकी कार्यशैली समुदाय-नेतृत्व वाली है: कार्यक्रम समुदाय की भागीदारी से बनाए एवं क्रियान्वित किए जाते हैं, और शासन, वित्त एवं परिणामों की जवाबदेही हेतु उनका अभिलेखन किया जाता है।') },
+          'Swastik Srijan Foundation Samiti is a registered non-profit society established in 2013 in Rewa, Madhya Pradesh. Its registered objectives cover work anywhere in India; in practice the Foundation delivers its activities in Rewa district, Madhya Pradesh, with some engagement in Delhi-NCR. It works with rural and underserved communities on education, health and nutrition, women and child welfare, livelihood, environment and social awareness. Its approach is community-led: programmes are designed with the people they serve, implemented through local participation, and documented so that governance, finances and outcomes remain accountable.',
+          'स्वास्तिक सृजन फाउंडेशन समिति 2013 में रीवा, मध्य प्रदेश में स्थापित एक पंजीकृत गैर-लाभकारी सोसाइटी है। इसके पंजीकृत उद्देश्य भारत में कहीं भी कार्य करने की अनुमति देते हैं; व्यवहार में संस्था अपनी गतिविधियाँ रीवा जिले, मध्य प्रदेश में संचालित करती है तथा दिल्ली-एनसीआर में कुछ सहभागिता रहती है। संस्था ग्रामीण एवं अलाभित समुदायों के साथ शिक्षा, स्वास्थ्य एवं पोषण, महिला एवं बाल कल्याण, आजीविका, पर्यावरण एवं सामाजिक जागरूकता के क्षेत्र में कार्य करती है। इसकी कार्यशैली समुदाय-नेतृत्व वाली है: कार्यक्रम समुदाय की भागीदारी से बनाए एवं क्रियान्वित किए जाते हैं, और शासन, वित्त एवं परिणामों की जवाबदेही हेतु उनका अभिलेखन किया जाता है।') },
       { type: 'para',
         text: T(
           'The organisation maintains documented records relating to governance, programmes, finances and statutory compliance, and is registered for CSR partnership under the Ministry of Corporate Affairs and on the NGO Darpan portal of NITI Aayog.',
           'संस्था शासन, कार्यक्रम, वित्त एवं सांविधिक अनुपालन से संबंधित प्रलेखित अभिलेख संधारित करती है, तथा कॉर्पोरेट कार्य मंत्रालय के अंतर्गत सीएसआर साझेदारी एवं नीति आयोग के एनजीओ दर्पण पोर्टल पर पंजीकृत है।') },
       { type: 'para',
         text: T(
-          'During 2025-26 the Foundation worked on education and digital learning support, youth career guidance, volunteer and internship engagement, community service and food support, cleanliness and environment awareness, animal care and public-interest communication. Its accounts for the year were audited and its governance meetings recorded in a maintained register.',
-          'वर्ष 2025-26 में संस्था ने शिक्षा एवं डिजिटल अध्ययन सहयोग, युवा करियर मार्गदर्शन, स्वयंसेवा एवं इंटर्नशिप सहभागिता, सामुदायिक सेवा एवं भोजन सहयोग, स्वच्छता एवं पर्यावरण जागरूकता, पशु-देखभाल तथा जनहित संवाद पर कार्य किया। वर्ष के खाते लेखा-परीक्षित किए गए एवं शासन बैठकें संधारित पंजिका में अभिलिखित की गईं।') },
+          'During 2025-26 the Foundation worked on education and digital learning support, youth career guidance, volunteer and internship engagement, community service and food support, cleanliness and environment awareness, animal care and public-interest communication. Its accounts for the year were audited by a chartered accountant.',
+          'वर्ष 2025-26 में संस्था ने शिक्षा एवं डिजिटल अध्ययन सहयोग, युवा करियर मार्गदर्शन, स्वयंसेवा एवं इंटर्नशिप सहभागिता, सामुदायिक सेवा एवं भोजन सहयोग, स्वच्छता एवं पर्यावरण जागरूकता, पशु-देखभाल तथा जनहित संवाद पर कार्य किया। वर्ष के खातों का लेखा-परीक्षण चार्टर्ड अकाउंटेंट द्वारा किया गया।') },
       { type: 'para',
         text: T(
           'The Foundation publishes its annual reports, registration records and audit documents on its website, and maintains a public transparency page so that a funder, auditor or citizen can check a claim instead of taking it on trust.',
@@ -449,19 +461,12 @@ const SECTIONS = [
           [T('Society Registration', 'सोसाइटी पंजीकरण'), T('05/22/03/11448/13', '05/22/03/11448/13'), T('Registered · 30-12-2013 · MP Societies Act, 1973', 'पंजीकृत · 30-12-2013 · म.प्र. सोसाइटी अधिनियम, 1973')],
           [T('PAN', 'पैन'), T('AAKAS7123H', 'AAKAS7123H'), T('Registered', 'पंजीकृत')],
           [T('12AB Registration', '12AB पंजीकरण'), T('AAKAS7123H25BP01', 'AAKAS7123H25BP01'), T('Registered', 'पंजीकृत')],
-          [T('80G Provisional Approval / Final Application', '80G अस्थायी स्वीकृति / अंतिम आवेदन'), T('AAKAS7123HF20231', 'AAKAS7123HF20231'), T('Provisional approval through AY 2026-27; final application submitted, pending', 'आयकर निर्धारण वर्ष 2026-27 तक अस्थायी स्वीकृति; अंतिम आवेदन प्रस्तुत, लंबित')],
+          [T('80G Provisional Approval / Final Application', '80G अस्थायी स्वीकृति / अंतिम आवेदन'), T('AAKAS7123HF20231', 'AAKAS7123HF20231'), T('Provisional approval up to AY 2026-27 (income up to 31-03-2027); final application submitted, pending', 'निर्धारण वर्ष 2026-27 (31-03-2027 तक की आय) हेतु अस्थायी स्वीकृति; अंतिम आवेदन प्रस्तुत, लंबित')],
           [T('NGO Darpan ID', 'एनजीओ दर्पण आईडी'), T('MP/2017/0169529', 'MP/2017/0169529'), T('Active', 'सक्रिय')],
           [T('CSR-1 Registration (MCA)', 'सीएसआर-1 पंजीकरण (एमसीए)'), T('CSR00093974', 'CSR00093974'), T('Registered', 'पंजीकृत')],
-          [T('MSME / Udyam', 'एमएसएमई / उद्यम'), T('UDYAM-MP-38-0042763', 'UDYAM-MP-38-0042763'), T('Registered · Micro (Services)', 'पंजीकृत · सूक्ष्म (सेवाएँ)')],
-          [T('EPFO', 'ईपीएफओ'), T('MPJBP3643700000', 'MPJBP3643700000'), T('Registered', 'पंजीकृत')],
-          [T('ESIC', 'ईएसआईसी'), T('81000588360001399', '81000588360001399'), T('Registered', 'पंजीकृत')],
-          [T('Digital India Registration', 'डिजिटल इंडिया पंजीकरण'), T('REG2025070722444819', 'REG2025070722444819'), T('Registered', 'पंजीकृत')],
-          [T('NCS / Government IDs', 'एनसीएस / शासकीय आईडी'), T('F7900E570628 · P20G74-0022474929830', 'F7900E570628 · P20G74-0022474929830'), T('Registered', 'पंजीकृत')],
-          [T('MP Jan Abhiyan Parishad', 'म.प्र. जन अभियान परिषद'), T('NV2022REW0004', 'NV2022REW0004'), T('Registered', 'पंजीकृत')],
-          [T('Startup Registration', 'स्टार्टअप पंजीकरण'), T('OI-0825-9266HS', 'OI-0825-9266HS'), T('Registered', 'पंजीकृत')],
         ],
-        note: T('Supporting certificates and orders are available for verification and due diligence on request.',
-          'सहायक प्रमाणपत्र एवं आदेश सत्यापन एवं जाँच हेतु अनुरोध पर उपलब्ध हैं।'),
+        note: T('Other registrations the Foundation holds (provident fund, employees’ state insurance, MSME/Udyam and portal registrations) are listed in the statutory file and provided on request. No foreign contribution (FCRA) is received.',
+          'संस्था के अन्य पंजीकरण (भविष्य निधि, कर्मचारी राज्य बीमा, एमएसएमई/उद्यम एवं पोर्टल पंजीकरण) सांविधिक फ़ाइल में सूचीबद्ध हैं तथा अनुरोध पर उपलब्ध कराए जाते हैं। कोई विदेशी अंशदान (एफसीआरए) प्राप्त नहीं होता।'),
       },
       { type: 'callout', tone: 'accent', label: T('Compliance statement', 'अनुपालन कथन'),
         text: T(
@@ -488,28 +493,27 @@ const SECTIONS = [
         ],
       },
       { type: 'bullets', label: T('Governance practice', 'शासन व्यवहार'), items: [
-        T('Meetings held and minuted under the registered Niyamavali (notice and quorum rules applied)', 'पंजीकृत नियमावली के अनुसार बैठकें एवं कार्यवाही (सूचना एवं कोरम नियम लागू)'),
-        T('Every sitting in FY 2025-26 is minuted — AGM, General Body, two Special General Body meetings and the committee meetings (12 entries in the register to date)', 'वित्त वर्ष 2025-26 की प्रत्येक बैठक अभिलिखित है — वार्षिक सामान्य सभा, सामान्य सभा, दो विशेष सामान्य सभाएँ एवं समिति बैठकें (पंजिका में अब तक 12 प्रविष्टियाँ)'),
+        T('Governing body constituted under the registered Niyamavali, with notice and quorum rules applied', 'पंजीकृत नियमावली के अनुसार गठित कार्यकारी मंडल, सूचना एवं कोरम नियम लागू'),
         T('Audit committee constituted; annual accounts audited by an independent chartered accountant', 'लेखा-परीक्षा समिति गठित; वार्षिक खातों का लेखा-परीक्षण स्वतंत्र चार्टर्ड अकाउंटेंट द्वारा'),
-        T('Ethics & Vigilance Unit and a public grievance mechanism', 'नैतिकता एवं सतर्कता इकाई तथा सार्वजनिक शिकायत तंत्र'),
         T('Honorary advisors — chartered accountant, advocates and social workers', 'मानद सलाहकार — चार्टर्ड अकाउंटेंट, अधिवक्ता एवं समाजसेवी'),
+        T('Written resolutions are signed and maintained, and shown to a partner during due diligence', 'लिखित संकल्प हस्ताक्षरित रूप में संधारित रहते हैं तथा देय-जाँच के समय साझेदार को दिखाए जाते हैं'),
       ] },
-      // Counted from the meeting register (backend_node/data/meetingsRegister.js):
-      // every recorded sitting in FY 2025-26 has approved minutes, so the table
-      // is a count of entries, not an estimate.
-      { type: 'table', cols: 3,
-        label: T('Meeting record · FY 2025-26', 'बैठक अभिलेख · वित्त वर्ष 2025-26'),
-        columns: [T('Sitting', 'बैठक'), T('Sittings held', 'आयोजित बैठकें'), T('Minutes', 'कार्यवृत्त')],
-        rows: [
-          [T('Annual General Body + General Body', 'वार्षिक सामान्य सभा + सामान्य सभा'), T('2', '2'), T('Approved', 'स्वीकृत')],
-          [T('Special General Body', 'विशेष सामान्य सभा'), T('2', '2'), T('Approved', 'स्वीकृत')],
-          [T('Managing Committee / Executive Committee', 'प्रबंधकारिणी / कार्यकारिणी समिति'), T('6', '6'), T('Approved', 'स्वीकृत')],
-          [T('Project & other meetings', 'परियोजना एवं अन्य बैठकें'), T('2', '2'), T('Approved', 'स्वीकृत')],
-          [T('Total', 'कुल'), T('12', '12'), T('All approved', 'सभी स्वीकृत')],
-        ],
-        note: T(
-          'Counted from the Foundation\u2019s meeting register (बैठक पंजिका), which records each sitting with date, venue, chair, agenda and approved minutes. The register is open for inspection during due diligence.',
-          'संस्था की बैठक पंजिका से गणना, जिसमें प्रत्येक बैठक की तिथि, स्थान, अध्यक्षता, कार्यसूची एवं स्वीकृत कार्यवृत्त अंकित हैं। देय-जाँच के दौरान पंजिका निरीक्षण हेतु उपलब्ध रहती है।') },
+      // Accountability sits next to the board table because a due-diligence team
+      // reads the two together: who decides, and where a complaint goes.
+      { type: 'kv', label: T('Accountability & public policies', 'उत्तरदायित्व एवं सार्वजनिक नीतियाँ'), rows: [
+        kv('Grievance & complaints', 'शिकायत एवं निवारण', 'Any person may file a complaint through the public grievance page; every complaint is acknowledged and tracked to closure.', 'कोई भी व्यक्ति सार्वजनिक शिकायत पृष्ठ से शिकायत दर्ज कर सकता है; प्रत्येक शिकायत की पावती दी जाती है और निस्तारण तक निगरानी की जाती है।'),
+        kv('Photo consent', 'छायाचित्र सहमति', 'Photographs of children are published only with a parent’s or guardian’s consent. Anyone shown may ask for removal at info@swastiksrijan.org and the photograph is removed within seven days.', 'बच्चों के छायाचित्र केवल माता-पिता या संरक्षक की सहमति से प्रकाशित किए जाते हैं। चित्रित कोई भी व्यक्ति info@swastiksrijan.org पर हटाने का अनुरोध कर सकता है और छायाचित्र सात दिनों में हटा दिया जाता है।'),
+        kv('Privacy policy', 'गोपनीयता नीति', 'Published on this website and applied to every form, donation and application.', 'इस वेबसाइट पर प्रकाशित तथा प्रत्येक फॉर्म, दान एवं आवेदन पर लागू।'),
+        kv('Donation & refund policy', 'दान एवं वापसी नीति', 'Published, with the conditions under which a donation is refunded.', 'प्रकाशित, उन शर्तों सहित जिनके अंतर्गत दान वापस किया जाता है।'),
+        kv('Terms of use', 'उपयोग की शर्तें', 'Published on this website.', 'इस वेबसाइट पर प्रकाशित।'),
+      ] },
+      { type: 'links', label: T('Read the policies', 'नीतियाँ पढ़ें'), links: [
+        { label: 'Privacy policy', url: '/privacy-policy.html' },
+        { label: 'Donation & refund policy', url: '/donation-refund-policy.html' },
+        { label: 'Terms of use', url: '/terms-of-use.html' },
+        { label: 'File a grievance', url: '/ComplaintGrievance' },
+        { label: 'Public transparency page', url: '/transparency.html' },
+      ] },
     ],
   },
 
@@ -537,6 +541,11 @@ const SECTIONS = [
         note: T(
           'Source: audited Income & Expenditure accounts. Programme & activity spend counts only the activity heads printed in the audited statement (education, environment protection & awareness, yoga training, banner & poster); establishment heads — rent, telephone, stationery, travel, refreshments, bank charges and administrative expenses — are excluded. Figures are reproduced as audited; no estimate or projection is added.',
           'स्रोत: लेखा-परीक्षित आय-व्यय लेखा। कार्यक्रम एवं गतिविधि व्यय में केवल लेखा-परीक्षित विवरण में मुद्रित गतिविधि शीर्ष (शिक्षा, पर्यावरण संरक्षण एवं जागरूकता, योग प्रशिक्षण, बैनर एवं पोस्टर) गिने गए हैं; स्थापना शीर्ष — किराया, दूरभाष, स्टेशनरी, यात्रा, जलपान, बैंक शुल्क एवं प्रशासनिक व्यय — शामिल नहीं हैं। आँकड़े लेखा-परीक्षित रूप में ही दिए गए हैं; कोई अनुमान नहीं जोड़ा गया।') },
+      // Every audited year is published here, on this site — the reader opens
+      // the CA-signed statement itself instead of requesting a copy.
+      { type: 'years',
+        label: T('Audited statements · open the CA-signed PDF (2021-22 to 2025-26)', 'लेखा-परीक्षित विवरण · सीए-हस्ताक्षरित पीडीएफ खोलें (2021-22 से 2025-26)'),
+        items: AUDIT_DOCS.map((d) => ({ year: d.fy, url: d.url })) },
       // A deficit year is the one place a reader will suspect something is
       // hidden, so the funding of the gap is stated here, in the audited
       // figures a partner can reconcile, rather than left to inference.
@@ -643,14 +652,14 @@ const SECTIONS = [
           [T('80G approval', '80G स्वीकृति'), T('Provisional through AY 2026-27; final applied', 'निर्धारण वर्ष 2026-27 तक अस्थायी; अंतिम आवेदित'), T('Public link in this profile', 'इस परिचय में सार्वजनिक लिंक')],
           [T('CSR-1 registration (MCA)', 'सीएसआर-1 पंजीकरण (एमसीए)'), T('CSR00093974', 'CSR00093974'), T('Public link in this profile', 'इस परिचय में सार्वजनिक लिंक')],
           [T('NGO Darpan (NITI Aayog)', 'एनजीओ दर्पण (नीति आयोग)'), T('MP/2017/0169529 · active', 'MP/2017/0169529 · सक्रिय'), T('Public link in this profile', 'इस परिचय में सार्वजनिक लिंक')],
-          [T('Audited financial statements', 'लेखा-परीक्षित वित्तीय विवरण'), T('FY 2021-22 to 2025-26', 'वित्त वर्ष 2021-22 से 2025-26'), T('Summary in this profile; full statements on request', 'इस परिचय में सारांश; पूर्ण विवरण अनुरोध पर')],
+          [T('Audited financial statements', 'लेखा-परीक्षित वित्तीय विवरण'), T('FY 2021-22 to 2025-26 · CA-signed', 'वित्त वर्ष 2021-22 से 2025-26 · सीए-हस्ताक्षरित'), T('Open the PDF in this profile', 'इस परिचय में पीडीएफ खोलें')],
           [T('Annual progress reports', 'वार्षिक प्रगति प्रतिवेदन'), T('2013-14 to 2025-26 (13 reports)', '2013-14 से 2025-26 (13 प्रतिवेदन)'), T('Public links in this profile', 'इस परिचय में सार्वजनिक लिंक')],
-          [T('Governing body resolutions & minutes', 'कार्यकारी मंडल संकल्प एवं कार्यवाही'), T('Maintained in the meeting register', 'बैठक पंजिका में संधारित'), T('On request', 'अनुरोध पर')],
+          [T('Governing body resolutions', 'कार्यकारी मंडल संकल्प'), T('Signed and maintained', 'हस्ताक्षरित एवं संधारित'), T('On request', 'अनुरोध पर')],
           [T('Bank account details', 'बैंक खाता विवरण'), T('Union Bank of India · Transport Nagar, Rewa', 'यूनियन बैंक ऑफ इंडिया · ट्रांसपोर्ट नगर, रीवा'), T('Authorised diligence only', 'केवल अधिकृत जाँच हेतु')],
           [T('MoU / project proposal template', 'एमओयू / परियोजना प्रस्ताव प्रारूप'), T('Ready', 'तैयार'), T('Shared with the proposal', 'प्रस्ताव के साथ साझा')],
         ],
-        note: T('Everything marked “public link in this profile” opens the actual document from the Transparency section. Items marked “on request” — the Niyamavali, minutes and the full audited statements — are sent by the Secretary as PDF with a covering note, normally within two working days: info@swastiksrijan.org.',
-          '“इस परिचय में सार्वजनिक लिंक” वाले सभी दस्तावेज़ पारदर्शिता खंड से वास्तविक फ़ाइल खोलते हैं। “अनुरोध पर” वाले दस्तावेज़ — नियमावली, कार्यवाही एवं पूर्ण लेखा-परीक्षित विवरण — सचिव द्वारा कवरिंग नोट सहित पीडीएफ में सामान्यतः दो कार्य-दिवसों में भेजे जाते हैं: info@swastiksrijan.org।'),
+        note: T('Everything marked “open the PDF” or “public link” opens the actual document. Items marked “on request” — the registered Niyamavali and the governing-body resolutions — are sent by the Secretary with a covering note, normally within two working days: info@swastiksrijan.org.',
+          '“पीडीएफ खोलें” अथवा “सार्वजनिक लिंक” वाले सभी दस्तावेज़ वास्तविक फ़ाइल खोलते हैं। “अनुरोध पर” वाले दस्तावेज़ — पंजीकृत नियमावली एवं कार्यकारी मंडल के संकल्प — सचिव द्वारा कवरिंग नोट सहित सामान्यतः दो कार्य-दिवसों में भेजे जाते हैं: info@swastiksrijan.org।'),
       },
     ],
   },
@@ -682,8 +691,8 @@ const SECTIONS = [
       { type: 'years', items: ANNUAL_REPORTS },
       { type: 'callout', tone: 'accent', label: T('Audited statements, every year since 2013-14', '2013-14 से प्रत्येक वर्ष के लेखा-परीक्षित विवरण'),
         text: T(
-          'The Foundation holds audited Income & Expenditure accounts and balance sheets for all years from 2013-14 to 2025-26, signed by a Chartered Accountant with UDIN. The three latest are summarised in the Financial Governance section of this profile, including how the two deficit years were funded from the general fund. Earlier audited statements are not all posted online, but they are provided on request — a partner does not have to rely on the summary.',
-          'संस्था के पास 2013-14 से 2025-26 तक प्रत्येक वर्ष का लेखा-परीक्षित आय-व्यय लेखा एवं तुलन-पत्र सुरक्षित है, जिस पर चार्टर्ड अकाउंटेंट द्वारा यूडीआईएन सहित हस्ताक्षर हैं। इस परिचय के वित्तीय पारदर्शिता खंड में विगत तीन वर्षों का सारांश दिया गया है। पुराने लेखा-परीक्षित विवरण सभी ऑनलाइन नहीं हैं, परंतु अनुरोध पर उपलब्ध कराए जाते हैं — साझेदार को केवल सारांश पर निर्भर रहने की आवश्यकता नहीं।') },
+          'The five audited years from 2021-22 to 2025-26 are published in full in the Financial Governance section — open any year to read the CA-signed statement. Earlier years, 2013-14 to 2020-21, are held in the accounts file and are sent on request.',
+          'वित्त वर्ष 2021-22 से 2025-26 तक के पाँच लेखा-परीक्षित वर्ष वित्तीय पारदर्शिता खंड में पूर्ण रूप से प्रकाशित हैं — सीए-हस्ताक्षरित विवरण पढ़ने हेतु कोई भी वर्ष खोलें। पूर्व वर्ष, 2013-14 से 2020-21, लेखा फ़ाइल में सुरक्षित हैं तथा अनुरोध पर भेजे जाते हैं।') },
     ],
   },
 
@@ -693,9 +702,13 @@ const SECTIONS = [
     en: 'Contact & Presence', hi: 'संपर्क एवं उपस्थिति',
     intro: T('Reach the Foundation and follow its work.', 'संस्था से जुड़ें एवं उसके कार्य से जुड़े रहें।'),
     blocks: [
+      { type: 'kv', label: T('Who to write to', 'किससे संपर्क करें'), rows: [
+        kv('Partnership & CSR desk', 'साझेदारी एवं सीएसआर डेस्क', 'Amit Kumar Pandey, Secretary', 'अमित कुमार पाण्डेय, सचिव'),
+        kv('Grievance officer', 'शिकायत अधिकारी', 'Kiran Pandey, Joint Secretary', 'किरण पाण्डेय, सह-सचिव'),
+      ] },
       { type: 'kv', rows: [
         kv('Registered Office', 'पंजीकृत कार्यालय', CONTACT_INFO.address.fullRegistered, CONTACT_INFO.address.fullRegistered),
-        kv('Operational Scope', 'कार्यक्षेत्र', 'Pan India', 'सम्पूर्ण भारत'),
+        kv('Operational Scope', 'कार्यक्षेत्र', 'Registered for all-India work · current delivery in Rewa district (MP) and Delhi-NCR', 'सम्पूर्ण भारत हेतु पंजीकृत · वर्तमान क्रियान्वयन रीवा जिला (म.प्र.) एवं दिल्ली-एनसीआर'),
         kv('Official Email', 'आधिकारिक ईमेल', CONTACT_INFO.primaryEmail, CONTACT_INFO.primaryEmail),
         kv('Phone', 'दूरभाष', `${CONTACT_INFO.phones.primaryFormatted} · ${CONTACT_INFO.phones.secondaryFormatted}`, `${CONTACT_INFO.phones.primaryFormatted} · ${CONTACT_INFO.phones.secondaryFormatted}`),
         kv('Website', 'वेबसाइट', 'www.swastiksrijan.org', 'www.swastiksrijan.org'),
@@ -726,10 +739,10 @@ const SECTIONS = [
           'Where a figure, date or outcome is not supported by a maintained record, this profile leaves it out rather than estimate it. That principle is stated on the Foundation’s transparency page and applies to this document as well.',
           'जहाँ कोई आँकड़ा, तिथि या परिणाम संधारित अभिलेख से प्रमाणित नहीं है, वहाँ इस परिचय में उसे अनुमान लगाने के स्थान पर छोड़ दिया गया है। यह सिद्धांत संस्था के पारदर्शिता पृष्ठ पर उल्लिखित है और इस दस्तावेज़ पर भी लागू है।') },
       { type: 'kv', label: T('Document control', 'दस्तावेज़ नियंत्रण'), rows: [
-        kv('Document ID', 'दस्तावेज़ आईडी', 'SSF/PROFILE/2027/V2', 'SSF/PROFILE/2027/V2'),
+        kv('Document ID', 'दस्तावेज़ आईडी', 'SSF/PROFILE/2027/V3', 'SSF/PROFILE/2027/V3'),
         kv('Edition', 'संस्करण', '2027 edition · bilingual (English + हिन्दी)', '2027 संस्करण · द्विभाषी (अंग्रेज़ी + हिन्दी)'),
-        kv('Issued / updated', 'जारी / अद्यतन', 'January 2027', 'जनवरी 2027'),
-        kv('Built from', 'आधार दस्तावेज़', 'Registration records, statutory registers, the meeting register, audited statements and annual progress reports', 'पंजीकरण अभिलेख, सांविधिक रजिस्टर, बैठक पंजिका, लेखा-परीक्षित विवरण एवं वार्षिक प्रगति प्रतिवेदन'),
+        kv('Issued / updated', 'जारी / अद्यतन', '2 January 2027 (revision of the January 2027 edition)', '2 जनवरी 2027 (जनवरी 2027 संस्करण का संशोधन)'),
+        kv('Built from', 'आधार दस्तावेज़', 'Registration records, statutory registers, audited statements and annual progress reports', 'पंजीकरण अभिलेख, सांविधिक रजिस्टर, लेखा-परीक्षित विवरण एवं वार्षिक प्रगति प्रतिवेदन'),
         kv('Verification route', 'सत्यापन मार्ग', 'Every figure and date can be checked against the document named beside it; anything unverified is left out rather than estimated', 'प्रत्येक आँकड़ा एवं तिथि उसके साथ नामित दस्तावेज़ से जाँची जा सकती है; अप्रमाणित विषय अनुमान के स्थान पर छोड़े गए हैं'),
         kv('Reissue', 'पुनर्जारी', 'Replaced whenever a figure, registration or programme status changes', 'किसी आँकड़े, पंजीकरण या कार्यक्रम स्थिति में परिवर्तन पर पुनः जारी'),
       ] },
@@ -748,7 +761,7 @@ const SECTIONS = [
 ];
 
 export const PROFILE_DOC = {
-  code: 'SSF/PROFILE/2027/V2',
+  code: 'SSF/PROFILE/2027/V3',
   org: P,
   title: T('Organisation Profile', 'संस्था परिचय'),
   subtitle: T(
@@ -778,7 +791,7 @@ export const PROFILE_RENDER = {
       { value: T('13', '13'), label: T('Annual reports', 'वार्षिक प्रतिवेदन') },
       { value: T('5', '5'), label: T('Audited years published', 'प्रकाशित लेखा-परीक्षित वर्ष') },
       { value: T('CSR-1', 'सीएसआर-1'), label: T('MCA registered', 'एमसीए पंजीकृत') },
-      { value: T('Pan India', 'सम्पूर्ण भारत'), label: T('Operational scope', 'कार्यक्षेत्र') },
+      { value: T('Rewa, MP', 'रीवा, म.प्र.'), label: T('Operating base', 'कार्य आधार') },
     ],
   },
   sections: SECTIONS,

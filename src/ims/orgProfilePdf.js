@@ -316,7 +316,7 @@ function renderCover(lang) {
       <div class="cover-edition">
         <div class="cover-edition-top">${ui(c.edition.en, c.edition.hi, lang)}</div>
         <div class="cover-edition-rule"></div>
-        <div class="cover-edition-org">Estd. 2013 &nbsp;·&nbsp; Rewa, MP &nbsp;·&nbsp; Pan India</div>
+        <div class="cover-edition-org">Estd. 2013 &nbsp;·&nbsp; Rewa, MP &nbsp;·&nbsp; Delivery: Rewa district &amp; Delhi-NCR</div>
       </div>
     </div>
 
@@ -421,7 +421,7 @@ function renderClosing(lang) {
       </div>
       <div class="cl-cell">
         <div class="cl-contact-lbl">${lbl('Operational scope', 'कार्यक्षेत्र')}</div>
-        <div class="cl-cell-body">${lbl('Pan India', 'सम्पूर्ण भारत')}<br/>${esc(CONTACT_BLOCK.website)}</div>
+        <div class="cl-cell-body">${lbl('Rewa district (MP) · Delhi-NCR', 'रीवा जिला (म.प्र.) · दिल्ली-एनसीआर')}<br/>${esc(CONTACT_BLOCK.website)}</div>
       </div>
     </div>
 

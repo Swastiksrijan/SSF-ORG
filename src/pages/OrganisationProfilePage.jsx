@@ -9,6 +9,7 @@ import {
   Download, Eye, Languages, ShieldCheck, Building2, FileText, ArrowRight, CheckCircle2,
 } from 'lucide-react';
 import { PROFILE_DOC, PROFILE_RENDER } from '../ims/orgProfileData';
+import logoImg from '../assets/new-logo.webp';
 
 const PDF = {
   both: '/profile/ssf-organisation-profile-2027.pdf',
@@ -331,28 +332,43 @@ function Block({ b, lang }) {
 }
 
 export default function OrganisationProfilePage() {
-  const [lang, setLang] = useState('both');
+  const [lang, setLang] = useState('en');
   const sections = PROFILE_RENDER.sections.filter((s) => s.id !== 'contents');
   const cover = PROFILE_RENDER.cover;
   const heroes = cover.heroes || [];
+  const heroPhoto = heroes[0];
 
   return (
     <main className="min-h-screen bg-[#F7F9FC] text-[#26343D]">
-      {/* hero */}
+      {/* hero — the photograph is the Foundation's own field image, shown at a
+          readable weight on the right; the text sits on a solid navy panel so
+          neither has to fight the other. */}
       <section className="relative overflow-hidden bg-[#0B2643] text-white">
-        <div className="absolute inset-0 opacity-25" style={{ backgroundImage: `url('${heroes[0]?.src || ''}')`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0B2643] via-[#0B2643]/95 to-[#12345A]/80" />
-        <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-32 md:px-8 md:pb-20 md:pt-40">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url('${heroPhoto?.src || ''}')` }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B2643] via-[#0B2643]/85 to-[#0B2643]/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B2643]/65 via-transparent to-[#0B2643]/25" />
+        <div className="relative mx-auto max-w-6xl px-5 pb-14 md:px-8 md:pb-20" style={{ paddingTop: 'calc(var(--ssf-header-h, 120px) + 28px)' }}>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-black uppercase tracking-[.2em] text-[#E4C889]">
+            <img src={logoImg} alt="Swastik Srijan Foundation Samiti" className="h-14 w-14 rounded-xl bg-white/95 p-1 object-contain shadow-lg" />
+            <div>
+              <p className="font-serif text-[15px] font-bold leading-tight">Swastik Srijan Foundation Samiti</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-white/60">
+                Registered society · 05/22/03/11448/13 · Rewa, MP
+              </p>
+            </div>
+            <span className="ml-auto rounded-full bg-white/10 px-3 py-1 text-[11px] font-black uppercase tracking-[.18em] text-[#E4C889]">
               {ui(cover.kicker, lang)}
             </span>
             <span className="font-mono text-[11px] text-white/60">{PROFILE_DOC.code}</span>
           </div>
-          <h1 className="mt-5 max-w-3xl font-serif text-4xl font-bold leading-tight md:text-5xl">
+          <h1 className="mt-6 max-w-3xl font-serif text-4xl font-bold leading-tight md:text-5xl">
             {lang === 'hi' ? PROFILE_DOC.title.hi : PROFILE_DOC.title.en}
           </h1>
-          <p className="mt-3 font-hindi text-lg font-semibold text-[#E4C889]">{PROFILE_DOC.org.hi}</p>
+          <p className="mt-2 font-hindi text-lg font-semibold text-[#E4C889]">{PROFILE_DOC.org.hi}</p>
           <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/80">{prose(PROFILE_DOC.subtitle, lang)}</p>
 
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -387,6 +403,18 @@ export default function OrganisationProfilePage() {
               </div>
             ))}
           </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-white/55">
+            {heroPhoto?.caption && (
+              <span>
+                {lang === 'hi' ? 'छायाचित्र: ' : 'Photograph: '}
+                {prose(heroPhoto.caption, lang)}
+              </span>
+            )}
+            <span>
+              {lang === 'hi' ? 'अद्यतन: 2 जनवरी 2027' : 'Last updated: 2 January 2027'}
+            </span>
+          </div>
         </div>
       </section>
 
@@ -394,7 +422,7 @@ export default function OrganisationProfilePage() {
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:px-8 lg:grid-cols-[240px_1fr]">
         {/* section index */}
         <aside className="hidden lg:block">
-          <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-4">
+          <div className="sticky rounded-2xl border border-slate-200 bg-white p-4" style={{ top: 'calc(var(--ssf-header-h, 120px) + 12px)' }}>
             <p className="text-[11px] font-black uppercase tracking-[.18em] text-[#176447]">
               {lang === 'hi' ? 'विषय-सूची' : 'Contents'}
             </p>
@@ -412,7 +440,7 @@ export default function OrganisationProfilePage() {
 
         <div className="min-w-0">
           {sections.map((s, n) => (
-            <section key={s.id} id={s.id} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-7 [&+&]:mt-5">
+            <section key={s.id} id={s.id} className="rounded-2xl border border-slate-200 bg-white p-5 md:p-7 [&+&]:mt-5">
               <div className="flex items-end gap-3 border-b border-slate-200 pb-3">
                 <span className="font-serif text-2xl font-bold leading-none text-[#B0862F]">{String(n + 1).padStart(2, '0')}</span>
                 <div>
