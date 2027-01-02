@@ -96,6 +96,40 @@ function Block({ b, lang }) {
           ))}
         </dl>
       );
+    case 'finbars': {
+      const num = (v) => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
+      const peak = Math.max(...b.rows.flatMap((r) => [num(r.income), num(r.spend)]), 1);
+      const inr = (v) => `\u20b9${String(v).replace(/\.00$/, '')}`;
+      return (
+        <div className="mt-5 rounded-2xl border border-slate-200 bg-[#FDFCF9] p-4 sm:p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <p className="text-[11px] font-black uppercase tracking-[.16em] text-[#12345A]">{bi(b.label, lang)}</p>
+            <p className="flex items-center gap-4 text-[11px] font-bold text-slate-500">
+              <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-sm bg-[#176447]" />{bi(b.legend.income, lang)}</span>
+              <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-sm bg-[#B0862F]" />{bi(b.legend.spend, lang)}</span>
+            </p>
+          </div>
+          <div className="mt-3 space-y-3">
+            {b.rows.map((r) => (
+              <div key={r.fy} className="grid items-center gap-2 sm:grid-cols-[64px_1fr_auto] sm:gap-3">
+                <span className="text-[13px] font-black text-[#12345A]">{r.fy}</span>
+                <span className="space-y-1.5">
+                  <span className="flex items-center gap-2">
+                    <span className="h-2.5 rounded-full bg-[#176447]" style={{ width: `${(num(r.income) / peak) * 100}%` }} />
+                    <span className="whitespace-nowrap text-[11.5px] font-bold tabular-nums text-slate-600">{inr(r.income)}</span>
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span className="h-2.5 rounded-full bg-[#B0862F]" style={{ width: `${(num(r.spend) / peak) * 100}%` }} />
+                    <span className="whitespace-nowrap text-[11.5px] font-bold tabular-nums text-slate-600">{inr(r.spend)}</span>
+                  </span>
+                </span>
+                <span className={`whitespace-nowrap justify-self-start rounded-full px-3 py-1 text-[11.5px] font-black sm:justify-self-end ${r.tone === 'up' ? 'bg-[#E4F2EA] text-[#14603F]' : 'bg-[#FBEAE5] text-[#9A3B2B]'}`}>{lang === 'hi' ? r.result.hi : r.result.en}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
     case 'table':
       return (
         <div className="mt-5">

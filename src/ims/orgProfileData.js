@@ -88,9 +88,9 @@ const ANNUAL_REPORTS = [
 // charges and administrative heads are excluded. The note under the table says
 // so, so a reader can reconcile every number against the audited PDF.
 const AUDITED = [
-  { fy: '2025-26', income: '76,615.00', spend: '79,396.33', programme: '19,200.00', result: 'Deficit 2,781.33', auditor: 'CA Kapil Tiwari & Associates · 30-06-2026 · UDIN 26447133DYFGHU7036' },
-  { fy: '2024-25', income: '77,364.00', spend: '87,135.25', programme: '25,869.00', result: 'Deficit 9,771.25', auditor: 'CA Kapil Tiwari & Associates · 12-06-2025 · UDIN 25447133BMNSBZ2237' },
-  { fy: '2023-24', income: '64,171.57', spend: '41,890.68', programme: '12,499.00', result: 'Surplus 22,280.89', auditor: 'S R S N & Associates · 08-08-2024 · UDIN 24425081BKEGJA3908' },
+  { fy: '2025-26', income: '76,615.00', spend: '79,396.33', programme: '19,200.00', result: 'Deficit 2,781.33', resultHi: 'घाटा 2,781.33', auditor: 'CA Kapil Tiwari & Associates · 30-06-2026 · UDIN 26447133DYFGHU7036' },
+  { fy: '2024-25', income: '77,364.00', spend: '87,135.25', programme: '25,869.00', result: 'Deficit 9,771.25', resultHi: 'घाटा 9,771.25', auditor: 'CA Kapil Tiwari & Associates · 12-06-2025 · UDIN 25447133BMNSBZ2237' },
+  { fy: '2023-24', income: '64,171.57', spend: '41,890.68', programme: '12,499.00', result: 'Surplus 22,280.89', resultHi: 'अधिशेष 22,280.89', auditor: 'S R S N & Associates · 08-08-2024 · UDIN 24425081BKEGJA3908' },
 ];
 
 // Milestones — each line is traceable to an annual progress report, the
@@ -456,10 +456,20 @@ const SECTIONS = [
     en: 'Financial Governance & Transparency', hi: 'वित्तीय पारदर्शिता एवं उत्तरदायित्व',
     intro: T('Institutional financial information. Sensitive banking identifiers are masked in this public profile.', 'संस्थागत वित्तीय जानकारी। इस सार्वजनिक परिचय में संवेदनशील बैंकिंग विवरण छिपाए गए हैं।'),
     blocks: [
+      // Same three audited years as the table below, drawn as bars: a reader
+      // sees the income/expenditure gap before reading a single number.
+      { type: 'finbars',
+        label: T('Income vs expenditure · three audited years (₹)', 'आय एवं व्यय · तीन लेखा-परीक्षित वर्ष (₹)'),
+        legend: { income: T('Total income', 'कुल आय'), spend: T('Total expenditure', 'कुल व्यय') },
+        rows: AUDITED.map((r) => ({
+          fy: r.fy, income: r.income, spend: r.spend, result: T(r.result, r.resultHi),
+          tone: r.result.startsWith('Surplus') ? 'up' : 'down',
+        })),
+      },
       { type: 'table', cols: 5,
         columns: [T('Financial year', 'वित्तीय वर्ष'), T('Total income (₹)', 'कुल आय (₹)'), T('Total expenditure (₹)', 'कुल व्यय (₹)'), T('Programme & activity spend (₹)', 'कार्यक्रम एवं गतिविधि व्यय (₹)'), T('Result (₹)', 'परिणाम (₹)')],
         rows: AUDITED.map((r) => [
-          T(r.fy, r.fy), T(r.income, r.income), T(r.spend, r.spend), T(r.programme, r.programme), T(r.result, r.result),
+          T(r.fy, r.fy), T(r.income, r.income), T(r.spend, r.spend), T(r.programme, r.programme), T(r.result, r.resultHi),
         ]),
         note: T(
           'Source: audited Income & Expenditure accounts. Programme & activity spend counts only the activity heads printed in the audited statement (education, environment protection & awareness, yoga training, banner & poster); establishment heads — rent, telephone, stationery, travel, refreshments, bank charges and administrative expenses — are excluded. Figures are reproduced as audited; no estimate or projection is added.',

@@ -148,6 +148,28 @@ function renderBlock(b, lang) {
         ${b.note ? `<div class="table-note">${prose(b.note, lang)}</div>` : ''}
       </div>`;
     }
+    case 'finbars': {
+      const num = (v) => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
+      const peak = Math.max(...b.rows.flatMap((r) => [num(r.income), num(r.spend)]), 1);
+      const inr = (v) => `\u20b9${String(v).replace(/\.00$/, '')}`;
+      return `<div class="blk fin" data-safe>
+        <div class="fin-head">
+          <span class="fin-title">${bi(b.label, lang)}</span>
+          <span class="fin-legend">
+            <span><i class="sw inc"></i>${bi(b.legend.income, lang)}</span>
+            <span><i class="sw exp"></i>${bi(b.legend.spend, lang)}</span>
+          </span>
+        </div>
+        ${b.rows.map((r) => `<div class="fin-row">
+          <span class="fin-fy">${esc(r.fy)}</span>
+          <span class="fin-bars">
+            <span class="fin-line"><i class="fin-fill inc" style="width:${(num(r.income) / peak) * 100}%"></i><b>${inr(r.income)}</b></span>
+            <span class="fin-line"><i class="fin-fill exp" style="width:${(num(r.spend) / peak) * 100}%"></i><b>${inr(r.spend)}</b></span>
+          </span>
+          <span class="fin-res ${r.tone === 'up' ? 'up' : 'down'}">${lang === 'hi' ? esc(r.result.hi) : esc(r.result.en)}</span>
+        </div>`).join('')}
+      </div>`;
+    }
     case 'cards': {
       const cols = b.cols || 1;
       return `<div class="card-grid c${cols}">${b.items.map((c) => `<div class="blk card" data-safe>
@@ -661,6 +683,28 @@ const STYLE = `
   .doc-name { font-size: 10.2px; font-weight: 800; color: ${NAVY}; margin-top: 4px; }
   .doc-hi { font-size: 9px; color: ${MUTED}; font-family: 'SSFDevanagari','Mukta',sans-serif; }
   .doc-open { font-size: 8.4px; font-weight: 700; color: ${GREEN}; margin-top: 4px; }
+
+  /* income vs expenditure bars */
+  .fin { border: 1px solid ${LINE}; border-radius: 10px; background: #FDFCF9; padding: 9px 12px 7px; }
+  .fin-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .fin-title { font-size: 8.2px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: ${NAVY}; }
+  .fin-legend { display: flex; gap: 12px; font-size: 7.6px; font-weight: 700; color: ${MUTED}; white-space: nowrap; }
+  .fin-legend .sw { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 4px; vertical-align: 1px; }
+  .fin-legend .sw.inc { background: ${GREEN}; }
+  .fin-legend .sw.exp { background: ${GOLD}; }
+  .fin-row { display: grid; grid-template-columns: 44px 1fr 96px; gap: 10px; align-items: center;
+    padding: 5px 0; border-top: 1px dashed ${LINE}; }
+  .fin-row:first-of-type { border-top: 0; }
+  .fin-fy { font-size: 8.4px; font-weight: 800; color: ${NAVY}; }
+  .fin-bars { display: grid; gap: 3px; }
+  .fin-line { display: flex; align-items: center; gap: 6px; }
+  .fin-fill { display: block; height: 7px; border-radius: 99px; min-width: 2px; }
+  .fin-fill.inc { background: ${GREEN}; }
+  .fin-fill.exp { background: ${GOLD}; }
+  .fin-line b { font-size: 7.4px; font-weight: 700; color: ${INK}; white-space: nowrap; }
+  .fin-res { font-size: 7.4px; font-weight: 800; text-align: right; padding: 2px 6px; border-radius: 99px; }
+  .fin-res.up { color: #14603F; background: #E4F2EA; }
+  .fin-res.down { color: #9A3B2B; background: #FBEAE5; }
 
   /* year-wise annual reports */
   .yr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
