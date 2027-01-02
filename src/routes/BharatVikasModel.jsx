@@ -154,6 +154,11 @@ function BharatVikasModelPage() {
               <a href="#partnership" className="inline-flex min-h-12 items-center rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-[#FFD27A] hover:text-[#FFD27A]">सहयोग के क्षेत्र</a>
               <a href="#master-plan" className="inline-flex min-h-12 items-center rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-[#FFD27A] hover:text-[#FFD27A]">मास्टर प्लान एवं DPR</a>
             </div>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-extrabold uppercase tracking-[.14em]">
+              <Link to="/Impact" className="text-white/60 transition hover:text-[#FFD27A]">आज चल रहा कार्य →</Link>
+              <a href="#upcoming" className="text-white/60 transition hover:text-[#FFD27A]">प्रस्तावित परियोजनाएँ →</a>
+              <span className="text-white/35">यह पृष्ठ · दीर्घकालिक परिकल्पना</span>
+            </div>
           </div>
           <div className="mt-12"><ConceptCampusIllustration /></div>
           <p className="mt-4 text-center text-[11px] leading-5 text-white/45">Illustrative concept diagram created for this proposal. It is not a photograph, architectural plan, completed campus or representation of another institution.</p>
@@ -267,13 +272,14 @@ function BharatVikasModelPage() {
           ]} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["01", "Integrated school", "Strong foundational, academic, practical, creative and physical education."],
+              ["01", "Integrated school — the SSF National Academy", "The school stage of this model carries the name SSF National Academy: strong foundational, academic, practical, creative and physical education."],
               ["02", "Senior secondary & skills", "Academic, vocational, technical and creative pathways."],
               ["03", "Colleges & specialised institutes", "Engineering, agriculture, health, law, management, arts and other fields."],
               ["04", "Research & higher education", "Advanced laboratories, research centres and, subject to approvals, university-level institutions."],
             ].map(([n, title, text]) => <article key={n} className="rounded-2xl border border-white/15 bg-white/[.06] p-5"><span className="text-sm font-black text-[#FFD27A]">{n}</span><h3 className="mt-3 text-lg font-extrabold">{title}</h3><p className="mt-3 text-sm leading-6 text-white/65">{text}</p></article>)}
           </div>
-          <p className="mt-6 rounded-2xl border border-[#FFD27A]/30 bg-[#FFD27A]/10 p-5 text-sm leading-7 text-white/80">The aspiration is to build research and academic quality comparable with leading institutions in relevant disciplines over time. This is not an assertion of IIT status, affiliation, recognition or equivalence. Any professional institute or university will require its own legal structure, approvals, qualified faculty and academic governance.</p>
+          <p className="mt-6 rounded-2xl border border-white/15 bg-white/[.06] p-5 text-sm leading-7 text-white/80">The first stage — the school — is the project we have named the <strong className="text-white">SSF National Academy</strong>. It is announced, not started: no land, construction, approval, funding or launch date is confirmed. Its current status sits with the other planned projects under <a href="#upcoming" className="font-bold text-[#FFD27A] underline underline-offset-4">Upcoming &amp; planned projects</a>.</p>
+          <p className="mt-4 rounded-2xl border border-[#FFD27A]/30 bg-[#FFD27A]/10 p-5 text-sm leading-7 text-white/80">The aspiration is to build research and academic quality comparable with leading institutions in relevant disciplines over time. This is not an assertion of IIT status, affiliation, recognition or equivalence. Any professional institute or university will require its own legal structure, approvals, qualified faculty and academic governance.</p>
         </div>
       </section>
 
@@ -559,7 +565,7 @@ function BharatVikasModelPage() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="Implementation roadmap" title="Three horizons: what exists, what is next and what is envisioned" text="A clear distinction between present reality, medium-term development and long-term aspiration protects credibility and helps partners assess each stage responsibly." />
           <div className="grid gap-5 md:grid-cols-3">
-            <article className="rounded-3xl border border-slate-200 bg-white p-6"><p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">Horizon 1</p><h3 className="mt-2 text-xl font-black text-[#12345A]">Current work & readiness</h3><p className="mt-3 text-sm leading-7 text-slate-600">Document the organisation’s actual activities, governance, statutory status, audited records and available capacity. Conduct Rewa needs assessment, consultations, feasibility, concept design and preparation of a realistic pilot proposal. Only verified activities and resources should be described as current.</p></article>
+            <article className="rounded-3xl border border-slate-200 bg-white p-6"><p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">Horizon 1</p><h3 className="mt-2 text-xl font-black text-[#12345A]">Current work & readiness</h3><p className="mt-3 text-sm leading-7 text-slate-600">What the Foundation actually runs today: education support for school children, a limited Learning Hub that holds classes as resources allow, computer and digital-literacy support in schools, health and awareness camps, internships and volunteer programmes — listed programme by programme on Our Initiatives and Impact. This model adds the preparation work: Rewa needs assessment, consultations, feasibility, concept design and a realistic pilot proposal. Only verified activities and resources are described as current.</p><p className="mt-3 flex flex-wrap gap-4 text-xs font-extrabold text-[#176447]"><Link to="/OurInitiatives" className="underline underline-offset-4">Our Initiatives →</Link><Link to="/Impact" className="underline underline-offset-4">Impact →</Link></p></article>
             <article className="rounded-3xl border border-slate-200 bg-white p-6"><p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">Horizon 2</p><h3 className="mt-2 text-xl font-black text-[#12345A]">Medium-term pilot & strengthening</h3><p className="mt-3 text-sm leading-7 text-slate-600">Implement a feasible Rewa education and skills pilot after resources and approvals are secured. Build the team, teacher support, community participation, learning measurement, safe facilities and selected practical modules. Evaluate results before expanding.</p></article>
             <article className="rounded-3xl border border-slate-200 bg-white p-6"><p className="text-xs font-black uppercase tracking-[.18em] text-[#176447]">Horizon 3</p><h3 className="mt-2 text-xl font-black text-[#12345A]">Long-term national vision</h3><p className="mt-3 text-sm leading-7 text-slate-600">Develop the integrated Rewa campus, additional educational and research institutions, rural and urban development programmes, and a network across Madhya Pradesh and India. Explore international cooperation only when capacity, evidence and governance support it.</p></article>
           </div>
