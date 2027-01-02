@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearch } from '@tanstack/react-router';
-import * as Icons from 'lucide-react';
+import { Search } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { csvCell } from '../excel';
 import { Card, Badge, Button, SectionHero, StatStrip, Tabs, DataTable, Empty, Spinner, FormDrawer } from '../ui';
@@ -134,7 +134,7 @@ export default function ImsCostCentres() {
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <div className="relative">
-          <Icons.Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search_placeholder')}
             className="rounded-lg border border-slate-300 py-2 pl-8 pr-3 text-sm outline-none focus:border-[#176447]" />
         </div>

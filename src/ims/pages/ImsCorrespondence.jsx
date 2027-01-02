@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearch } from '@tanstack/react-router';
-import * as Icons from 'lucide-react';
+import { Archive as IcoArchive, CheckCheck, CheckCircle2 as IcoCheckCircle2, Download as IcoDownload, Eye, FileText as IcoFileText, Pencil as IcoPencil, Reply as IcoReply, Table2 as IcoTable2, X } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, PageHeader, Badge, Empty, Spinner, Button, Kpi, Tabs, Field2 } from '../ui';
 import { useLang } from '../LangContext';
@@ -513,15 +513,15 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                         : (r.linkedOutwardRef || '—')}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-right">
-                      <button onClick={() => onView(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title="View"><Icons.Eye size={16} /></button>
-                      <button onClick={() => onEdit(r)} className="mr-2 text-slate-500 hover:text-[#176447]" title={t('edit')}><Icons.Pencil size={16} /></button>
+                      <button onClick={() => onView(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title="View"><Eye size={16} /></button>
+                      <button onClick={() => onEdit(r)} className="mr-2 text-slate-500 hover:text-[#176447]" title={t('edit')}><IcoPencil size={16} /></button>
                       {r.direction === 'outward' && (
-                        <button onClick={() => onReply(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title={lang === 'hi' ? 'उत्तर जोड़ें' : 'Add reply'}><Icons.Reply size={16} /></button>
+                        <button onClick={() => onReply(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title={lang === 'hi' ? 'उत्तर जोड़ें' : 'Add reply'}><IcoReply size={16} /></button>
                       )}
                       {r.status !== 'closed' && (
-                        <button onClick={() => onClose(r)} className="mr-2 text-slate-500 hover:text-emerald-700" title={lang === 'hi' ? 'बंद करें' : 'Close'}><Icons.CheckCircle2 size={16} /></button>
+                        <button onClick={() => onClose(r)} className="mr-2 text-slate-500 hover:text-emerald-700" title={lang === 'hi' ? 'बंद करें' : 'Close'}><IcoCheckCircle2 size={16} /></button>
                       )}
-                      <button onClick={() => onArchive(r)} className="text-slate-400 hover:text-rose-600" title={lang === 'hi' ? 'हटाएँ / संग्रह करें' : 'Delete / Archive'}><Icons.Archive size={16} /></button>
+                      <button onClick={() => onArchive(r)} className="text-slate-400 hover:text-rose-600" title={lang === 'hi' ? 'हटाएँ / संग्रह करें' : 'Delete / Archive'}><IcoArchive size={16} /></button>
                     </td>
                   </tr>
                 ))}
@@ -603,10 +603,10 @@ function FollowUp({ scope, lang, onView, onEdit, onClose, refresh }) {
                           : <Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} />}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-right">
-                      <button onClick={() => onView(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title="View"><Icons.Eye size={16} /></button>
-                      <button onClick={() => onEdit(r)} className="mr-2 text-slate-500 hover:text-[#176447]" title="Edit"><Icons.Pencil size={16} /></button>
-                      {scope !== 'approval' && <button onClick={() => markDone(r)} className="text-slate-500 hover:text-emerald-600" title={scope === 'actions' ? 'Mark action completed' : 'Mark follow-up done'}><Icons.CheckCheck size={16} /></button>}
-                      <button onClick={() => onClose(r)} className="ml-2 text-slate-500 hover:text-emerald-700" title={lang === 'hi' ? 'बंद करें' : 'Close'}><Icons.CheckCircle2 size={16} /></button>
+                      <button onClick={() => onView(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title="View"><Eye size={16} /></button>
+                      <button onClick={() => onEdit(r)} className="mr-2 text-slate-500 hover:text-[#176447]" title="Edit"><IcoPencil size={16} /></button>
+                      {scope !== 'approval' && <button onClick={() => markDone(r)} className="text-slate-500 hover:text-emerald-600" title={scope === 'actions' ? 'Mark action completed' : 'Mark follow-up done'}><CheckCheck size={16} /></button>}
+                      <button onClick={() => onClose(r)} className="ml-2 text-slate-500 hover:text-emerald-700" title={lang === 'hi' ? 'बंद करें' : 'Close'}><IcoCheckCircle2 size={16} /></button>
                     </td>
                   </tr>
                 ))}
@@ -668,7 +668,7 @@ function SubjectFiles({ lang, onView, onEdit }) {
                       <span className="block truncate text-xs text-slate-500">{record.department || record.recipient || record.sender || '—'}</span>
                     </button>
                     <button onClick={() => onEdit(record)} className="rounded p-2 text-slate-500 hover:bg-slate-100" title={lang === 'hi' ? 'संपादित करें' : 'Edit'}>
-                      <Icons.Pencil size={15} />
+                      <IcoPencil size={15} />
                     </button>
                   </div>
                 ))}
@@ -709,8 +709,8 @@ function Reports({ lang }) {
           <Card key={en} className="flex items-center justify-between p-4">
             <span className="text-sm font-semibold text-slate-700">{lang === 'hi' ? hi : en}</span>
             <div className="flex gap-1">
-              <button title="Excel" className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50" onClick={() => run('excel', en, params)}><Icons.Table2 size={16} /></button>
-              <button title="PDF" className="rounded p-1.5 text-rose-600 hover:bg-rose-50" onClick={() => run('pdf', en, params)}><Icons.FileText size={16} /></button>
+              <button title="Excel" className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50" onClick={() => run('excel', en, params)}><IcoTable2 size={16} /></button>
+              <button title="PDF" className="rounded p-1.5 text-rose-600 hover:bg-rose-50" onClick={() => run('pdf', en, params)}><IcoFileText size={16} /></button>
             </div>
           </Card>
         ))}
@@ -784,7 +784,7 @@ function ViewDrawer({ row, replies, lang, t, onClose, onEdit, onLinked }) {
           </div>
           <div className="flex items-center gap-2">
             <Button variant="ghost" icon="Pencil" onClick={onEdit}>{t('edit')}</Button>
-            <button onClick={onClose} className="rounded p-1 hover:bg-slate-100"><Icons.X size={18} /></button>
+            <button onClick={onClose} className="rounded p-1 hover:bg-slate-100"><X size={18} /></button>
           </div>
         </div>
         <div className="flex-1 space-y-4 overflow-y-auto p-4">
@@ -849,7 +849,7 @@ function ViewDrawer({ row, replies, lang, t, onClose, onEdit, onLinked }) {
                 {row.attachments.map((a, i) => (
                   <li key={i}>
                     <a href={a.url ? urlOf(a.url) : row.gmailUrl || '#'} onClick={a.url ? (e) => downloadAttachment(e, a) : undefined} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176447] hover:underline">
-                      <Icons.Download size={14} /> {a.name || a.url}
+                      <IcoDownload size={14} /> {a.name || a.url}
                     </a>
                   </li>
                 ))}
@@ -985,7 +985,7 @@ function CorrespondenceDrawer({ mode, initial, lang, t, onClose, onSaved }) {
       <div className="flex h-full w-full max-w-3xl flex-col bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
           <h2 className="font-bold text-slate-900">{mode === 'edit' ? t('edit') : L('New Communication', 'नई प्रविष्टि')}</h2>
-          <button onClick={onClose} className="rounded p-1 hover:bg-slate-100"><Icons.X size={18} /></button>
+          <button onClick={onClose} className="rounded p-1 hover:bg-slate-100"><X size={18} /></button>
         </div>
 
         <div className="flex-1 space-y-6 overflow-y-auto px-4 py-4">
@@ -1059,8 +1059,8 @@ function CorrespondenceDrawer({ mode, initial, lang, t, onClose, onSaved }) {
               <ul className="mt-2 space-y-1">
                 {(form.attachments || []).map((a, i) => (
                   <li key={i} className="flex items-center justify-between rounded border border-slate-200 px-3 py-1.5 text-sm">
-                    <a href={a.url ? urlOf(a.url) : form.gmailUrl || '#'} onClick={a.url ? (e) => downloadAttachment(e, a) : undefined} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#176447] hover:underline"><Icons.Download size={14} /> {a.name}</a>
-                    <button onClick={() => set('attachments', form.attachments.filter((_, j) => j !== i))} className="text-slate-400 hover:text-rose-500"><Icons.X size={15} /></button>
+                    <a href={a.url ? urlOf(a.url) : form.gmailUrl || '#'} onClick={a.url ? (e) => downloadAttachment(e, a) : undefined} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#176447] hover:underline"><IcoDownload size={14} /> {a.name}</a>
+                    <button onClick={() => set('attachments', form.attachments.filter((_, j) => j !== i))} className="text-slate-400 hover:text-rose-500"><X size={15} /></button>
                   </li>
                 ))}
               </ul>
@@ -1104,7 +1104,7 @@ function CorrespondenceDrawer({ mode, initial, lang, t, onClose, onSaved }) {
                   {linkTarget ? (
                     <div className="flex items-center justify-between rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm">
                       <span>{L('Linked to', 'लिंक किया गया')} <b>{linkTarget.referenceNo || `#${linkTarget.id}`}</b></span>
-                      <button onClick={() => setLinkTarget(null)} className="text-slate-500 hover:text-rose-500"><Icons.X size={15} /></button>
+                      <button onClick={() => setLinkTarget(null)} className="text-slate-500 hover:text-rose-500"><X size={15} /></button>
                     </div>
                   ) : (
                     <>

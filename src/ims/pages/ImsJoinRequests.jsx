@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { Copy, Loader2, Search as IcoSearch, User } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Badge, Button, Card, Empty, SectionHero } from '../ui';
 import { useLang } from '../LangContext';
@@ -176,7 +176,7 @@ export default function ImsJoinRequests() {
       <Card className="mb-4 p-3">
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex min-w-[220px] flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
-            <Icons.Search size={16} className="text-slate-400" />
+            <IcoSearch size={16} className="text-slate-400" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
@@ -225,7 +225,7 @@ export default function ImsJoinRequests() {
       <Card className="overflow-hidden">
         {loading ? (
           <div className="grid place-items-center gap-2 py-14 text-slate-400">
-            <Icons.Loader2 size={26} className="animate-spin" />
+            <Loader2 size={26} className="animate-spin" />
             <span className="text-sm">{hi ? 'लोड हो रहा है…' : 'Loading…'}</span>
           </div>
         ) : !filtered.length ? (
@@ -254,11 +254,11 @@ export default function ImsJoinRequests() {
                         <div className="font-bold text-[#12345A]">{r.name || '—'}</div>
                         {dups > 1 ? (
                           <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
-                            <Icons.Copy size={10} /> {hi ? `दोहरा आवेदन ×${dups}` : `repeat ×${dups}`}
+                            <Copy size={10} /> {hi ? `दोहरा आवेदन ×${dups}` : `repeat ×${dups}`}
                           </span>
                         ) : people > 1 ? (
                           <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
-                            <Icons.User size={10} /> {hi ? `इस व्यक्ति के ${people} आवेदन` : `${people} requests`}
+                            <User size={10} /> {hi ? `इस व्यक्ति के ${people} आवेदन` : `${people} requests`}
                           </span>
                         ) : null}
                       </td>

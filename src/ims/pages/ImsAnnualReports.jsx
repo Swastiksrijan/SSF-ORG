@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { ChevronDown, ExternalLink, Search as IcoSearch } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, PageHeader, Kpi, Empty, Spinner, Button } from '../ui';
 import { useLang } from '../LangContext';
@@ -70,7 +70,7 @@ export default function ImsAnnualReports() {
           </div>
 
           <div className="mb-4 flex items-center gap-2">
-            <Icons.Search size={16} className="text-slate-400" />
+            <IcoSearch size={16} className="text-slate-400" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
@@ -106,7 +106,7 @@ export default function ImsAnnualReports() {
                         ))}
                       </span>
                     </span>
-                    <Icons.ChevronDown size={18} className={`mt-1 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown size={18} className={`mt-1 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
 
                   {isOpen && (
@@ -143,7 +143,7 @@ export default function ImsAnnualReports() {
                                   rel="noreferrer"
                                   className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#176447] hover:underline"
                                 >
-                                  <Icons.ExternalLink size={14} /> {hi ? 'PDF खोलें' : 'Open report PDF'}
+                                  <ExternalLink size={14} /> {hi ? 'PDF खोलें' : 'Open report PDF'}
                                 </a>
                               </>
                             ) : (

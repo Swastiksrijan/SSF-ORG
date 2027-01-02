@@ -46,11 +46,12 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          // Shared vendor libs that every page needs — cached once, reused across
-          // routes. Heavy route-only libs (exceljs, jspdf, html2canvas) are left
-          // to Vite's own lazy chunking so they load only on the pages that use them.
+          // React alone gets a stable chunk: it changes rarely, so a returning
+          // visitor keeps it across deploys. Everything else (icons, motion,
+          // pdf/excel helpers) is left to Vite's own per-route splitting —
+          // grouping react-icons by package name here once bundled the whole
+          // icon library into a 153 KB gzip file that every visitor downloaded.
           react: ['react', 'react-dom'],
-          icons: ['react-icons', 'lucide-react'],
         }
       }
     }

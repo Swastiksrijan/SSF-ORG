@@ -194,7 +194,7 @@ const HUB_PALETTES = [
   ["#F7A814","#F7A814"],["#26343D","#12345A"],["#176447","#12345A"],["#12345A","#12345A"],["#12345A","#F7A814"]
 ];
 // Hand-coded SVG cover art (no stock photos). Kept inline so every subject and
-// learning area gets a unique, on-brand visual that animates even inside <img>.
+// learning area gets a unique, on-brand visual that animates even inside <img loading="lazy" decoding="async">.
 const makeSubjectVisual = (category, title, index, bigGlyph) => {
   const [c1, c2] = HUB_PALETTES[index % HUB_PALETTES.length];
   const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -2844,7 +2844,7 @@ function LearningSubject({ subject, onBack }) {
 
         <aside className="space-y-5">
           <div className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white shadow-sm">
-            <img src={subject.photo || subject.image} alt={subject.title} className="h-52 w-full object-cover"/>
+            <img loading="lazy" decoding="async" src={subject.photo || subject.image} alt={subject.title} className="h-52 w-full object-cover"/>
             <div className="p-5"><div className="text-xs font-black uppercase tracking-widest text-[#12345A]">Visual Learning / दृश्य सीख</div><p className="mt-2 text-sm leading-6 text-zinc-600">इस course का visual उसी विषय से जुड़ा है।</p></div>
           </div>
           <div className="rounded-[2rem] border border-zinc-200 bg-white p-5 shadow-sm">

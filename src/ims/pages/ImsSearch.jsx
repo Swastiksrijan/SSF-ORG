@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearch, useNavigate } from '@tanstack/react-router';
-import * as Icons from 'lucide-react';
+import { Search, SearchX, UserRound, X as IcoX } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, PageHeader, Badge, Button, Spinner } from '../ui';
 import { useLang } from '../LangContext';
@@ -104,7 +104,7 @@ export default function ImsSearch() {
 
       {/* Prominent universal search box */}
       <div className="relative mb-4 max-w-3xl">
-        <Icons.Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#176447]" />
+        <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#176447]" />
         <input
           autoFocus value={q} onChange={(e) => setQ(e.target.value)}
           placeholder={t('search_placeholder')}
@@ -112,7 +112,7 @@ export default function ImsSearch() {
         />
         {q && (
           <button onClick={() => setQ('')} className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-100">
-            <Icons.X size={16} />
+            <IcoX size={16} />
           </button>
         )}
       </div>
@@ -147,7 +147,7 @@ export default function ImsSearch() {
       {/* Initial state — never a premature "No records yet" */}
       {!active && (
         <Card className="flex flex-col items-center gap-2 p-10 text-center">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#12345A]/5 text-[#176447]"><Icons.Search size={26} /></span>
+          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#12345A]/5 text-[#176447]"><Search size={26} /></span>
           <p className="text-sm font-semibold text-slate-700">{t('search_hint')}</p>
           <p className="text-xs text-slate-400">{t('search_everything_hint')}</p>
         </Card>
@@ -157,7 +157,7 @@ export default function ImsSearch() {
 
       {active && results && results.length === 0 && !busy && (
         <Card className="flex flex-col items-center gap-2 p-10 text-center">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-slate-400"><Icons.SearchX size={26} /></span>
+          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-slate-400"><SearchX size={26} /></span>
           <p className="text-sm font-semibold text-slate-700">{t('no_results_for')} “{debounced || t('filters')}”</p>
           <p className="text-xs text-slate-400">{t('no_results_hint')}</p>
           {anyFilter && <Button variant="ghost" icon="X" onClick={clearAll} className="mt-1">{t('clear_filters')}</Button>}
@@ -186,7 +186,7 @@ export default function ImsSearch() {
                   <span className="mt-1 block truncate font-semibold text-[#12345A]">{r.title}</span>
                   <span className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-500">
                     {r.recordId && <span className="font-mono">{r.recordId}</span>}
-                    {r.personName && <span className="inline-flex items-center gap-1"><Icons.UserRound size={12} />{r.personName}</span>}
+                    {r.personName && <span className="inline-flex items-center gap-1"><UserRound size={12} />{r.personName}</span>}
                     {!r.personName && r.subtitle && <span>{r.subtitle}</span>}
                     {r.date && <span>{fmtDate(r.date)}</span>}
                     {r.amount != null && <span className="font-bold text-emerald-700">{money(r.amount)}</span>}

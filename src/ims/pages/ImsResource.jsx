@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate, useSearch } from '@tanstack/react-router';
-import * as Icons from 'lucide-react';
+import { Archive, CheckCheck, FileSpreadsheet, FileText, History as IcoHistory, Pencil, Search as IcoSearch, X } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { csvCell } from '../excel';
 import { Card, PageHeader, Badge, Empty, Spinner, Button, FormDrawer } from '../ui';
@@ -246,7 +246,7 @@ export default function ImsResource() {
         subtitle={`${t('showing')} ${rows ? rows.length : 0} ${t('of')} ${total}`}
         actions={<>
           <div className="relative">
-            <Icons.Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <IcoSearch size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input value={search} onChange={e => setSearch(e.target.value)}
               placeholder={t('search_placeholder')}
               className="rounded-lg border border-slate-300 py-2 pl-8 pr-3 text-sm outline-none focus:border-[#176447]" />
@@ -289,11 +289,11 @@ export default function ImsResource() {
             <span className="ml-auto flex gap-2">
               <button type="button" onClick={exportCsv}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#176447] px-2.5 py-1.5 text-[11px] font-bold text-white">
-                <Icons.FileSpreadsheet size={13} /> CSV
+                <FileSpreadsheet size={13} /> CSV
               </button>
               <button type="button" onClick={exportPdf}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#12345A] px-2.5 py-1.5 text-[11px] font-bold text-white">
-                <Icons.FileText size={13} /> PDF
+                <FileText size={13} /> PDF
               </button>
             </span>
           </div>
@@ -330,11 +330,11 @@ export default function ImsResource() {
                     <td className="px-4 py-2.5"><Badge status={row.status} /></td>
                     <td className="whitespace-nowrap px-4 py-2.5 text-right">
                       {resource === 'notices' && !row.acknowledgement && (
-                        <button onClick={() => acknowledge(row)} className="mr-3 text-emerald-600 hover:text-emerald-800" title={lang === 'hi' ? 'पुष्टि करें' : 'Acknowledge'}><Icons.CheckCheck size={16} /></button>
+                        <button onClick={() => acknowledge(row)} className="mr-3 text-emerald-600 hover:text-emerald-800" title={lang === 'hi' ? 'पुष्टि करें' : 'Acknowledge'}><CheckCheck size={16} /></button>
                       )}
-                      <button onClick={() => openEdit(row)} className="mr-3 text-slate-500 hover:text-[#176447]" title={t('edit')}><Icons.Pencil size={16} /></button>
-                      <button onClick={() => ims.history(resource, row.id).then(setHistory)} className="mr-3 text-slate-500 hover:text-[#12345A]" title={t('history')}><Icons.History size={16} /></button>
-                      <button onClick={() => archive(row)} className="text-slate-400 hover:text-rose-600" title={t('archive')}><Icons.Archive size={16} /></button>
+                      <button onClick={() => openEdit(row)} className="mr-3 text-slate-500 hover:text-[#176447]" title={t('edit')}><Pencil size={16} /></button>
+                      <button onClick={() => ims.history(resource, row.id).then(setHistory)} className="mr-3 text-slate-500 hover:text-[#12345A]" title={t('history')}><IcoHistory size={16} /></button>
+                      <button onClick={() => archive(row)} className="text-slate-400 hover:text-rose-600" title={t('archive')}><Archive size={16} /></button>
                     </td>
                   </tr>
                 ))}
@@ -365,7 +365,7 @@ export default function ImsResource() {
                 <h2 className="font-bold text-slate-900">{t('history')}</h2>
                 <p className="font-mono text-xs text-slate-400">{history.recordId}</p>
               </div>
-              <button onClick={() => setHistory(null)} className="rounded p-1 hover:bg-slate-100"><Icons.X size={18} /></button>
+              <button onClick={() => setHistory(null)} className="rounded p-1 hover:bg-slate-100"><X size={18} /></button>
             </div>
             <div className="flex-1 overflow-y-auto p-4">
               {history.history.length === 0 && <p className="text-sm text-slate-400">{t('no_records')}</p>}

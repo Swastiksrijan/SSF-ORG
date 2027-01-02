@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { Check, Copy as IcoCopy, Download, Mail, MessageCircle, Printer, Share2, X } from 'lucide-react';
 import { receiptHtml, downloadReceiptPdf, shareReceipt, receiptText, injectReceiptFonts } from './receiptPdf';
 
 /**
@@ -36,7 +36,7 @@ export default function ReceiptShare({ open, payload, onClose }) {
             </p>
           </div>
           <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100">
-            <Icons.X size={18} />
+            <X size={18} />
           </button>
         </div>
 
@@ -51,7 +51,7 @@ export default function ReceiptShare({ open, payload, onClose }) {
         <div className="flex flex-wrap gap-2 border-t border-slate-100 px-5 py-3">
           <button type="button" onClick={() => act('pdf', () => downloadReceiptPdf(payload))}
             className={`${btn} bg-[#12345A] text-white`} disabled={!!busy}>
-            <Icons.Download size={14} /> {busy === 'pdf' ? 'बन रही है…' : 'PDF'}
+            <Download size={14} /> {busy === 'pdf' ? 'बन रही है…' : 'PDF'}
           </button>
           <button type="button" onClick={() => act('print', async () => {
             const w = window.open('', '_blank');
@@ -61,26 +61,26 @@ export default function ReceiptShare({ open, payload, onClose }) {
             w.focus();
             setTimeout(() => w.print(), 400);
           })} className={`${btn} bg-white text-slate-700 ring-1 ring-slate-200`}>
-            <Icons.Printer size={14} /> Print
+            <Printer size={14} /> Print
           </button>
           <button type="button" onClick={() => act('wa', () => shareReceipt(payload, { via: 'whatsapp' }))}
             className={`${btn} bg-emerald-600 text-white`}>
-            <Icons.MessageCircle size={14} /> WhatsApp
+            <MessageCircle size={14} /> WhatsApp
           </button>
           <button type="button" onClick={() => act('mail', () => shareReceipt(payload, { via: 'email' }))}
             className={`${btn} bg-white text-slate-700 ring-1 ring-slate-200`}>
-            <Icons.Mail size={14} /> Email
+            <Mail size={14} /> Email
           </button>
           <button type="button" onClick={() => act('share', () => shareReceipt(payload, { via: 'native' }))}
             className={`${btn} bg-white text-slate-700 ring-1 ring-slate-200`}>
-            <Icons.Share2 size={14} /> Share
+            <Share2 size={14} /> Share
           </button>
           <button type="button" onClick={() => { navigator.clipboard.writeText(receiptText(payload)); setCopied(true); }}
             className={`${btn} bg-white text-slate-700 ring-1 ring-slate-200`}>
-            <Icons.Copy size={14} /> {copied ? 'कॉपी हो गया' : 'Copy text'}
+            <IcoCopy size={14} /> {copied ? 'कॉपी हो गया' : 'Copy text'}
           </button>
           <button type="button" onClick={onClose} className={`${btn} ml-auto bg-[#176447] text-white`}>
-            <Icons.Check size={14} /> ठीक है
+            <Check size={14} /> ठीक है
           </button>
         </div>
         <p className="px-5 pb-3 text-[10.5px] text-slate-400">

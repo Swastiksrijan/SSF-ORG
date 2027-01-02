@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { CheckCircle2, X } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, Spinner } from '../ui';
 import { useSearch } from '@tanstack/react-router';
@@ -173,7 +173,7 @@ export default function ImsFeeCollection() {
       {error && <Card className="mb-3 border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</Card>}
       {done && (
         <Card className="mb-3 flex items-center gap-2 border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">
-          <Icons.CheckCircle2 size={16} /> {hi ? 'रसीद बन गई' : 'Receipt issued'} — <b>{done}</b>
+          <CheckCircle2 size={16} /> {hi ? 'रसीद बन गई' : 'Receipt issued'} — <b>{done}</b>
         </Card>
       )}
 
@@ -232,7 +232,7 @@ export default function ImsFeeCollection() {
                 <h2 className="text-lg font-black text-[#12345A]">{hi ? 'शुल्क रसीद' : 'Fee receipt'}</h2>
                 <p className="text-sm text-slate-500">{form.who} · {form.category}</p>
               </div>
-              <button type="button" onClick={() => setForm(null)} className="rounded p-1 text-slate-400 hover:bg-slate-100"><Icons.X size={18} /></button>
+              <button type="button" onClick={() => setForm(null)} className="rounded p-1 text-slate-400 hover:bg-slate-100"><X size={18} /></button>
             </div>
             <div className="grid gap-3">
               {field('amount', hi ? 'राशि (₹)' : 'Amount (₹)', { type: 'number', min: 0 })}

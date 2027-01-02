@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
-import * as Icons from 'lucide-react';
+import { Download, ExternalLink, FileText, Table2 } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { csvCell } from '../excel';
 import { Card, PageHeader, Spinner, Empty, Button, Badge } from '../ui';
@@ -28,10 +28,10 @@ export function ImsReports() {
           <Card key={res} className="flex items-center justify-between p-4">
             <span className="text-sm font-semibold text-slate-700">{label}</span>
             <div className="flex gap-1">
-              <button title="CSV" className="rounded p-1.5 text-slate-500 hover:bg-slate-100" onClick={() => exportCsv(res)}><Icons.Download size={16} /></button>
-              <button title="Excel" className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50" onClick={() => exportExcel(res, label)}><Icons.Table2 size={16} /></button>
-              <button title="PDF" className="rounded p-1.5 text-rose-600 hover:bg-rose-50" onClick={() => exportPdf(res, label, lang)}><Icons.FileText size={16} /></button>
-              <button title="Open" className="rounded p-1.5 text-[#176447] hover:bg-orange-50" onClick={() => navigate({ to: '/ims/r/$resource', params: { resource: res } })}><Icons.ExternalLink size={16} /></button>
+              <button title="CSV" className="rounded p-1.5 text-slate-500 hover:bg-slate-100" onClick={() => exportCsv(res)}><Download size={16} /></button>
+              <button title="Excel" className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50" onClick={() => exportExcel(res, label)}><Table2 size={16} /></button>
+              <button title="PDF" className="rounded p-1.5 text-rose-600 hover:bg-rose-50" onClick={() => exportPdf(res, label, lang)}><FileText size={16} /></button>
+              <button title="Open" className="rounded p-1.5 text-[#176447] hover:bg-orange-50" onClick={() => navigate({ to: '/ims/r/$resource', params: { resource: res } })}><ExternalLink size={16} /></button>
             </div>
           </Card>
         ))}

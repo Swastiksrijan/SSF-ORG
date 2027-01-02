@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { AlertCircle, CheckCircle2, ChevronDown, Info } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, PageHeader, Button, Spinner, Tabs } from '../ui';
 import { useLang } from '../LangContext';
@@ -28,7 +28,7 @@ function Picker({ label, required, options, loading, value, onPick, onCreate, cr
         <span className={chosen ? 'text-slate-800' : 'text-slate-400'}>
           {chosen ? (chosen.fullName || chosen.name || chosen.title || chosen.recordId) : '—'}
         </span>
-        <Icons.ChevronDown size={16} className="text-slate-400" />
+        <ChevronDown size={16} className="text-slate-400" />
       </button>
       {open && (
         <div className="mt-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
@@ -183,14 +183,14 @@ export default function ImsQuickEntry() {
 
       {err && (
         <div className="mb-4 flex items-start gap-2 rounded-xl bg-rose-50 px-3 py-2.5 text-sm text-rose-700">
-          <Icons.AlertCircle size={16} className="mt-0.5 shrink-0" /><span>{err}</span>
+          <AlertCircle size={16} className="mt-0.5 shrink-0" /><span>{err}</span>
         </div>
       )}
 
       {done && (
         <Card className="mb-4 border-l-4 border-l-emerald-500 p-4">
           <div className="flex items-start gap-3">
-            <Icons.CheckCircle2 className="text-emerald-600" />
+            <CheckCircle2 className="text-emerald-600" />
             <div className="text-sm">
               <div className="font-bold text-slate-800">
                 {done.kind === 'donation' ? (hi ? 'दान दर्ज हो गया' : 'Donation recorded') : (hi ? 'खर्च दर्ज हो गया' : 'Expense recorded')}
@@ -287,7 +287,7 @@ export default function ImsQuickEntry() {
       )}
 
       <p className="mt-4 flex items-start gap-2 text-xs text-slate-500">
-        <Icons.Info size={14} className="mt-0.5 shrink-0" />
+        <Info size={14} className="mt-0.5 shrink-0" />
         {hi
           ? 'पुराने रजिस्टर वैसे ही काम करते रहेंगे — यह पेज सिर्फ तेज़ प्रविष्टि के लिए है।'
           : 'All existing registers keep working exactly as before — this page is just a faster way to enter records.'}

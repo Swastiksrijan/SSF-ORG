@@ -1,6 +1,7 @@
 /* Scan only real front-end source. Without source(none) Tailwind v4 also scans
    docs and backend files, emitting dead CSS with off-palette colours. */
 @import "tailwindcss" source(none);
+@import "./styles/self-hosted-fonts.css";
 @source "./**/*.{js,jsx,ts,tsx}";
 @source "../index.html";
 

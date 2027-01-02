@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { ArrowLeftRight, HandCoins } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, Spinner } from '../ui';
 import { useLang } from '../LangContext';
@@ -184,10 +184,10 @@ export default function ImsComplianceCalendar() {
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <a href="/ims/money-chain" className="inline-flex items-center gap-1.5 rounded-lg bg-[#12345A] px-2.5 py-1.5 text-[11px] font-bold text-white">
-                  <Icons.ArrowLeftRight size={13} /> {hi ? 'पैसे की कड़ी' : 'Money chain'}
+                  <ArrowLeftRight size={13} /> {hi ? 'पैसे की कड़ी' : 'Money chain'}
                 </a>
                 <a href="/ims/r/grants" className="inline-flex items-center gap-1.5 rounded-lg bg-[#176447] px-2.5 py-1.5 text-[11px] font-bold text-white">
-                  <Icons.HandCoins size={13} /> {hi ? 'अनुदान रजिस्टर' : 'Grants'}
+                  <HandCoins size={13} /> {hi ? 'अनुदान रजिस्टर' : 'Grants'}
                 </a>
               </div>
             </Card>

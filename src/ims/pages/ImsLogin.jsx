@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSearch } from '@tanstack/react-router';
-import * as Icons from 'lucide-react';
+import { AlertCircle, Clock, Globe, Lock, ShieldCheck } from 'lucide-react';
 import { API_BASE_URL } from '../../config/api';
 import { useLang } from '../LangContext';
 import logoImg from '../../assets/new-logo.webp';
@@ -53,7 +53,7 @@ export default function ImsLogin() {
 
         {reason === 'expired' && (
           <div className="mb-4 flex items-start gap-2 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            <Icons.Clock size={16} className="mt-0.5 shrink-0" />
+            <Clock size={16} className="mt-0.5 shrink-0" />
             <span>
               {hi
                 ? 'आपका लॉगिन सत्र समाप्त हो गया था। दोबारा लॉगिन करें — इसके बाद वही पेज खुलेगा जहाँ आप थे।'
@@ -64,7 +64,7 @@ export default function ImsLogin() {
 
         <form onSubmit={submit} className="space-y-4 rounded-3xl bg-white p-7 shadow-2xl">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#176447]">
-            <Icons.Lock size={14} /> {hi ? 'सुरक्षित प्रवेश' : 'Secure Access'}
+            <Lock size={14} /> {hi ? 'सुरक्षित प्रवेश' : 'Secure Access'}
           </div>
 
           <label className="block">
@@ -81,7 +81,7 @@ export default function ImsLogin() {
 
           {error && (
             <div className="flex items-start gap-2 rounded-xl bg-rose-50 px-3 py-2.5 text-sm text-rose-700">
-              <Icons.AlertCircle size={16} className="mt-0.5 shrink-0" /> <span>{error}</span>
+              <AlertCircle size={16} className="mt-0.5 shrink-0" /> <span>{error}</span>
             </div>
           )}
 
@@ -96,13 +96,13 @@ export default function ImsLogin() {
               {hi ? 'English' : 'हिंदी'}
             </button>
             <a href="/" className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#176447]">
-              <Icons.Globe size={13} /> {hi ? 'वेबसाइट' : 'Website'}
+              <Globe size={13} /> {hi ? 'वेबसाइट' : 'Website'}
             </a>
           </div>
         </form>
 
         <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-white/50">
-          <Icons.ShieldCheck size={13} /> {hi ? 'आपका डेटा सुरक्षित है — बिना लॉगिन कोई प्रवेश नहीं' : 'Your data is protected — no access without login'}
+          <ShieldCheck size={13} /> {hi ? 'आपका डेटा सुरक्षित है — बिना लॉगिन कोई प्रवेश नहीं' : 'Your data is protected — no access without login'}
         </p>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { Download, Plus, Search as IcoSearch } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { csvCell } from '../excel';
 import { Card, Spinner } from '../ui';
@@ -117,15 +117,15 @@ export default function ImsMoneyChain() {
             className={`rounded-lg px-3 py-1.5 text-xs font-bold ${dir === id ? 'bg-[#12345A] text-white' : 'bg-slate-100 text-slate-600'}`}>{label}</button>
         ))}
         <div className="relative min-w-[200px] flex-1">
-          <Icons.Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <IcoSearch size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={hi ? 'किससे, क्यों, किस माध्यम से…' : 'Search by who, purpose, mode…'}
             className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-[#176447]" />
         </div>
         <button type="button" onClick={exportCsv} className="inline-flex items-center gap-1.5 rounded-lg bg-[#176447] px-3 py-2 text-xs font-bold text-white">
-          <Icons.Download size={14} /> CSV
+          <Download size={14} /> CSV
         </button>
         <a href="/ims/finance/receipts-payments" className="inline-flex items-center gap-1.5 rounded-lg bg-[#12345A] px-3 py-2 text-xs font-bold text-white">
-          <Icons.Plus size={14} /> {hi ? 'नई प्रविष्टि' : 'New entry'}
+          <Plus size={14} /> {hi ? 'नई प्रविष्टि' : 'New entry'}
         </a>
       </Card>
 

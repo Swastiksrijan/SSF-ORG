@@ -6,7 +6,7 @@
 // dashboard hero card) or trapped under the sticky header.
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import * as Icons from 'lucide-react';
+import { Download as IcoDownload } from 'lucide-react';
 import { NAV } from './nav';
 import { useLang } from './LangContext';
 import { tBoth } from './i18n';
@@ -127,7 +127,7 @@ export default function DownloadCenter({ defaultResource, variant = 'bar' }) {
   return (
     <div className="relative inline-block" ref={triggerRef}>
       <button type="button" onClick={toggle} className={triggerClass}>
-        <Icons.Download size={variant === 'hero' ? 16 : 14} /> {variant === 'hero' ? t('download_export') : t('download')}
+        <IcoDownload size={variant === 'hero' ? 16 : 14} /> {variant === 'hero' ? t('download_export') : t('download')}
       </button>
 
       {open && panelStyle && createPortal(

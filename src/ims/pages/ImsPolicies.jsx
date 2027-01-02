@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { FileDown as IcoFileDown, Search } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, Button, SectionHero, Tabs, Badge, Empty } from '../ui';
 import { useLang } from '../LangContext';
@@ -127,7 +127,7 @@ export default function ImsPolicies() {
         <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
           <Card className="h-fit p-3 lg:sticky lg:top-24">
             <div className="relative mb-3">
-              <Icons.Search size={15} className="pointer-events-none absolute left-2.5 top-2.5 text-slate-400" />
+              <Search size={15} className="pointer-events-none absolute left-2.5 top-2.5 text-slate-400" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -151,7 +151,7 @@ export default function ImsPolicies() {
                       onClick={() => downloadChapter(c.id)}
                       className="rounded p-1 text-slate-300 opacity-0 transition hover:bg-slate-100 hover:text-[#176447] group-hover:opacity-100"
                     >
-                      <Icons.FileDown size={14} />
+                      <IcoFileDown size={14} />
                     </button>
                   )}
                 </div>

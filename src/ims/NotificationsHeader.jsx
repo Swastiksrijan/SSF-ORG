@@ -10,7 +10,7 @@
 // the page through window events, so it stays correct no matter where the
 // layout renders it.
 import { useCallback, useEffect, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { BellRing, CheckCheck, RefreshCw } from 'lucide-react';
 import { useLang } from './LangContext';
 import { ims } from './api';
 
@@ -55,7 +55,7 @@ export default function NotificationsHeader() {
     <div className="border-b border-slate-200 bg-white/95 shadow-[0_8px_18px_-14px_rgba(18,52,90,0.4)] backdrop-blur">
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-2 lg:px-8">
         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-[#12345A] text-[#F7A814]">
-          <Icons.BellRing size={15} />
+          <BellRing size={15} />
         </span>
         <span className="min-w-0 leading-tight">
           <span className="block text-xs font-bold text-[#12345A]">{t('centre_kicker')}</span>
@@ -65,12 +65,12 @@ export default function NotificationsHeader() {
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={refresh} disabled={busy}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#12345A] hover:text-[#12345A] disabled:opacity-50">
-            <Icons.RefreshCw size={14} className={busy ? 'animate-spin' : ''} />
+            <RefreshCw size={14} className={busy ? 'animate-spin' : ''} />
             {t('refresh')}
           </button>
           <button type="button" onClick={markAll} disabled={busy || unread === 0}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#176447] px-2.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#12345A] disabled:opacity-50">
-            <Icons.CheckCheck size={14} />
+            <CheckCheck size={14} />
             {t('mark_all_read')}
             {unread > 0 && <span className="rounded-full bg-white/25 px-1.5 text-[11px] font-black">{unread}</span>}
           </button>

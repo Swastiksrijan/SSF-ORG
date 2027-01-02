@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { ClipboardList, FileSignature, IdCard, MousePointerClick, Search as IcoSearch, ShieldCheck } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Badge, Button, Card, Empty, SectionHero } from '../ui';
 import { useLabel } from '../LangContext';
@@ -134,7 +134,7 @@ export default function ImsInterns() {
         <Card className="p-4">
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative min-w-[220px] flex-1">
-              <Icons.Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
+              <IcoSearch className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -189,7 +189,7 @@ export default function ImsInterns() {
           <Card className="h-fit p-4">
             {!open ? (
               <div className="space-y-2 py-10 text-center text-sm font-semibold text-zinc-400">
-                <Icons.MousePointerClick className="mx-auto h-6 w-6" />
+                <MousePointerClick className="mx-auto h-6 w-6" />
                 <p>{L(['Pick a record to run the next step.', 'अगला चरण चलाने के लिए एक रिकॉर्ड चुनें।'])}</p>
               </div>
             ) : (
@@ -211,16 +211,16 @@ export default function ImsInterns() {
 
                 <div className="grid grid-cols-2 gap-2">
                   <button type="button" disabled={busy} onClick={() => setVerifyFor(open)} className={`rounded-lg px-3 py-2 text-[11px] font-black text-white ${open.verifiedAt ? 'bg-[#176447]' : 'bg-[#12345A]'}`}>
-                    <Icons.ShieldCheck className="mr-1 inline h-3.5 w-3.5" />{open.verifiedAt ? L(['Verification slip', 'सत्यापन पर्ची']) : L(['Verify on a call', 'कॉल पर सत्यापित करें'])}
+                    <ShieldCheck className="mr-1 inline h-3.5 w-3.5" />{open.verifiedAt ? L(['Verification slip', 'सत्यापन पर्ची']) : L(['Verify on a call', 'कॉल पर सत्यापित करें'])}
                   </button>
                   <button type="button" disabled={busy || Boolean(open.joiningLetterId)} onClick={() => act(L(['Selection letter', 'चयन पत्र']), () => ims.internIssue(open.id, { document: 'letter', supervisor: form.supervisor }))} className="rounded-lg bg-[#176447] px-3 py-2 text-[11px] font-black text-white disabled:opacity-40">
-                    <Icons.FileSignature className="mr-1 inline h-3.5 w-3.5" />{open.joiningLetterId ? L(['Letter issued', 'पत्र जारी']) : L(['Issue letter', 'पत्र जारी करें'])}
+                    <FileSignature className="mr-1 inline h-3.5 w-3.5" />{open.joiningLetterId ? L(['Letter issued', 'पत्र जारी']) : L(['Issue letter', 'पत्र जारी करें'])}
                   </button>
                   <button type="button" disabled={busy || Boolean(open.assignmentId)} onClick={() => act(L(['Work assignment', 'कार्य आवंटन']), () => ims.internIssue(open.id, { document: 'assignment', supervisor: form.supervisor }))} className="rounded-lg bg-[#176447] px-3 py-2 text-[11px] font-black text-white disabled:opacity-40">
-                    <Icons.ClipboardList className="mr-1 inline h-3.5 w-3.5" />{open.assignmentId ? L(['Assigned', 'आवंटित']) : L(['Assign work', 'कार्य आवंटित करें'])}
+                    <ClipboardList className="mr-1 inline h-3.5 w-3.5" />{open.assignmentId ? L(['Assigned', 'आवंटित']) : L(['Assign work', 'कार्य आवंटित करें'])}
                   </button>
                   <button type="button" disabled={busy || Boolean(open.internId)} onClick={() => act(L(['Intern ID', 'इंटर्न आईडी']), () => ims.internIssue(open.id, { document: 'id', validFrom: form.validFrom, validTill: form.validTill, supervisor: form.supervisor }))} className="rounded-lg bg-[#B8860B] px-3 py-2 text-[11px] font-black text-white disabled:opacity-40">
-                    <Icons.IdCard className="mr-1 inline h-3.5 w-3.5" />{open.internId ? L(['ID issued', 'आईडी जारी']) : L(['Issue ID card', 'आईडी जारी करें'])}
+                    <IdCard className="mr-1 inline h-3.5 w-3.5" />{open.internId ? L(['ID issued', 'आईडी जारी']) : L(['Issue ID card', 'आईडी जारी करें'])}
                   </button>
                 </div>
 

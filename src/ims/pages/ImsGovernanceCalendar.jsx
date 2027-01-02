@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, PageHeader, Spinner } from '../ui';
 import { useLang } from '../LangContext';
@@ -91,7 +91,7 @@ export default function ImsGovernanceCalendar() {
                       <td className="px-4 py-2.5 text-xs text-slate-500">{it.detail}</td>
                       <td className="px-4 py-2.5 text-right">
                         <a href={it.path} className="inline-flex items-center gap-1 text-xs font-bold text-[#176447]">
-                          <Icons.ArrowRight size={13} />
+                          <ArrowRight size={13} />
                         </a>
                       </td>
                     </tr>

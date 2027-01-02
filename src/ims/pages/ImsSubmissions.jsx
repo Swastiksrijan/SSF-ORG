@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { Search as IcoSearch, Trash2 as IcoTrash2, X } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, Button, SectionHero, Tabs, Badge, DataTable, DetailModal, Field2 } from '../ui';
 import { useLang } from '../LangContext';
@@ -254,7 +254,7 @@ export default function ImsSubmissions() {
           {hi ? 'टिप्पणी / अनुसरण' : 'Remark / Follow-up'}
         </button>
         <button onClick={(e) => { e.stopPropagation(); removeRow(r); }} aria-label={hi ? 'हटाएँ' : 'Delete'} title={hi ? 'हटाएँ' : 'Delete'} className="rounded-lg border border-rose-200 px-2 py-1.5 text-rose-600 hover:bg-rose-50">
-          <Icons.Trash2 size={15} />
+          <IcoTrash2 size={15} />
         </button>
       </div>
     ) },
@@ -294,14 +294,14 @@ export default function ImsSubmissions() {
 
       <div className="mb-4 flex items-center gap-2">
         <div className="flex flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
-          <Icons.Search size={16} className="text-slate-400" />
+          <IcoSearch size={16} className="text-slate-400" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={hi ? 'नाम, ईमेल, फ़ोन या विवरण खोजें…' : 'Search name, email, phone or details…'}
             className="w-full bg-transparent text-sm outline-none"
           />
-          {query && <button onClick={() => setQuery('')} className="text-slate-400 hover:text-slate-600"><Icons.X size={16} /></button>}
+          {query && <button onClick={() => setQuery('')} className="text-slate-400 hover:text-slate-600"><X size={16} /></button>}
         </div>
         <Button icon="RotateCw" variant="ghost" onClick={load}>{hi ? 'ताज़ा करें' : 'Refresh'}</Button>
       </div>

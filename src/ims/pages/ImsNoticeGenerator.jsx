@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { CheckCircle2, Download, Mail, MessageCircle, Save } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, Spinner } from '../ui';
 import { useLang } from '../LangContext';
@@ -137,7 +137,7 @@ export default function ImsNoticeGenerator() {
       {error && <Card className="mb-3 border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</Card>}
       {saved && (
         <Card className="mb-3 flex items-center gap-2 border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">
-          <Icons.CheckCircle2 size={16} /> {hi ? 'सूचना पंजिका में दर्ज' : 'Notice written to the register'} — <b>{saved}</b>
+          <CheckCircle2 size={16} /> {hi ? 'सूचना पंजिका में दर्ज' : 'Notice written to the register'} — <b>{saved}</b>
         </Card>
       )}
 
@@ -202,19 +202,19 @@ export default function ImsNoticeGenerator() {
 
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" onClick={save} className="inline-flex items-center gap-1.5 rounded-lg bg-[#176447] px-3 py-2 text-xs font-bold text-white">
-              <Icons.Save size={14} /> {hi ? 'पंजिका में दर्ज करें' : 'Write to register'}
+              <Save size={14} /> {hi ? 'पंजिका में दर्ज करें' : 'Write to register'}
             </button>
             <button type="button" onClick={() => downloadLetterPdf(letterPayload(), { lang: 'hi' })}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#12345A] px-3 py-2 text-xs font-bold text-white">
-              <Icons.Download size={14} /> PDF
+              <Download size={14} /> PDF
             </button>
             <button type="button" onClick={() => shareLetterPdf(letterPayload(), { lang: 'hi', via: 'whatsapp' })}
               className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800">
-              <Icons.MessageCircle size={14} /> WhatsApp
+              <MessageCircle size={14} /> WhatsApp
             </button>
             <button type="button" onClick={() => shareLetterPdf(letterPayload(), { lang: 'hi', via: 'email' })}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700">
-              <Icons.Mail size={14} /> Email
+              <Mail size={14} /> Email
             </button>
           </div>
         </Card>

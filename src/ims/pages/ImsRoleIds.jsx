@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { Search as IcoSearch } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Badge, Button, Card, Empty, SectionHero } from '../ui';
 import { useLang } from '../LangContext';
@@ -528,7 +528,7 @@ export default function ImsRoleIds() {
 
       <Card className="mb-3 p-3">
         <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
-          <Icons.Search size={16} className="text-slate-400" />
+          <IcoSearch size={16} className="text-slate-400" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}

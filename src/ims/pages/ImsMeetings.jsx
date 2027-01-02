@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import * as Icons from 'lucide-react';
+import { Archive, Pencil } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, Badge, Button, SectionHero, Tabs, DataTable, DetailModal, Field2, RecordCard, FormDrawer, Empty } from '../ui';
 import { useLang } from '../LangContext';
@@ -106,8 +106,8 @@ export default function ImsMeetings() {
       key: '__actions', en: 'Actions', hi: 'कार्रवाई', align: 'right',
       render: (r) => (
         <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
-          <button onClick={() => { setEditRow(r); setDrawer(true); }} className="rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-[#176447]" title={t('edit')}><Icons.Pencil size={16} /></button>
-          <button onClick={() => archiveMeeting(r)} className="rounded p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600" title={t('archive')}><Icons.Archive size={16} /></button>
+          <button onClick={() => { setEditRow(r); setDrawer(true); }} className="rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-[#176447]" title={t('edit')}><Pencil size={16} /></button>
+          <button onClick={() => archiveMeeting(r)} className="rounded p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600" title={t('archive')}><Archive size={16} /></button>
         </div>
       ),
     },
