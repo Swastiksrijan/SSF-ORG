@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { X, Languages } from "lucide-react";
+import { X, Languages, Play } from "lucide-react";
+import VideoEmbed from "../components/VideoEmbed";
 
 // 🔹 Blog Data with Hindi translations & Real Images
 const BLOG_POSTS = [
@@ -254,6 +255,12 @@ Events like 'Virasat' (Heritage) encourage creative expression and help in the a
     },
     date: "Sonauri, Rewa · Programme Update",
     image: "/images/real/sonauri-livelihood-training.webp",
+    video: {
+      id: "cd6hy4qH8XU",
+      poster: "/images/video/mushroom-training-poster.jpg",
+      title: "Mushroom and vermicompost training at Sonauri, Rewa",
+      caption: "Recorded during the Sonauri training: mushroom cultivation and cow-dung-based vermicompost guidance for rural families."
+    },
     short: {
       en: "A rural training and guidance initiative on mushroom cultivation and cow-dung-based self-employment opportunities in Sonauri, Rewa.",
       hi: "ग्राम सोनौरी, रीवा में ग्रामीण परिवारों को मशरूम की खेती एवं गोबर आधारित स्वरोजगार के संबंध में प्रशिक्षण और मार्गदर्शन दिया गया।"
@@ -327,12 +334,17 @@ export default function Blogs() {
             className="bg-white text-black rounded-2xl overflow-hidden shadow-xl"
           >
             {/* Image */}
-            <div className="w-full aspect-[4/3] overflow-hidden">
+            <div className="relative w-full aspect-[4/3] overflow-hidden">
               <img
                 src={post.image}
                 alt={post.title[language]}
                 className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
               />
+              {post.video && (
+                <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+                  <Play size={11} fill="currentColor" /> Video
+                </span>
+              )}
             </div>
 
             {/* Content */}
@@ -388,6 +400,11 @@ export default function Blogs() {
               <p className="text-zinc-700 leading-relaxed whitespace-pre-line">
                 {activePost.full[language]}
               </p>
+              {activePost.video && (
+                <div className="mt-6">
+                  <VideoEmbed {...activePost.video} />
+                </div>
+              )}
             </div>
           </motion.div>
         </div>

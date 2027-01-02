@@ -14,6 +14,7 @@ import VoiceOfThought from "../components/VoiceOfThought";
 import EliteDonationCard from "../components/EliteDonationCard";
 import AuthModal from "../components/AuthModal";
 import OptimizedImage from "../components/OptimizedImage";
+import VideoEmbed from "../components/VideoEmbed";
 import { CONTACT_INFO } from "../config/contact";
 import { annualReports, publicDocuments } from "../data/transparencyRecords";
 import logoImg from "../assets/new-logo.webp";
@@ -162,7 +163,11 @@ const activityCards = [
     text: "In Sonauri village, Rewa, rural families were trained and guided in mushroom cultivation and cow-dung-based vermicompost livelihood practices.",
     badge: "Recent Initiative",
     location: "Sonauri, Rewa",
-    video: "https://youtu.be/cd6hy4qH8XU",
+    video: {
+      id: "cd6hy4qH8XU",
+      poster: "/images/video/mushroom-training-poster.jpg",
+      title: "Mushroom & Vermicompost Livelihood Training — Sonauri, Rewa",
+    },
     link: "/Blog"
   },
   {
@@ -250,11 +255,14 @@ export default function Home() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [authMode, setAuthMode] = useState("signup");
   const [openPress, setOpenPress] = useState(null);
+  const [openVideo, setOpenVideo] = useState(null);
 
   useEffect(() => {
-    if (!openPress) return;
+    if (!openPress && !openVideo) return;
     const onKey = (event) => {
-      if (event.key === "Escape") setOpenPress(null);
+      if (event.key !== "Escape") return;
+      setOpenPress(null);
+      setOpenVideo(null);
     };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -262,7 +270,7 @@ export default function Home() {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [openPress]);
+  }, [openPress, openVideo]);
 
   return (
     <main className="w-full overflow-hidden bg-[#FAF9F5] font-sans text-[#26343D] antialiased selection:bg-[#F59E0B]/30">
@@ -693,14 +701,13 @@ export default function Home() {
                       View documented activities <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
                     </Link>
                     {item.video && (
-                      <a
-                        href={item.video}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <button
+                        type="button"
+                        onClick={() => setOpenVideo(item.video)}
                         className="inline-flex items-center gap-2 rounded-full bg-[#176447]/10 px-3.5 py-1.5 text-[14px] font-bold text-[#176447] transition-colors hover:bg-[#176447] hover:text-white"
                       >
                         <FaPlay className="text-[11px]" /> Watch training video
-                      </a>
+                      </button>
                     )}
                   </div>
                 </div>
@@ -1008,6 +1015,39 @@ export default function Home() {
       </section>
 
       {/* ================= PRESS CLIPPING VIEWER ================= */}
+      {openVideo && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#04121F]/85 p-3 backdrop-blur-sm sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={openVideo.title}
+          onClick={() => setOpenVideo(null)}
+        >
+          <div
+            className="w-full max-w-4xl overflow-hidden rounded-3xl border border-white/20 bg-[#0b1b2b] shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 px-5 py-4">
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#F7A814]">Training video</span>
+                <h3 className="mt-1 font-serif text-lg font-bold leading-snug text-white">{openVideo.title}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpenVideo(null)}
+                className="shrink-0 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
+                aria-label="Close video"
+              >
+                <FaTimes />
+              </button>
+            </div>
+            <div className="px-4 pb-5 sm:px-5">
+              <VideoEmbed id={openVideo.id} poster={openVideo.poster} title={openVideo.title} />
+            </div>
+          </div>
+        </div>
+      )}
+
       {openPress && (
         <div
           className="fixed inset-0 z-[120] flex items-center justify-center bg-[#04121F]/85 p-3 backdrop-blur-sm sm:p-6"
