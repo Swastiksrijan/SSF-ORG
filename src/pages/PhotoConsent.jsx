@@ -4,7 +4,7 @@ import { AlertCircle, CheckCircle2, Camera, Printer, ShieldCheck } from 'lucide-
 import { API_BASE_URL } from '../config/api';
 
 const field = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#12345A] outline-none transition focus:border-[#176447] focus:ring-2 focus:ring-[#176447]/10';
-const label = 'text-[11px] font-black uppercase tracking-[.14em] text-[#176447]';
+const label = 'text-[12px] font-black uppercase tracking-[.14em] text-[#176447]';
 const button = 'inline-flex items-center justify-center gap-2 rounded-xl bg-[#12345A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0c2948] disabled:cursor-not-allowed disabled:opacity-50';
 
 const SCOPES = [
@@ -149,7 +149,7 @@ export default function PhotoConsent() {
 
           <div className="rounded-2xl border border-[#176447]/25 bg-[#EAF2EE] p-6">
             <h2 className="text-sm font-black uppercase tracking-[.16em] text-[#176447]">In a village, on paper</h2>
-            <p className="mt-3 text-sm leading-7 text-[#40525F]">
+            <p className="mt-3 text-sm leading-7 text-[#33424E]">
               Where a guardian cannot use this form, the field worker writes the same details on the printed consent slip, the
               guardian signs it, and the slip goes into the programme file. The slip carries the same headings as this form, so a
               partner can compare the two.
@@ -172,7 +172,7 @@ export default function PhotoConsent() {
           <div className="flex gap-2 rounded-xl bg-[#F5F7FA] p-1">
             {[['consent', 'Give consent'], ['removal', 'Ask for removal']].map(([id, text]) => (
               <button key={id} type="button" onClick={() => { setTab(id); setDone(null); setError(''); }}
-                className={`flex-1 rounded-lg px-3 py-2 text-xs font-black uppercase tracking-wide transition ${tab === id ? 'bg-[#12345A] text-white' : 'text-[#12345A] hover:bg-white'}`}>
+                className={`flex-1 rounded-lg px-3 py-2 text-[12.5px] font-black uppercase tracking-wide transition ${tab === id ? 'bg-[#12345A] text-white' : 'text-[#12345A] hover:bg-white'}`}>
                 {text}
               </button>
             ))}
@@ -189,12 +189,12 @@ export default function PhotoConsent() {
               <p className="flex items-center gap-2 text-sm font-black text-[#176447]">
                 <CheckCircle2 size={16} /> {done.kind === 'consent' ? 'Consent recorded' : 'Request recorded'}
               </p>
-              <p className="mt-2 text-sm text-[#40525F]">
+              <p className="mt-2 text-sm text-[#33424E]">
                 Reference <strong>{done.reference || '—'}</strong>
                 {done.kind === 'consent' ? ' · a copy has been emailed to you.' : ' · removal is actioned within seven days.'}
               </p>
               {done.kind === 'consent' && (
-                <button type="button" onClick={() => window.print()} className="mt-3 inline-flex items-center gap-2 rounded-lg border border-[#176447]/40 px-3 py-2 text-xs font-black text-[#176447]">
+                <button type="button" onClick={() => window.print()} className="mt-3 inline-flex items-center gap-2 rounded-lg border border-[#176447]/40 px-3 py-2 text-[12.5px] font-black text-[#176447]">
                   <Printer size={14} /> Print the consent slip
                 </button>
               )}
@@ -218,9 +218,9 @@ export default function PhotoConsent() {
                 <span className={label}>What the photograph may be used for *</span>
                 <div className="mt-2 space-y-2">
                   {SCOPES.map(([id, en, hi]) => (
-                    <label key={id} className="flex items-start gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-[#40525F]">
+                    <label key={id} className="flex items-start gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-[#33424E]">
                       <input type="checkbox" checked={form.scopes.includes(id)} onChange={() => toggleScope(id)} className="mt-1" />
-                      <span>{en}<span className="block text-[11px] text-slate-500">{hi}</span></span>
+                      <span>{en}<span className="block text-[12px] text-slate-500">{hi}</span></span>
                     </label>
                   ))}
                 </div>
@@ -228,12 +228,12 @@ export default function PhotoConsent() {
 
               <div><span className={label}>Name of person giving consent *</span><input className={field} value={form.signature} onChange={set('signature')} placeholder="Type the full name" /></div>
 
-              <label className="flex items-start gap-2 rounded-lg bg-[#F5F7FA] p-3 text-[12.5px] leading-6 text-[#40525F]">
+              <label className="flex items-start gap-2 rounded-lg bg-[#F5F7FA] p-3 text-[13.5px] leading-6 text-[#33424E]">
                 <input type="checkbox" checked={form.declaration} onChange={(e) => setForm((f) => ({ ...f, declaration: e.target.checked }))} className="mt-1" />
                 <span>
                   I am the parent or guardian of this child, I have read what the photograph may be used for, and I understand that I
                   can withdraw this consent at any time.
-                  <span className="mt-1 block text-[11px] text-slate-500">मैं इस बच्चे का माता-पिता/संरक्षक हूँ, मैंने उपयोग की शर्तें पढ़ी हैं और मैं कभी भी सहमति वापस ले सकता/सकती हूँ।</span>
+                  <span className="mt-1 block text-[12px] text-slate-500">मैं इस बच्चे का माता-पिता/संरक्षक हूँ, मैंने उपयोग की शर्तें पढ़ी हैं और मैं कभी भी सहमति वापस ले सकता/सकती हूँ।</span>
                 </span>
               </label>
 
@@ -254,7 +254,7 @@ export default function PhotoConsent() {
               <div><span className={label}>Anything we should know</span><textarea rows={3} className={field} value={removal.message} onChange={setR('message')} /></div>
               <input type="text" value={removal.website} onChange={setR('website')} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
               <button className={button} disabled={busy}>{busy ? 'Submitting…' : 'Request removal'}</button>
-              <p className="text-[11.5px] leading-6 text-slate-500">
+              <p className="text-[13.5px] leading-6 text-slate-500">
                 You do not have to give a reason. The photograph is removed within seven days and you receive a reply saying what was
                 removed and from which page.
               </p>
