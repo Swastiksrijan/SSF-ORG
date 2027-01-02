@@ -1,0 +1,58 @@
+// Single source for the announced-but-not-started list. Both the Bharat Vikas
+// Model page and /UpcomingProjects read from here so the two can never disagree.
+export const UPCOMING_PROJECTS = [
+  {
+    slug: "national-academy",
+    title: "The SSF National Academy",
+    hindi: "एसएसएफ नेशनल अकादमी",
+    status: "Announced · not started",
+    area: "Education & institution building",
+    text: "The Foundation’s long-term educational vision: a school and knowledge hub for children in rural communities. It can move forward only after site feasibility, required permissions, a detailed project report and secured resources.",
+    needs: ["Site and land feasibility", "Detailed project report", "Statutory approvals", "Capital and running-cost funding"],
+  },
+  {
+    slug: "skill-livelihood-centre",
+    title: "SSF Skill & Livelihood Centre",
+    hindi: "एसएसएफ कौशल एवं आजीविका केंद्र",
+    status: "Announced · not started",
+    area: "Skill development & livelihood",
+    text: "A small training room for tailoring, computer work and trades that local people actually ask for. It needs a trainer, a space, equipment and a running-cost plan before it can open — none of these is arranged yet.",
+    needs: ["A trainer", "A training room", "Equipment", "A monthly running-cost plan"],
+  },
+  {
+    slug: "water-soil-conservation",
+    title: "Water & Soil Conservation",
+    hindi: "जल एवं मृदा संरक्षण",
+    status: "Announced · not started",
+    area: "Environment & natural resources",
+    text: "Pond and recharge work, plantation and soil-health activity with the village. Any work will follow local permissions, technical advice and a written maintenance plan, so a structure does not fall into disuse after the first season.",
+    needs: ["Village consent", "Local permissions", "Technical advice", "A written maintenance plan"],
+  },
+  {
+    slug: "elder-disability-support",
+    title: "Elder & Disability Support",
+    hindi: "वृद्धजन एवं दिव्यांग सहायता",
+    status: "Planned extension of current work",
+    area: "Disability, elderly & rehabilitation",
+    text: "Builds on the health and awareness camps that already run: assistive aids, guidance for disability and pension paperwork, and regular home visits for elderly residents. It is not a separate scheme today.",
+    needs: ["Assistive aids", "A referral list for paperwork", "A regular home-visit routine"],
+  },
+  {
+    slug: "poshan-sankalp",
+    title: "Nutrition & Meal Support (Poshan Sankalp)",
+    hindi: "पोषण एवं भोजन सहयोग (पोषण संकल्प)",
+    status: "To start when resources are committed",
+    area: "Health & nutrition",
+    text: "Planned as a regular meal and nutrition-kit programme. Food-grain and grocery relief has so far been given occasionally, case by case — it is not a running scheme today.",
+    needs: ["A monthly food budget", "A storage and distribution routine", "Volunteers for delivery"],
+  },
+  {
+    slug: "rewa-campus",
+    title: "Integrated Rewa campus",
+    hindi: "एकीकृत रीवा परिसर",
+    status: "Planning stage",
+    area: "Education infrastructure",
+    text: "The first stage of this model: one compliant learning centre, then laboratories, sports, arts, farms and skill studios, added only after the pilot shows results and the operating capacity exists.",
+    needs: ["A working pilot", "Site and approvals", "Phased capital plan", "Operating capacity"],
+  },
+];

@@ -10,6 +10,18 @@ import { API_BASE_URL } from "../config/api";
 import { clearSession, readSession } from "../utils/userSession";
 import logoImg from "../assets/new-logo.webp";
 
+function NavSubLink({ sub, className, onNavigate }) {
+  const inner = (
+    <>
+      <span className="block">{sub.name}</span>
+      {sub.note && <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-[.12em] text-[#7b8b99]">{sub.note}</span>}
+    </>
+  );
+  return sub.static
+    ? <a href={sub.path} onClick={onNavigate} className={className}>{inner}</a>
+    : <Link to={sub.path} onClick={onNavigate} className={className}>{inner}</Link>;
+}
+
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -86,7 +98,16 @@ const Header = () => {
   const navItems = [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/About", subItems: [{ name: "Mission & Vision", path: "/Mission" }, { name: "Our Objectives", path: "/Objectives" }, { name: "Meet Our Team", path: "/Team" }, { name: "Founder Profile", path: "/Founder" }, { name: "Founder's Vision", path: "/founders-vision" }, { name: "Transparency & Records", path: "/Transparency" }] },
-    { name: "Our Work", path: "/BharatVikasModel", subItems: [{ name: "Initiatives", path: "/OurInitiatives" }, { name: "Campaign", path: "/Campaign" }, { name: "Impact", path: "/Impact" }, { name: "Gallery", path: "/Media" }] }
+    {
+      name: "Our Work", path: "/BharatVikasModel", subItems: [
+        { name: "Bharat Vikas Model", path: "/BharatVikasModel", note: "The long-term model" },
+        { name: "Upcoming Projects", path: "/UpcomingProjects", note: "Inside the model · not started" },
+        { name: "Initiatives", path: "/OurInitiatives", note: "Running today" },
+        { name: "Campaign", path: "/Campaign" },
+        { name: "Impact", path: "/Impact" },
+        { name: "Gallery", path: "/Media" },
+      ]
+    }
   ];
 
   const joinLinks = [
@@ -139,7 +160,7 @@ const Header = () => {
           {navItems.slice(0, 6).map(item => (
             <div key={item.name} className="relative group">
                 {item.static ? <a href={item.path} data-active={isItemActive(item)} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">{item.name}{item.subItems && <IoIosArrowDown className="text-[10px] shrink-0" />}</a> : <Link to={item.path} data-active={isItemActive(item)} className="ssf-nav-link flex items-center justify-center gap-1 px-1.5 py-1.5 xl:py-3 text-[11px] 2xl:text-xs whitespace-nowrap rounded-lg hover:bg-white/5">{item.name}{item.subItems && <IoIosArrowDown className="text-[10px] shrink-0" />}</Link>}
-              {item.subItems && <div className="absolute top-full left-0 w-72 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200"><div className="ssf-nav-dropdown rounded-2xl p-2">{item.subItems.map(sub => sub.static ? <a key={sub.name} href={sub.path} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:text-[#12345A] hover:bg-[#EAF0F6] rounded-xl">{sub.name}</a> : <Link key={sub.name} to={sub.path} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:text-[#12345A] hover:bg-[#EAF0F6] rounded-xl">{sub.name}</Link>)}</div></div>}
+              {item.subItems && <div className="absolute top-full left-0 w-80 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200"><div className="ssf-nav-dropdown rounded-2xl p-2">{item.subItems.map(sub => <NavSubLink key={sub.name} sub={sub} className="block px-4 py-3 text-sm font-semibold text-[#26343D] hover:text-[#12345A] hover:bg-[#EAF0F6] rounded-xl" />)}</div></div>}
             </div>
           ))}
           <div className="relative group">
@@ -177,7 +198,7 @@ const Header = () => {
       <a href="/Members?apply=1" onClick={closeMenu} className="mb-3 flex items-center justify-center w-full py-3.5 rounded-2xl bg-[#F7A814] text-[#12345A] font-black tracking-wide">सदस्यता हेतु आवेदन</a>
       <a href="https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view" target="_blank" rel="noopener noreferrer" onClick={closeMenu} aria-label="Open donation page" className="mb-5 flex items-center justify-center gap-2 w-full py-4 rounded-2xl ssf-nav-donate font-black tracking-wide"><FaHeart /> Donate Now</a>
       {user && <><Link to="/UserPortal" onClick={closeMenu} className="block w-full mb-3 py-3.5 rounded-2xl bg-[#12345A] text-white text-center font-extrabold tracking-wide">My SSF Dashboard</Link><button type="button" onClick={() => { closeMenu(); logout(); }} className="block w-full mb-5 py-3.5 rounded-2xl border border-[#F6CEC0] text-[#A73800] font-extrabold tracking-wide">Logout</button></>}
-      {navItems.map(item => item.subItems ? <div key={item.name} className="border-b"><div className="flex items-center">{item.static ? <a href={item.path} onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">{item.name}</a> : <Link to={item.path} onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">{item.name}</Link>}<button type="button" aria-label={`Toggle ${item.name} submenu`} aria-expanded={mobileSubMenu === item.name} onClick={() => toggleMobileSubMenu(item.name)} className="p-4 text-[#12345A]"><IoIosArrowDown className={`transition-transform duration-200 ${mobileSubMenu === item.name ? "rotate-180" : ""}`} /></button></div>{mobileSubMenu === item.name && <div className="pl-4 pb-2 border-l-2 border-[#F7A814]/30">{item.subItems.map(sub => sub.static ? <a key={sub.name} href={sub.path} onClick={closeMenu} className="block py-3 text-[#26343D]">{sub.name}</a> : <Link key={sub.name} to={sub.path} onClick={closeMenu} className="block py-3 text-[#26343D]">{sub.name}</Link>)}</div>}</div> : item.static ? <a key={item.name} href={item.path} onClick={closeMenu} className="block py-4 border-b text-lg font-bold text-[#12345A]">{item.name}</a> : <Link key={item.name} to={item.path} onClick={closeMenu} className="block py-4 border-b text-lg font-bold text-[#12345A]">{item.name}</Link>)}
+      {navItems.map(item => item.subItems ? <div key={item.name} className="border-b"><div className="flex items-center">{item.static ? <a href={item.path} onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">{item.name}</a> : <Link to={item.path} onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">{item.name}</Link>}<button type="button" aria-label={`Toggle ${item.name} submenu`} aria-expanded={mobileSubMenu === item.name} onClick={() => toggleMobileSubMenu(item.name)} className="p-4 text-[#12345A]"><IoIosArrowDown className={`transition-transform duration-200 ${mobileSubMenu === item.name ? "rotate-180" : ""}`} /></button></div>{mobileSubMenu === item.name && <div className="pl-4 pb-2 border-l-2 border-[#F7A814]/30">{item.subItems.map(sub => <NavSubLink key={sub.name} sub={sub} onNavigate={closeMenu} className="block py-3 text-[#26343D]" />)}</div>}</div> : item.static ? <a key={item.name} href={item.path} onClick={closeMenu} className="block py-4 border-b text-lg font-bold text-[#12345A]">{item.name}</a> : <Link key={item.name} to={item.path} onClick={closeMenu} className="block py-4 border-b text-lg font-bold text-[#12345A]">{item.name}</Link>)}
       <div className="border-b"><div className="flex items-center"><Link to="/GetInvolved" onClick={closeMenu} className="flex-1 py-4 text-lg font-bold text-[#12345A]">Join &amp; Participate</Link><button type="button" aria-label="Toggle Get Involved submenu" aria-expanded={mobileSubMenu === "Get Involved"} onClick={() => toggleMobileSubMenu("Get Involved")} className="p-4 text-[#12345A]"><IoIosArrowDown className={`transition-transform duration-200 ${mobileSubMenu === "Get Involved" ? "rotate-180" : ""}`} /></button></div>{mobileSubMenu === "Get Involved" && <div className="pl-4 pb-2 border-l-2 border-[#F7A814]/30">{getInvolvedItems.map(item => <Link key={item.name} to={item.path} onClick={closeMenu} className="block py-3 text-[#26343D]">{item.name}</Link>)}</div>}</div>
       <div className="border-b"><div className="flex items-center"><span className="flex-1 py-4 text-lg font-bold text-[#12345A]">More</span></div><div className="pl-4 pb-2 border-l-2 border-[#F7A814]/30">{moreLinks.map(link => <Link key={link.to} to={link.to} onClick={closeMenu} className="block py-3 text-[#26343D]">{link.label}</Link>)}</div></div>
       <Link to="/Donate" onClick={closeMenu} className="mt-3 block rounded-2xl bg-[#F7A814] py-3.5 text-center font-extrabold text-[#12345A]">Donate / दान करें</Link>

@@ -279,7 +279,7 @@
     },
     {
       "source": "/Upcoming",
-      "destination": "/BharatVikasModel#upcoming",
+      "destination": "/UpcomingProjects",
       "permanent": true
     },
     {
@@ -304,17 +304,17 @@
     },
     {
       "source": "/upcoming",
-      "destination": "/BharatVikasModel#upcoming",
+      "destination": "/UpcomingProjects",
       "permanent": true
     },
     {
       "source": "/upcoming-projects",
-      "destination": "/BharatVikasModel#upcoming",
+      "destination": "/UpcomingProjects",
       "permanent": true
     },
     {
       "source": "/nationalacademy",
-      "destination": "/BharatVikasModel#upcoming",
+      "destination": "/UpcomingProjects",
       "permanent": true
     },
     {

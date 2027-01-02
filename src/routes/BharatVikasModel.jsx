@@ -1,4 +1,5 @@
 import { artUrl } from "../utils/artwork";
+import { UPCOMING_PROJECTS } from "../data/upcomingProjects";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   FaArrowRight, FaBookOpen, FaFlask, FaSeedling, FaLaptopCode,
@@ -302,21 +303,8 @@ function BharatVikasModelPage() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="Announced, not started" title="Upcoming & planned projects" text="Six items are listed here: the projects announced by name, one extension of work already running, and the campus stage that follows them. None of them has started — no land, construction, approval, funding, trainer, equipment or launch date is confirmed. They are listed so a partner can read the plan and its status together." />
           <div className="grid gap-5 lg:grid-cols-3">
-            {[
-              { title: "The SSF National Academy", hindi: "एसएसएफ नेशनल अकादमी", status: "Announced · not started",
-                text: "The Foundation’s long-term educational vision: a school and knowledge hub for children in rural communities. It can move forward only after site feasibility, required permissions, a detailed project report and secured resources." },
-              { title: "SSF Skill & Livelihood Centre", hindi: "एसएसएफ कौशल एवं आजीविका केंद्र", status: "Announced · not started",
-                text: "A small training room for tailoring, computer work and trades that local people actually ask for. It needs a trainer, a space, equipment and a running-cost plan before it can open — none of these is arranged yet." },
-              { title: "Water & Soil Conservation", hindi: "जल एवं मृदा संरक्षण", status: "Announced · not started",
-                text: "Pond and recharge work, plantation and soil-health activity with the village. Any work will follow local permissions, technical advice and a written maintenance plan, so a structure does not fall into disuse after the first season." },
-              { title: "Elder & Disability Support", hindi: "वृद्धजन एवं दिव्यांग सहायता", status: "Planned extension of current work",
-                text: "Builds on the health and awareness camps that already run: assistive aids, guidance for disability and pension paperwork, and regular home visits for elderly residents. It is not a separate scheme today." },
-              { title: "Nutrition & Meal Support (Poshan Sankalp)", hindi: "पोषण एवं भोजन सहयोग (पोषण संकल्प)", status: "To start when resources are committed",
-                text: "Planned as a regular meal and nutrition-kit programme. Food-grain and grocery relief has so far been given occasionally, case by case — it is not a running scheme today." },
-              { title: "Integrated Rewa campus", hindi: "एकीकृत रीवा परिसर", status: "Planning stage",
-                text: "The first stage of this model: one compliant learning centre, then laboratories, sports, arts, farms and skill studios, added only after the pilot shows results and the operating capacity exists." },
-            ].map((p) => (
-              <article key={p.title} className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            {UPCOMING_PROJECTS.map((p) => (
+              <article key={p.slug} className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                 <span className="w-fit rounded-full bg-[#fff6df] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8a641c]">{p.status}</span>
                 <h3 className="mt-4 text-lg font-black leading-snug text-[#12345A]">{p.title}</h3>
                 <p className="mt-1 text-sm font-bold text-[#176447]">{p.hindi}</p>
@@ -324,7 +312,7 @@ function BharatVikasModelPage() {
               </article>
             ))}
           </div>
-          <p className="mt-7 rounded-2xl bg-[#f5f8fb] p-5 text-sm leading-7 text-slate-600">Nothing on this page claims that a project is running, funded or approved. What is actually running, what is finished and what is only planned is listed programme by programme on <Link to="/OurInitiatives" className="font-bold text-[#176447] underline underline-offset-4">Our Initiatives</Link>, and the annual reports record what was delivered each year.</p>
+          <p className="mt-7 rounded-2xl bg-[#f5f8fb] p-5 text-sm leading-7 text-slate-600">Each project above also has its own page with what is still missing: <Link to="/UpcomingProjects" className="font-bold text-[#176447] underline underline-offset-4">Upcoming Projects</Link>. Nothing on this page claims that a project is running, funded or approved. What is actually running, what is finished and what is only planned is listed programme by programme on <Link to="/OurInitiatives" className="font-bold text-[#176447] underline underline-offset-4">Our Initiatives</Link>, and the annual reports record what was delivered each year.</p>
         </div>
       </section>
 
