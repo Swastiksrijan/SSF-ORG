@@ -292,6 +292,30 @@ function BharatVikasModelPage() {
         </div>
       </section>
 
+      <section id="upcoming" className="bg-white px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading eyebrow="Announced, not started" title="Upcoming & planned projects" text="Two projects are announced by name, and one campus stage follows them. None of the three has started: no land, construction, approval, funding or launch date is confirmed. They are listed here so a partner can read the plan and its status together." />
+          <div className="grid gap-5 lg:grid-cols-3">
+            {[
+              { title: "The SSF National Academy", hindi: "एसएसएफ नेशनल अकादमी", status: "Announced · not started",
+                text: "The Foundation’s long-term educational vision: a school and knowledge hub for children in rural communities. It can move forward only after site feasibility, required permissions, a detailed project report and secured resources." },
+              { title: "Nutrition & Meal Support (Poshan Sankalp)", hindi: "पोषण एवं भोजन सहयोग (पोषण संकल्प)", status: "To start when resources are committed",
+                text: "Planned as a regular meal and nutrition-kit programme. Food-grain and grocery relief has so far been given occasionally, case by case — it is not a running scheme today." },
+              { title: "Integrated Rewa campus", hindi: "एकीकृत रीवा परिसर", status: "Planning stage",
+                text: "The first stage of this model: one compliant learning centre, then laboratories, sports, arts, farms and skill studios, added only after the pilot shows results and the operating capacity exists." },
+            ].map((p) => (
+              <article key={p.title} className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <span className="w-fit rounded-full bg-[#fff6df] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8a641c]">{p.status}</span>
+                <h3 className="mt-4 text-lg font-black leading-snug text-[#12345A]">{p.title}</h3>
+                <p className="mt-1 text-sm font-bold text-[#176447]">{p.hindi}</p>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{p.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-7 rounded-2xl bg-[#f5f8fb] p-5 text-sm leading-7 text-slate-600">Nothing on this page claims that a project is running, funded or approved. What is actually running, what is finished and what is only planned is listed programme by programme on <Link to="/OurInitiatives" className="font-bold text-[#176447] underline underline-offset-4">Our Initiatives</Link>, and the annual reports record what was delivered each year.</p>
+        </div>
+      </section>
+
       <section className="bg-[#f5f8fb] px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="Partnership ecosystem" title="Many partners. Shared responsibility. Measurable impact." text="No single organisation is expected to build every component. We welcome dialogue with philanthropic institutions, responsible companies, universities, research bodies, government institutions, practitioners and community organisations." />
