@@ -31,10 +31,10 @@ export default function ImpactPage() {
             image: "/images/real/children-mat-session.webp",
             title: "SSF Learning Hub",
             titleHi: "एसएसएफ लर्निंग हब",
-            desc: "An active community-driven education initiative offering both online and offline classes for holistic learning.",
-            descHi: "एक सक्रिय समुदाय-संचालित शिक्षा पहल जो समग्र सीखने के लिए ऑनलाइन और ऑफलाइन दोनों कक्षाएं प्रदान करती है।",
+            desc: "Community-driven education initiative. Online and offline classes are held as and when resources allow.",
+            descHi: "समुदाय-संचालित शिक्षा पहल। ऑनलाइन एवं ऑफलाइन कक्षाएँ संसाधन उपलब्ध होने पर संचालित होती हैं।",
             color: "bg-[#EAF0F6] text-[#12345A] border-[#EAF0F6]",
-            impact: "Currently Active",
+            impact: "Limited · as resources allow",
             customButtons: [
                 { label: "🔘 Donate for Learning Hub", link: "/Donate" },
                 { label: "🔘 View Details", link: "/LearningHub" }
@@ -45,8 +45,8 @@ export default function ImpactPage() {
             image: "/images/academy/academy-roadmap.webp",
             title: "The SSF National Academy",
             titleHi: "एसएसएफ नेशनल अकादमी",
-            desc: "Our flagship knowledge hub for future leaders, focusing on academic excellence and professional growth.",
-            descHi: "भावी नेताओं के लिए हमारा प्रमुख ज्ञान केंद्र, जो शैक्षणिक उत्कृष्टता और व्यावसायिक विकास पर केंद्रित है।",
+            desc: "Planned knowledge hub for future leaders — academic excellence and professional growth. Not started: no land, approvals, construction or funding is confirmed.",
+            descHi: "भावी नेताओं हेतु नियोजित ज्ञान केंद्र — शैक्षणिक उत्कृष्टता एवं व्यावसायिक विकास। अभी प्रारंभ नहीं: भूमि, अनुमति, निर्माण या वित्त पुष्ट नहीं।",
             color: "bg-[#EAF0F6] text-[#12345A] border-[#EAF0F6]",
             impact: "Upcoming Project",
             customButtons: [
@@ -251,6 +251,7 @@ export default function ImpactPage() {
                                             {programs[0].title}
                                         </h3>
                                         <h4 className="text-2xl font-hindi text-[#26343D] font-medium">{programs[0].titleHi}</h4>
+                                        <p className="w-fit rounded-full bg-[#F1F6F3] px-3 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-[#176447]">{programs[0].impact}</p>
                                     </div>
                                     <p className="text-xl text-[#26343D] leading-relaxed font-medium">
                                         "{programs[0].desc}"
