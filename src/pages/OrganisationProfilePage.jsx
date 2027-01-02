@@ -397,8 +397,8 @@ export default function OrganisationProfilePage() {
   const heroes = cover.heroes || [];
   // The web hero carries its own field photograph. The printed profile's cover
   // still uses heroes[0], so changing this one does not alter the PDF.
-  const WEB_HERO = { src: "/images/real/education-outdoor-class.webp" };
-  const heroPhoto = { ...WEB_HERO, caption: heroes.find((h) => h.src.includes("education-outdoor-class"))?.caption };
+  const WEB_HERO = { src: "/images/real/contact-children-2027.jpg" };
+  const heroPhoto = { ...WEB_HERO, caption: null };
 
   return (
     <main className="relative min-h-screen bg-[#F1F5F9] text-[#1F2C36]">
@@ -412,8 +412,8 @@ export default function OrganisationProfilePage() {
           style={{ backgroundImage: `url('${heroPhoto?.src || ''}')` }}
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B2643] via-[#0B2643]/85 to-[#0B2643]/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B2643]/65 via-transparent to-[#0B2643]/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B2643] via-[#0B2643]/92 to-[#0B2643]/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B2643]/80 via-[#0B2643]/25 to-[#0B2643]/40" />
         <div className="relative mx-auto max-w-6xl px-5 pb-14 md:px-8 md:pb-20" style={{ paddingTop: 'calc(var(--ssf-header-h, 120px) + 28px)' }}>
           <div className="flex flex-wrap items-center gap-3">
             <img src={logoImg} alt="Swastik Srijan Foundation Samiti" className="h-14 w-14 rounded-xl bg-white/95 p-1 object-contain shadow-lg" />
