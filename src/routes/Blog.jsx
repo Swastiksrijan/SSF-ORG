@@ -7,7 +7,7 @@ import BlogHubHeader from "../components/BlogHubHeader";
 function BlogRoutePage() {
   return (
     <BlogShareEnhancer>
-      <div className="min-h-screen bg-[#0B1F35] px-4 pt-28 text-white">
+      <div className="min-h-screen bg-[#0B1F35] px-4 pt-10 text-white sm:pt-12">
         <BlogHubHeader />
         <Blog />
       </div>
