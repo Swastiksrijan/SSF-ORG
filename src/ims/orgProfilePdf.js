@@ -30,6 +30,7 @@ const GOLD = '#B0862F';
 const SAND = '#F6F3EC';
 const SAND_2 = '#EEF2F6';
 const INK = '#26343D';
+const WATERMARK = logoImg;
 const MUTED = '#5A6B78';
 const LINE = '#DCE3E9';
 
@@ -170,15 +171,29 @@ function renderBlock(b, lang) {
         </div>`).join('')}
       </div>`;
     }
+    case 'press': {
+      return `<div class="press-grid">${b.items.map((c) => `<figure class="press-card" data-safe>
+        <div class="press-frame"><img src="${esc(c.img)}" alt="" /></div>
+        <figcaption>
+          <div class="press-source">${esc(c.source)}</div>
+          <div class="press-headline">${esc(c.headline)}</div>
+          <div class="press-cap">${bi({ en: c.en, hi: c.hi }, lang)}</div>
+        </figcaption>
+      </figure>`).join('')}</div>`;
+    }
     case 'cards': {
       const cols = b.cols || 1;
-      return `<div class="card-grid c${cols}">${b.items.map((c) => `<div class="blk card" data-safe>
+      const head = b.label ? `<div class="block-label">${bi(b.label, lang)}</div>` : '';
+      // Label and grid share one wrapper so a page break can never leave the
+      // label stranded at the foot of a page without its cards.
+      return `<div class="blk card-block" data-safe>${head}<div class="card-grid c${cols}">${b.items.map((c) => `<div class="blk card${c.badge ? ' has-badge' : ''}" data-safe>
+        ${c.badge ? `<span class="card-badge">${bi(c.badge, lang)}</span>` : ''}
         <div class="card-name">${bi(c.name, lang)}</div>
         <div class="card-lines">${c.lines.map((ln) => `<div class="card-line">
           <span class="cl-label">${ui(ln.l.en, ln.l.hi, lang)}</span>
           <span class="cl-value">${bi(ln.v, lang)}</span>
         </div>`).join('')}</div>
-      </div>`).join('')}</div>`;
+      </div>`).join('')}</div></div>`;
     }
     case 'callout':
       return `<div class="blk callout${b.tone === 'accent' ? ' accent' : b.tone === 'muted' ? ' muted' : ''}" data-safe>
@@ -360,6 +375,7 @@ function renderSection(s, lang, num) {
     </div>
     ${s.intro ? `<div class="sec-intro" data-safe>${prose(s.intro, lang)}</div>` : ''}
     ${s.blocks.map((b) => renderBlock(b, lang)).join('')}
+    <span class="sec-wm" style="background-image:url('${WATERMARK}')" aria-hidden="true"></span>
   </section>`;
 }
 
@@ -524,17 +540,23 @@ const STYLE = `
 
   /* ── Content ───────────────────────────────────────────── */
   .content { padding: 2px 44px 20px; }
-  .sec { margin-top: 26px; }
+  .sec { margin-top: 28px; position: relative; }
   .sec:first-child { margin-top: 4px; }
-  .sec-head { display: flex; align-items: flex-end; gap: 11px; border-bottom: 1px solid ${LINE};
-    padding-bottom: 8px; margin-bottom: 12px; break-after: avoid; }
-  .sec-num { font-family: 'Libre Baskerville', Georgia, serif; font-size: 22px; font-weight: 700; color: ${GOLD};
-    line-height: 1; padding-bottom: 1px; }
+  /* faint identity mark so a printed page is recognisably ours even photocopied */
+  .sec-wm { position: absolute; right: 0; bottom: 6px; width: 120px; height: 120px;
+    background-image: url('${WATERMARK}'); background-repeat: no-repeat;
+    background-position: center; background-size: contain; opacity: .05; pointer-events: none; }
+  .sec-head { display: flex; align-items: flex-end; gap: 12px; border-bottom: 2px solid ${NAVY_DEEP};
+    padding-bottom: 9px; margin-bottom: 13px; break-after: avoid; position: relative; z-index: 1; }
+  .sec-head::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 74px; height: 2px; background: ${GOLD}; }
+  .sec-num { font-family: 'Libre Baskerville', Georgia, serif; font-size: 25px; font-weight: 700; color: ${GOLD};
+    line-height: 1; padding-bottom: 0; }
   .sec-num.plain { color: ${LINE}; }
   .sec-titles { flex: 1; }
-  .sec-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 17.5px; font-weight: 700; color: ${NAVY}; line-height: 1.25; }
-  .sec-title-hi { font-size: 11.5px; font-weight: 700; color: #6C7C89; margin-top: 2px; font-family: 'SSFDevanagari','Mukta',sans-serif; }
-  .sec-intro { font-size: 10.6px; color: ${MUTED}; margin-bottom: 11px; line-height: 1.6; }
+  .sec-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 700; color: ${NAVY_DEEP};
+    line-height: 1.24; letter-spacing: -.01em; }
+  .sec-title-hi { font-size: 12.2px; font-weight: 700; color: #5A6B78; margin-top: 3px; font-family: 'SSFDevanagari','Mukta',sans-serif; }
+  .sec-intro { font-size: 11.2px; color: #45565F; margin-bottom: 12px; line-height: 1.65; }
   .sec-intro .para-text { font-size: 10.6px; color: ${MUTED}; text-align: left; }
   .sec-intro .hi-para { font-size: 10px; color: #6B7A86; }
   .blk { margin-bottom: 12px; }
@@ -542,17 +564,17 @@ const STYLE = `
   .para-label, .block-label { font-size: 11px; font-weight: 800; color: ${GREEN}; letter-spacing: .1em;
     text-transform: uppercase; margin-bottom: 5px; }
   .block-label .hi-inline { letter-spacing: 0; text-transform: none; }
-  .para-text { font-size: 11.4px; color: ${INK}; text-align: justify; line-height: 1.68; }
+  .para-text { font-size: 12.2px; color: ${INK}; text-align: justify; line-height: 1.66; }
   .para-label + .para-text { font-size: 11.4px; }
 
   .bullets ul { columns: 2; column-gap: 24px; list-style: none; }
-  .bullets li { position: relative; padding-left: 14px; margin-bottom: 4px; color: ${INK}; font-size: 10.8px;
+  .bullets li { position: relative; padding-left: 14px; margin-bottom: 5px; color: ${INK}; font-size: 11.4px;
     line-height: 1.55; break-inside: avoid; }
   .bullets li::before { content: ''; position: absolute; left: 1px; top: 6px; width: 4px; height: 4px;
     border-radius: 50%; background: ${GOLD}; }
 
   .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 20px; }
-  .check-row { display: flex; gap: 7px; align-items: flex-start; font-size: 10.6px; line-height: 1.5; break-inside: avoid; }
+  .check-row { display: flex; gap: 7px; align-items: flex-start; font-size: 11.2px; line-height: 1.52; break-inside: avoid; }
   .check-mark { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: ${GREEN};
     color: #fff; font-size: 8px; font-weight: 800; text-align: center; line-height: 12px; margin-top: 2px; }
   .check-text { flex: 1; }
@@ -561,21 +583,21 @@ const STYLE = `
   .kvrow { display: flex; gap: 12px; padding: 6.5px 12px; border-bottom: 1px solid ${LINE}; }
   .kvrow:last-child { border-bottom: 0; }
   .kvrow:nth-child(odd) { background: #FBFBFC; }
-  .kv-label { flex: 0 0 168px; font-weight: 700; color: ${NAVY}; font-size: 10.2px; }
-  .kv-value { flex: 1; color: ${INK}; font-size: 10.6px; word-break: break-word; }
+  .kv-label { flex: 0 0 168px; font-weight: 700; color: ${NAVY}; font-size: 10.6px; }
+  .kv-value { flex: 1; color: ${INK}; font-size: 11.2px; word-break: break-word; }
 
   .tablewrap { border: 1px solid ${LINE}; border-radius: 8px; overflow: hidden; }
   table { width: 100%; border-collapse: collapse; }
-  th { background: ${NAVY}; color: #fff; text-align: left; font-size: 9.4px; font-weight: 700;
+  th { background: ${NAVY}; color: #fff; text-align: left; font-size: 10px; font-weight: 700;
     letter-spacing: .04em; padding: 7px 10px; vertical-align: bottom; }
   th .hi-inline { color: #C7D6E4; }
-  td { padding: 6.5px 10px; font-size: 9.9px; color: ${INK}; border-bottom: 1px solid ${LINE}; vertical-align: top; line-height: 1.45; }
+  td { padding: 7px 10px; font-size: 10.4px; color: ${INK}; border-bottom: 1px solid ${LINE}; vertical-align: top; line-height: 1.45; }
   tbody tr:nth-child(even) td { background: #FBFBFC; }
   tbody tr:last-child td { border-bottom: 0; }
   table.t3 th:nth-child(1), table.t3 td:nth-child(1) { width: 27%; }
   table.t3 th:nth-child(2), table.t3 td:nth-child(2) { width: 30%; }
   table.t2 th:nth-child(1), table.t2 td:nth-child(1) { width: 30%; }
-  table.t5 th, table.t5 td { font-size: 9.4px; }
+  table.t5 th, table.t5 td { font-size: 10px; }
   table.t5 th:nth-child(1), table.t5 td:nth-child(1) { width: 13%; }
   .table-note { font-size: 8.8px; color: ${MUTED}; padding: 7px 10px; background: ${SAND}; border-top: 1px solid ${LINE}; line-height: 1.5; }
   .table-note .para-text { font-size: 8.8px; color: ${MUTED}; text-align: left; }
@@ -589,11 +611,29 @@ const STYLE = `
   .card-grid.c2 { grid-template-columns: 1fr 1fr; }
   .card-grid.c2 > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .card-grid.c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .card.has-badge { border-left-color: ${GOLD}; background: #FFFDF8; }
+  .card-badge { display: inline-block; font-size: 7.2px; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; color: #7A5A14; background: #F6EBD2; border: 1px solid #E7D3A8;
+    border-radius: 999px; padding: 2px 8px; margin-bottom: 5px; }
+
+  /* press clippings — shown whole, on a paper mat, never cropped */
+  .press-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .press-card { background: #fff; border: 1px solid ${LINE}; border-radius: 9px; padding: 8px;
+    break-inside: avoid; box-shadow: 0 2px 6px rgba(18,52,90,.06); }
+  .press-frame { background: #F7F5EF; border: 1px solid #E5DFD2; border-radius: 6px; padding: 6px;
+    height: 208px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .press-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .press-source { font-size: 7.4px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    color: ${GREEN}; margin-top: 7px; }
+  .press-headline { font-family: 'SSFDevanagari','Mukta',sans-serif; font-size: 10.2px; font-weight: 700;
+    color: ${NAVY}; line-height: 1.45; margin-top: 3px; }
+  .press-cap { font-size: 8.3px; color: ${MUTED}; line-height: 1.52; margin-top: 4px; }
+
   .card { border: 1px solid ${LINE}; border-left: 3px solid ${GREEN}; border-radius: 8px;
     padding: 9px 11px 8px; background: #fff; break-inside: avoid; }
   .card-name { font-size: 11px; font-weight: 800; color: ${NAVY}; margin-bottom: 5px; line-height: 1.35; }
-  .card-line { display: flex; gap: 8px; font-size: 9.5px; padding: 1.5px 0; line-height: 1.45; }
-  .cl-label { flex: 0 0 74px; font-weight: 700; color: ${MUTED}; font-size: 8.6px; text-transform: uppercase;
+  .card-line { display: flex; gap: 8px; font-size: 10.2px; padding: 1.8px 0; line-height: 1.48; }
+  .cl-label { flex: 0 0 74px; font-weight: 700; color: ${MUTED}; font-size: 9px; text-transform: uppercase;
     letter-spacing: .04em; padding-top: 1px; }
   .cl-value { flex: 1; color: ${INK}; }
 
@@ -637,7 +677,7 @@ const STYLE = `
   .step { border: 1px solid ${LINE}; border-radius: 8px; padding: 9px 11px; background: #fff; break-inside: avoid; }
   .step-num { font-family: 'Libre Baskerville', Georgia, serif; font-size: 15px; font-weight: 700; color: ${GOLD}; line-height: 1; }
   .step-title { font-size: 10.4px; font-weight: 800; color: ${NAVY}; margin: 5px 0 3px; }
-  .step-text { font-size: 9.4px; color: ${INK}; line-height: 1.5; }
+  .step-text { font-size: 10px; color: ${INK}; line-height: 1.52; }
 
   /* timeline */
   .timeline { position: relative; padding-left: 4px; }
@@ -667,7 +707,7 @@ const STYLE = `
   .gal-grid.g4 { grid-template-columns: repeat(4, 1fr); }
   .gal-item { border: 1px solid ${LINE}; border-radius: 8px; overflow: hidden; background: #fff; break-inside: avoid; }
   .gal-img { width: 100%; background-size: cover; background-position: center; background-repeat: no-repeat; }
-  .g3 .gal-img { height: 132px; }
+  .g3 .gal-img { height: 152px; }
   .g4 .gal-img { height: 92px; }
   .gal-item figcaption { font-size: 8.4px; font-weight: 600; color: ${NAVY}; padding: 5px 7px; line-height: 1.4; }
 
@@ -794,6 +834,22 @@ function safeBoundaries(host, scale) {
     const rows = tbl.querySelectorAll('tbody tr');
     if (rows.length > 8) rows.forEach(add);
     if (rows[0]) del(rows[0]);
+  });
+  // A short callout or quote is one thought: never split it across a page, even
+  // though its inner paragraphs are otherwise valid line boundaries.
+  content.querySelectorAll('.callout, .quote').forEach((box) => {
+    if (box.getBoundingClientRect().height > 420) return;
+    box.querySelectorAll('.para-text, .hi-para').forEach(del);
+  });
+  // A block label must never be the last thing on a page: the thing it labels
+  // has to start on the same page.
+  content.querySelectorAll('.para-label, .callout-label').forEach((h) => {
+    let nxt = h.nextElementSibling;
+    while (nxt) {
+      const r = nxt.getBoundingClientRect();
+      if (r.height > 0) { del(nxt); break; }
+      nxt = nxt.nextElementSibling;
+    }
   });
   content.querySelectorAll('.kv').forEach((box) => {
     const rows = box.querySelectorAll('.kvrow');

@@ -154,11 +154,31 @@ function Block({ b, lang }) {
           {b.note && <p className="mt-2 rounded-lg bg-[#F6F3EC] px-4 py-2.5 text-[12px] leading-6 text-slate-600">{prose(b.note, lang)}</p>}
         </div>
       );
+    case 'press':
+      return (
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          {b.items.map((c) => (
+            <figure key={c.img} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+              <div className="flex h-56 items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F5EF] p-2">
+                <img src={c.img} alt={c.headline} loading="lazy" className="max-h-full max-w-full object-contain" />
+              </div>
+              <figcaption>
+                <p className="mt-2.5 text-[10px] font-black uppercase tracking-[.12em] text-[#176447]">{c.source}</p>
+                <p className="mt-1 text-[13px] font-bold leading-6 text-[#12345A]">{c.headline}</p>
+                <p className="mt-1 text-[12px] leading-6 text-slate-600">{bi({ en: c.en, hi: c.hi }, lang)}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      );
     case 'cards':
       return (
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5">
+          {b.label && <p className="mb-2 text-[11px] font-black uppercase tracking-[.14em] text-[#176447]">{bi(b.label, lang)}</p>}
+          <div className={`grid gap-3 ${b.cols === 1 ? '' : 'sm:grid-cols-2'}`}>
           {b.items.map((c, n) => (
-            <div key={n} className="rounded-xl border border-slate-200 border-l-[3px] border-l-[#176447] p-4">
+            <div key={n} className={`rounded-xl border border-slate-200 border-l-[3px] p-4 ${c.badge ? 'border-l-[#B0862F]' : 'border-l-[#176447]'}`}>
+              {c.badge && <span className="mb-1.5 inline-block rounded border border-[#E7D3A8] bg-[#F6EBD2] px-2 py-0.5 text-[9px] font-black uppercase tracking-[.1em] text-[#7A5A14]">{bi(c.badge, lang)}</span>}
               <p className="text-[14px] font-black text-[#12345A]">{bi(c.name, lang)}</p>
               <dl className="mt-2 space-y-1.5">
                 {c.lines.map((ln, k) => (
@@ -170,6 +190,7 @@ function Block({ b, lang }) {
               </dl>
             </div>
           ))}
+          </div>
         </div>
       );
     case 'callout':

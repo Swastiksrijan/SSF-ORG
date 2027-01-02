@@ -28,24 +28,25 @@ const kv = (len, hen, lv, hv) => ({ l: T(len, hen), v: T(lv, hv) });
 // beneficiary count or an outcome that is not recorded.
 const PHOTO = (src, capEn, capHi) => ({ src, caption: T(capEn, capHi) });
 const GALLERY = [
-  PHOTO('/images/real/education_girls.jpg', 'Learning support for girls — study material and guided sessions', 'बालिकाओं हेतु अध्ययन सहयोग — अध्ययन सामग्री एवं मार्गदर्शित सत्र'),
+  PHOTO('/images/real/classroom-floor-seating.jpg', 'Village classroom learning support', 'ग्रामीण कक्षा में अध्ययन सहयोग'),
   PHOTO('/images/real/education-outdoor-class.jpg', 'Community learning session with children', 'बच्चों के साथ सामुदायिक अध्ययन सत्र'),
-  PHOTO('/images/real/nutrition_program.jpg', 'Nutrition & meal support (Poshan Sankalp)', 'पोषण एवं भोजन सहयोग (पोषण संकल्प)'),
-  PHOTO('/images/real/medical-support-effort.jpg', 'Medical treatment support for a patient in need', 'जरूरतमंद रोगी हेतु चिकित्सा सहयोग'),
-  PHOTO('/images/real/women_empowerment_tailoring.jpg', 'Tailoring & skill training for women', 'महिलाओं हेतु सिलाई एवं कौशल प्रशिक्षण'),
-  PHOTO('/images/real/sonauri-livelihood-training.jpg', 'Livelihood training for rural families, Sonauri (Rewa)', 'ग्रामीण परिवारों हेतु आजीविका प्रशिक्षण, सोनौरी (रीवा)'),
+  PHOTO('/images/real/scholarship_distribution.jpg', 'Scholarship and study-material distribution', 'छात्रवृत्ति एवं अध्ययन सामग्री वितरण'),
+  PHOTO('/images/real/children-mat-session.jpg', 'Early-learning session with young children', 'छोटे बच्चों के साथ पूर्व-प्राथमिक अध्ययन सत्र'),
+  PHOTO('/images/real/coaching_center_1.jpg', 'Coaching support for school students', 'विद्यालयीन विद्यार्थियों हेतु कोचिंग सहयोग'),
+  PHOTO('/images/real/women_empowerment_tailoring.jpg', 'Tailoring and skill training for women', 'महिलाओं हेतु सिलाई एवं कौशल प्रशिक्षण'),
+  PHOTO('/images/real/sonauri-training-2026-12.jpg', 'Livelihood training for rural families, Sonauri (Rewa)', 'ग्रामीण परिवारों हेतु आजीविका प्रशिक्षण, सोनौरी (रीवा)'),
   PHOTO('/images/real/tree_plantation.jpg', 'Tree plantation with community volunteers', 'सामुदायिक स्वयंसेवकों के साथ वृक्षारोपण'),
-  PHOTO('/gallery/ssf-nursery-plantation-drive.webp', 'SSF Nursery — 50+ saplings planted and nurtured', 'एसएसएफ नर्सरी — 50+ पौधे रोपित एवं संरक्षित'),
-  PHOTO('/images/real/rural-mask-distribution.jpg', 'COVID-19 response — masks and relief distribution', 'कोविड-19 प्रतिक्रिया — मास्क एवं राहत वितरण'),
-  PHOTO('/images/real/village-community-center.jpg', 'Village & community outreach', 'ग्रामीण एवं सामुदायिक पहुँच'),
-  PHOTO('/images/real/green-warriors-students.jpg', 'Environment awareness with students', 'विद्यार्थियों के साथ पर्यावरण जागरूकता'),
-  PHOTO('/images/cow-rescue-mission.webp', 'Animal rescue & care', 'पशु बचाव एवं देखभाल'),
-];
-
-// Cover hero band — three wide photographs, one per programme pillar.
+  PHOTO('/images/real/rural-mask-distribution.jpg', 'COVID-19 response · free mask distribution', 'कोविड-19 प्रतिक्रिया · नि:शुल्क मास्क वितरण'),
+  PHOTO('/images/real/plasma-donation-real.jpg', 'Plasma donation support during COVID-19', 'कोविड-19 काल में प्लाज्मा दान सहयोग'),
+  PHOTO('/images/real/medical-support-effort.jpg', 'Medical treatment support for a patient in need', 'जरूरतमंद रोगी हेतु चिकित्सा सहयोग'),
+  PHOTO('/images/real/village-children-group.jpg', 'Children’s group session in a village', 'ग्राम में बाल समूह सत्र'),
+  PHOTO('/images/real/community-rally-children.jpg', 'Community awareness rally with children', 'बच्चों के साथ सामुदायिक जागरूकता रैली'),
+  PHOTO('/images/real/cricket-child.jpg', 'Sports and fitness activity for children', 'बच्चों हेतु खेल एवं फिटनेस गतिविधि'),
+  PHOTO('/images/real/cultural-program.jpg', 'Cultural programme with school children', 'विद्यालयीन बच्चों के साथ सांस्कृतिक कार्यक्रम'),
+];// Cover hero band — three wide photographs, one per programme pillar.
 const HERO = [
-  PHOTO('/images/real/education_girls.jpg', 'Education', 'शिक्षा'),
-  PHOTO('/images/real/nutrition_program.jpg', 'Health & Nutrition', 'स्वास्थ्य एवं पोषण'),
+  PHOTO('/images/real/girls-study-group-mat.jpg', 'Education', 'शिक्षा'),
+  PHOTO('/images/real/health-center-visit.jpg', 'Health', 'स्वास्थ्य'),
   PHOTO('/images/real/sonauri-livelihood-training.jpg', 'Livelihood', 'आजीविका'),
 ];
 
@@ -105,6 +106,32 @@ const MILESTONES = [
   { year: '2023–24', title: T('Audited accounts & transparency', 'लेखा-परीक्षित खाते एवं पारदर्शिता'), text: T('Audited Income & Expenditure account (S R S N & Associates); health-awareness, nutrition and environment activities continued.', 'लेखा-परीक्षित आय-व्यय लेखा (एस आर एस एन एंड एसोसिएट्स); स्वास्थ्य-जागरूकता, पोषण एवं पर्यावरण गतिविधियाँ जारी।') },
   { year: '2024–25', title: T('Governance strengthening', 'शासन सुदृढ़ीकरण'), text: T('Audit completed by CA Kapil Tiwari & Associates; plantation, cleanliness and animal-care drives; public transparency page published.', 'सीए कपिल तिवारी एंड एसोसिएट्स द्वारा लेखा-परीक्षण; वृक्षारोपण, स्वच्छता एवं पशु-देखभाल अभियान; सार्वजनिक पारदर्शिता पृष्ठ प्रकाशित।') },
   { year: '2025–26', title: T('Internships, CSR-1 & digital systems', 'इंटर्नशिप, सीएसआर-1 एवं डिजिटल प्रणाली'), text: T('Internship programme launched (01-05-2025), CSR-1 filing completed, 14 recorded governance meetings, SSF Learning Hub and documented-register systems; FY 2025-26 accounts audited (UDIN 26447133DYFGHU7036).', 'इंटर्नशिप कार्यक्रम प्रारंभ (01-05-2025), सीएसआर-1 फाइलिंग पूर्ण, 14 अभिलिखित शासन बैठकें, एसएसएफ लर्निंग हब एवं पंजिका-प्रणाली; वित्त वर्ष 2025-26 के खाते लेखा-परीक्षित (UDIN 26447133DYFGHU7036)।') },
+];
+
+// Newspaper clippings reproduced as published. Captions describe only what the
+// clipping itself reports, so nothing here is an added claim.
+const PRESS = [
+  {
+    img: '/images/real/news_media_1.jpg',
+    headline: 'स्वास्तिक सृजन फाउंडेशन ने स्कूल को भेंट किया कम्प्यूटर',
+    en: 'Computer set donated to Government High School, Dadar (Rewa), in memory of Rampratap Pandey and Satyanarayan Pandey; the school thanked the Foundation for promoting digital learning.',
+    hi: 'शासकीय हाईस्कूल दादर (रीवा) को रामप्रताप पांडेय एवं सत्यनारायण पांडेय की स्मृति में कंप्यूटर सेट भेंट किया गया; विद्यालय ने डिजिटल शिक्षा को बढ़ावा देने हेतु आभार व्यक्त किया।',
+    source: 'नवस्वदेश, रीवा',
+  },
+  {
+    img: '/images/real/newspaper-clipping.webp',
+    headline: 'बाँटा गया मास्क',
+    en: 'Free masks distributed and COVID-19 awareness raised in village Dadar, along with a hand-sanitisation drive for shopkeepers and residents.',
+    hi: 'ग्राम दादर में नि:शुल्क मास्क वितरण एवं कोरोना महामारी के प्रति जागरूकता, साथ ही दुकानदारों एवं नागरिकों हेतु सैनिटाइजर से हाथ साफ करने का कार्य।',
+    source: 'स्टार समाचार, रीवा',
+  },
+  {
+    img: '/images/real/online-food-support-clipping.jpg',
+    headline: 'प्रवासी मजदूर को ऑनलाइन पहुँचाई राहत सामग्री',
+    en: 'Food-grain and grocery relief delivered to the family of a migrant labourer who had returned from Maharashtra during the pandemic; the material was bought online from a local store.',
+    hi: 'महाराष्ट्र से लौटे प्रवासी मजदूर परिवार को खाद्यान्न सामग्री उपलब्ध कराई गई; सामग्री स्थानीय किराना स्टोर से ऑनलाइन क्रय की गई।',
+    source: 'दैनिक जागरण, रीवा',
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -268,72 +295,60 @@ const SECTIONS = [
     en: 'Programmes & Initiatives', hi: 'कार्यक्रम एवं पहल',
     intro: T('Focus areas delivered through community participation. Status is as recorded.', 'सामुदायिक सहभागिता के माध्यम से संचालित कार्यक्षेत्र। स्थिति अभिलेखानुसार।'),
     blocks: [
-      { type: 'cards', cols: 2, items: [
+      { type: 'cards', cols: 2, label: T('Ongoing programmes', 'सतत संचालित कार्यक्रम'), items: [
+        { name: T('Education for Underprivileged Children', 'वंचित बच्चों के लिए शिक्षा'),
+          lines: [
+            { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Education', 'शिक्षा') },
+            { l: T('Purpose', 'उद्देश्य'), v: T('School fees, study material and learning support for children of families who cannot afford it.', 'स्कूल फीस, अध्ययन सामग्री एवं उन परिवारों के बच्चों हेतु अध्ययन सहयोग जो खर्च नहीं उठा सकते।') },
+            { l: T('Status', 'स्थिति'), v: T('Ongoing', 'सतत') },
+          ] },
         { name: T('SSF Learning Hub', 'एसएसएफ लर्निंग हब'),
           lines: [
             { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Education & Skill Development', 'शिक्षा एवं कौशल विकास') },
             { l: T('Purpose', 'उद्देश्य'), v: T('Community-driven online & offline education classes.', 'समुदाय-संचालित ऑनलाइन एवं ऑफलाइन शिक्षा कक्षाएँ।') },
-            { l: T('Status', 'स्थिति'), v: T('Upcoming · subject to resources and launch notice', 'प्रस्तावित · संसाधन एवं औपचारिक प्रारंभ सूचना के अधीन') },
+            { l: T('Status', 'स्थिति'), v: T('Ongoing · runs according to need, demand and available resources', 'सतत · आवश्यकता, माँग एवं उपलब्ध संसाधनों के अनुसार संचालित') },
             { l: T('Target group', 'लक्षित समूह'), v: T('Children and youth', 'बच्चे एवं युवा') },
           ] },
-        { name: T('The SSF National Academy', 'एसएसएफ नेशनल अकादमी'),
+        { name: T('Digital & Computer Education', 'डिजिटल एवं कंप्यूटर शिक्षा'),
           lines: [
-            { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Education & Skill Development', 'शिक्षा एवं कौशल विकास') },
-            { l: T('Purpose', 'उद्देश्य'), v: T('Flagship knowledge hub for future leaders.', 'भावी नेताओं के लिए प्रमुख ज्ञान केंद्र।') },
-            { l: T('Status', 'स्थिति'), v: T('Upcoming', 'प्रस्तावित') },
-          ] },
-        { name: T('Education for Underprivileged Children', 'वंचित बच्चों के लिए शिक्षा'),
-          lines: [
-            { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Education', 'शिक्षा') },
-            { l: T('Purpose', 'उद्देश्य'), v: T('School fees, materials & digital learning support.', 'स्कूल फीस, सामग्री एवं डिजिटल शिक्षा सहयोग।') },
+            { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Education & Digital Literacy', 'शिक्षा एवं डिजिटल साक्षरता') },
+            { l: T('Purpose', 'उद्देश्य'), v: T('Computer sets provided to schools; basic digital-skills sessions for students.', 'विद्यालयों को कंप्यूटर सेट उपलब्ध कराना; विद्यार्थियों हेतु आधारभूत डिजिटल कौशल सत्र।') },
             { l: T('Status', 'स्थिति'), v: T('Ongoing', 'सतत') },
           ] },
         { name: T('Health & Nutrition Initiative', 'स्वास्थ्य एवं पोषण पहल'),
           lines: [
             { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Health, Nutrition & Wellbeing', 'स्वास्थ्य, पोषण एवं कल्याण') },
-            { l: T('Purpose', 'उद्देश्य'), v: T('Free health camps, medicine distribution & nutrition kits.', 'नि:शुल्क स्वास्थ्य शिविर, दवा वितरण एवं पोषण किट।') },
+            { l: T('Purpose', 'उद्देश्य'), v: T('Free health camps, medical treatment support for patients in need, hygiene and mask distribution.', 'नि:शुल्क स्वास्थ्य शिविर, जरूरतमंद रोगियों हेतु चिकित्सा सहयोग, स्वच्छता एवं मास्क वितरण।') },
             { l: T('Status', 'स्थिति'), v: T('Ongoing', 'सतत') },
           ] },
         { name: T('Women & Child Empowerment', 'महिला एवं बाल सशक्तिकरण'),
           lines: [
             { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Women & Child Welfare', 'महिला एवं बाल कल्याण') },
-            { l: T('Purpose', 'उद्देश्य'), v: T('Vocational training & protection programmes.', 'व्यावसायिक प्रशिक्षण एवं संरक्षण कार्यक्रम।') },
+            { l: T('Purpose', 'उद्देश्य'), v: T('Vocational training (tailoring and allied skills) and child-protection awareness sessions.', 'व्यावसायिक प्रशिक्षण (सिलाई एवं संबंधित कौशल) तथा बाल संरक्षण जागरूकता सत्र।') },
             { l: T('Status', 'स्थिति'), v: T('Ongoing', 'सतत') },
           ] },
         { name: T('Sports & Youth Development', 'खेल एवं युवा विकास'),
           lines: [
             { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Youth & Community Development', 'युवा एवं सामुदायिक विकास') },
-            { l: T('Purpose', 'उद्देश्य'), v: T('Fitness, leadership & professional coaching for rural youth.', 'ग्रामीण युवाओं के लिए फिटनेस, नेतृत्व एवं व्यावसायिक कोचिंग।') },
+            { l: T('Purpose', 'उद्देश्य'), v: T('Fitness, leadership and coaching support for rural youth.', 'ग्रामीण युवाओं हेतु फिटनेस, नेतृत्व एवं कोचिंग सहयोग।') },
             { l: T('Status', 'स्थिति'), v: T('Ongoing', 'सतत') },
           ] },
         { name: T('Environment & Sustainability', 'पर्यावरण एवं स्थिरता'),
           lines: [
             { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Environment & Natural Resource Conservation', 'पर्यावरण एवं प्राकृतिक संसाधन संरक्षण') },
-            { l: T('Purpose', 'उद्देश्य'), v: T('Tree plantation, waste management & clean energy awareness.', 'वृक्षारोपण, कचरा प्रबंधन एवं स्वच्छ ऊर्जा जागरूकता।') },
+            { l: T('Purpose', 'उद्देश्य'), v: T('Tree plantation and nursery, waste management and clean-energy awareness.', 'वृक्षारोपण एवं नर्सरी, कचरा प्रबंधन तथा स्वच्छ ऊर्जा जागरूकता।') },
             { l: T('Status', 'स्थिति'), v: T('Ongoing', 'सतत') },
           ] },
         { name: T('Animal & Bird Welfare', 'पशु एवं पक्षी कल्याण'),
           lines: [
             { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Agriculture & Animal Welfare', 'कृषि एवं पशु कल्याण') },
-            { l: T('Purpose', 'उद्देश्य'), v: T('Rescue of injured strays & wildlife protection awareness.', 'घायल पशुओं का उपचार एवं वन्यजीव संरक्षण जागरूकता।') },
+            { l: T('Purpose', 'उद्देश्य'), v: T('Care and treatment of injured strays; wildlife protection awareness.', 'घायल पशुओं की देखभाल एवं उपचार; वन्यजीव संरक्षण जागरूकता।') },
             { l: T('Status', 'स्थिति'), v: T('Ongoing', 'सतत') },
           ] },
         { name: T('Rural & Community Development', 'ग्रामीण एवं सामुदायिक विकास'),
           lines: [
             { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Rural Development & Livelihood', 'ग्रामीण विकास एवं आजीविका') },
-            { l: T('Purpose', 'उद्देश्य'), v: T('Infrastructure support & clean, self-reliant village campaigns.', 'अधोसंरचना सहयोग एवं स्वच्छ, आत्मनिर्भर गाँव अभियान।') },
-            { l: T('Status', 'स्थिति'), v: T('Ongoing', 'सतत') },
-          ] },
-        { name: T('Digital & Computer Education', 'डिजिटल एवं कंप्यूटर शिक्षा'),
-          lines: [
-            { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Education & Digital Literacy', 'शिक्षा एवं डिजिटल साक्षरता') },
-            { l: T('Purpose', 'उद्देश्य'), v: T('Computer access, basic digital skills and learning tools for students.', 'विद्यार्थियों हेतु कंप्यूटर पहुँच, आधारभूत डिजिटल कौशल एवं अध्ययन साधन।') },
-            { l: T('Status', 'स्थिति'), v: T('Ongoing', 'सतत') },
-          ] },
-        { name: T('Nutrition & Meal Support (Poshan Sankalp)', 'पोषण एवं भोजन सहयोग (पोषण संकल्प)'),
-          lines: [
-            { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Health & Nutrition', 'स्वास्थ्य एवं पोषण') },
-            { l: T('Purpose', 'उद्देश्य'), v: T('Meal, nutrition-kit and relief support for children and families.', 'बच्चों एवं परिवारों हेतु भोजन, पोषण-किट एवं राहत सहयोग।') },
+            { l: T('Purpose', 'उद्देश्य'), v: T('Village-level support, livelihood training and clean, self-reliant village campaigns.', 'ग्राम-स्तरीय सहयोग, आजीविका प्रशिक्षण एवं स्वच्छ, आत्मनिर्भर गाँव अभियान।') },
             { l: T('Status', 'स्थिति'), v: T('Ongoing', 'सतत') },
           ] },
         { name: T('Volunteer & Internship Engagement', 'स्वयंसेवा एवं इंटर्नशिप सहभागिता'),
@@ -342,14 +357,30 @@ const SECTIONS = [
             { l: T('Purpose', 'उद्देश्य'), v: T('Structured volunteering and social internships with certificates and documented work.', 'प्रमाणपत्र एवं प्रलेखित कार्य के साथ संरचित स्वयंसेवा एवं सामाजिक इंटर्नशिप।') },
             { l: T('Status', 'स्थिति'), v: T('Ongoing · internship programme launched 01-05-2025', 'सतत · इंटर्नशिप कार्यक्रम 01-05-2025 से प्रारंभ') },
           ] },
+      ] },
+      { type: 'cards', cols: 1, label: T('Open for partnership', 'साझेदारी हेतु उपलब्ध'), items: [
         { name: T('CSR & Institutional Partnership Programmes', 'सीएसआर एवं संस्थागत साझेदारी कार्यक्रम'),
           lines: [
             { l: T('Focus area', 'कार्यक्षेत्र'), v: T('All registered objectives', 'समस्त पंजीकृत उद्देश्य') },
             { l: T('Purpose', 'उद्देश्य'), v: T('Company-funded projects delivered with MoU, budget, utilisation certificate and impact reporting.', 'कंपनी-वित्तपोषित परियोजनाएँ — एमओयू, बजट, उपयोग प्रमाणपत्र एवं प्रभाव रिपोर्टिंग सहित।') },
-            { l: T('Status', 'स्थिति'), v: T('Open for partnership · CSR-1 registered', 'साझेदारी हेतु उपलब्ध · सीएसआर-1 पंजीकृत') },
+            { l: T('Status', 'स्थिति'), v: T('Open for partnership · CSR-1 registered · not yet started with any company', 'साझेदारी हेतु उपलब्ध · सीएसआर-1 पंजीकृत · किसी कंपनी के साथ अभी प्रारंभ नहीं') },
           ] },
       ] },
-      { type: 'gallery', cols: 3, breakBefore: true, label: T('Programme Activities', 'कार्यक्रम गतिविधियाँ'), items: GALLERY },
+      { type: 'cards', cols: 2, label: T('Upcoming & planned (not started yet)', 'प्रस्तावित एवं नियोजित (अभी प्रारंभ नहीं)'), items: [
+        { name: T('The SSF National Academy', 'एसएसएफ नेशनल अकादमी'), badge: T('Upcoming', 'प्रस्तावित'),
+          lines: [
+            { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Education & Skill Development', 'शिक्षा एवं कौशल विकास') },
+            { l: T('Purpose', 'उद्देश्य'), v: T('Planned knowledge hub for future leaders.', 'भावी नेताओं हेतु नियोजित ज्ञान केंद्र।') },
+            { l: T('Status', 'स्थिति'), v: T('Upcoming · announced, not yet started', 'प्रस्तावित · घोषित, अभी प्रारंभ नहीं') },
+          ] },
+        { name: T('Nutrition & Meal Support (Poshan Sankalp)', 'पोषण एवं भोजन सहयोग (पोषण संकल्प)'), badge: T('Upcoming', 'प्रस्तावित'),
+          lines: [
+            { l: T('Focus area', 'कार्यक्षेत्र'), v: T('Health & Nutrition', 'स्वास्थ्य एवं पोषण') },
+            { l: T('Purpose', 'उद्देश्य'), v: T('Planned as a regular meal and nutrition-kit programme. Food-grain and grocery relief has so far been given occasionally, case by case.', 'नियमित भोजन एवं पोषण-किट कार्यक्रम के रूप में नियोजित। अब तक खाद्यान्न एवं किराना राहत यदा-कदा, आवश्यकता अनुसार दी गई है।') },
+            { l: T('Status', 'स्थिति'), v: T('Upcoming · to start when resources are committed', 'प्रस्तावित · संसाधन उपलब्ध होने पर प्रारंभ') },
+          ] },
+      ] },
+      { type: 'gallery', cols: 3, label: T('Programme Activities', 'कार्यक्रम गतिविधियाँ'), items: GALLERY },
     ],
   },
 
@@ -390,6 +421,22 @@ const SECTIONS = [
           '2013-14 से प्रत्येक वर्ष का प्रकाशित वार्षिक प्रगति प्रतिवेदन है; विगत पाँच वित्तीय वर्षों के लेखा-परीक्षित विवरण निरीक्षण हेतु उपलब्ध हैं।') },
     ],
   },
+  // 8b ──────────────────────────────────────────────── MEDIA COVERAGE (NEW)
+  {
+    id: 'media',
+    en: 'Press & Media Coverage', hi: 'प्रेस एवं मीडिया कवरेज',
+    intro: T(
+      'Newspaper clippings reproduced exactly as published. They are shown unedited so a reader can check the coverage itself rather than our summary of it.',
+      'समाचार पत्रों में प्रकाशित कतरनें यथावत प्रस्तुत हैं — बिना संपादन, ताकि पाठक हमारे सारांश के स्थान पर मूल प्रकाशन स्वयं देख सकें।'),
+    blocks: [
+      { type: 'press', items: PRESS },
+      { type: 'callout', tone: 'muted',
+        text: T(
+          'Coverage is shown as evidence, not as endorsement: each clipping reports one specific activity, and the underlying register entry, photograph and (where applicable) bill exist in the Foundation’s records. Scanned copies are provided on request.',
+          'कवरेज प्रमाण के रूप में दिखाया गया है, प्रशंसा के रूप में नहीं: प्रत्येक कतरन एक विशिष्ट गतिविधि की रिपोर्ट है, और उसका पंजिका अभिलेख, छायाचित्र तथा (जहाँ लागू हो) बिल संस्था के अभिलेखों में उपलब्ध है। स्कैन प्रति अनुरोध पर उपलब्ध कराई जाती है।') },
+    ],
+  },
+
   // 9 ───────────────────────────────────────── LEGAL & INSTITUTIONAL CREDENTIALS
   {
     id: 'legal',
@@ -515,6 +562,10 @@ const SECTIONS = [
         text: T(
           'A partner should never have to take our word for something. Every claim in this profile points to a document.',
           'साझेदार को किसी बात के लिए हमारी बात मानने की आवश्यकता न हो। इस परिचय का प्रत्येक कथन किसी दस्तावेज़ की ओर संकेत करता है।') },
+      { type: 'callout', tone: 'accent', label: T('How this work has been funded so far', 'अब तक यह कार्य कैसे चला'),
+        text: T(
+          'In thirteen years the Foundation has not received any CSR or government project funding. The work has been carried by the Foundation’s own resources and by the voluntary help of members, supporters and well-wishers, given as and when they could — occasionally, not on a fixed grant. We state this plainly for two reasons: it is the honest record, and it explains what a partnership actually changes. The systems are already in place — registration, audit, registers, reporting. What has been missing is only the funding to do the same work at a scale that matches the need.',
+          'तेरह वर्षों में संस्था को अब तक कोई सीएसआर या शासकीय परियोजना निधि प्राप्त नहीं हुई है। यह कार्य संस्था के स्वयं के संसाधनों तथा सदस्यों, सहयोगियों एवं शुभचिंतकों की स्वैच्छिक सहायता से चला है — जब-जब जितनी सहायता संभव हुई, वैसे-वैसे। यह बात स्पष्ट रूप से इसलिए लिखी गई है कि यही ईमानदार अभिलेख है, और इससे यह भी समझ आता है कि साझेदारी से वास्तव में क्या बदलता है। व्यवस्थाएँ पहले से तैयार हैं — पंजीकरण, लेखा-परीक्षण, पंजिकाएँ, रिपोर्टिंग। केवल उसी कार्य को आवश्यकता के अनुरूप विस्तार देने की निधि की कमी रही है।') },
     ],
   },
 
@@ -562,21 +613,21 @@ const SECTIONS = [
       { type: 'table', cols: 3,
         columns: [T('Document', 'दस्तावेज़'), T('Status', 'स्थिति'), T('Availability', 'उपलब्धता')],
         rows: [
-          [T('Society registration certificate', 'सोसाइटी पंजीकरण प्रमाणपत्र'), T('Registered 30-12-2013', 'पंजीकृत 30-12-2013'), T('Public link · on request', 'सार्वजनिक लिंक · अनुरोध पर')],
+          [T('Society registration certificate', 'सोसाइटी पंजीकरण प्रमाणपत्र'), T('Registered 30-12-2013', 'पंजीकृत 30-12-2013'), T('Public link in this profile', 'इस परिचय में सार्वजनिक लिंक')],
           [T('Registered Rules & Regulations (Niyamavali)', 'पंजीकृत नियमावली'), T('Adopted', 'अंगीकृत'), T('On request', 'अनुरोध पर')],
-          [T('PAN', 'पैन'), T('AAKAS7123H', 'AAKAS7123H'), T('Public link · on request', 'सार्वजनिक लिंक · अनुरोध पर')],
-          [T('12AB registration', '12AB पंजीकरण'), T('Registered', 'पंजीकृत'), T('Public link · on request', 'सार्वजनिक लिंक · अनुरोध पर')],
-          [T('80G approval', '80G स्वीकृति'), T('Provisional through AY 2026-27; final applied', 'निर्धारण वर्ष 2026-27 तक अस्थायी; अंतिम आवेदित'), T('Public link · on request', 'सार्वजनिक लिंक · अनुरोध पर')],
-          [T('CSR-1 registration (MCA)', 'सीएसआर-1 पंजीकरण (एमसीए)'), T('CSR00093974', 'CSR00093974'), T('Public link · on request', 'सार्वजनिक लिंक · अनुरोध पर')],
-          [T('NGO Darpan (NITI Aayog)', 'एनजीओ दर्पण (नीति आयोग)'), T('MP/2017/0169529 · active', 'MP/2017/0169529 · सक्रिय'), T('Public link · on request', 'सार्वजनिक लिंक · अनुरोध पर')],
-          [T('Audited financial statements', 'लेखा-परीक्षित वित्तीय विवरण'), T('FY 2021-22 to 2025-26', 'वित्त वर्ष 2021-22 से 2025-26'), T('On request · audit records page', 'अनुरोध पर · लेखा अभिलेख पृष्ठ')],
+          [T('PAN', 'पैन'), T('AAKAS7123H', 'AAKAS7123H'), T('Public link in this profile', 'इस परिचय में सार्वजनिक लिंक')],
+          [T('12AB registration', '12AB पंजीकरण'), T('Registered', 'पंजीकृत'), T('Public link in this profile', 'इस परिचय में सार्वजनिक लिंक')],
+          [T('80G approval', '80G स्वीकृति'), T('Provisional through AY 2026-27; final applied', 'निर्धारण वर्ष 2026-27 तक अस्थायी; अंतिम आवेदित'), T('Public link in this profile', 'इस परिचय में सार्वजनिक लिंक')],
+          [T('CSR-1 registration (MCA)', 'सीएसआर-1 पंजीकरण (एमसीए)'), T('CSR00093974', 'CSR00093974'), T('Public link in this profile', 'इस परिचय में सार्वजनिक लिंक')],
+          [T('NGO Darpan (NITI Aayog)', 'एनजीओ दर्पण (नीति आयोग)'), T('MP/2017/0169529 · active', 'MP/2017/0169529 · सक्रिय'), T('Public link in this profile', 'इस परिचय में सार्वजनिक लिंक')],
+          [T('Audited financial statements', 'लेखा-परीक्षित वित्तीय विवरण'), T('FY 2021-22 to 2025-26', 'वित्त वर्ष 2021-22 से 2025-26'), T('Summary in this profile; full statements on request', 'इस परिचय में सारांश; पूर्ण विवरण अनुरोध पर')],
           [T('Annual progress reports', 'वार्षिक प्रगति प्रतिवेदन'), T('2013-14 to 2025-26 (13 reports)', '2013-14 से 2025-26 (13 प्रतिवेदन)'), T('Public links in this profile', 'इस परिचय में सार्वजनिक लिंक')],
           [T('Governing body resolutions & minutes', 'कार्यकारी मंडल संकल्प एवं कार्यवाही'), T('Maintained in the meeting register', 'बैठक पंजिका में संधारित'), T('On request', 'अनुरोध पर')],
           [T('Bank account details', 'बैंक खाता विवरण'), T('Union Bank of India · Transport Nagar, Rewa', 'यूनियन बैंक ऑफ इंडिया · ट्रांसपोर्ट नगर, रीवा'), T('Authorised diligence only', 'केवल अधिकृत जाँच हेतु')],
           [T('MoU / project proposal template', 'एमओयू / परियोजना प्रस्ताव प्रारूप'), T('Ready', 'तैयार'), T('Shared with the proposal', 'प्रस्ताव के साथ साझा')],
         ],
-        note: T('Request the pack from the Secretary at the email given in Contact; documents are shared as PDF with a covering note.',
-          'संपर्क अनुभाग में दिए ईमेल पर सचिव से दस्तावेज़ माँगें; दस्तावेज़ कवरिंग नोट के साथ पीडीएफ में साझा किए जाते हैं।'),
+        note: T('Everything marked “public link in this profile” opens the actual document from the Transparency section. Items marked “on request” — the Niyamavali, minutes and the full audited statements — are sent by the Secretary as PDF with a covering note, normally within two working days: info@swastiksrijan.org.',
+          '“इस परिचय में सार्वजनिक लिंक” वाले सभी दस्तावेज़ पारदर्शिता खंड से वास्तविक फ़ाइल खोलते हैं। “अनुरोध पर” वाले दस्तावेज़ — नियमावली, कार्यवाही एवं पूर्ण लेखा-परीक्षित विवरण — सचिव द्वारा कवरिंग नोट सहित पीडीएफ में सामान्यतः दो कार्य-दिवसों में भेजे जाते हैं: info@swastiksrijan.org।'),
       },
     ],
   },
@@ -592,6 +643,10 @@ const SECTIONS = [
           'Swastik Srijan Foundation Samiti maintains documented records relating to governance, programmes, finances and statutory/compliance matters, subject to applicable requirements and periodic updating.',
           'स्वास्तिक सृजन फाउंडेशन समिति शासन, कार्यक्रम, वित्त एवं सांविधिक/अनुपालन संबंधी प्रलेखित अभिलेख संधारित करती है, जो प्रचलित अपेक्षाओं एवं आवधिक अद्यतन के अधीन हैं।') },
       { type: 'docCards', label: T('Public Documents', 'सार्वजनिक दस्तावेज़'), items: PUB_DOCS },
+      { type: 'callout', tone: 'muted', label: T('Nothing here is withheld behind a request', 'यहाँ कोई दस्तावेज़ अनुरोध के पीछे नहीं छिपाया गया'),
+        text: T(
+          'Every document listed above opens the actual official file — the same links that are published on the website. The only documents provided on request are those that cannot be posted publicly (blank cheque details, bank account particulars and personal identifiers), or a document that is not yet scanned. If any link fails, write to info@swastiksrijan.org and the file will be sent, normally within two working days.',
+          'ऊपर सूचीबद्ध प्रत्येक दस्तावेज़ वास्तविक आधिकारिक फ़ाइल खोलता है — वही लिंक जो वेबसाइट पर प्रकाशित हैं। अनुरोध पर केवल वे दस्तावेज़ दिए जाते हैं जिन्हें सार्वजनिक रूप से नहीं रखा जा सकता (रिक्त चेक विवरण, बैंक खाता विवरण एवं व्यक्तिगत पहचान) अथवा जो अभी स्कैन नहीं हुए हैं। यदि कोई लिंक काम न करे तो info@swastiksrijan.org पर लिखें — सामान्यतः दो कार्य-दिवसों में फ़ाइल भेज दी जाती है।') },
     ],
   },
 
@@ -602,6 +657,10 @@ const SECTIONS = [
     intro: T('Year-wise progress reports, each linked to its own official document.', 'वर्षानुसार प्रगति प्रतिवेदन, प्रत्येक अपने आधिकारिक दस्तावेज़ से लिंकित।'),
     blocks: [
       { type: 'years', items: ANNUAL_REPORTS },
+      { type: 'callout', tone: 'accent', label: T('Audited statements, every year since 2013-14', '2013-14 से प्रत्येक वर्ष के लेखा-परीक्षित विवरण'),
+        text: T(
+          'The Foundation holds audited Income & Expenditure accounts and balance sheets for all years from 2013-14 to 2025-26, signed by a Chartered Accountant with UDIN. The three latest are summarised in the Financial Governance section of this profile. Earlier audited statements are not all posted online, but they are provided on request — a partner does not have to rely on the summary.',
+          'संस्था के पास 2013-14 से 2025-26 तक प्रत्येक वर्ष का लेखा-परीक्षित आय-व्यय लेखा एवं तुलन-पत्र सुरक्षित है, जिस पर चार्टर्ड अकाउंटेंट द्वारा यूडीआईएन सहित हस्ताक्षर हैं। इस परिचय के वित्तीय पारदर्शिता खंड में विगत तीन वर्षों का सारांश दिया गया है। पुराने लेखा-परीक्षित विवरण सभी ऑनलाइन नहीं हैं, परंतु अनुरोध पर उपलब्ध कराए जाते हैं — साझेदार को केवल सारांश पर निर्भर रहने की आवश्यकता नहीं।') },
     ],
   },
 
@@ -692,9 +751,13 @@ export const PROFILE_RENDER = {
     docIdLabel: T('Document ID', 'दस्तावेज़ आईडी'),
     issuedLabel: T('Issued / Updated', 'जारी / अद्यतन'),
     issued: 'January 2027',
-    // Back-cover photo strip: real programme photographs, same source as the
-    // gallery so the printed document and the website never diverge.
-    photos: [GALLERY[4], GALLERY[7], GALLERY[9]].filter(Boolean),
+    // Back-cover photo strip. Deliberately different photographs from the
+    // programme gallery: no image repeats anywhere in the document.
+    photos: [
+      PHOTO('/images/real/girls-group-learning-close.jpg', 'Girls’ study group in a village', 'ग्राम में बालिका अध्ययन समूह'),
+      PHOTO('/images/real/community-education-meeting.jpg', 'Community education meeting', 'सामुदायिक शिक्षा बैठक'),
+      PHOTO('/images/real/village-community-center.jpg', 'Village community-centre outreach', 'ग्राम समुदाय केंद्र तक पहुँच'),
+    ],
   },
 };
 
