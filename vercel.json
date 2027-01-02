@@ -263,6 +263,46 @@
       "permanent": true
     },
     {
+      "source": "/bharatvikas",
+      "destination": "/BharatVikasModel",
+      "permanent": true
+    },
+    {
+      "source": "/bharat-vikas",
+      "destination": "/BharatVikasModel",
+      "permanent": true
+    },
+    {
+      "source": "/bharat-vikas-model",
+      "destination": "/BharatVikasModel",
+      "permanent": true
+    },
+    {
+      "source": "/bvm",
+      "destination": "/BharatVikasModel",
+      "permanent": true
+    },
+    {
+      "source": "/upcoming",
+      "destination": "/BharatVikasModel#upcoming",
+      "permanent": true
+    },
+    {
+      "source": "/upcoming-projects",
+      "destination": "/BharatVikasModel#upcoming",
+      "permanent": true
+    },
+    {
+      "source": "/nationalacademy",
+      "destination": "/BharatVikasModel#upcoming",
+      "permanent": true
+    },
+    {
+      "source": "/ssfnationalacademy",
+      "destination": "/BharatVikasModel",
+      "permanent": true
+    },
+    {
       "source": "/upcomingprojects",
       "destination": "/UpcomingProjects",
       "permanent": true

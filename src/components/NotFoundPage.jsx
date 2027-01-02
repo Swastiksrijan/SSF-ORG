@@ -3,6 +3,8 @@ import { Link } from "@tanstack/react-router";
 
 const links = [
   { to: "/", label: "Home" },
+  { to: "/BharatVikasModel", label: "Bharat Vikas Model" },
+  { to: "/BharatVikasModel#upcoming", label: "Upcoming Projects" },
   { to: "/NGO-in-Rewa", label: "NGO in Rewa" },
   { to: "/NGO-in-Madhya-Pradesh", label: "NGO in Madhya Pradesh" },
   { to: "/Contact", label: "Contact" },
