@@ -193,12 +193,36 @@ def card_transparency():
     return img
 
 
+def card_complaint():
+    img = background()
+    photo = cover(os.path.join(REAL, "complaint-box-2027.jpg"), (640, H))
+    img.paste(photo, (W - 640, 0))
+    scrim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(scrim)
+    for x in range(W - 740, W):
+        a = int(235 * max(0.0, 1 - (x - (W - 740)) / 240))
+        sd.line([(x, 0), (x, H)], fill=(11, 42, 70, a))
+    img = Image.alpha_composite(img.convert("RGBA"), scrim).convert("RGB")
+    ImageDraw.Draw(img).rectangle([0, 0, W, 6], fill=GOLD)
+    text_block(
+        img,
+        70,
+        96,
+        ["Complaint &", "Grievance"],
+        "शिकायत एवं शिकायत निवारण",
+        ["Raise a concern about SSF services,", "programmes, representatives or", "donations. Every complaint gets a", "reference number for tracking."],
+        W - 560,
+    )
+    return img
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     cards = {
         "bharat-vikas-model-2027.jpg": card_bharat_vikas_model(),
         "upcoming-projects-2027.jpg": card_upcoming_projects(),
         "transparency-2027.jpg": card_transparency(),
+        "complaint-grievance-2027.jpg": card_complaint(),
     }
     for name, img in cards.items():
         path = os.path.join(OUT, name)
