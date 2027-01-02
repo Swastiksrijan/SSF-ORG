@@ -84,7 +84,7 @@ const ORG = {
   hi: 'स्वास्तिक सृजन फाउंडेशन समिति',
   taglineHi: 'सेवा • समर्पण • समग्र विकास',
   taglineEn: 'Service • Dedication • Creation',
-  identity: 'Registered Society • Established 2013 • Pan-India Presence',
+  identity: 'Registered Society • Established 2013 • Rewa, Madhya Pradesh',
   regNo: '05/22/03/11448/13',
   regDate: '30 December 2013',
   regLineEn: 'Registered under the Madhya Pradesh Societies Registration Act, 1973',

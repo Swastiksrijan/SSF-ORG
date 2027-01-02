@@ -36,8 +36,8 @@ const organizationFacts = [
   {
     icon: FaGlobeAsia,
     label: "Area of Work",
-    value: "Pan India",
-    detail: "A vision for communities across India",
+    value: "All India",
+    detail: "Registered work area · field work in Rewa & Delhi-NCR",
   },
   {
     icon: FaHeart,
@@ -265,7 +265,7 @@ export default function AboutPage() {
               <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] font-bold tracking-wide text-white/85 lg:text-[11px]">
                 <span className="inline-flex items-center gap-2"><FaShieldAlt className="text-[#FFC56D]" /> Registered society</span>
                 <span className="hidden h-1 w-1 rounded-full bg-white/45 sm:block" />
-                <span className="inline-flex items-center gap-2"><FaGlobeAsia className="text-[#FFC56D]" /> Pan-India area of work</span>
+                <span className="inline-flex items-center gap-2"><FaGlobeAsia className="text-[#FFC56D]" /> All-India registered work area</span>
               </div>
             </div>
           </Motion.div>
@@ -329,13 +329,13 @@ export default function AboutPage() {
               eyebrow="About SSF · संस्था परिचय"
               title="People first. "
               titleAccent="Purpose always."
-              lede="A registered society established in December 2013, rooted in Rewa and working with a pan-India outlook."
+              lede="A registered society established in December 2013, rooted in Rewa and working across Rewa district and Delhi-NCR."
             />
             <div className="mt-7 space-y-5 text-[15.5px] leading-8 text-[#53616C]">
               <p>
                 Swastik Srijan Foundation Samiti (also known as Swastik Srijan Foundation) is a registered non-profit organization
                 established in December 2013, with its roots in Rewa, Madhya Pradesh,
-                India, and a pan-India field of operation. Guided by the principles
+                India, and an all-India registered work area; its field programmes run in Rewa district, Madhya Pradesh, and in Delhi-NCR. Guided by the principles
                 of humanity, integrity, social responsibility and inclusive
                 development, the Foundation strives to contribute to a more
                 equitable, aware, empowered and sustainable society.

@@ -1108,7 +1108,7 @@ export async function renderProfileCanvas({ lang = 'both' } = {}) {
 /** Render the profile to a jsPDF document (not yet saved). */
 // `raster`/`quality` exist for the print-ready static copy: the on-screen
 // preview uses 2x/0.94, the published file 1.5x/0.86 at roughly half the size.
-export async function buildProfilePdf({ lang = 'both', raster = 2, quality = 0.94 } = {}) {
+export async function buildProfilePdf({ lang = 'both', raster = 1.75, quality = 0.92 } = {}) {
   setContactBlock();
   const cover = await mountHost(buildCoverHtml(lang));
   let body;

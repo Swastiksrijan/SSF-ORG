@@ -157,7 +157,7 @@ export const generateAppreciationCertificate = async ({
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(5.7);
   doc.setTextColor(MUTED);
-  spacedText('REGISTERED NON-PROFIT ORGANISATION  •  REWA, MADHYA PRADESH  •  PAN INDIA', cx, 46.6, 0.45, { align: 'center' });
+  spacedText('REGISTERED NON-PROFIT ORGANISATION  •  REWA, MADHYA PRADESH', cx, 46.6, 0.45, { align: 'center' });
 
   doc.setDrawColor(GOLD);
   doc.setLineWidth(0.55);

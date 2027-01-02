@@ -623,7 +623,7 @@ export const HELP_FAQ = [
   {
     q: "Can people outside Rewa use it?",
     qHi: "क्या रीवा के बाहर के लोग इसका उपयोग कर सकते हैं?",
-    a: "The organisation's operational scope is Pan India. Availability of a particular assistance service may depend on the service and capacity.",
+    a: "The organisation is registered for work across India, and currently provides this help online and from its Rewa office. Whether a particular request can be handled depends on the service and the capacity at that time.",
     aHi: "संस्था का कार्यक्षेत्र सम्पूर्ण भारत है। किसी विशेष सहायता सेवा की उपलब्धता सेवा एवं क्षमता पर निर्भर हो सकती है।"
   }
 ];

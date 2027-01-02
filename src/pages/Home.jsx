@@ -594,7 +594,7 @@ export default function Home() {
           {[
             [FaShieldAlt, "Since 2013", "Registered Society (MP Act)", "10+ Years Dedicated Service"],
             [FaBuilding, "Rewa, MP", "Registered Head Office", "W.No 1, Dadar, Rewa 486446"],
-            [FaCompass, "PAN India", "Constitutional Outreach", "Community Direct Delivery"],
+            [FaCompass, "All-India Registration", "Registered Work Area", "Field Work: Rewa · Delhi-NCR"],
             [FaFileAlt, "Audited Records", "Statutory Transparency", "Open Annual Disclosure"],
           ].map(([Icon, value, label, sub]) => (
             <div 

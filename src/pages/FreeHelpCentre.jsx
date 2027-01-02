@@ -513,7 +513,7 @@ function RequestCta({ onRequest }) {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-blue-100/60">
           <span className="inline-flex items-center gap-1.5"><Mail className="h-3.5 w-3.5" aria-hidden="true" /> {CONTACT_INFO.primaryEmail}</span>
           <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" aria-hidden="true" /> Registered Office: Rewa, Madhya Pradesh</span>
-          <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" aria-hidden="true" /> Operational scope: Pan India</span>
+          <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" aria-hidden="true" /> Service area: all-India online · office in Rewa</span>
         </div>
       </div>
     </section>

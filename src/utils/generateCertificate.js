@@ -121,7 +121,7 @@ export const generateIdentityCard = async ({ name, role, date, officialId, certI
   doc.text("SWASTIK SRIJAN FOUNDATION SAMITI", 15.6, 5.9);
   doc.setCharSpace(0);
   doc.setFont("helvetica", "normal"); doc.setFontSize(3.1); doc.setTextColor("#D7E3EE");
-  doc.text("REGISTERED NON-PROFIT  •  REWA, MADHYA PRADESH  •  PAN INDIA", 15.6, 9.1);
+  doc.text("REGISTERED NON-PROFIT  •  REWA, MADHYA PRADESH", 15.6, 9.1);
   doc.setFont("helvetica", "bold"); doc.setFontSize(3.2); doc.setTextColor(goldLight);
   doc.text(`${typeLabel} IDENTITY CARD`, W - 4.4, 11.4, { align: "right" });
 
@@ -333,7 +333,7 @@ export const generateCertificate = async (name, role, date, certId = null, membe
   doc.setFont("helvetica", "normal");
   doc.setTextColor(muted);
   doc.setFontSize(5.8);
-  doc.text("Registered Non-Profit Organisation • Pan India", cx, 46.5, { align: "center" });
+  doc.text("Registered Non-Profit Organisation • Rewa, Madhya Pradesh", cx, 46.5, { align: "center" });
 
   // Certificate title.
   doc.setFont("times", "bold");

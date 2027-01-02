@@ -91,8 +91,8 @@ export default function CSRPartnershipPage() {
     <section className="bg-[#EAF2EE] px-5 py-12 md:px-8">
       <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-[1fr_auto] md:items-center">
         <div>
-          <p className="text-xs font-black uppercase tracking-[.2em] text-[#2d6a4f]">Pan-India project scope</p>
-          <h2 className="mt-2 font-serif text-3xl font-bold text-[#002344]">One mission. Projects across India.</h2>
+          <p className="text-xs font-black uppercase tracking-[.2em] text-[#2d6a4f]">Project scope · state by state</p>
+          <h2 className="mt-2 font-serif text-3xl font-bold text-[#002344]">One mission. A project wherever a partner and a plan are ready.</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">Swastik Srijan Foundation Samiti is not limited to Rewa or Madhya Pradesh. We can explore and develop project proposals in any Indian state or Union Territory where a suitable need, institutional/CSR alignment, resources, local coordination and required permissions are in place. The project location and scale will be agreed with the partner before implementation.</p>
         </div>
         <div className="rounded-2xl border border-[#2d6a4f]/20 bg-white px-6 py-5 text-center">

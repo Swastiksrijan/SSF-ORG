@@ -6,7 +6,7 @@ export default function ServiceArea({ title = "Work area: All India", hindi = "à
     <section className="border-y border-zinc-200 bg-[#EAF0F6] py-16 lg:py-20">
       <div className="mx-auto max-w-6xl px-6">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#176447]/25 bg-white px-4 py-2 text-[10px] font-black uppercase tracking-[.18em] text-[#176447]">
-          <FaMapMarkedAlt /> Pan India
+          <FaMapMarkedAlt /> All-India registration
         </div>
         <h2 className="mt-5 font-serif text-3xl font-bold lg:text-4xl">{title}</h2>
         <p className="font-hindi mt-2 font-bold text-[#176447]">{hindi}</p>
